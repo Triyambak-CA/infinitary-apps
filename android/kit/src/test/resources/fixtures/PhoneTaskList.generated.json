@@ -1406,7 +1406,7 @@
                 "reach": "out of reach"
               },
               "mark": "waiting",
-              "reason": "Answer ready · waiting 1h 35m",
+              "reason": "Answer ready, waiting 1h 35m",
               "home": "waiting"
             }
           ]
@@ -1576,8 +1576,8 @@
           "section": "backlog",
           "folds": true,
           "count": 4,
-          "newWords": " · 1 new",
-          "failedWords": " · 1 could not start",
+          "newWords": "1 new",
+          "failedWords": "1 could not start",
           "rows": [
             {
               "key": "INF-2908",
@@ -1630,7 +1630,7 @@
                 "reach": "out of reach"
               },
               "mark": "backlog",
-              "reason": "Started · its work waits for your Start",
+              "reason": "Started. Its work waits for your Start",
               "home": "backlog"
             }
           ]
@@ -3085,7 +3085,7 @@
                 "reach": "out of reach"
               },
               "mark": "waiting",
-              "reason": "Answer ready · waiting 1h 35m",
+              "reason": "Answer ready, waiting 1h 35m",
               "home": "waiting"
             }
           ]
@@ -3255,8 +3255,8 @@
           "section": "backlog",
           "folds": true,
           "count": 4,
-          "newWords": " · 1 new",
-          "failedWords": " · 1 could not start",
+          "newWords": "1 new",
+          "failedWords": "1 could not start",
           "rows": [
             {
               "key": "INF-2908",
@@ -3309,7 +3309,7 @@
                 "reach": "out of reach"
               },
               "mark": "backlog",
-              "reason": "Started · its work waits for your Start",
+              "reason": "Started. Its work waits for your Start",
               "home": "backlog"
             }
           ]
@@ -5583,8 +5583,8 @@
         {
           "section": "backlog",
           "folds": true,
-          "count": 2,
-          "newWords": " · 1 new",
+          "count": 1,
+          "newWords": "1 new",
           "rows": [
             {
               "key": "INF-2910",
@@ -7150,7 +7150,7 @@
                 "reach": "out of reach"
               },
               "mark": "waiting",
-              "reason": "Answer ready · waiting 1h 35m",
+              "reason": "Answer ready, waiting 1h 35m",
               "home": "waiting"
             }
           ]
@@ -7320,8 +7320,8 @@
           "section": "backlog",
           "folds": true,
           "count": 4,
-          "newWords": " · 1 new",
-          "failedWords": " · 1 could not start",
+          "newWords": "1 new",
+          "failedWords": "1 could not start",
           "rows": [
             {
               "key": "INF-2908",
@@ -7374,7 +7374,7 @@
                 "reach": "out of reach"
               },
               "mark": "backlog",
-              "reason": "Started · its work waits for your Start",
+              "reason": "Started. Its work waits for your Start",
               "home": "backlog"
             }
           ]
@@ -8812,7 +8812,7 @@
           "section": "backlog",
           "folds": true,
           "count": 1,
-          "failedWords": " · 1 could not start",
+          "failedWords": "1 could not start",
           "rows": [
             {
               "key": "INF-2908",
@@ -10306,7 +10306,7 @@
                 "reach": "out of reach"
               },
               "mark": "waiting",
-              "reason": "Answer ready · waiting 1h 35m",
+              "reason": "Answer ready, waiting 1h 35m",
               "home": "waiting"
             }
           ]
@@ -10488,7 +10488,7 @@
                 "reach": "out of reach"
               },
               "mark": "backlog",
-              "reason": "Started · its work waits for your Start",
+              "reason": "Started. Its work waits for your Start",
               "home": "backlog"
             }
           ]
@@ -13535,7 +13535,7 @@
                 "reach": "out of reach"
               },
               "mark": "waiting",
-              "reason": "Answer ready · waiting 1h 35m",
+              "reason": "Answer ready, waiting 1h 35m",
               "home": "waiting"
             }
           ]
@@ -13705,8 +13705,8 @@
           "section": "backlog",
           "folds": true,
           "count": 4,
-          "newWords": " · 1 new",
-          "failedWords": " · 1 could not start",
+          "newWords": "1 new",
+          "failedWords": "1 could not start",
           "rows": [
             {
               "key": "INF-2908",
@@ -13759,7 +13759,7 @@
                 "reach": "out of reach"
               },
               "mark": "backlog",
-              "reason": "Started · its work waits for your Start",
+              "reason": "Started. Its work waits for your Start",
               "home": "backlog"
             }
           ]
@@ -16627,8 +16627,8 @@
         {
           "section": "backlog",
           "folds": true,
-          "count": 2,
-          "newWords": " · 1 new",
+          "count": 1,
+          "newWords": "1 new",
           "rows": [
             {
               "key": "INF-2910",
