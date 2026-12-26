@@ -262,11 +262,10 @@ describe("a store begun after the one that held the words went", () => {
     await w.saved.sweep();
     expect(existsSync(first.program)).toBe(false);
 
-    const next = w.conversation("The print proof is aligned.");
+    const next = w.conversation(stays ? "The print proof is aligned." : google());
     const output = join(w.paths.crewmatesDir, "t-lena", "command-output", "b7k2x9qpd.txt");
     mkdirSync(dirname(output), { recursive: true });
     writeFileSync(output, stays ? google() : "Nothing of Google's.");
-    if (!stays) writeFileSync(next.record, google());
     w.running.length = 0;
     w.clock.now += 60_000;
     await w.saved.sweep();
