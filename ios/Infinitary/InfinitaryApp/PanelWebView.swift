@@ -125,6 +125,8 @@ import SwiftUI
         view.scrollView.contentInsetAdjustmentBehavior = .never
         view.scrollView.minimumZoomScale = 1; view.scrollView.maximumZoomScale = 1
         view.accessibilityIdentifier = card.map { "panel-card-body-\(panel.id)-\($0.id)" } ?? "panel-body-\(panel.id)"
+        // Set on the view itself: under SwiftUI's accessibilityHidden VoiceOver still reaches a page's words.
+        view.accessibilityElementsHidden = collapsed
         // INF-1337: the column's scroller moves this whole view with the finger, which the page cannot tell.
         view.addGestureRecognizer(PressMoveWatch(moved: { [weak self] in self?.pressMoved() }, tapped: { [weak self] in self?.tapped() }))
         self.view = view
@@ -292,6 +294,7 @@ import SwiftUI
         // Its view stays in the column out of view: no keyboard stays up for a field nobody sees.
         if collapsed, !self.collapsed { view?.endEditing(true) }
         self.collapsed = collapsed; self.shown = shown; self.active = active
+        view?.accessibilityElementsHidden = collapsed
         look()
         // Told on the app's return too: the page's answer says its process is still running.
         tellState()
