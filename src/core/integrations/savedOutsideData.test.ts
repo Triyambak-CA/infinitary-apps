@@ -255,7 +255,7 @@ async function world(options: { logins?: number; settledBefore?: true } = {}) {
     places: homeOutsidePlaces({
       paths,
       outsideReads: reads,
-      panelOutside: { sweep: () => 0, deleteAll: () => 0 },
+      panelOutside: { sweep: async () => {}, deleteAll: async () => {} },
       tasks,
       scheduleStore: store,
       inbox,

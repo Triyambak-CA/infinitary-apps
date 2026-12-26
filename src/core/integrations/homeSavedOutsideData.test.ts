@@ -47,7 +47,7 @@ function passOver({
     placed: { cleaningOutputs: () => [], deleteOutside: async () => "unchanged" },
     scheduleStore: { rewriteRuns: () => 0 },
     inbox: { rewritePending: () => new Set() },
-    panelOutside: { sweep: () => 0 },
+    panelOutside: { sweep: async () => {} },
     jobs: { runningOutputs: () => [] },
     ...given,
     ticker: {

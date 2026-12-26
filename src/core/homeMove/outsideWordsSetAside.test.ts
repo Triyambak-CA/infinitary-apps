@@ -152,7 +152,7 @@ function home(computers: ReturnType<typeof computer>[] = []) {
       ),
       scheduleStore: { rewriteRuns: () => 0 },
       inbox: { rewritePending: () => new Set() },
-      panelOutside: { sweep: () => 0, deleteAll: () => 0 },
+      panelOutside: { sweep: async () => {}, deleteAll: async () => {} },
       ticker: {
         now: () => clock.now,
         register: (_name: string, _every: number, run: () => unknown) => {
