@@ -31,6 +31,11 @@ The command's shell runs the person's start-up files first, which may set anothe
 The client stops writing that snapshot after 10 s, before its search path line, when start-up files run slowly, as when many sessions start at once after the app restarts.
 So on a Mac or Linux the session also hands its client its search path in `INFINITARY_CREW_SHELL_PATH`, which start-up files leave alone, and the program sets it ahead of the command, after which a whole snapshot sets its own.
 With a prefix, the client also runs its command-line tool servers and command hooks through it; a crewmate's session declares neither (`settingSources: []`, `strictMcpConfig: true`, and its hooks are the app's own in-process callbacks), and those would run in the client's group, which neither they nor the client leads, so the channel would keep none of them.
+For a task whose commands run in a container,
+`CLAUDE_CODE_SHELL` is a program that runs each command inside it,
+where the client's shell snapshot is not,
+so the image's own search path stands (`docs/worker-environments.md`,
+"What is inside and what stays out").
 On Windows the client runs every command in Git Bash, so the app sets only the prefix, and the program runs the command in Git Bash's bash; the app makes the program lead a Windows job in place of a process group (`docs/heavy-runs.md`, "On Windows").
 A prefix the person set for their own client stays theirs, so a command left running from that crewmate's shell is not refused; a command folder whose path the client would split at ` -` gets no prefix.
 `claudeSession.test.ts` (and its record, upgrade and guardrail groups in `claudeSession.record.test.ts`) holds the two settings and a person's own prefix kept, `captainCommands.test.ts` a program left running from a shell started the client's way, refused after the shell ended, and `claudeCrewShell.integration.test.ts` a command started the client's way with a cut snapshot, in a zsh or bash whose start-up file sets the system's folders, running on the client's search path.
