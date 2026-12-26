@@ -1,12 +1,4 @@
-import {
-  existsSync,
-  lstatSync,
-  readdirSync,
-  renameSync,
-  type Stats,
-  statSync,
-  utimesSync,
-} from "node:fs";
+import { lstatSync, renameSync, type Stats, statSync, utimesSync } from "node:fs";
 import { type FileHandle, open, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { basename, dirname, extname, join, sep } from "node:path";
 import { crewStore, standsStore } from "../antigravity/antigravityHomes";
@@ -22,6 +14,8 @@ import {
   scrubText,
   scrubValue,
 } from "../storage/outsideDataScrub";
+import { placeFiles } from "./livePlaces";
+import { namesIn, textFilesUnder } from "./textFiles";
 
 /**
  * The files a saved conversation is kept in, and replacing what is due in
@@ -30,13 +24,6 @@ import {
  * for the conversations it holds (`SessionHost`), read and write them the
  * same way.
  */
-
-/**
- * The text files a saved conversation is kept in, `.output` the Claude
- * client's from a background command; anything else (a picture) has no words
- * to find.
- */
-const TEXT_FILES = new Set([".jsonl", ".json", ".txt", ".md", ".log", ".output"]);
 
 /** The Claude client's session id, as the app's copies are named (`SessionRecordStore`). */
 const SESSION_ID = /^[A-Za-z0-9][A-Za-z0-9-]*$/;
@@ -81,20 +68,20 @@ export async function removeSavedFiles(
 }
 
 /**
- * A crewmate's saved conversation: its record folder, the record its
- * session names when that lies outside it, and the Claude client's own
- * files for each Claude session the folder holds a copy of, where that
- * computer keeps a Claude client's files.
+ * A crewmate's saved conversation, by its task's folder: what the list of
+ * live places names there, the record its session names when that lies
+ * outside it, and the Claude client's own files for each Claude session the
+ * folder holds a copy of, where that computer keeps a Claude client's files.
  */
-export function conversationFiles(
+export async function conversationFiles(
   conversation: { dir: string; token?: string },
   claude: ClaudeFiles | undefined,
-): string[] {
+): Promise<string[]> {
   const { dir, token } = conversation;
-  const files = textFilesUnder(dir);
+  const files = await placeFiles("task", dir, "conversation");
   if (token?.endsWith(".jsonl") && !files.includes(token) && isFile(token)) files.push(token);
   if (!claude) return files;
-  const ids = new Set(sessionIdsIn(dir));
+  const ids = new Set(sessionIdsIn(join(dir, "sessions")));
   if (token && SESSION_ID.test(token)) ids.add(token);
   for (const id of ids) files.push(...claude.filesOf(id));
   return files;
@@ -144,14 +131,6 @@ async function entriesAt(dir: string): Promise<string[]> {
   }
 }
 
-function entriesOf(dir: string): string[] {
-  try {
-    return readdirSync(dir);
-  } catch {
-    return [];
-  }
-}
-
 function isFile(path: string): boolean {
   try {
     return lstatSync(path).isFile();
@@ -160,29 +139,9 @@ function isFile(path: string): boolean {
   }
 }
 
-/** Every text file under a folder, never following a link. */
-export function textFilesUnder(dir: string): string[] {
-  const files: string[] = [];
-  const walk = (at: string) => {
-    for (const name of entriesOf(at)) {
-      const path = join(at, name);
-      let kind: ReturnType<typeof lstatSync>;
-      try {
-        kind = lstatSync(path);
-      } catch {
-        continue;
-      }
-      if (kind.isDirectory()) walk(path);
-      else if (kind.isFile() && TEXT_FILES.has(extname(name))) files.push(path);
-    }
-  };
-  if (existsSync(dir)) walk(dir);
-  return files;
-}
-
 /** The Claude session ids the app holds copies of in a record folder. */
 export function sessionIdsIn(dir: string): string[] {
-  return entriesOf(dir)
+  return namesIn(dir)
     .filter((name) => name.endsWith(".jsonl") && !name.endsWith(".served.jsonl"))
     .map((name) => basename(name, ".jsonl"))
     .filter((id) => SESSION_ID.test(id) && !id.includes("_"));

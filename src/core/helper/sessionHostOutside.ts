@@ -111,8 +111,8 @@ export class SessionHostOutside {
     const rule = dueRule(asked.kinds);
     const token = held.session ? crewmateResumeToken(held.session.resume()) : undefined;
     const claude = this.options.claudeConfigDirs?.();
-    const conversation = conversationFiles(
-      { dir: folders.sessions, ...(token ? { token } : {}) },
+    const conversation = await conversationFiles(
+      { dir: folders.root, ...(token ? { token } : {}) },
       claude ? await ClaudeFiles.list(claude) : undefined,
     );
     // No conversation holds these: a command or this app wrote each, beside it.

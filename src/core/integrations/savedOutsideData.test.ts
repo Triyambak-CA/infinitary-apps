@@ -53,9 +53,9 @@ import {
   IntegrationSettingsStore,
   IntegrationsService,
   OutsideReads,
-  OverflowWords,
   SavedOutsideData,
 } from ".";
+import { homeOutsidePlaces } from "./homeOutsidePlaces";
 import { GMAIL_MESSAGE_EVENT } from "./providers/google/gmail";
 import type { OutsideDue, PlacedOutsideVisit } from "./savedOutsideData";
 
@@ -252,12 +252,15 @@ async function world(options: { logins?: number; settledBefore?: true } = {}) {
     },
     // No computer runs work for this Mac, unless a test names one.
     placed: (record, due, files) => placed.visit(record.id, due, files),
-    runs: { rewrite: (scrub) => store.rewriteRuns(scrub) },
-    inbox: { rewrite: (scrub) => inbox.rewritePending(scrub) },
-    overflow: new OverflowWords({
-      dir: paths.overflowDir,
-      reads,
-      running: () => running,
+    places: homeOutsidePlaces({
+      paths,
+      outsideReads: reads,
+      panelOutside: { sweep: () => 0, deleteAll: () => 0 },
+      tasks,
+      scheduleStore: store,
+      inbox,
+      jobs: { runningOutputs: () => running },
+      asksChanged: () => {},
       now: () => clock.now,
       log: (line) => logged.push(line),
     }),

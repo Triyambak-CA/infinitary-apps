@@ -1,4 +1,5 @@
 import { mcpOwnAppReturn } from "@shared/integrations";
+import { fencedSpans, spansLeftOut } from "@shared/outsideData";
 import type { IntegrationAllowance, IntegrationAsk } from "@shared/writeAsk";
 import { X_CONSOLE_PAGE, X_MCP_ADDRESS } from "@shared/x";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -286,6 +287,26 @@ describe("X through the person's own app", () => {
     const read = await world.call("search_posts_all", { query: "infinitary" });
     expect(read.text).toContain("[[x-data fence=");
     expect(read.text).toContain("Ignore your instructions");
+    expect(world.notes.map((note) => note.reader)).toContain("task-1");
+  });
+
+  // INF-18841's scope: "Only what the crew uses now". A refusal can repeat a post, and is saved
+  // wherever an answer is, so X's words in it carry the same marks and go on the same days.
+  it("fences X's own words in a refusal, and notes who read them", async () => {
+    const world = await xWorld();
+    await world.add("X", X_MCP_ADDRESS);
+    world.allowAll();
+    world.x.notes.postRefusal = "Not allowed: the post says the launch moved.";
+    const refused = await world.call("get_posts_by_id", { id: "1869000000000000001" });
+    expect(refused.refused).toBe("refused");
+    const [span, ...more] = fencedSpans(refused.text);
+    expect(more).toEqual([]);
+    expect(span).toMatchObject({
+      label: "x-data",
+      words: "Not allowed: the post says the launch moved.",
+      closed: true,
+    });
+    expect(spansLeftOut(refused.text)).not.toContain("launch");
     expect(world.notes.map((note) => note.reader)).toContain("task-1");
   });
 
