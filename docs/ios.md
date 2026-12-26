@@ -1229,7 +1229,7 @@ whole parts only, in order, a strong part in the primary color, an age counted o
 The parts stand before the panel's own buttons;
 where the first of them does not fit there, as at a large text size, the parts take a line of their own under the title, and only a part wider than that whole line is cut (`PhonePanelPartsFit`).
 VoiceOver reads the row by the panel's name and then every part as one element, those left out and those said on rest included.
-A folded panel's page is one closed element that the column hides, as a side card's body is, so VoiceOver goes from one header to the next.
+A folded panel's page runs on in a view that UIKit hides, so VoiceOver, touches and the keyboard's focus pass from one header to the next.
 A change of words is a cut: the phone draws none of the desktop's moves between lines.
 A folded header never shows words more than 45 seconds older than what the computer has (`PhonePanelSaid`, which Android keeps too).
 Words show only once the page has answered that it drew everything it was handed (`window.phonePanel.settle`,

@@ -125,9 +125,9 @@ import SwiftUI
         view.scrollView.contentInsetAdjustmentBehavior = .never
         view.scrollView.minimumZoomScale = 1; view.scrollView.maximumZoomScale = 1
         view.accessibilityIdentifier = card.map { "panel-card-body-\(panel.id)-\($0.id)" } ?? "panel-body-\(panel.id)"
-        // Collapsed, the page is one closed element, which the column hides: WebKit ignores the hidden-children flag
-        // (CardWebView.swift), so VoiceOver would still reach its words.
-        view.isAccessibilityElement = collapsed
+        // A collapsed panel's view stays in the column, since WebKit pauses the page of a view outside a window. UIKit
+        // keeps a hidden view from VoiceOver, touches and the keyboard's focus while its page runs on.
+        view.isHidden = collapsed
         // INF-1337: the column's scroller moves this whole view with the finger, which the page cannot tell.
         view.addGestureRecognizer(PressMoveWatch(moved: { [weak self] in self?.pressMoved() }, tapped: { [weak self] in self?.tapped() }))
         self.view = view
@@ -295,7 +295,7 @@ import SwiftUI
         // Its view stays in the column out of view: no keyboard stays up for a field nobody sees.
         if collapsed, !self.collapsed { view?.endEditing(true) }
         self.collapsed = collapsed; self.shown = shown; self.active = active
-        view?.isAccessibilityElement = collapsed
+        view?.isHidden = collapsed
         look()
         // Told on the app's return too: the page's answer says its process is still running.
         tellState()
