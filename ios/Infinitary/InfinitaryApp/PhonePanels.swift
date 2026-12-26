@@ -463,6 +463,7 @@ private struct PhonePanelSection: View {
                     .clipped()
                     .opacity(folded || host.stand != .drawn ? 0 : 1)
                     .allowsHitTesting(!folded)
+                    .accessibilityHidden(folded)
             }
             // A file the panel showed keeps its progress and Cancel in reach while the panel is folded.
             PhonePanelFileStrip(opening: host.files, computer: host.computer)

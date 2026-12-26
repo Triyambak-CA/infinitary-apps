@@ -23,6 +23,7 @@ extension PhoneJourney {
         reads("phone-survey", "2 to review, 14 answers, NPS 61")
         reads("phone-runners", "CPU 5/12, RAM 40/64, 3 queued, mini resting")
         XCTAssertFalse(app.webViews.staticTexts["The machines answer"].exists, "Collapsed, the panel's body leaves the column")
+        XCTAssertFalse(app.descendants(matching: .any)["panel-body-phone-runners"].exists, "Collapsed, the panel's body is no stop of its own")
         try await appearances("panels-folded-words", showing: foldedTitle("phone-survey"))
         keepsApart("as it is")
 
