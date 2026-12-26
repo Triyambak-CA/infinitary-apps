@@ -454,7 +454,7 @@ import Observation
 
     @ObservationIgnored private var reaches = 0
     /// When the computer was last heard, on the clock the deadlines use.
-    @ObservationIgnored private var heard: ContinuousClock.Instant?
+    @ObservationIgnored public private(set) var heard: ContinuousClock.Instant?
     /// When the computer last sent a frame or a part of one, which a pong is not.
     @ObservationIgnored private var framed: ContinuousClock.Instant?
     @ObservationIgnored private var reachTimer: Task<Void, Never>?

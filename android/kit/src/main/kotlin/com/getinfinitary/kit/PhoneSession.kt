@@ -56,6 +56,8 @@ class PhoneSession(
     private val sampleHome: PhoneSampleHome? = null,
     /** The phone's own Tailscale device, which a dial round tries after the direct addresses (`PhoneTailscaleRoutePolicy`). */
     private val tailscale: PhoneTailscaleRoute? = null,
+    /** Milliseconds on a clock that counts on while the phone sleeps, as `now` does not: how old what a panel said is. */
+    val awake: () -> Long = now,
 ) {
     /** Whether this is the sample rather than a joined computer. */
     val isSample: Boolean get() = sampleHome != null
@@ -408,6 +410,9 @@ class PhoneSession(
     private var socket: PhoneSocket? = null
     private var serving: String? = null
     private var heard: Long? = null
+    /** When the computer was last heard, on [awake]. */
+    var heardAwake: Long? = null
+        private set
     private var framed: Long? = null
     private var pongsHeard = 0
     private var reachTimer: Job? = null
@@ -528,7 +533,7 @@ class PhoneSession(
         _access.value = "read"; _firstmateBusy.value = false; _firstmateObserved.value = false; refreshChangesOff()
         socket?.cancel(1001); socket = null; serving = null
         // A deliberate close has nothing to be patient about: a reopen reads Reaching until its dial is in reach.
-        heard = null
+        heard = null; heardAwake = null
         setContact(PhoneReach.Lost)
     }
 
@@ -752,7 +757,7 @@ class PhoneSession(
 
     /** Anything from the computer: a frame or a pong. */
     private fun hear() {
-        heard = now(); _heardAt.value = wall()
+        heard = now(); heardAwake = awake(); _heardAt.value = wall()
         endDoubt()
         settleReach()
     }

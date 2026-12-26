@@ -17795,430 +17795,6 @@ ${FRAME_KEYBOARD_SCRIPT}
       line: `Open Settings in the captain's window on a section when they ask to see it: section is one of ${Object.keys(SETTINGS_SECTION_NAMES).join(", ")} (subscriptions is Intelligence; observe only on a build that has it). A window that does not offer that section opens nothing. item opens one thing there: a project's or repository's id in projects, a computer's id in devices, a page in secrets (decisions, phone, history, copy), an automation's id, or kept:<id> for a kept job, in automation, or reader:<account id> in subscriptions for that account's allowance reader sheet, or a row an open effect's item names, such as inbox in integrations, with its control ringed. It changes nothing; every control there stays the captain's.`
     }
   });
-  const REQUEST_NEEDS = {
-    action: "press",
-    // A read's words and the store's keys go to the first mate's computer.
-    subscribe: "press",
-    store: "press",
-    fetch: "press",
-    unsubscribe: "none",
-    // Each answers only a file the body names.
-    data: "none",
-    bytes: "none",
-    capture: "none"
-  };
-  const MESSAGE_NEEDS = {
-    // The card's unsent answers are kept on the first mate's computer and shown on the person's others.
-    answers: "held",
-    draft: "press",
-    copy: "press",
-    link: "address",
-    // Pictures, words and state another part of this window draws; what leaves from there is the person's own press.
-    annotate: "none",
-    image: "none",
-    expand: "none",
-    // Each names one of the body's own kept files, task keys or knowledge entries, checked against the body.
-    demo: "none",
-    sound: "none",
-    log: "none",
-    task: "none",
-    entry: "none",
-    // A key the main process saw the person press.
-    key: "none",
-    send: "none",
-    // Where the document stands: sizes, places and yes or no.
-    ready: "none",
-    resize: "none",
-    pong: "none",
-    interaction: "none",
-    focused: "none",
-    pressed: "none",
-    typing: "none",
-    asking: "none",
-    escape: "none",
-    "private-shown": "none",
-    "private-hide": "none",
-    "point-exit": "none",
-    "visual-exit": "none",
-    "visual-moved": "none",
-    "selection-cleared": "none",
-    "pointer-down": "none",
-    revealed: "none",
-    questioned: "none",
-    found: "none",
-    "section-found": "none",
-    // Words the window searches for the person's own find.
-    "find-text": "none"
-  };
-  const requestNeeds = (verb) => REQUEST_NEEDS[verb];
-  const messageNeeds = (type) => MESSAGE_NEEDS[type];
-  const NO_CAPTURE = "this frame has no camera or microphone";
-  const HELD_REQUEST = (
-    // i18n-exempt: not shown (an error for the card's code)
-    "this card has used the camera or microphone, so it sends only on the person's own press in it, once a press"
-  );
-  async function captureAnswer(capture, ask2, stillThere) {
-    if (!capture) return { refused: NO_CAPTURE };
-    try {
-      const answer = await capture.ask(ask2);
-      const port = "port" in answer ? answer.port : void 0;
-      if (!stillThere()) port?.close();
-      return { answer, transfer: port ? [port] : [] };
-    } catch (caught) {
-      return { refused: caught instanceof Error ? caught.message : String(caught) };
-    }
-  }
-  function heldMessage(spec, message, asked) {
-    if (message.type === "request") return null;
-    const needs = messageNeeds(message.type);
-    if (needs === "none" || asked) return null;
-    return spec.holdSends?.(needs, message.type === "link" ? message.href : void 0) ?? null;
-  }
-  function heldRequest(spec, verb) {
-    const needs = requestNeeds(verb);
-    return needs === "none" ? null : spec.holdSends?.(needs) ?? null;
-  }
-  function onceAllowed(held, run) {
-    if (held) void held.then(run);
-    else run(true);
-  }
-  const boxOf = (message) => message.top !== void 0 && message.height !== void 0 ? { top: message.top, height: message.height } : void 0;
-  class FrameFind {
-    constructor(port, document2, answerMs) {
-      this.port = port;
-      this.document = document2;
-      this.answerMs = answerMs;
-    }
-    port;
-    document;
-    answerMs;
-    seq = 0;
-    marks = 0;
-    finding;
-    sectionSeq = 0;
-    sectioning;
-    /**
-     * The words the document shows, in reading order, for finding in the
-     * shown card (docs/keyboard.md, "Finding in the shown card"); undefined
-     * when the document is not born or does not answer. Each read starts a new
-     * finding: the marks that follow name the words of this read.
-     */
-    read() {
-      const document2 = this.document();
-      if (!document2) return Promise.resolve(void 0);
-      this.finding?.read?.(void 0);
-      this.finding?.mark?.(void 0);
-      const seq = ++this.seq;
-      return new Promise((resolve) => {
-        const timer = globalThis.setTimeout(() => finish(void 0), this.answerMs);
-        const finish = (text2) => {
-          globalThis.clearTimeout(timer);
-          if (this.finding?.seq === seq) this.finding = { seq };
-          resolve(text2 === void 0 ? void 0 : { seq, text: text2 });
-        };
-        this.finding = { seq, read: finish };
-        this.port.post({ fm: FRAME_BRIDGE_VERSION, type: "find-read", document: document2, seq });
-      });
-    }
-    /**
-     * Opens a section of the page with every fold holding it, and says where it
-     * sits (docs/live-voice/sections.md); undefined when the page draws no such
-     * section or does not answer. `read` is the read its words are counted in,
-     * 0 for none.
-     */
-    section(section, read) {
-      const document2 = this.document();
-      if (!document2) return Promise.resolve(void 0);
-      this.sectioning?.resolve(void 0);
-      const seq = ++this.sectionSeq;
-      return new Promise((resolve) => {
-        const finish = (where) => {
-          globalThis.clearTimeout(timer);
-          if (this.sectioning?.seq === seq) this.sectioning = void 0;
-          resolve(where);
-        };
-        const timer = globalThis.setTimeout(() => finish(void 0), this.answerMs);
-        this.sectioning = { seq, resolve: finish };
-        this.port.post({
-          fm: FRAME_BRIDGE_VERSION,
-          type: "find-section",
-          document: document2,
-          seq,
-          read,
-          kind: section.kind,
-          key: sectionKey(section.name),
-          nth: section.nth,
-          of: section.of
-        });
-      });
-    }
-    /**
-     * Draws the matches of the read numbered `seq` - offsets into its words -
-     * with `current` lit and its folded section open, and answers with the
-     * current match's box in the document. No spans clears every match, and
-     * `once` has the next key pressed in the page clear them.
-     */
-    mark(seq, spans, current, once) {
-      const document2 = this.document();
-      if (!document2) return Promise.resolve(void 0);
-      if (spans.length > 0 && this.finding?.seq !== seq) return Promise.resolve(void 0);
-      this.finding?.mark?.(void 0);
-      const mark = spans.length > 0 ? seq : ++this.seq;
-      return new Promise((resolve) => {
-        const timer = globalThis.setTimeout(() => finish(void 0), this.answerMs);
-        const finish = (box) => {
-          globalThis.clearTimeout(timer);
-          if (this.finding?.seq === mark && this.finding.mark === finish)
-            this.finding = { seq: mark };
-          resolve(box);
-        };
-        const markId = ++this.marks;
-        this.finding = { seq: mark, mark: finish, markId };
-        this.port.post({
-          fm: FRAME_BRIDGE_VERSION,
-          type: "find-mark",
-          document: document2,
-          seq: mark,
-          mark: markId,
-          spans,
-          current,
-          ...once ? { once } : {}
-        });
-      });
-    }
-    heardText(message) {
-      if (this.finding?.seq === message.seq) this.finding.read?.(message.text);
-    }
-    heardMark(message) {
-      if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
-        this.finding.mark?.(boxOf(message));
-    }
-    heardSection(message) {
-      if (message.document !== this.document() || this.sectioning?.seq !== message.seq) return;
-      const box = boxOf(message);
-      this.sectioning.resolve(
-        box && message.start !== void 0 && message.end !== void 0 ? { ...box, words: { start: message.start, end: message.end } } : box
-      );
-    }
-    /** The frame is gone, so a section still asked for will not be answered. */
-    stop() {
-      this.sectioning?.resolve(void 0);
-    }
-  }
-  function noteFrameLink(href, what) {
-    console.info(`[infinitary] link ${href}: ${what}`);
-  }
-  function noteDroppedLinkMessage(data, why) {
-    if (typeof data !== "object" || data === null || !("type" in data) || data.type !== "link")
-      return;
-    const href = "href" in data ? data.href : void 0;
-    const shown = typeof href === "string" ? href.slice(0, 2048) : JSON.stringify(href ?? null);
-    noteFrameLink(shown, `not opened, ${why}`);
-  }
-  function questionsOf(message) {
-    if (message.questions === void 0) {
-      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
-    }
-    const questions = cardQuestionsSchema.safeParse(message.questions);
-    if (!questions.success) return { questionsGap: "invalid" };
-    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
-      return { questionsGap: "too-large" };
-    }
-    return { questions: questions.data };
-  }
-  const steppedByView = /* @__PURE__ */ new WeakMap();
-  function tasksStepped(view) {
-    let stepped = steppedByView.get(view);
-    if (!stepped) {
-      const found = /* @__PURE__ */ new Set();
-      for (const { leftOut, open: open2 } of view.repos) {
-        for (const entry2 of [...leftOut, ...open2?.repair ? [open2.repair] : []]) {
-          found.add(entry2.taskId);
-          if (entry2.review) found.add(entry2.review.taskId);
-        }
-      }
-      stepped = found;
-      steppedByView.set(view, stepped);
-    }
-    return stepped;
-  }
-  function taskMovesBatches(event, held) {
-    if (event.type === "task_event") return event.kind === "moved";
-    if (event.type !== "task_changed") return false;
-    if (!held) return true;
-    const stepped = tasksStepped(held);
-    return stepped.has(event.taskId) || event.reviewOf != null && stepped.has(event.reviewOf);
-  }
-  en().localeError;
-  const planItemStateSchema = _enum(["done", "current", "next", "skipped"]);
-  const planItemSchema = strictObject({
-    /** What the item is, in a few words. */
-    label: string().min(1),
-    /** The step's own name in a word or two, under its dot on the summary, cut there when it does not fit; the dot shows the state. */
-    short: string().min(1),
-    state: planItemStateSchema
-  });
-  array(planItemSchema).min(1);
-  const taskPlanItemSchema = planItemSchema.extend({ since: number$1() });
-  const taskPlanSchema = object({
-    items: array(taskPlanItemSchema),
-    at: number$1()
-  });
-  m.taskTabCrewmate();
-  const crewPictureRefSchema = object({
-    ref: string(),
-    mimeType: string()
-  });
-  object({
-    text: string(),
-    /** How many characters past the cut were left out. */
-    cut: number$1().int().nonnegative()
-  });
-  object({
-    mimeType: string(),
-    data: string()
-  });
-  const crewResultSchema = object({
-    /** Where the result sits in the crewmate's sessions, to read its whole text. */
-    ref: string(),
-    /** How many lines the whole result held. */
-    lines: number$1().int().nonnegative(),
-    /** Its first line, cut at `CREW_CALL_TEXT_MAX`. */
-    preview: string(),
-    error: boolean(),
-    pictures: array(crewPictureRefSchema)
-  });
-  const crewDiffLineSchema = object({
-    kind: _enum(["context", "removed", "added", "gap"]),
-    text: string()
-  });
-  const crewDiffSchema = object({
-    added: number$1().int().nonnegative(),
-    removed: number$1().int().nonnegative(),
-    lines: array(crewDiffLineSchema),
-    /** Lines past `CREW_DIFF_LINES_MAX`, left out. */
-    more: number$1().int().nonnegative()
-  });
-  const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
-  const line = { id: string(), at: number$1() };
-  const crewLineSchema = discriminatedUnion("kind", [
-    /** The brief the crewmate ran from, folded to one line. */
-    object({ kind: literal("brief"), ...line, text: string() }),
-    /** The crewmate's own words. */
-    object({ kind: literal("said"), ...line, text: string() }),
-    /**
-     * A call to a tool, in two lines: the tool, its target and the line the
-     * crewmate wrote to say what it does; then its result, folded. Null
-     * while the call has not answered.
-     */
-    object({
-      kind: literal("tool"),
-      ...line,
-      name: string(),
-      /** The call's main argument in one line: a path in the working copy, a command, a page. */
-      target: string(),
-      /** The one line the crewmate wrote with the call, or a plain reading when it wrote none. */
-      reading: string(),
-      result: crewResultSchema.nullable(),
-      diff: crewDiffSchema.optional()
-    }),
-    /** A line the crewmate was told, and by whom; queued until its session holds it. */
-    object({
-      kind: literal("sent"),
-      ...line,
-      from: crewSenderSchema,
-      text: string(),
-      queued: boolean(),
-      /** A queued line the task closed before any turn took it: it never reached the crewmate. */
-      undelivered: literal(true).optional(),
-      /** How the captain sent it: typed here, or replied under a card. */
-      via: _enum(["crewmate-tab", "thread", "other"]).optional(),
-      /** The pictures the captain sent with it, each read with `inf:pictures:sent`. */
-      sent: sentPicturesSchema.optional(),
-      /**
-       * The text files the captain sent with it, by name and size, and their
-       * words alone (`words`), which a view draws in place of `text`; `text`
-       * then names the files after those words, never their previews.
-       */
-      ...sentLineFields
-    }),
-    /** The plan it reported with a progress note. */
-    object({
-      kind: literal("plan"),
-      ...line,
-      text: string(),
-      items: array(object({ label: string(), state: planItemStateSchema }))
-    }),
-    object({ kind: literal("report"), ...line, summary: string(), text: string() }),
-    /** A card it put up; its id when the call named one. */
-    object({
-      kind: literal("card"),
-      ...line,
-      title: string(),
-      cardId: string().nullable()
-    }),
-    /** The pull request it opened. */
-    object({ kind: literal("change"), ...line, title: string() }),
-    object({ kind: literal("stopped"), ...line, by: crewSenderSchema }),
-    object({ kind: literal("compacted"), ...line }),
-    /** A turn the model could not finish, in its error's words. */
-    object({ kind: literal("failed"), ...line, text: string() })
-  ]);
-  const crewTranscriptSchema = object({
-    taskId: string(),
-    /** Lines before the first one carried, left out past `CREW_TRANSCRIPT_LINES_MAX`. */
-    earlier: number$1().int().nonnegative(),
-    lines: array(crewLineSchema),
-    /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
-    revision: string()
-  });
-  const crewTranscriptHeldSchema = object({
-    taskId: string(),
-    revision: string(),
-    unchanged: literal(true)
-  });
-  const crewTranscriptTailSchema = object({
-    taskId: string(),
-    base: string(),
-    earlier: number$1().int().nonnegative(),
-    from: number$1().int().nonnegative(),
-    lines: array(crewLineSchema),
-    revision: string()
-  });
-  union([
-    crewTranscriptTailSchema,
-    crewTranscriptSchema,
-    crewTranscriptHeldSchema
-  ]);
-  const transcriptHeld = (read) => typeof read === "object" && read !== null && read.unchanged === true;
-  const transcriptTail = (read) => typeof read === "object" && read !== null && typeof read.from === "number";
-  function withTail(held, tail) {
-    const shift = tail.earlier - held.earlier;
-    if (tail.taskId !== held.taskId || tail.base !== held.revision || shift < 0 || shift + tail.from > held.lines.length)
-      return null;
-    return {
-      taskId: tail.taskId,
-      earlier: tail.earlier,
-      lines: [...held.lines.slice(shift, shift + tail.from), ...tail.lines],
-      revision: tail.revision
-    };
-  }
-  function transcriptAfter(held, read) {
-    if (transcriptHeld(read)) return read.revision === held.revision ? held : null;
-    if (transcriptTail(read)) return withTail(held, read);
-    return read;
-  }
-  object({
-    taskId: string(),
-    /** What it is writing now. */
-    text: string(),
-    /** When its running turn began; null while none runs. */
-    since: number$1().nullable()
-  });
-  union([
-    object({ ok: literal(true) }),
-    object({ ok: literal(false), text: string() })
-  ]);
   const HERE = {
     this: "this computer"
   };
@@ -27900,6 +27476,21 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Its latest version's sound clips in body order. */
     sounds: array(taskCardSoundSchema).min(1).optional()
   };
+  en().localeError;
+  const planItemStateSchema = _enum(["done", "current", "next", "skipped"]);
+  const planItemSchema = strictObject({
+    /** What the item is, in a few words. */
+    label: string().min(1),
+    /** The step's own name in a word or two, under its dot on the summary, cut there when it does not fit; the dot shows the state. */
+    short: string().min(1),
+    state: planItemStateSchema
+  });
+  array(planItemSchema).min(1);
+  const taskPlanItemSchema = planItemSchema.extend({ since: number$1() });
+  const taskPlanSchema = object({
+    items: array(taskPlanItemSchema),
+    at: number$1()
+  });
   const TASK_TIME_LANES = [
     "working",
     "checks",
@@ -29191,7 +28782,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     const underFinished = held.partsUnderFinished ?? [];
     return underFinished.length > 0 || parts.some((part) => part.id === taskId2 || part.status === "open" || part.status === "active");
   }
-  object({
+  const feedLineSchema = object({
     // The kind supplies the activity line's semantic dot color and accessible label.
     kind: _enum(["info", "ok", "warn", "danger", "you"]),
     text: string(),
@@ -29264,6 +28855,443 @@ ${FRAME_KEYBOARD_SCRIPT}
   function changesFeed(event) {
     return isFeedEvent(event) && writesFeedLine(event) || feedRunOf(event)?.withdrawn === true;
   }
+  const PANEL_SUMMARY_PARTS_MAX = 4;
+  const PANEL_SUMMARY_TEXT_MAX = 32;
+  const PANEL_SUMMARY_LINE_MAX = 500;
+  const summarySchema = array(
+    union([
+      strictObject({
+        text: string().min(1).max(PANEL_SUMMARY_TEXT_MAX),
+        strong: boolean().optional(),
+        onRest: boolean().optional()
+      }),
+      strictObject({ since: number$1().int().nonnegative() }),
+      strictObject({
+        line: string().min(1).max(PANEL_SUMMARY_LINE_MAX),
+        lead: string().min(1).max(PANEL_SUMMARY_TEXT_MAX).optional(),
+        tone: _enum(["info", "ok", "warn", "danger", "you"]).optional(),
+        feed: feedLineSchema.strict().optional()
+      })
+    ])
+  ).max(PANEL_SUMMARY_PARTS_MAX).refine((parts) => parts.filter((part) => "line" in part).length <= 1).nullable();
+  function panelSummaryOf(parts) {
+    const parsed = summarySchema.safeParse(parts);
+    if (!parsed.success) {
+      throw new Error(
+        `rail.summarize: at most ${PANEL_SUMMARY_PARTS_MAX} parts of at most ${PANEL_SUMMARY_TEXT_MAX} characters, one of them may be a line of at most ${PANEL_SUMMARY_LINE_MAX}, any may be an age ({ since: ms }), or null`
+      );
+    }
+    return parsed.data;
+  }
+  const REQUEST_NEEDS = {
+    action: "press",
+    // A read's words and the store's keys go to the first mate's computer.
+    subscribe: "press",
+    store: "press",
+    fetch: "press",
+    unsubscribe: "none",
+    // Each answers only a file the body names.
+    data: "none",
+    bytes: "none",
+    capture: "none"
+  };
+  const MESSAGE_NEEDS = {
+    // The card's unsent answers are kept on the first mate's computer and shown on the person's others.
+    answers: "held",
+    draft: "press",
+    copy: "press",
+    link: "address",
+    // Pictures, words and state another part of this window draws; what leaves from there is the person's own press.
+    annotate: "none",
+    image: "none",
+    expand: "none",
+    // Each names one of the body's own kept files, task keys or knowledge entries, checked against the body.
+    demo: "none",
+    sound: "none",
+    log: "none",
+    task: "none",
+    entry: "none",
+    // A key the main process saw the person press.
+    key: "none",
+    send: "none",
+    // Where the document stands: sizes, places and yes or no.
+    ready: "none",
+    resize: "none",
+    pong: "none",
+    interaction: "none",
+    focused: "none",
+    pressed: "none",
+    typing: "none",
+    asking: "none",
+    escape: "none",
+    "private-shown": "none",
+    "private-hide": "none",
+    "point-exit": "none",
+    "visual-exit": "none",
+    "visual-moved": "none",
+    "selection-cleared": "none",
+    "pointer-down": "none",
+    revealed: "none",
+    questioned: "none",
+    found: "none",
+    "section-found": "none",
+    // Words the window searches for the person's own find.
+    "find-text": "none"
+  };
+  const requestNeeds = (verb) => REQUEST_NEEDS[verb];
+  const messageNeeds = (type) => MESSAGE_NEEDS[type];
+  const NO_CAPTURE = "this frame has no camera or microphone";
+  const HELD_REQUEST = (
+    // i18n-exempt: not shown (an error for the card's code)
+    "this card has used the camera or microphone, so it sends only on the person's own press in it, once a press"
+  );
+  async function captureAnswer(capture, ask2, stillThere) {
+    if (!capture) return { refused: NO_CAPTURE };
+    try {
+      const answer = await capture.ask(ask2);
+      const port = "port" in answer ? answer.port : void 0;
+      if (!stillThere()) port?.close();
+      return { answer, transfer: port ? [port] : [] };
+    } catch (caught) {
+      return { refused: caught instanceof Error ? caught.message : String(caught) };
+    }
+  }
+  function heldMessage(spec, message, asked) {
+    if (message.type === "request") return null;
+    const needs = messageNeeds(message.type);
+    if (needs === "none" || asked) return null;
+    return spec.holdSends?.(needs, message.type === "link" ? message.href : void 0) ?? null;
+  }
+  function heldRequest(spec, verb) {
+    const needs = requestNeeds(verb);
+    return needs === "none" ? null : spec.holdSends?.(needs) ?? null;
+  }
+  function onceAllowed(held, run) {
+    if (held) void held.then(run);
+    else run(true);
+  }
+  const boxOf = (message) => message.top !== void 0 && message.height !== void 0 ? { top: message.top, height: message.height } : void 0;
+  class FrameFind {
+    constructor(port, document2, answerMs) {
+      this.port = port;
+      this.document = document2;
+      this.answerMs = answerMs;
+    }
+    port;
+    document;
+    answerMs;
+    seq = 0;
+    marks = 0;
+    finding;
+    sectionSeq = 0;
+    sectioning;
+    /**
+     * The words the document shows, in reading order, for finding in the
+     * shown card (docs/keyboard.md, "Finding in the shown card"); undefined
+     * when the document is not born or does not answer. Each read starts a new
+     * finding: the marks that follow name the words of this read.
+     */
+    read() {
+      const document2 = this.document();
+      if (!document2) return Promise.resolve(void 0);
+      this.finding?.read?.(void 0);
+      this.finding?.mark?.(void 0);
+      const seq = ++this.seq;
+      return new Promise((resolve) => {
+        const timer = globalThis.setTimeout(() => finish(void 0), this.answerMs);
+        const finish = (text2) => {
+          globalThis.clearTimeout(timer);
+          if (this.finding?.seq === seq) this.finding = { seq };
+          resolve(text2 === void 0 ? void 0 : { seq, text: text2 });
+        };
+        this.finding = { seq, read: finish };
+        this.port.post({ fm: FRAME_BRIDGE_VERSION, type: "find-read", document: document2, seq });
+      });
+    }
+    /**
+     * Opens a section of the page with every fold holding it, and says where it
+     * sits (docs/live-voice/sections.md); undefined when the page draws no such
+     * section or does not answer. `read` is the read its words are counted in,
+     * 0 for none.
+     */
+    section(section, read) {
+      const document2 = this.document();
+      if (!document2) return Promise.resolve(void 0);
+      this.sectioning?.resolve(void 0);
+      const seq = ++this.sectionSeq;
+      return new Promise((resolve) => {
+        const finish = (where) => {
+          globalThis.clearTimeout(timer);
+          if (this.sectioning?.seq === seq) this.sectioning = void 0;
+          resolve(where);
+        };
+        const timer = globalThis.setTimeout(() => finish(void 0), this.answerMs);
+        this.sectioning = { seq, resolve: finish };
+        this.port.post({
+          fm: FRAME_BRIDGE_VERSION,
+          type: "find-section",
+          document: document2,
+          seq,
+          read,
+          kind: section.kind,
+          key: sectionKey(section.name),
+          nth: section.nth,
+          of: section.of
+        });
+      });
+    }
+    /**
+     * Draws the matches of the read numbered `seq` - offsets into its words -
+     * with `current` lit and its folded section open, and answers with the
+     * current match's box in the document. No spans clears every match, and
+     * `once` has the next key pressed in the page clear them.
+     */
+    mark(seq, spans, current, once) {
+      const document2 = this.document();
+      if (!document2) return Promise.resolve(void 0);
+      if (spans.length > 0 && this.finding?.seq !== seq) return Promise.resolve(void 0);
+      this.finding?.mark?.(void 0);
+      const mark = spans.length > 0 ? seq : ++this.seq;
+      return new Promise((resolve) => {
+        const timer = globalThis.setTimeout(() => finish(void 0), this.answerMs);
+        const finish = (box) => {
+          globalThis.clearTimeout(timer);
+          if (this.finding?.seq === mark && this.finding.mark === finish)
+            this.finding = { seq: mark };
+          resolve(box);
+        };
+        const markId = ++this.marks;
+        this.finding = { seq: mark, mark: finish, markId };
+        this.port.post({
+          fm: FRAME_BRIDGE_VERSION,
+          type: "find-mark",
+          document: document2,
+          seq: mark,
+          mark: markId,
+          spans,
+          current,
+          ...once ? { once } : {}
+        });
+      });
+    }
+    heardText(message) {
+      if (this.finding?.seq === message.seq) this.finding.read?.(message.text);
+    }
+    heardMark(message) {
+      if (this.finding?.seq === message.seq && this.finding.markId === message.mark)
+        this.finding.mark?.(boxOf(message));
+    }
+    heardSection(message) {
+      if (message.document !== this.document() || this.sectioning?.seq !== message.seq) return;
+      const box = boxOf(message);
+      this.sectioning.resolve(
+        box && message.start !== void 0 && message.end !== void 0 ? { ...box, words: { start: message.start, end: message.end } } : box
+      );
+    }
+    /** The frame is gone, so a section still asked for will not be answered. */
+    stop() {
+      this.sectioning?.resolve(void 0);
+    }
+  }
+  function noteFrameLink(href, what) {
+    console.info(`[infinitary] link ${href}: ${what}`);
+  }
+  function noteDroppedLinkMessage(data, why) {
+    if (typeof data !== "object" || data === null || !("type" in data) || data.type !== "link")
+      return;
+    const href = "href" in data ? data.href : void 0;
+    const shown = typeof href === "string" ? href.slice(0, 2048) : JSON.stringify(href ?? null);
+    noteFrameLink(shown, `not opened, ${why}`);
+  }
+  function questionsOf(message) {
+    if (message.questions === void 0) {
+      return message.questionsGap ? { questionsGap: message.questionsGap } : {};
+    }
+    const questions = cardQuestionsSchema.safeParse(message.questions);
+    if (!questions.success) return { questionsGap: "invalid" };
+    if (cardQuestionsBytes(questions.data) > CARD_QUESTIONS_MAX_BYTES) {
+      return { questionsGap: "too-large" };
+    }
+    return { questions: questions.data };
+  }
+  const steppedByView = /* @__PURE__ */ new WeakMap();
+  function tasksStepped(view) {
+    let stepped = steppedByView.get(view);
+    if (!stepped) {
+      const found = /* @__PURE__ */ new Set();
+      for (const { leftOut, open: open2 } of view.repos) {
+        for (const entry2 of [...leftOut, ...open2?.repair ? [open2.repair] : []]) {
+          found.add(entry2.taskId);
+          if (entry2.review) found.add(entry2.review.taskId);
+        }
+      }
+      stepped = found;
+      steppedByView.set(view, stepped);
+    }
+    return stepped;
+  }
+  function taskMovesBatches(event, held) {
+    if (event.type === "task_event") return event.kind === "moved";
+    if (event.type !== "task_changed") return false;
+    if (!held) return true;
+    const stepped = tasksStepped(held);
+    return stepped.has(event.taskId) || event.reviewOf != null && stepped.has(event.reviewOf);
+  }
+  m.taskTabCrewmate();
+  const crewPictureRefSchema = object({
+    ref: string(),
+    mimeType: string()
+  });
+  object({
+    text: string(),
+    /** How many characters past the cut were left out. */
+    cut: number$1().int().nonnegative()
+  });
+  object({
+    mimeType: string(),
+    data: string()
+  });
+  const crewResultSchema = object({
+    /** Where the result sits in the crewmate's sessions, to read its whole text. */
+    ref: string(),
+    /** How many lines the whole result held. */
+    lines: number$1().int().nonnegative(),
+    /** Its first line, cut at `CREW_CALL_TEXT_MAX`. */
+    preview: string(),
+    error: boolean(),
+    pictures: array(crewPictureRefSchema)
+  });
+  const crewDiffLineSchema = object({
+    kind: _enum(["context", "removed", "added", "gap"]),
+    text: string()
+  });
+  const crewDiffSchema = object({
+    added: number$1().int().nonnegative(),
+    removed: number$1().int().nonnegative(),
+    lines: array(crewDiffLineSchema),
+    /** Lines past `CREW_DIFF_LINES_MAX`, left out. */
+    more: number$1().int().nonnegative()
+  });
+  const crewSenderSchema = _enum(["captain", "firstmate", "app"]);
+  const line = { id: string(), at: number$1() };
+  const crewLineSchema = discriminatedUnion("kind", [
+    /** The brief the crewmate ran from, folded to one line. */
+    object({ kind: literal("brief"), ...line, text: string() }),
+    /** The crewmate's own words. */
+    object({ kind: literal("said"), ...line, text: string() }),
+    /**
+     * A call to a tool, in two lines: the tool, its target and the line the
+     * crewmate wrote to say what it does; then its result, folded. Null
+     * while the call has not answered.
+     */
+    object({
+      kind: literal("tool"),
+      ...line,
+      name: string(),
+      /** The call's main argument in one line: a path in the working copy, a command, a page. */
+      target: string(),
+      /** The one line the crewmate wrote with the call, or a plain reading when it wrote none. */
+      reading: string(),
+      result: crewResultSchema.nullable(),
+      diff: crewDiffSchema.optional()
+    }),
+    /** A line the crewmate was told, and by whom; queued until its session holds it. */
+    object({
+      kind: literal("sent"),
+      ...line,
+      from: crewSenderSchema,
+      text: string(),
+      queued: boolean(),
+      /** A queued line the task closed before any turn took it: it never reached the crewmate. */
+      undelivered: literal(true).optional(),
+      /** How the captain sent it: typed here, or replied under a card. */
+      via: _enum(["crewmate-tab", "thread", "other"]).optional(),
+      /** The pictures the captain sent with it, each read with `inf:pictures:sent`. */
+      sent: sentPicturesSchema.optional(),
+      /**
+       * The text files the captain sent with it, by name and size, and their
+       * words alone (`words`), which a view draws in place of `text`; `text`
+       * then names the files after those words, never their previews.
+       */
+      ...sentLineFields
+    }),
+    /** The plan it reported with a progress note. */
+    object({
+      kind: literal("plan"),
+      ...line,
+      text: string(),
+      items: array(object({ label: string(), state: planItemStateSchema }))
+    }),
+    object({ kind: literal("report"), ...line, summary: string(), text: string() }),
+    /** A card it put up; its id when the call named one. */
+    object({
+      kind: literal("card"),
+      ...line,
+      title: string(),
+      cardId: string().nullable()
+    }),
+    /** The pull request it opened. */
+    object({ kind: literal("change"), ...line, title: string() }),
+    object({ kind: literal("stopped"), ...line, by: crewSenderSchema }),
+    object({ kind: literal("compacted"), ...line }),
+    /** A turn the model could not finish, in its error's words. */
+    object({ kind: literal("failed"), ...line, text: string() })
+  ]);
+  const crewTranscriptSchema = object({
+    taskId: string(),
+    /** Lines before the first one carried, left out past `CREW_TRANSCRIPT_LINES_MAX`. */
+    earlier: number$1().int().nonnegative(),
+    lines: array(crewLineSchema),
+    /** Moves whenever the lines do, so a re-read that says the same thing is not delivered again. */
+    revision: string()
+  });
+  const crewTranscriptHeldSchema = object({
+    taskId: string(),
+    revision: string(),
+    unchanged: literal(true)
+  });
+  const crewTranscriptTailSchema = object({
+    taskId: string(),
+    base: string(),
+    earlier: number$1().int().nonnegative(),
+    from: number$1().int().nonnegative(),
+    lines: array(crewLineSchema),
+    revision: string()
+  });
+  union([
+    crewTranscriptTailSchema,
+    crewTranscriptSchema,
+    crewTranscriptHeldSchema
+  ]);
+  const transcriptHeld = (read) => typeof read === "object" && read !== null && read.unchanged === true;
+  const transcriptTail = (read) => typeof read === "object" && read !== null && typeof read.from === "number";
+  function withTail(held, tail) {
+    const shift = tail.earlier - held.earlier;
+    if (tail.taskId !== held.taskId || tail.base !== held.revision || shift < 0 || shift + tail.from > held.lines.length)
+      return null;
+    return {
+      taskId: tail.taskId,
+      earlier: tail.earlier,
+      lines: [...held.lines.slice(shift, shift + tail.from), ...tail.lines],
+      revision: tail.revision
+    };
+  }
+  function transcriptAfter(held, read) {
+    if (transcriptHeld(read)) return read.revision === held.revision ? held : null;
+    if (transcriptTail(read)) return withTail(held, read);
+    return read;
+  }
+  object({
+    taskId: string(),
+    /** What it is writing now. */
+    text: string(),
+    /** When its running turn began; null while none runs. */
+    since: number$1().nullable()
+  });
+  union([
+    object({ ok: literal(true) }),
+    object({ ok: literal(false), text: string() })
+  ]);
   const PANEL_SETTING_NAMES = [
     "theme",
     "font",
@@ -30949,7 +30977,7 @@ ${FRAME_KEYBOARD_SCRIPT}
         }
         case "pong":
           if (message.seq > this.answeredSeq) this.answeredSeq = message.seq;
-          for (const [seq, heard] of this.hearing) if (seq <= message.seq) heard();
+          for (const [seq, heard] of this.hearing) if (seq <= message.seq) heard(true);
           return;
         case "resize":
           if (message.document !== this.documentId) return;
@@ -31260,20 +31288,20 @@ ${FRAME_KEYBOARD_SCRIPT}
      * press that began in the frame before the ping reached it (`pressed`,
      * app/presses.ts). A document not yet born has begun none; one that is
      * gone, or silent for FRAME_COLLECT_TIMEOUT_MS (a wedged frame), resolves
-     * it too.
+     * it too. Resolves with whether the frame itself answered.
      */
     heard() {
-      if (this.disposed || !this.ready) return Promise.resolve();
+      if (this.disposed || !this.ready) return Promise.resolve(false);
       this.pingSeq += 1;
       const seq = this.pingSeq;
       return new Promise((resolve) => {
-        const timer = globalThis.setTimeout(() => answered2(), FRAME_COLLECT_TIMEOUT_MS);
-        const answered2 = () => {
+        const timer = globalThis.setTimeout(() => settle2(false), FRAME_COLLECT_TIMEOUT_MS);
+        const settle2 = (answered2) => {
           globalThis.clearTimeout(timer);
           this.hearing.delete(seq);
-          resolve();
+          resolve(answered2);
         };
-        this.hearing.set(seq, answered2);
+        this.hearing.set(seq, settle2);
         this.port.post({ fm: V, type: "ping", seq });
       });
     }
@@ -31295,7 +31323,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.find.stop();
       for (const resolve of this.collecting.values()) resolve(void 0);
       this.collecting.clear();
-      for (const heard of this.hearing.values()) heard();
+      for (const heard of this.hearing.values()) heard(false);
       this.disarmWatchdog();
       this.dropSubscriptions();
       this.stopStoreNotices?.();
@@ -31501,7 +31529,7 @@ ${FRAME_KEYBOARD_SCRIPT}
       this.disarmWatchdog();
       this.ready = false;
       this.spec.capture?.documentGone();
-      for (const heard of this.hearing.values()) heard();
+      for (const heard of this.hearing.values()) heard(false);
       this.dropSubscriptions();
       this.spec.onUnresponsive?.();
     }
@@ -32118,6 +32146,40 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
   }
   function pageScheme(theme) {
     document.documentElement.style.colorScheme = theme;
+  }
+  const PAUSE_MS = COALESCE_MS + 10;
+  const pause = () => new Promise((done) => {
+    setTimeout(done, PAUSE_MS);
+  });
+  function panelSettling(send) {
+    let asked = 0;
+    let newest = 0;
+    const waiting = /* @__PURE__ */ new Set();
+    return {
+      ask(channel, args) {
+        asked += 1;
+        const answer = send(channel, args);
+        waiting.add(answer);
+        const answered2 = () => {
+          waiting.delete(answer);
+        };
+        answer.then(answered2, answered2);
+        return answer;
+      },
+      async settled(heard) {
+        newest += 1;
+        const mine = newest;
+        for (; ; ) {
+          await pause();
+          while (waiting.size > 0) await Promise.allSettled([...waiting]);
+          const before = asked;
+          if (!await heard()) return false;
+          await pause();
+          if (!await heard() || mine !== newest) return false;
+          if (asked === before) return true;
+        }
+      }
+    };
   }
   function waitsOnCaptain(task) {
     if (task.answerNoteId || task.minimizedCardId) return true;
@@ -32907,9 +32969,11 @@ svg { ${pinned} }
   }
   const native = (message) => window.webkit.messageHandlers.panelHost.postMessage(message);
   const ask = (channel, args) => native({ type: "ask", channel, args });
-  const reads = phoneReads(ask);
+  const settling = panelSettling(ask);
+  const reads = phoneReads(settling.ask);
   let frame;
   let controller;
+  let born = Promise.resolve();
   let input;
   let changes;
   let scale = 1;
@@ -33030,7 +33094,16 @@ svg { ${pinned} }
       });
       return void 0;
     }
-    if (id2 === "rail.summarize") return void 0;
+    if (id2 === "rail.summarize") {
+      const parts = (panelSummaryOf(value) ?? []).map((part) => {
+        if (!("line" in part)) return part;
+        const { feed: _feed, ...line2 } = part;
+        return line2;
+      });
+      void native({ type: "summary", parts }).catch(() => {
+      });
+      return void 0;
+    }
     throw new Error(`"${id2}" is not something a panel can do on this phone yet.`);
   }
   window.addEventListener("message", (event) => {
@@ -33086,11 +33159,16 @@ svg { ${pinned} }
       await native({ type: "document", body, csp });
       state = { collapsed: value.collapsed, shown: true, asks: {} };
       pageScheme(value.theme);
-      const store = phonePanelStore(ask, reads);
+      const store = phonePanelStore(settling.ask, reads);
       frame = document.createElement("iframe");
       frame.title = card ? card.title : panel.title;
       frame.setAttribute("sandbox", FRAME_SANDBOX);
       frame.style.cssText = `display:block;width:100%;height:${fill ? "100%" : "48px"};border:0;background:transparent`;
+      let onBorn = () => {
+      };
+      born = new Promise((done) => {
+        onBorn = done;
+      });
       controller = new FrameController(
         {
           pluginId: pluginIdOf(panel),
@@ -33104,6 +33182,7 @@ svg { ${pinned} }
             void native({ type: "height", height: Math.max(0, Math.ceil(height)) }).catch(() => {
             });
           },
+          onBorn: () => onBorn(),
           onDrawn: (height) => {
             sendScale();
             void native({ type: "drawn", height: Math.max(0, Math.ceil(height)) }).catch(() => {
@@ -33158,6 +33237,10 @@ svg { ${pinned} }
     },
     resync() {
       reads.resync();
+    },
+    settle(mark) {
+      void born.then(() => settling.settled(async () => await controller?.heard() === true)).then((settled) => settled ? native({ type: "settled", mark }) : void 0).catch(() => {
+      });
     },
     // The device's Text Size changed while the panel shows: it redraws at it in place.
     textScale(value) {

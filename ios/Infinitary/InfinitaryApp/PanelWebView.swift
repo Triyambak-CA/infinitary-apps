@@ -72,6 +72,11 @@ import SwiftUI
     private var stops = PhonePanelStops()
     /// The pushes its page has not heard while nobody saw it.
     private var hold = PhonePanelHold()
+    /// What its page last said it holds, and whether that may still show.
+    private var words = PhonePanelSaid()
+    /// What its folded header shows now: nothing once the words are too old to count as current.
+    private(set) var summary: PhonePanelSummary?
+    private var summaryEnds: Task<Void, Never>?
     /// The granted settings its page was mounted with (`PhonePanel.grantedChanges`): a page holds them in its frame's
     /// config, so a change of grant mounts it again; nil before its first load.
     private var granted: [String]?
@@ -215,9 +220,10 @@ import SwiftUI
     private func look() {
         let sight: PhonePanelStops.Sight = if !active { .hidden }
             else if card == nil, panel.ownPresence, !decidedShown { .deciding }
-            else { shown && !collapsed ? .inView : .hidden }
+            else if !shown { .hidden }
+            else { collapsed ? .header : .inView }
         // Before any later push, so the page hears them in order.
-        if stops.see(sight) { remount() } else { catchUp() }
+        if stops.see(sight) { remount() } else { catchUp(); confirm() }
     }
 
     /// The panel changed on the computer (a new version, a stop): a new version draws from its own files.
@@ -243,6 +249,7 @@ import SwiftUI
         view?.stopLoading(); view?.navigationDelegate = nil; view?.uiDelegate = nil; view = nil
         // What a self-deciding panel said stays through a remount, as the desktop keeps it until the panel leaves.
         input = nil; stand = .loading; hold.clear()
+        words.clear(); showSummary()
     }
 
     func updateTheme(_ theme: String, colorTheme: PhoneDrawnTheme?) {
@@ -282,6 +289,8 @@ import SwiftUI
     /// Folded, or on a tab that is not showing: its page keeps running and is never stopped for missed pings.
     func setState(collapsed: Bool, shown: Bool, active: Bool) {
         guard collapsed != self.collapsed || shown != self.shown || active != self.active else { return }
+        // Its view stays in the column out of view: no keyboard stays up for a field nobody sees.
+        if collapsed, !self.collapsed { view?.endEditing(true) }
         self.collapsed = collapsed; self.shown = shown; self.active = active
         look()
         // Told on the app's return too: the page's answer says its process is still running.
@@ -318,28 +327,52 @@ import SwiftUI
     }
 
     private var hearsNow: Bool { PhonePanelHold.hears(stops.sight, said: said) }
+    private var takesTurns: Bool { card == nil && PhonePanelHold.takesTurns(stops.sight, actsOutOfSight: panel.actsOutOfSight) }
 
     /// Whether the page is handed these pushes as they land; its hold notes the ones it is not.
     func hears(_ pushes: [PhonePanelPush]) -> Bool {
         guard stand == .drawn else { return false }
-        if hearsNow { return true }
-        hold.miss(pushes, keep: card == nil && panel.actsOutOfSight)
+        if hearsNow { words.handed(); return true }
+        hold.miss(pushes, keep: takesTurns)
         return false
     }
 
     /// One of the panels' turns (`PhonePanelHold.turnSeconds`): a page in view takes any reread that waited for reach.
     func take(turn: Int) {
         let keepsItselfOff = panel.ownPresence && said && !decidedShown
-        if hearsNow || PhonePanelHold.handsOver(turn: turn, keepsItselfOff: keepsItselfOff) { catchUp() }
+        if hearsNow || PhonePanelHold.handsOver(turn: turn, keepsItselfOff: keepsItselfOff, in: stops.sight) { catchUp() }
+        confirm()
     }
 
     /// Hands the page what it missed.
     private func catchUp() {
         guard stand == .drawn else { return }
-        switch hold.take(hears: hearsNow, acts: card == nil && panel.actsOutOfSight, inReach: session.contact == "in-reach") {
+        switch hold.take(hears: hearsNow, takesTurns: takesTurns, inReach: session.contact == "in-reach") {
         case .nothing: break
-        case .pushes(let missed): pushes(PhonePanelsModel.pageForm(missed))
-        case .reread: reread()
+        case .pushes(let missed): words.handed(); pushes(PhonePanelsModel.pageForm(missed))
+        case .reread: words.handed(); reread()
+        }
+    }
+
+    /// Holds what the page said as current, or asks it to say when all it was handed is drawn (`PhonePanelSaid`).
+    private func confirm() {
+        guard card == nil, stand == .drawn else { return }
+        if let mark = words.confirm(in: stops.sight, current: session.readsCurrent, heard: session.heard) {
+            view?.evaluateJavaScript("window.phonePanel?.settle(\(mark))", completionHandler: nil)
+        }
+        showSummary()
+    }
+
+    private func showSummary() {
+        let now = ContinuousClock.now
+        let next = words.shown(at: now)
+        if next != summary { summary = next }
+        summaryEnds?.cancel()
+        summaryEnds = next == nil ? nil : words.until.map { until in
+            Task { [weak self] in
+                guard (try? await Task.sleep(until: until, clock: .continuous)) != nil else { return }
+                self?.showSummary()
+            }
         }
     }
 
@@ -363,6 +396,13 @@ import SwiftUI
         if hearsNow { catchUp() }
     }
 
+    /// What the phone holds became the computer's now again, as after it was out of reach: a folded header takes what its
+    /// page missed at once, since its words may have run out meanwhile.
+    func current() {
+        guard stops.sight == .header else { return }
+        catchUp(); confirm()
+    }
+
     private func reread() {
         view?.evaluateJavaScript("window.phonePanel?.resync()", completionHandler: nil)
     }
@@ -378,6 +418,7 @@ import SwiftUI
                 if case .failure = result { self.stand = .couldNotOpen(PhonePanelFailure.unreadable.sentence); return }
                 self.stand = .drawn
                 self.tellState()
+                self.confirm()
             }
         } catch { stand = .couldNotOpen(PhonePanelFailure.unreadable.sentence) }
     }
@@ -415,6 +456,12 @@ import SwiftUI
         case "shown":
             decidedShown = payload["shown"] == .bool(true); said = true
             look()
+            replyHandler(true, nil)
+        case "summary":
+            words.say(PhonePanelSummary.read(payload["parts"].list)); showSummary()
+            replyHandler(true, nil)
+        case "settled":
+            if let mark = payload["mark"].numeric { words.answered(Int(mark)); showSummary() }
             replyHandler(true, nil)
         case "unresponsive":
             follow(stops.stopped())

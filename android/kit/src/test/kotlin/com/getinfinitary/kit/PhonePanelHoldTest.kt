@@ -14,7 +14,7 @@ import org.junit.Test
  * (docs/ios.md, "Panels"). The iPhone's `PhonePanelHoldTests` runs the same cases.
  */
 class PhonePanelHoldTest {
-    private enum class Event { Hide, Decide, Say, Show, Push, Reload, Lose, Reach, Turn }
+    private enum class Event { Hide, Decide, Say, Fold, Show, Push, Reload, Lose, Reach, Turn }
 
     /** A panel's page and the computer it follows, each change there counted, driven as the panels model drives a page. */
     private class Phone(val acts: Boolean) {
@@ -30,10 +30,11 @@ class PhonePanelHoldTest {
             private set
 
         private val hears get() = PhonePanelHold.hears(sight, said)
+        private val takesTurns get() = PhonePanelHold.takesTurns(sight, acts)
 
         private fun catchUp() {
             owed = false
-            when (val due = hold.take(hears, acts, inReach)) {
+            when (val due = hold.take(hears, takesTurns, inReach)) {
                 Due.Nothing -> Unit
                 Due.Reread -> {
                     if (!inReach) wrong = "read again out of reach"
@@ -52,8 +53,8 @@ class PhonePanelHoldTest {
         fun take(event: Event): Boolean {
             val before = page
             when (event) {
-                Event.Hide, Event.Decide, Event.Show -> {
-                    val next = when (event) { Event.Hide -> Sight.Hidden; Event.Decide -> Sight.Deciding; else -> Sight.InView }
+                Event.Hide, Event.Decide, Event.Fold, Event.Show -> {
+                    val next = when (event) { Event.Hide -> Sight.Hidden; Event.Decide -> Sight.Deciding; Event.Fold -> Sight.Header; else -> Sight.InView }
                     if (next == sight || next == Sight.Deciding && !acts) return false
                     sight = next
                     catchUp()
@@ -66,7 +67,7 @@ class PhonePanelHoldTest {
                     if (!inReach) return false
                     computer += 1
                     val push = PhonePanelPush("inf:tasks", JsonPrimitive(computer))
-                    if (hears) hear(push) else hold.miss(listOf(push), keep = acts)
+                    if (hears) hear(push) else hold.miss(listOf(push), keep = takesTurns)
                 }
                 Event.Reload -> {
                     if (!inReach) return false
@@ -79,13 +80,15 @@ class PhonePanelHoldTest {
                     inReach = event == Event.Reach
                     owed = inReach
                 }
-                Event.Turn -> catchUp()
+                Event.Turn -> if (hears || PhonePanelHold.handsOver(if (acts) 4 else 1, keepsItselfOff = false, sight)) catchUp()
             }
             // Seen, or running for its own code to say whether it shows: every other page is one nobody sees.
             val live = sight == Sight.InView || sight == Sight.Deciding && !said
             if (live && inReach && !owed && page != computer) wrong = "shows $page of $computer changes"
-            if (acts && event == Event.Turn && inReach && page != computer) wrong = "out of sight past its turn with $page of $computer changes"
-            if (!live && !acts && page != before) wrong = "woken out of sight"
+            // A folded panel's header shows what its page says, so its page takes each turn, as one that acts takes a minute's.
+            val waitedFor = acts || sight == Sight.Header
+            if (waitedFor && event == Event.Turn && inReach && page != computer) wrong = "out of sight past its turn with $page of $computer changes"
+            if (!live && !waitedFor && page != before) wrong = "woken out of sight"
             if (!live && event == Event.Push && page != before) wrong = "woken out of sight by an update"
             return true
         }
