@@ -46,6 +46,7 @@ import { ClaudeCallUsage, requestTokens } from "./claudeCallUsage";
 import { resolveClaudeExecutable } from "./claudeCli";
 import { ClaudeClientExit } from "./claudeClientProcess";
 import type { ClaudeCostSubscription } from "./claudeCostReports";
+import { refusePolicyPrefix } from "./claudeCrewShell";
 import {
   type ClaudeNormalizeResult,
   type ClaudeTurnFailure,
@@ -988,6 +989,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       const folder = recorded ? this.shellFolder() : undefined;
       const read = await readClaudeWorkSettings(this.deps.resolveWorkSettings, configDir);
       const policy = this.bypassRefused ? { ...read, bypassOff: true } : read;
+      refusePolicyPrefix(this.spec.shell, policy);
       const role: ClaudeModeRole = this.spec.builtins === "coding" ? "crew" : "app-tools";
       const approval = this.spec.approval?.() ?? FULL_ACCESS;
       const requested = claudeRequestedMode(policy, role);
