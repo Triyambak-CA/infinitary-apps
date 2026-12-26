@@ -12,21 +12,19 @@ import type { ComputerDirected } from "@shared/placement";
 import type { ProviderView } from "@shared/providers";
 import type { QuotaSnapshotView } from "@shared/quota";
 import type { SavedResetResult } from "@shared/savedResets";
-import type {
-  UsageQuery,
-  UsageReporting,
-  UsageSummary,
-  UsageTaskCosts,
-  UsageTaskCostsQuery,
-  UsageTasks,
-  UsageTasksQuery,
-} from "@shared/usage";
+import type { UsageReporting, UsageSummary, UsageTaskCosts, UsageTasks } from "@shared/usage";
 import type {
   UsageConnectionSave,
   UsageConnectionSaved,
   UsageConnectionView,
 } from "@shared/usageConnection";
-import type { UsageWrapped, UsageWrappedQuery } from "@shared/usageWrapped";
+import type {
+  UsageQuery,
+  UsageTaskCostsQuery,
+  UsageTasksQuery,
+  UsageWrappedQuery,
+} from "@shared/usageReadArgs";
+import type { UsageWrapped } from "@shared/usageWrapped";
 import type { AxiChannel } from "./axi/channel";
 import type { Batches } from "./batches/batches";
 import type { Calls } from "./call/calls";

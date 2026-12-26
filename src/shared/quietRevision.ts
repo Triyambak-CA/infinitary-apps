@@ -1,5 +1,6 @@
+import { isPlayableBody } from "./cardBodyShape";
 import { cardFormKey } from "./cardQuestions";
-import { type CardAction, isPlayableBody } from "./cards";
+import type { CardAction } from "./cards";
 
 /**
  * A card's buttons as one string to compare two versions by: each one's id, words, default and effect. The

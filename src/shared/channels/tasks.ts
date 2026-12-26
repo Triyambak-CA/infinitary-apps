@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TASK_KEYS_PER_READ } from "../boardDelta";
 import {
   crewLiveSchema,
   crewPictureSchema,
@@ -26,7 +27,6 @@ import {
   taskBrowserSizeSchema,
 } from "../taskBrowser";
 import {
-  TASK_KEYS_PER_READ,
   taskBoardReadSchema,
   taskBoardSchema,
   taskDetailSchema,

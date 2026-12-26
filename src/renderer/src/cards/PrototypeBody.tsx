@@ -1,3 +1,4 @@
+import { isPlayableBody, isPreviewBody, REVISION_TARGETS_MAX } from "@shared/cardBodyShape";
 import { cardNavigationParts } from "@shared/cardParts";
 import {
   cardDataNames,
@@ -10,12 +11,7 @@ import {
   viewablePictures,
 } from "@shared/cardPictures";
 import type { CardWidth } from "@shared/cards";
-import {
-  isPlayableBody,
-  isPreviewBody,
-  REVISION_TARGETS_MAX,
-  splitSettleFacts,
-} from "@shared/cards";
+import { splitSettleFacts } from "@shared/cards";
 import * as m from "@shared/i18n/messages.generated";
 import { wordSaidBody } from "@shared/i18n/said";
 import type {
@@ -27,8 +23,8 @@ import type {
 import { FRAME_ALLOW, FRAME_SANDBOX } from "@shared/plugins/containment";
 import { cardLibraryNames } from "@shared/plugins/frameBodyGuard";
 import { type FrameMount, type FrameTheme, frameTitle } from "@shared/plugins/frameDocument";
+import { frameReads } from "@shared/plugins/frameReads";
 import { frameVoteMessageSchema } from "@shared/plugins/frameVoteScript";
-import { frameReads } from "@shared/reads";
 import { appBodyOf } from "@shared/welcome";
 import {
   useCallback,
