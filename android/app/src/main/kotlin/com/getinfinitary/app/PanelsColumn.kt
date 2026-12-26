@@ -52,6 +52,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.Placeable
@@ -255,7 +256,12 @@ private fun PanelHeader(model: PanelsModel, panel: PhonePanel, summary: PhonePan
         val row = maxOf(48.dp.roundToPx(), title.height, buttons.height)
         val partsHeight = drawn.maxOfOrNull { it.height } ?: 0
         val partsStart = if (fit.below) 0 else width - buttons.width - partsWidth
-        val partsTop = if (fit.below) row else (row - partsHeight) / 2
+        val partsTop = when {
+            fit.below -> row
+            // The title's own padding can hold it above the row's middle; the parts read on from it, on its baseline.
+            line == null && drawn.isNotEmpty() -> (row - title.height) / 2 + title[FirstBaseline] - drawn.first()[FirstBaseline]
+            else -> (row - partsHeight) / 2
+        }
         // With nothing drawn, as for a line alone, the words are read from the fold's room.
         val spoken = slots[6].firstOrNull()?.measure(
             if (shown.isEmpty()) Constraints.fixed(foldRoom.width, row) else Constraints.fixed(partsWidth, partsHeight),
