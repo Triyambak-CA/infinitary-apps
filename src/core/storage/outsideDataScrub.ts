@@ -1,5 +1,6 @@
-import { fencedSpans, fenceReminder } from "@shared/outsideData";
+import { fencedSpans, fenceReminder, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { EARLIER_DELETED_NOTES } from "@shared/savedOutsideData";
+import { X_DATA_FENCE } from "@shared/x";
 
 /**
  * Replacing the words from outside a saved record holds, once they are due
@@ -48,13 +49,21 @@ export function fenceMarks(rule: ScrubRule): string[] {
 }
 
 /**
+ * The labels whose words leave once their days pass, by which the app's
+ * database finds rows holding any: an integration that keeps words
+ * (`keptOutsideKinds`) keeps them under one of these.
+ */
+export const KEPT_LABELS = [GOOGLE_DATA_FENCE, X_DATA_FENCE] as const;
+
+/**
  * Whether a column's text may hold a mark, an opening or a closing one, of
- * any label. A partial index repeats it as its filter, and SQLite uses such
+ * a label whose words leave: the record also marks thousands of texts whose
+ * words stay. A partial index repeats it as its filter, and SQLite uses such
  * an index only for a query holding that same term.
  */
 export function outsideMarkIn(column: string): string {
   // i18n-exempt: SQL, never shown to a person
-  return `instr(${column}, ' fence=') > 0`;
+  return `(${KEPT_LABELS.map((label) => `instr(${column}, '${label} fence=') > 0`).join(" OR ")})`;
 }
 
 /**

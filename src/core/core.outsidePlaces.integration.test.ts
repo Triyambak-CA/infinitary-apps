@@ -48,6 +48,7 @@ import { serveAnswerFiles } from "./session/answerFiles";
 import type { BoundTool } from "./session/tools";
 import { forkChildProcess } from "./sql/forkChildProcess";
 import { InboxStore } from "./storage/inboxStore";
+import { KEPT_LABELS } from "./storage/outsideDataScrub";
 import { seedTask } from "./tasks/seedTask";
 
 vi.mock("./utilityQos", async (importOriginal) =>
@@ -344,6 +345,8 @@ describe("the live places that keep Google and X content", () => {
       for (const action of row.actions)
         services.integrations.setRule(row.id, action.name, true, row.runsRevision);
     await core.dispatch("inf:retention:kept-files:set", ["forever"]);
+    const { kept } = await core.dispatch("inf:retention:scope", []);
+    expect(new Set(kept?.map(({ label }) => label))).toEqual(new Set(KEPT_LABELS));
   }
 
   const idOf = (name: string) =>
