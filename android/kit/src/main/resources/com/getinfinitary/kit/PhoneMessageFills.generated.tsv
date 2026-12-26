@@ -8564,6 +8564,8 @@ settingsProjectsRowNoChecks
 settingsProjectsRowPersonal		
 settingsProjectsRowRecommends		
 settingsProjectsRowRuns	where	
+settingsProjectsRunsIn		
+settingsProjectsRunsInWorkingCopy		
 settingsProjectsSaveDetails		
 settingsProjectsScope		
 settingsProjectsScopeDescription		

@@ -4488,6 +4488,16 @@
             "mergeNotes": {
               "type": "boolean"
             },
+            "runsIn": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "rigor": {
               "anyOf": [
                 {
@@ -8003,6 +8013,16 @@
               },
               "mergeNotes": {
                 "type": "boolean"
+              },
+              "runsIn": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               },
               "rigor": {
                 "anyOf": [
@@ -11563,6 +11583,21 @@
               "mergeNotes": {
                 "type": "boolean"
               },
+              "runsIn": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "docker",
+                      "podman",
+                      "container"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "rigor": {
                 "anyOf": [
                   {
@@ -11899,6 +11934,16 @@
           },
           "mergeNotes": {
             "type": "boolean"
+          },
+          "runsIn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "rigor": {
             "anyOf": [
@@ -15283,6 +15328,16 @@
           },
           "mergeNotes": {
             "type": "boolean"
+          },
+          "runsIn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "rigor": {
             "anyOf": [
@@ -31657,6 +31712,16 @@
           },
           "mergeNotes": {
             "type": "boolean"
+          },
+          "runsIn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "rigor": {
             "anyOf": [
@@ -223790,6 +223855,14 @@
                     "fenced": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "runsIn": {
+                      "type": "string",
+                      "enum": [
+                        "docker",
+                        "podman",
+                        "container"
+                      ]
                     },
                     "resume": {
                       "type": "string",

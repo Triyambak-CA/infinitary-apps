@@ -2359,6 +2359,8 @@
   "settingsProjectsRowPersonal": "baut direkt im Ordner",
   "settingsProjectsRowRecommends": "schlägt Standards vor",
   "settingsProjectsRowRuns": "läuft {where}",
+  "settingsProjectsRunsIn": "Läuft in",
+  "settingsProjectsRunsInWorkingCopy": "Arbeitskopie",
   "settingsProjectsSaveDetails": "Angaben speichern",
   "settingsProjectsScope": "Umfang",
   "settingsProjectsScopeDescription": "Welche Arbeit in dieses Projekt gehört. Dein erster Offizier liest das, um zu entscheiden, wohin neue Arbeit kommt.",
