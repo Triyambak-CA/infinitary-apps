@@ -758,7 +758,11 @@ what a move or a join set aside,
 what a task that moved to another computer left behind on the first one,
 and freed space inside a database file until SQLite writes over it.
 It is no place of the list above, and it stays until it is removed itself: the notice before the sign-in, the answer of both deletes and the docs site say so.
-Until it is, words due in it are still replaced on the same clock in two kinds of copy, as the rest of this section says: what a move or a join set aside, and a task's folder on a computer it moved off.
+Until it is,
+words due in it are still replaced on the same clock in two kinds of copy,
+as the rest of this section says:
+what a move or a join set aside,
+and a task's folder on a computer it moved off.
 
 A task moved off a computer that was out of reach leaves its whole folder there until it moves back or closes ([Helper](helper.md#moving-a-task-off-a-computer-that-is-out-of-reach)).
 Each such copy is a reader of its own in the ledger (`LeftCopy`,
