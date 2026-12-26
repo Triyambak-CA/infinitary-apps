@@ -1,8 +1,9 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { writePrivate } from "../devices/identity";
+import { lacking } from "../workspace/localFetch";
 import { worktreeAdmin } from "../workspace/worktreeLink";
-import { bringObjects, lacking, namedObjects } from "./handOverObjects";
+import { bringObjects, namedObjects } from "./handOverObjects";
 import { MOVED_AWAY_DIR } from "./record";
 
 /** In a move's folder of `moved-away/`, once the copies it handed over were looked at. */

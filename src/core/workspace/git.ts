@@ -20,6 +20,7 @@ import { HOOKS_OFF, searchPathHooksOff } from "./gitHooksOff";
 import { removeLeftOverLocks } from "./gitLeftOverLocks";
 import { runGitProcess } from "./gitProcess";
 import { gitStarts } from "./gitStarts";
+import { taskCloneAt } from "./taskCloneFile";
 
 /**
  * The one identity the app commits under for itself (a fresh fleet init, the
@@ -532,6 +533,8 @@ async function startGit(
     "'commit.gpgsign=false'",
     ...HOOKS_OFF,
     ...hooksOff,
+    // A task's own clone is written from inside its container, and git starts the program this setting names.
+    ...(taskCloneAt(repoDir) ? ["'core.fsmonitor=false'"] : []),
     ...(options.noCleanup || cleanups.held ? ["'maintenance.auto=false'"] : []),
     ...gitRouteParameters(),
   ].join(" ");
