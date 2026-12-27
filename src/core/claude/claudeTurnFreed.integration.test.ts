@@ -33,7 +33,7 @@ import { createClaudeSessionFactory } from "./session";
  * nothing to show here: the options tests hold that it is not handed it.
  */
 
-// What the time is made of: docs/test-cohorts.md.
+// What the time is made of: docs/test-cohorts/claude-turn-freed.md.
 vi.setConfig({ testTimeout: 20_000 });
 
 const MODEL = "claude-haiku-4-5";

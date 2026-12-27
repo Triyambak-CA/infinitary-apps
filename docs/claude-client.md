@@ -163,7 +163,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `INFINITARY_CLAUDE_CLI` overrides the path (a missing override path is "no client", never a fallback); `tests/e2e/launch.ts` gives EVERY e2e run `tests/e2e/mockClaudeClient.ts` unless the spec names its own, so a developer's real client is never spawned by a test.
   A spec that asks for `claudeTurns` gets the stub's turn mode: a session that runs turns goes to the SDK's own co-released client from `node_modules`, boxed into the run's throwaway HOME with a dummy key and the mock provider's address (`docs/e2e-contracts.md` "Claude turns").
   That copy is the test harness's, never the app's.
-  `verify.yml` installs today's native client and runs `claudeToolSurface.test.ts` and `claudeTurnFreed.integration.test.ts` against it; with no client the first lets the SDK spawn its own copy and the second skips.
+  `verify.yml` installs today's native client and runs `claudeToolSurface.test.ts` and `claudeTurnFreed.integration.test.ts` against it;
+  with no client the first lets the SDK spawn its own copy and the second skips.
   **The client TRUNCATES a tool description at 2,048 characters**.
   It also transliterates non-ASCII in one.
   A tool's schema reaches the model whole, nested descriptions and limits included, because the app serves its tools from its own copy of the MCP server (`claudeToolServer`, `src/core/claude/claudeTaskTools.ts`), never from the SDK's `createSdkMcpServer`.
@@ -406,7 +407,11 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   and a client with a background limit (from 2.1.285) stops it 30 minutes after the move.
   `claudeTurnFreed.integration.test.ts` holds the client's own move on the client the product would run,
   when it is one that gets the setting.
-  `claudeCommandTimeLimit.integration.test.ts` holds the 3-day ceiling on the client the product would run: the Bash tool the client serves states a 3-day ceiling, for background commands too where the client has a background limit, beside the client's own background default, and a control serves the client's own ceilings once the setting is taken out.
+  `claudeCommandTimeLimit.integration.test.ts` holds the 3-day ceiling on the client the product would run:
+  the Bash tool the client serves states a 3-day ceiling,
+  for background commands too where the client has a background limit,
+  beside the client's own background default,
+  and a control serves the client's own ceilings once the setting is taken out.
   Of the client's own tools a crewmate is sent only a kept list whole: Bash, Read, Edit, Write, Skill, ToolSearch and Agent (`claudeClientTools.ts`).
   Workflow, ScheduleWakeup, ReportFindings and ListAgents are removed through the query's `disallowedTools`, and so is WebSearch when the session's spec sets `providerSearch: false` (Claude's row of the Web search list off, `docs/web-search.md`): the app's programs replace Workflow, the report tool's check-back replaces ScheduleWakeup, the app has no review view for ReportFindings, and ListAgents' messages between sessions would bypass the task record.
   Every other client tool, a future one included, goes by name only: each attach stages the app's own plugin, `infinitary-tools`, whose hooks module answers the client's `tool.describe` with `isDeferred` for each client tool off the kept list, and the client's ToolSearch loads one when the crewmate asks for it.

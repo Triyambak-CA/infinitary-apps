@@ -1029,8 +1029,7 @@ The home's `CrewSupervisor` delegates adoption, reopen and lane recovery to `Cre
   so its crewmate is told once and never waits for an exit that cannot come;
   a closed conversation's rows go untold.
   A Claude crewmate's background work runs inside its own client,
-  a command that client moved there after two minutes included, which this computer's own client version decides ([Claude client](claude-client.md), "The crewmate on Claude").
-  That client ends with this computer's stop:
+  which ends with this computer's stop:
   each task the client lists as running keeps a row the same way until the client's model has heard its end (`background_work_changed`'s `tasks`,
   which stay here while only the count crosses),
   the stop marks those rows as it ends the client ([how each really ended](helper/how-client-tasks-ended.md)),
