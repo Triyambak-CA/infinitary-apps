@@ -111,10 +111,10 @@ class Watch {
     private readonly clock: SessionClock,
   ) {}
 
-  /** Resolves once no turn is open, at once when none is. */
-  whenIdle(): Promise<void> {
-    if (!this.promptOpen) return Promise.resolve();
-    return new Promise((resolve) => this.idle.push(resolve));
+  /** Calls `tell` once no turn is open, before it returns when none is. */
+  whenIdle(tell: () => void): void {
+    if (this.promptOpen) this.idle.push(tell);
+    else tell();
   }
 
   get open(): boolean {
@@ -132,10 +132,10 @@ class Watch {
     for (const tell of this.idle.splice(0)) tell();
   }
 
-  /** A closed session's own turn ends with it; a prompt still open is its caller's to settle. */
-  sessionClosed(): Promise<void> {
+  /** A closed session's own turn ends with it; `drop` waits for a prompt still open, which its caller settles. */
+  sessionClosed(drop: () => void): void {
     if (this.continuing) this.over();
-    return this.whenIdle();
+    this.whenIdle(drop);
   }
 
   promptStarted(): void {
@@ -264,7 +264,7 @@ class WatchedSession implements ModelSession {
     const late = new Promise<"late">((resolve) => {
       timer = setTimeout(() => resolve("late"), END_TURN_WAIT_MS);
     });
-    const ended = this.watch.whenIdle().then(() => "ended" as const);
+    const ended = new Promise<"ended">((resolve) => this.watch.whenIdle(() => resolve("ended")));
     // The turn ends whatever the stop answers, a throw of its own included.
     void (async () => this.inner.abort())().catch(() => {});
     const outcome = await Promise.race([ended, late]);
@@ -434,8 +434,7 @@ export class BoundsWatcher {
     this.unregister ??= this.clock.register("session-bounds", TICK_PERIOD_MS, (now) => {
       for (const watched of this.live) watched.check(now);
     });
-    const drop = async () => {
-      await watch.sessionClosed();
+    const drop = () => {
       unsubscribe();
       this.live.delete(watch);
       if (this.live.size === 0) {
@@ -443,7 +442,8 @@ export class BoundsWatcher {
         this.unregister = undefined;
       }
     };
-    void session.closed().then(drop, drop);
+    const closed = () => watch.sessionClosed(drop);
+    void session.closed().then(closed, closed);
     return new WatchedSession(session, watch);
   }
 }

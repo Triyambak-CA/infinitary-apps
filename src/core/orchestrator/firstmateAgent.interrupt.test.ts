@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseServedInput } from "@shared/servedFrame";
 import { describe, expect, it, vi } from "vitest";
 import {
@@ -5,11 +7,13 @@ import {
   fakeClockEachTest,
   fakeSession,
   notifyProse,
+  resumeOf,
   setup,
   tick,
 } from "../../../tests/helpers/firstmateHarness";
+import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BoundsWatcher } from "../session/bounds";
-import type { ModelSession, SessionSpec } from "../session/session";
+import type { ModelSession } from "../session/session";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import { OPENING_LIMIT_MS } from "./seatOpening";
@@ -53,6 +57,9 @@ function app(
       return () => ticks.delete(run);
     },
   });
+  // The next conversation opens on this one's record only while its file is there.
+  const sessionFile = join(scratchDir("interrupt-seat-"), "session.jsonl");
+  writeFileSync(sessionFile, "");
   let hung = options.hungOpenings ?? 0;
   const lateOpenings: (() => void)[] = [];
   const open = async (): Promise<ModelSession> => {
@@ -63,6 +70,7 @@ function app(
     const session = fakeSession();
     const closed = new Promise<void>((resolve) => closes.set(session, resolve));
     session.closed = () => closed;
+    session.resume = () => ({ backend: "pi", sessionFile });
     session.abort = async (failure?: string) => {
       aborts.push(session);
       if (!options.answers) return;
@@ -121,12 +129,15 @@ function app(
         facts?.kind === "captain-turn" && facts.interrupted ? [facts.interrupted] : [],
       );
   const askId = () => f.tasks.capture.listOpenAsks()[0]?.id ?? "no open message";
+  /** The reply line beside the captain's newest message, as the window reads it. */
+  const reply = () => f.tasks.capture.lastTurn()?.reply;
   const served = () => sessions.flatMap((session) => session.prompts);
   const busy = () =>
     f.events.flatMap((event) => (event.type === "firstmate_state" ? [event.busy] : [])).at(-1);
   return {
     ...f,
     sessions,
+    sessionFile,
     letGo,
     aborts,
     lateOpenings,
@@ -137,6 +148,7 @@ function app(
     lane,
     waiting,
     askId,
+    reply,
     served,
     busy,
     close: (session: FakeSession) => closes.get(session)?.(),
@@ -177,11 +189,7 @@ describe("a turn that will not stop, once the captain interrupts it", () => {
       await f.agent.converse("are you there?");
       await tick();
       expect(f.sessions).toHaveLength(2);
-      const { shape } = f.specs[1] as SessionSpec;
-      expect(shape.turns === "rolling" && shape.record.resume).toEqual({
-        backend: "pi",
-        sessionFile: "/tmp/fm/sessions/session.jsonl",
-      });
+      expect(resumeOf(f.specs[1])).toEqual({ backend: "pi", sessionFile: f.sessionFile });
       expect(f.at(1).prompts).toHaveLength(1);
       expect(f.at(1).prompts[0]).toContain("are you there?");
       f.agent.dispose();
@@ -261,7 +269,7 @@ describe("the message an interrupted turn was on", () => {
     await f.agent.converse(MESSAGE);
     const askId = f.askId();
     await f.press();
-    expect(f.tasks.capture.getAsk(askId)?.reply).toEqual({
+    expect(f.reply()).toEqual({
       text: "Interrupted",
       interrupted: true,
     });
@@ -284,7 +292,7 @@ describe("the message an interrupted turn was on", () => {
     expect(again).toContain(MESSAGE);
     expect(again.indexOf(BY_HAND)).toBeGreaterThan(-1);
     expect(again.indexOf(BY_HAND)).toBeLessThan(again.lastIndexOf(MESSAGE));
-    expect(f.tasks.capture.getAsk(askId)?.reply).toBeUndefined();
+    expect(f.reply()).toBeNull();
     await f.finish();
     expect(f.served()).toHaveLength(2);
     expect(f.lane.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
@@ -305,7 +313,7 @@ describe("the message an interrupted turn was on", () => {
     await tick();
     await tick();
     expect(f.served()).toEqual([]);
-    expect(f.tasks.capture.getAsk(askId)?.reply).toMatchObject({ interrupted: true });
+    expect(f.reply()).toMatchObject({ interrupted: true });
     expect(f.agent.stop.tryAgain(askId)).toBe(true);
     await tick();
     expect(f.served()).toHaveLength(1);
