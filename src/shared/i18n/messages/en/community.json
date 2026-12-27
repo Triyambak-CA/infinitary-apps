@@ -2,7 +2,7 @@
   "communityAdd": "Add",
   "communityAddNamed": "Add {name}",
   "communityAdded": "Added",
-  "communityBy": "by {author} · v{version}",
+  "communityBy": "by {author}\u2003v{version}",
   "communityDoorPanels": "Panels people share",
   "communityDoorPanelsLine": "Find a panel someone made and add it.",
   "communityDoorRunbooks": "Runbooks people share",

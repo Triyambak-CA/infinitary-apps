@@ -2030,7 +2030,7 @@
     <string name="communityAdd">Hinzufügen</string>
     <string name="communityAddNamed">%1$s hinzufügen</string>
     <string name="communityAdded">Hinzugefügt</string>
-    <string name="communityBy">von %1$s · v%2$s</string>
+    <string name="communityBy">von %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">Panels, die andere teilen</string>
     <string name="communityDoorPanelsLine">Finde ein Panel, das jemand erstellt hat, und füge es hinzu.</string>
     <string name="communityDoorRunbooks">Leitfäden, die andere teilen</string>

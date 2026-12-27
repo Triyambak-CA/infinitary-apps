@@ -2116,7 +2116,7 @@
     <string name="communityAdd">Agregar</string>
     <string name="communityAddNamed">Agregar %1$s</string>
     <string name="communityAdded">Agregado</string>
-    <string name="communityBy">por %1$s · v%2$s</string>
+    <string name="communityBy">por %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">Paneles que comparte la gente</string>
     <string name="communityDoorPanelsLine">Encuentra un panel que alguien hizo y agrégalo.</string>
     <string name="communityDoorRunbooks">Manuales que comparte la gente</string>

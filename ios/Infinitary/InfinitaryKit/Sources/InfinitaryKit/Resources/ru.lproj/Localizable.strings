@@ -1683,7 +1683,7 @@
 "communityAdd" = "Добавить";
 "communityAddNamed" = "Добавить %1$@";
 "communityAdded" = "Добавлено";
-"communityBy" = "автор %1$@ · v%2$@";
+"communityBy" = "автор %1$@ v%2$@";
 "communityDoorPanels" = "Панели, которыми делятся люди";
 "communityDoorPanelsLine" = "Найдите панель, которую кто-то сделал, и добавьте её.";
 "communityDoorRunbooks" = "Руководства, которыми делятся люди";

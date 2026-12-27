@@ -1944,7 +1944,7 @@
     <string name="communityAdd">添加</string>
     <string name="communityAddNamed">添加 %1$s</string>
     <string name="communityAdded">已添加</string>
-    <string name="communityBy">作者 %1$s · v%2$s</string>
+    <string name="communityBy">作者 %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">大家分享的面板</string>
     <string name="communityDoorPanelsLine">查找别人制作的面板并添加。</string>
     <string name="communityDoorRunbooks">大家分享的操作手册</string>

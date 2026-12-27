@@ -1683,7 +1683,7 @@
 "communityAdd" = "Adicionar";
 "communityAddNamed" = "Adicionar %1$@";
 "communityAdded" = "Adicionado";
-"communityBy" = "por %1$@ · v%2$@";
+"communityBy" = "por %1$@ v%2$@";
 "communityDoorPanels" = "Painéis que as pessoas compartilham";
 "communityDoorPanelsLine" = "Encontre um painel que alguém fez e adicione-o.";
 "communityDoorRunbooks" = "Manuais que as pessoas compartilham";

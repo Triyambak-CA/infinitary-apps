@@ -11,7 +11,7 @@ A list draws six rows, then a ghost `sm` Button "Show more" that adds twenty and
 While a search has words, a list with no match goes; when both go, one quiet line says "Nothing shared matches “{words}”."
 
 **A row.**
-Left to right: one button holding a 12 px Lucide chevron-right at `--fg-3`, the name at `--text-base` / 500 over "by {author} · v{version}" in mono `--text-xs`, and the item's line at `--text-sm` / `--fg-2`; then a secondary `sm` Button "Add".
+Left to right: one button holding a 12 px Lucide chevron-right at `--fg-3`, the name at `--text-base` / 500 over "by {author}", a gap, "v{version}" in the reading font at `--text-xs`, and the item's line at `--text-sm` / `--fg-2`; then a secondary `sm` Button "Add".
 "Added" or "Blocked by your organization" stands in place of Add, as a quiet word with no control.
 Why an Add was refused shows under the row as every Settings row shows an error.
 

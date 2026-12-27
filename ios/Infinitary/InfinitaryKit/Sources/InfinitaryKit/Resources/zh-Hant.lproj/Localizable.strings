@@ -1683,7 +1683,7 @@
 "communityAdd" = "新增";
 "communityAddNamed" = "新增 %1$@";
 "communityAdded" = "已新增";
-"communityBy" = "作者 %1$@ · v%2$@";
+"communityBy" = "作者 %1$@ v%2$@";
 "communityDoorPanels" = "大家分享的面板";
 "communityDoorPanelsLine" = "尋找別人製作的面板並新增。";
 "communityDoorRunbooks" = "大家分享的作業手冊";

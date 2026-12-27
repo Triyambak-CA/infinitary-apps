@@ -1683,7 +1683,7 @@
 "communityAdd" = "Thêm";
 "communityAddNamed" = "Thêm %1$@";
 "communityAdded" = "Đã thêm";
-"communityBy" = "của %1$@ · v%2$@";
+"communityBy" = "của %1$@ v%2$@";
 "communityDoorPanels" = "Bảng mọi người chia sẻ";
 "communityDoorPanelsLine" = "Tìm một bảng người khác đã tạo và thêm vào.";
 "communityDoorRunbooks" = "Quy trình mọi người chia sẻ";

@@ -2030,7 +2030,7 @@
     <string name="communityAdd">Add</string>
     <string name="communityAddNamed">Add %1$s</string>
     <string name="communityAdded">Added</string>
-    <string name="communityBy">by %1$s · v%2$s</string>
+    <string name="communityBy">by %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">Panels people share</string>
     <string name="communityDoorPanelsLine">Find a panel someone made and add it.</string>
     <string name="communityDoorRunbooks">Runbooks people share</string>

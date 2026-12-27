@@ -2116,7 +2116,7 @@
     <string name="communityAdd">Ajouter</string>
     <string name="communityAddNamed">Ajouter %1$s</string>
     <string name="communityAdded">Ajouté</string>
-    <string name="communityBy">par %1$s · v%2$s</string>
+    <string name="communityBy">par %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">Panneaux partagés par d’autres</string>
     <string name="communityDoorPanelsLine">Trouvez un panneau créé par quelqu’un et ajoutez-le.</string>
     <string name="communityDoorRunbooks">Procédures partagées par d’autres</string>

@@ -1683,7 +1683,7 @@
 "communityAdd" = "إضافة";
 "communityAddNamed" = "إضافة %1$@";
 "communityAdded" = "مضاف";
-"communityBy" = "من %1$@ · v%2$@";
+"communityBy" = "من %1$@ v%2$@";
 "communityDoorPanels" = "لوحات يشاركها الآخرون";
 "communityDoorPanelsLine" = "ابحث عن لوحة صنعها شخص آخر وأضفها.";
 "communityDoorRunbooks" = "أدلة تشغيل يشاركها الآخرون";

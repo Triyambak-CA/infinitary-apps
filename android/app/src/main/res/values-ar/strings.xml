@@ -2374,7 +2374,7 @@
     <string name="communityAdd">إضافة</string>
     <string name="communityAddNamed">إضافة %1$s</string>
     <string name="communityAdded">مضاف</string>
-    <string name="communityBy">من %1$s · v%2$s</string>
+    <string name="communityBy">من %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">لوحات يشاركها الآخرون</string>
     <string name="communityDoorPanelsLine">ابحث عن لوحة صنعها شخص آخر وأضفها.</string>
     <string name="communityDoorRunbooks">أدلة تشغيل يشاركها الآخرون</string>

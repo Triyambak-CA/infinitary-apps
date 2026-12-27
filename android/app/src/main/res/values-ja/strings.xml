@@ -1944,7 +1944,7 @@
     <string name="communityAdd">追加</string>
     <string name="communityAddNamed">%1$s を追加</string>
     <string name="communityAdded">追加済み</string>
-    <string name="communityBy">作者 %1$s · v%2$s</string>
+    <string name="communityBy">作者 %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">みんなが共有しているパネル</string>
     <string name="communityDoorPanelsLine">誰かが作ったパネルを探して追加できます。</string>
     <string name="communityDoorRunbooks">みんなが共有しているランブック</string>

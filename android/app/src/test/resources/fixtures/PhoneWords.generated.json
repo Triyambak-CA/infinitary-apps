@@ -1766,7 +1766,7 @@
   {"said":{"m":"communityAdd"},"words":"Add"},
   {"said":{"m":"communityAddNamed","a":{"name":"‹name›"}},"words":"Add ‹name›"},
   {"said":{"m":"communityAdded"},"words":"Added"},
-  {"said":{"m":"communityBy","a":{"author":"‹author›","version":"‹version›"}},"words":"by ‹author› · v‹version›"},
+  {"said":{"m":"communityBy","a":{"author":"‹author›","version":"‹version›"}},"words":"by ‹author› v‹version›"},
   {"said":{"m":"communityDoorPanels"},"words":"Panels people share"},
   {"said":{"m":"communityDoorPanelsLine"},"words":"Find a panel someone made and add it."},
   {"said":{"m":"communityDoorRunbooks"},"words":"Runbooks people share"},

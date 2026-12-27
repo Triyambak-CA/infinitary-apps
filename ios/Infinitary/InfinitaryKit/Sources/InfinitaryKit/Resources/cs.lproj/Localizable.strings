@@ -1683,7 +1683,7 @@
 "communityAdd" = "Přidat";
 "communityAddNamed" = "Přidat %1$@";
 "communityAdded" = "Přidáno";
-"communityBy" = "od %1$@ · v%2$@";
+"communityBy" = "od %1$@ v%2$@";
 "communityDoorPanels" = "Panely, které lidé sdílejí";
 "communityDoorPanelsLine" = "Najděte panel, který někdo vytvořil, a přidejte si ho.";
 "communityDoorRunbooks" = "Postupy, které lidé sdílejí";

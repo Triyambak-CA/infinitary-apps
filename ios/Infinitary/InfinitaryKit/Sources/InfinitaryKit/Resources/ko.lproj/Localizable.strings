@@ -1683,7 +1683,7 @@
 "communityAdd" = "추가";
 "communityAddNamed" = "%1$@ 추가";
 "communityAdded" = "추가됨";
-"communityBy" = "%1$@ 제작 · v%2$@";
+"communityBy" = "%1$@ 제작 v%2$@";
 "communityDoorPanels" = "사람들이 공유한 패널";
 "communityDoorPanelsLine" = "누군가 만든 패널을 찾아 추가하세요.";
 "communityDoorRunbooks" = "사람들이 공유한 런북";

@@ -1944,7 +1944,7 @@
     <string name="communityAdd">Thêm</string>
     <string name="communityAddNamed">Thêm %1$s</string>
     <string name="communityAdded">Đã thêm</string>
-    <string name="communityBy">của %1$s · v%2$s</string>
+    <string name="communityBy">của %1$s\u2003v%2$s</string>
     <string name="communityDoorPanels">Bảng mọi người chia sẻ</string>
     <string name="communityDoorPanelsLine">Tìm một bảng người khác đã tạo và thêm vào.</string>
     <string name="communityDoorRunbooks">Quy trình mọi người chia sẻ</string>
