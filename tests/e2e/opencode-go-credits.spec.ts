@@ -12,7 +12,7 @@ import {
   OpenCode,
 } from "./openCodeGoCredits";
 import { promptInput } from "./prompt";
-import { feedLine } from "./rails";
+import { activityFrame, feedLine } from "./rails";
 import { HARD_TASK_PROMPT_MARKER, hardTask } from "./scenarios/hardTask";
 import { shownCard, shownCardFrame } from "./stack";
 import { focusOn, pressKey } from "./windowKeys";
@@ -99,10 +99,13 @@ test("a spent OpenCode Go account works on the balance only once the switch is o
     await expect(shownCardFrame(page).getByText(m.cardCreditsUnknownCrew())).toBeVisible();
   });
 
-  await test.step("the card's switch: the next hard task is served on the balance, and the feed says so", async () => {
+  await test.step("the card's switch: the next hard task is served on the balance, and only then does the feed say so", async () => {
     await pressKey(page.getByRole("button", KEEP_GOING), "Enter");
     await expect.poll(() => cardIds(page)).not.toContain(offer);
     expect(opencode.asked()).toBe(0);
+    // Once the feed is drawn, so its silence is its own.
+    await expect(activityFrame(page).locator("[data-feed-row]").first()).toBeVisible();
+    await expect(feedLine(page, SPENDING)).toHaveCount(0);
     await hardTaskRunsOn(page, "Audit the hull ledger", HIGH_KEY);
     await expect(feedLine(page, SPENDING)).toHaveCount(1, { timeout: 30_000 });
     expect(opencode.asked()).toBeGreaterThan(0);
