@@ -1,3 +1,4 @@
+import { FACT_GAP } from "@shared/factGap";
 import { regionalLocale } from "@shared/i18n/current";
 import { dateTimeFormat, formatList } from "@shared/i18n/format";
 import * as m from "@shared/i18n/messages.generated";
@@ -168,7 +169,7 @@ export function queueWaitOf(
   const dated = (reason: string, since?: number): NonNullable<TaskView["queueWait"]> => {
     if (failed) return failedLine(failed, failed.at ?? since, reason);
     return {
-      line: `${reason} · ${since === undefined ? "start of wait not recorded" : `since ${sinceWords(since)}`}`,
+      line: `${reason}${FACT_GAP}${since === undefined ? "start of wait not recorded" : `since ${sinceWords(since)}`}`,
       ...(since === undefined ? {} : { since }),
     };
   };

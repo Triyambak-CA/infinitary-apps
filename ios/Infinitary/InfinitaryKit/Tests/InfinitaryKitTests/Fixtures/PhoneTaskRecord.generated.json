@@ -4784,7 +4784,7 @@
         "problem": null,
         "asks": [],
         "queueWait": {
-          "line": "Waiting for a free crewmate · since 9:40 AM",
+          "line": "Waiting for a free crewmate since 9:40 AM",
           "since": 1793986800000
         },
         "hold": {
@@ -4802,7 +4802,7 @@
       "status": {
         "mark": "queued",
         "word": "Queued",
-        "reason": "Waiting for a free crewmate · since 9:40 AM"
+        "reason": "Waiting for a free crewmate since 9:40 AM"
       },
       "notice": null,
       "tabs": [],
@@ -4815,7 +4815,7 @@
       },
       "crew": "idle",
       "attention": {
-        "title": "Waiting for a free crewmate · since 9:40 AM",
+        "title": "Waiting for a free crewmate since 9:40 AM",
         "guidance": "It starts once your plan's allowance resets.",
         "urgent": false,
         "danger": false
@@ -9808,7 +9808,7 @@
           "retries": true
         },
         "queueWait": {
-          "line": "Could not start. This Mac has no subscription that can take this task now. · since 4:20 PM",
+          "line": "Could not start. This Mac has no subscription that can take this task now. since 4:20 PM",
           "since": 1793985600000
         },
         "waits": [

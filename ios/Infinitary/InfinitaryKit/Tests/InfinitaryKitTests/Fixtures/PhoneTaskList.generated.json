@@ -384,7 +384,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
@@ -592,7 +592,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
@@ -1278,10 +1278,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -1591,7 +1591,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No crewmate could start since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -2067,7 +2067,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
@@ -2275,7 +2275,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
@@ -2957,10 +2957,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -3270,7 +3270,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No crewmate could start since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -4465,7 +4465,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
@@ -4673,7 +4673,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
@@ -5472,10 +5472,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2923",
@@ -5583,7 +5583,7 @@
         {
           "section": "backlog",
           "folds": true,
-          "count": 1,
+          "count": 2,
           "newWords": "1 new",
           "rows": [
             {
@@ -6039,7 +6039,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -6261,7 +6261,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
@@ -7022,10 +7022,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -7335,7 +7335,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No crewmate could start since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -7818,7 +7818,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -8040,7 +8040,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
@@ -8801,10 +8801,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             }
           ]
         },
@@ -8826,7 +8826,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No crewmate could start since Nov 6, 8:10 AM"
             }
           ]
         }
@@ -9223,7 +9223,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -9445,7 +9445,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
@@ -10919,7 +10919,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -11141,7 +11141,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
@@ -12022,10 +12022,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             }
           ]
         },
@@ -12441,7 +12441,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -12663,7 +12663,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
@@ -13407,10 +13407,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2909",
@@ -13720,7 +13720,7 @@
               "mark": "backlog",
               "reason": "Could not start",
               "home": "backlog",
-              "wait": "Could not start. No crewmate could start · since Nov 6, 8:10 AM"
+              "wait": "Could not start. No crewmate could start since Nov 6, 8:10 AM"
             },
             {
               "key": "INF-2910",
@@ -14196,7 +14196,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
@@ -14404,7 +14404,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
@@ -15530,7 +15530,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             }
           },
@@ -15738,7 +15738,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             }
           },
@@ -16537,10 +16537,10 @@
                 "reach": "out of reach"
               },
               "mark": "queued",
-              "reason": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "reason": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "priority": "high",
               "home": "queued",
-              "wait": "Waiting for a free crewmate · since Nov 6, 8:40 AM"
+              "wait": "Waiting for a free crewmate since Nov 6, 8:40 AM"
             },
             {
               "key": "INF-2923",
@@ -16627,7 +16627,7 @@
         {
           "section": "backlog",
           "folds": true,
-          "count": 1,
+          "count": 2,
           "newWords": "1 new",
           "rows": [
             {
@@ -17083,7 +17083,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -17305,7 +17305,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
@@ -18442,7 +18442,7 @@
             "closedAt": null,
             "pinnedAt": 1793983680000,
             "queueWait": {
-              "line": "Waiting for a free crewmate · since Nov 6, 8:40 AM",
+              "line": "Waiting for a free crewmate since Nov 6, 8:40 AM",
               "since": 1793983200000
             },
             "tags": [
@@ -18664,7 +18664,7 @@
               "reason": "No crewmate could start"
             },
             "queueWait": {
-              "line": "Could not start. No crewmate could start · since Nov 6, 8:10 AM",
+              "line": "Could not start. No crewmate could start since Nov 6, 8:10 AM",
               "since": 1793981400000
             },
             "tags": [
