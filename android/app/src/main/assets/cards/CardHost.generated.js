@@ -9299,6 +9299,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   const FRAME_DRAFT_MAX = 500;
   const FRAME_COPY_TEXT_MAX = 1048576;
   const FRAME_PRIVATE_ATTRIBUTE = "data-inf-private";
+  const FRAME_ASKS_EARLY_ATTRIBUTE = "data-inf-asks-early";
   const FRAME_COPY_WORD_ATTRIBUTE = "data-inf-copy-word";
   const FRAME_COPIED_WORD_ATTRIBUTE = "data-inf-copied-word";
   const FRAME_COMPARE_WORDS_ATTRIBUTE = "data-inf-compare-words";
@@ -9793,6 +9794,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 `;
   const FRAME_CAPTURE_SCRIPT = `  var capture = { tracks: new WeakMap(), live: 0, asked: [], permissions: { camera: "prompt", microphone: "prompt" } };
   capture.told = new Promise(function (resolve) { capture.tell = resolve; });
+  if (!document.documentElement.hasAttribute("${FRAME_ASKS_EARLY_ATTRIBUTE}")) capture.tell();
   var CONSTRAINT_NAMES = ${JSON.stringify(CAPTURE_CONSTRAINT_NAMES)};
   function plainConstraint(value) {
     if (value === null || typeof value !== "object") return value;
@@ -14221,7 +14223,7 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     if (!data || data.fm !== VERSION || typeof data.type !== "string") return;
     if (data.type === "initialize") {
       if (data.document !== documentId) return;
-      // Every host says what this document may use before it initializes it.
+      // A host says what this document may use before it initializes it.
       capture.tell();
       var born = document.readyState === "loading"
         ? new Promise(function (resolve) { document.addEventListener("DOMContentLoaded", resolve, { once: true }); })
@@ -14845,7 +14847,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-PqhuH9n1z/r0YqE208FJfH9cyWNvGFdAicu/Rsc/IAo=";
+  const FRAME_BRIDGE_SHA256 = "sha256-G+lFG3LQWs3Zx87k7OwIcepthj4uYTxTGYooxlgIzOU=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -18239,7 +18241,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     const theme = escapeAttribute(parts.theme);
     return [
       "<!doctype html>",
-      `<html ${languageAttributes(parts.language)} ${compareWordsAttribute(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}>`,
+      `<html ${languageAttributes(parts.language)} ${compareWordsAttribute(parts.language)} data-theme="${theme}"${parts.held ? " data-inf-held" : ""}${parts.private ? ` ${FRAME_PRIVATE_ATTRIBUTE}` : ""}${parts.asksEarly ? ` ${FRAME_ASKS_EARLY_ATTRIBUTE}` : ""}>`,
       "<head>",
       `<meta http-equiv="Content-Security-Policy" content="${escapeAttribute(parts.csp)}">`,
       '<meta charset="utf-8">',
@@ -37641,6 +37643,7 @@ svg { ${pinned} }
       theme: value.theme,
       style: `${cardStylesheet()}${phoneTextRule(scale)}${phonePressRule()}${phoneThemeRule(value.theme, value.colorTheme)}`,
       html: body.html,
+      asksEarly: true,
       ...value.votes ? { script: FRAME_VOTE_AUTHOR_SCRIPT } : {}
     });
     pageScheme(value.theme);

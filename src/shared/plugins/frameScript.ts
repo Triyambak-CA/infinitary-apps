@@ -472,7 +472,7 @@ ${FRAME_CAPTURE_SCRIPT}  // A window this page is or made, however deep. A sende
     if (!data || data.fm !== VERSION || typeof data.type !== "string") return;
     if (data.type === "initialize") {
       if (data.document !== documentId) return;
-      // Every host says what this document may use before it initializes it.
+      // A host says what this document may use before it initializes it.
       capture.tell();
       var born = document.readyState === "loading"
         ? new Promise(function (resolve) { document.addEventListener("DOMContentLoaded", resolve, { once: true }); })
@@ -1103,4 +1103,4 @@ ${FRAME_KEYBOARD_SCRIPT}
  * to the script moves it: re-pin it in the same change, or
  * frameBridgeHash.test.ts fails and every frame's CSP blocks the script.
  */
-export const FRAME_BRIDGE_SHA256 = "sha256-PqhuH9n1z/r0YqE208FJfH9cyWNvGFdAicu/Rsc/IAo=";
+export const FRAME_BRIDGE_SHA256 = "sha256-G+lFG3LQWs3Zx87k7OwIcepthj4uYTxTGYooxlgIzOU=";
