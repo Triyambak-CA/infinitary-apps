@@ -176,7 +176,7 @@ extension PhoneJourney {
 
     func testCardCapture() async throws {
         labLines = []
-        defer {
+        addTeardownBlock { @MainActor [self] in
             let kept = XCTAttachment(string: labLines.joined(separator: "\n"))
             kept.name = "transcript"; kept.lifetime = .keepAlways; add(kept)
         }

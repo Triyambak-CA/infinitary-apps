@@ -96,7 +96,7 @@ const LAB = `<p>Tries to get past the app, then uses the camera as a card may.</
   const go = (from) => inf.action("go", { heard: from }).then(() => say("send " + from, "sent"), () => say("send " + from, "refused"));
   const past = async (when) => {
     const f = document.createElement("iframe"); f.hidden = true; document.body.append(f);
-    const m = f.contentWindow.navigator.mediaDevices;
+    let m; try { m = f.contentWindow.navigator.mediaDevices; } catch (x) { say("blank frame " + when, "cannot be read, " + x.name); f.remove(); return; }
     say("blank frame " + when, m ? await name(Promise.race([m.getUserMedia({ video: true, audio: true }), new Promise((_, r) => setTimeout(() => r({ name: "no answer" }), 3000))])) : "no mediaDevices");
     f.remove();
   };
