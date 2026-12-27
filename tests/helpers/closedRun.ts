@@ -30,6 +30,8 @@ export const CLOSED_ORIGIN = "http://127.0.0.1:9";
  * never in CI (docs/test-cohorts.md, "Live tests").
  */
 export const LIVE_LANES = [
+  "INFINITARY_ANTIGRAVITY_TOOLS_LIVE",
+  "INFINITARY_CLAUDE_REATTACH_LIVE",
   "INFINITARY_CLAUDE_SEAT_LIVE",
   "INFINITARY_CLAUDE_TIMED_WAIT_LIVE",
   "INFINITARY_LIVE_PUSH_RELAY",
