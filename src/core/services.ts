@@ -1186,7 +1186,6 @@ async function buildServices(
     .then(() =>
       endJoinedContainers({
         homeData: paths.userData,
-        resourcesDir: host.app.packaged ? host.app.resourcesDir : host.app.appDir,
         log: (line) => console.warn(`[environments] ${line}`),
       }),
     )
