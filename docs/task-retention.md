@@ -655,6 +655,9 @@ the card's saved body holds a line of the app's own where it stands,
 and only a card on its way to the captain's screens has the words put in (`withPlaceQuestion`,
 `src/core/orchestrator/placeQuestion.ts`).
 Once the question's words are due, the card says it is no longer kept.
+A note the captain points at the question with quotes that line, never the place's words (`withoutQuestionWords`,
+`src/shared/cardNoteTargets.ts`),
+since a note goes on into the thread and the asker's conversation as the captain's own.
 
 It also reaches the outputs saved apart from a conversation, which `taskWordFiles.ts` (`src/core/integrations/`) lists for every pass:
 
@@ -758,6 +761,7 @@ what a move or a join set aside,
 what a task that moved to another computer left behind on the first one,
 and freed space inside a database file until SQLite writes over it.
 It is no place of the list above, and it stays until it is removed itself: the notice before the sign-in, the answer of both deletes and the docs site say so.
+The person removes what a move or a join set aside in Settings → General (`docs/devices.md`, "What a move set aside").
 Until it is,
 words due in it are still replaced on the same clock in two kinds of copy,
 as the rest of this section says:

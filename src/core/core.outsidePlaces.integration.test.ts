@@ -402,6 +402,35 @@ describe("the live places that keep Google and X content", () => {
     return crewRow(title)?.taskId ?? "";
   }
 
+  /**
+   * The captain's note on the words of a place's question, left on its card or sent. A window from
+   * before a question was one part of its card sends the words as any other card's.
+   */
+  async function pointAt(words: string, then: "draft" | "reply") {
+    const cards = await core.dispatch("inf:cards:list", []);
+    const card = cards.find(({ body }) => body.includes(words));
+    if (!card) throw new Error(`No card asks about ${words}`);
+    const comment = `Which thread is this, ${then}?`;
+    const note = {
+      start: 0,
+      key: `<p>${words}</p>`,
+      kind: "text",
+      excerpt: words,
+      comment,
+      line: 1,
+    };
+    if (then === "reply") {
+      await core.dispatch("inf:cards:reply", [card.id, { text: "", notes: [note] }]);
+      return;
+    }
+    const lifecycle = card.lifecycleId ? { lifecycle: card.lifecycleId } : {};
+    const kept = await core.dispatch("inf:cards:draft", [
+      card.id,
+      { since: 0, ...lifecycle, notes: [note] },
+    ]);
+    expect("draft" in kept && kept.draft.notes.map((one) => one.comment)).toEqual([comment]);
+  }
+
   /** Puts this round's words through every flow. */
   async function plant(round: number) {
     const { services } = core;
@@ -492,6 +521,8 @@ describe("the live places that keep Google and X content", () => {
     ]);
     google.knobs.quoting = `The thread it answers says ${of("fmquestion")}.`;
     await say(`Send it, round ${round}`, [use("google", "send_message", send)]);
+    await pointAt(of("question"), "reply");
+    await pointAt(of("fmquestion"), "draft");
 
     for (const [action, flow] of [
       ["read", "panel"],

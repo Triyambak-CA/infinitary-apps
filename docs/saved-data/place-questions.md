@@ -18,4 +18,5 @@ which the captain's screens replace with the question while it is kept (`src/cor
 A card whose ask was already let go says its question is no longer kept.
 `TaskDeliveryStore` alone writes the asks, `CardStore` and `CardEvidenceStore` the cards.
 An older build refuses the profile, because its migration history names a migration it does not know (`docs/saved-data-compatibility.md`, "Before services start").
+A note pointed at a question before the migration keeps the words it quoted in its thread and its reader's conversation, since nothing marks them there.
 Nothing reverses it: the copies it took out of the cards are kept nowhere, and a backup from before the update still holds them.
