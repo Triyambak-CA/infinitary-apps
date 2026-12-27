@@ -22,6 +22,7 @@ import { offModelsOf } from "@shared/modelSlots";
 import { findOwnTheme, noOwnTheme } from "@shared/ownColorThemes";
 import type { KeySystem } from "@shared/platform";
 import { type ReadName, readCatalog } from "@shared/reads";
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import type { ComputerResourcesView } from "@shared/resources";
 import { DEFAULT_USAGE_QUERY, USAGE_TASK_PAGE } from "@shared/usage";
 import { DEFAULT_USAGE_WRAPPED_QUERY } from "@shared/usageWrapped";
@@ -32,7 +33,7 @@ import type { CoreDispatch } from "../dispatcher";
 import { AUTOMATION_RULE_READ } from "../orchestrator/rulePointer";
 import { FIRSTMATE_GUIDES, type FirstmateGuideName, GUIDE_READ } from "../prompts/firstmateGuides";
 import type { Runbooks } from "../runbooks/runbooks";
-import { computersInLines } from "./computerLines";
+import { computersInLines, computersNamed } from "./computerLines";
 import { LISTINGS_READ, listingSearchArgs, searchListings } from "./listingSearch";
 
 /**
@@ -140,13 +141,10 @@ async function computerReadings(
   const { computer } = computersArgs.parse(args);
   const view = await dispatch("inf:computers:resources", []);
   if (computer === undefined) return view;
-  const wanted = computer.trim().toLowerCase();
-  const found = view.computers.filter(
-    ({ computerId, label }) => computerId === computer || label.toLowerCase() === wanted,
-  );
+  const found = computersNamed(view, computer);
   if (found.length === 1) return { computers: found };
   const named = view.computers
-    .map(({ computerId, label }) => (computerId ? `${label} (${computerId})` : label))
+    .map(({ computerId, label }) => `${label} (${computerId ?? RUNS_ON_THIS_MAC})`)
     .join(", ");
   throw new Error(
     found.length > 1

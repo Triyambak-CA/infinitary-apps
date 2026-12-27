@@ -130,7 +130,7 @@ describe("the first mate's computers read", () => {
       /^Computers: 2\. .*args \{"computer": "<name or id>"\} answers one whole/,
     );
     expect(lines).toEqual([
-      "Studio (the first mate's own): read 1s ago; processors 75% busy of 14; memory 38.3 GB used of 64.0 GB, pressure normal, 4.7 GB swapped; disk Startup disk 89.3 GB free of 926.4 GB; nobody at it; outside tasks 3.3p 12.7 GB; heavy-run line 1 let in, 3 waiting",
+      "Studio (this-mac, the first mate's own): read 1s ago; processors 75% busy of 14; memory 38.3 GB used of 64.0 GB, pressure normal, 4.7 GB swapped; disk Startup disk 89.3 GB free of 926.4 GB; nobody at it; outside tasks 3.3p 12.7 GB; heavy-run line 1 let in, 3 waiting",
       "- machine android-avd probe of aaaa1111: 3.3 GB",
       "- aaaa1111: 1.9p 20.3 GB; running 1m asks 2p 8.0 GB",
       "- bbbb2222: waits 45 ahead 28h54m asks 2p 7.0 GB, priority 3",
@@ -142,6 +142,7 @@ describe("the first mate's computers read", () => {
   it("answers one computer whole by its name in any case or its id, and names them for any other", async () => {
     for (const [computer, at] of [
       ["studio", 0],
+      ["this-mac", 0],
       ["Laptop", 1],
       ["device-2", 1],
     ] as const)
@@ -150,7 +151,7 @@ describe("the first mate's computers read", () => {
         value: { computers: [view.computers[at]] },
       });
     expect(await read({ computer: "Mini" })).toBe(
-      'The read computers.resources could not answer: No computer that runs work is named "Mini". Computers: Studio, Laptop (device-2).',
+      'The read computers.resources could not answer: No computer that runs work is named "Mini". Computers: Studio (this-mac), Laptop (device-2).',
     );
   });
 });

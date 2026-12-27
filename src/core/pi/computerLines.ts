@@ -1,3 +1,4 @@
+import { RUNS_ON_THIS_MAC } from "@shared/repos";
 import { type ComputerResourcesView, memoryHeld } from "@shared/resources";
 
 /**
@@ -130,7 +131,7 @@ function computerLines({ computerId, label, reading, load }: Computer): string[]
   ];
   // i18n-exempt: served to the first mate, a model, never shown
   return [
-    `${label} (${computerId ?? "the first mate's own"}): ${facts.join("; ")}`,
+    `${label} (${computerId ?? `${RUNS_ON_THIS_MAC}, the first mate's own`}): ${facts.join("; ")}`,
     ...(sampled?.machines ?? []).map(
       ({ kind, name, taskIds, ...share }) =>
         `- machine ${kind}${name ? ` ${name}` : ""} of ${taskIds.join(", ")}: ${shareWords(share)}`,
@@ -146,6 +147,18 @@ function computerLines({ computerId, label, reading, load }: Computer): string[]
       return `- ${taskId}: ${words.join("; ")}`;
     }),
   ];
+}
+
+/**
+ * The computers a name or id means: `this-mac` is the first mate's own, as in every other command
+ * that takes a computer.
+ */
+export function computersNamed(view: ComputerResourcesView, computer: string): Computer[] {
+  const wanted = computer.trim().toLowerCase();
+  return view.computers.filter(
+    ({ computerId, label }) =>
+      (computerId ?? RUNS_ON_THIS_MAC).toLowerCase() === wanted || label.toLowerCase() === wanted,
+  );
 }
 
 /** Every computer's reading in lines; `one` says how to read one computer whole. */
