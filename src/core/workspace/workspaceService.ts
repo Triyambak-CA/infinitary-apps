@@ -1303,6 +1303,11 @@ export class WorkspaceService {
     return false;
   }
 
+  /** Git's full id for `commit`, which may be short, in `repoDir`; null when it is not found there. */
+  async fullCommit(repoDir: string, commit: string): Promise<string | null> {
+    return repoDir ? resolveCommit(repoDir, commit) : null;
+  }
+
   /**
    * What removing the worktree would lose, by the one reading every
    * computer uses (`unmergedWork`): edits the kept commit does not hold,

@@ -844,6 +844,7 @@ The first mate declares the replacement with `update_task`'s `replaced_by` besid
 
 The first mate closes finished work with one close, `settle_task` mode `done`, and names why: `answered`, `finished`, `released`, `carried_on` or `merged` (`DoneClose`, `src/core/orchestrator/doneClose.ts`).
 `finished` and `released` need `evidence`, `carried_on` needs `carried_by`, and `merged` names `delivered_in`, any pull request in the task's project or a commit on the main branch, or reads the task's own pull request.
+A commit may be named by a short id; a close that finds it on the main branch saves git's full id as the merge commit.
 Before it closes, the close reads every delivery fact it can: the pull request or commit it names, each of the task's own pull requests, its working copy, the task carrying it, where its answer went, the evidence and the open parts that stay planned.
 It records each fact on the close event (`deliveryFacts`, `src/shared/deliveryFacts.ts`) as checked by the app, stated by the first mate, or unread when the app could not read it, and its answer lists them.
 Each fact keeps its sentence as a saved fact (`said`) beside its English `text` (`docs/i18n/delivery-facts.md`); the close's answer lists the English.
@@ -1676,6 +1677,7 @@ A task without its own change row keeps the same facts in `delivery.standaloneRe
 A merged or locally landed task's by-key `tasks` read exposes `merge_commit` when known; a list row carries neither it nor `first_tag`, and a list read runs no git.
 It also gives `first_tag`, the earliest of the project's tags whose history holds the merge commit, worked out by the same reader as a tag wait (`TagReader`, `src/core/workspace/tagReader.ts`; "A tag wait"), so both give one answer.
 It lists origin's tags rather than the folder's own, because the folder's fetches skip tags and its local tags fall behind.
+A merge commit saved by a short id, as closes once saved one, is matched by git's full id for it, here and in a tag wait.
 The key read works it out with git each time and stores nothing, so it is null while no tag holds the commit, in a project that has tagged nothing, or when the task has no merge commit.
 When origin's tags or their commits cannot be read, the row gives `first_tag_unread`, git's reason, instead of `first_tag`, so a failed read never reads as work no tag holds yet.
 A keyed read's `tag` names a regular expression, and `first_tag` then counts only tags whose names match, such as one product's tags in a project that tags several.
