@@ -2924,7 +2924,7 @@
     {
       "from": "homeMove",
       "to": "tasks",
-      "why": "hands over tasks, their placements and stops, and names each kept job under the computer it runs on"
+      "why": "hands over tasks, their placements, stops and kept working files, and names each kept job under the computer it runs on"
     },
     {
       "from": "dispatcher",
