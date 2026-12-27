@@ -89,6 +89,7 @@ import { isMatchingWorktree, worktreePlace } from "./worktreePlace";
 import {
   copyToTakeBack,
   dropHandoverMark,
+  finishIndex,
   WorktreePool,
   type WorktreePoolOptions,
 } from "./worktreePool";
@@ -747,7 +748,8 @@ export class WorkspaceService {
    * checks out an existing branch without `-b`, so a leftover from a failed
    * or overlapping start never fails with "branch already exists"; a copy a
    * quit left at the task's own path before its branch switch is switched
-   * now when the switch loses nothing (`copyToTakeBack`), one a quit left
+   * now when the switch loses nothing (`copyToTakeBack`), its index written
+   * first when a quit left it without one (`finishIndex`), one a quit left
    * there on its new branch before the branch's mark is reused on it
    * (`branchForWorktree`), and any other copy there not on the task's
    * branch is refused. `startAt`
@@ -807,6 +809,7 @@ export class WorkspaceService {
       return { taskId, cwd, branch, repoDir: repo };
     }
     const leftover = place.place === "take" ? place.source : null;
+    const unindexed = place.place === "take" && place.unindexed;
     if (place.place === "clear") await removeInPlace(cwd);
     const existing = await branchExists(repo, branch);
     if (existing && !mayExist)
@@ -836,6 +839,7 @@ export class WorkspaceService {
       let switched = false;
       if (arrived) {
         try {
+          if (unindexed) await finishIndex(cwd);
           await git(cwd, ["checkout", "--quiet", ...checkout]);
           source = arrived;
           switched = true;
