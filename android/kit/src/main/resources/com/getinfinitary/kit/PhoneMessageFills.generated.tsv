@@ -1005,6 +1005,7 @@ cardFirstmateCrewOnlyTitle	model
 cardFirstmateRefusedMove	model	
 cardFirstmateRefusedNoOther		
 cardFirstmateRefusedStopped	model,provider	
+cardFirstmateReplyRefusedStopped	model,problem	
 cardGateStripHeading	label	
 cardGateStripNote		
 cardGotIt		
@@ -2707,6 +2708,17 @@ feedPullOpened
 feedReleased		
 feedRemembered	text	
 feedRepairsCapped	rounds	rounds
+feedReplyCallIdCharacters		
+feedReplyCallIdEmpty		
+feedReplyCallIdLong		
+feedReplyCallIdReused		
+feedReplyEmpty		
+feedReplySecretEcho		
+feedReplyToolNameCharacters		
+feedReplyToolNameEmpty		
+feedReplyToolNameLong		
+feedReplyToolNotOffered		
+feedReplyToolResults		
 feedReported	summary	
 feedReportedBare		
 feedRepositoryMoved	repository	
