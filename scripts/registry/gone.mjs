@@ -32,7 +32,7 @@ import { blobText, commitRegistry, registryAt } from "./settle.mjs";
  * standard one, 1,000 REST requests and 1,000 GraphQL points, leaves the others most of each.
  */
 export const NIGHT_REQUESTS = 400;
-/** What the last commit and the size notice may still need of it. */
+/** What the read of `adds.json`, the last commit, and the size and flagged-days notices may still need of it. */
 const KEPT_REQUESTS = 30;
 /** The job has 30 minutes; the rest of them hold the clones still running and the last commit. */
 const NIGHT_MS = 20 * 60_000;

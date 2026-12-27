@@ -125,6 +125,23 @@ describe("the nightly job", () => {
     expect(hub.files()[ADDS_PATH]).toBeUndefined();
   });
 
+  it("keeps an only item corrected to under ten out once a maintainer takes its line out", async () => {
+    // The plan: "a wrong total can be corrected". The counter's answer leaves out totals under ten.
+    const hub = published();
+    await night(hub, await counter(sending(answerOf("2026-12-25", { [a]: [120, 30] }))));
+    const corrected = await counter(sending(answerOf("2026-12-26", {})));
+    expect((await night(hub, corrected)).addsKept).toContain("no item's total");
+    const [held] = adds(hub).items;
+    const byHand = hub.files()[ADDS_PATH]?.replace(`${JSON.stringify(held)}\n`, "") as string;
+    const files = Object.entries({ ...hub.files(), [ADDS_PATH]: byHand });
+    hub.refs.registry = hub.commit(
+      [hub.refs.registry as string],
+      Object.fromEntries(files.map(([path, content]) => [path, { content, mode: "100644" }])),
+    );
+    expect(await night(hub, corrected)).not.toHaveProperty("addsKept");
+    expect(adds(hub)).toEqual({ version: 1, through: "2026-12-26", items: [] });
+  });
+
   it("opens one issue for a maintainer while flagged days wait, and another only after it is closed", async () => {
     const hub = published();
     const flagged = await counter(sending(answerOf("2026-12-26", { [a]: [900, 800] }, 2)));

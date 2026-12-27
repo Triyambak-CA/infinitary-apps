@@ -3,7 +3,10 @@
  * listing check on a real folder; only the reviewer's answers are the caller's.
  */
 
+import { execFile } from "node:child_process";
 import { cpSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { join, relative } from "node:path";
 import { type AppTools, checkPull, checkReport } from "../../scripts/registry/check.ts";
 import { review } from "../../scripts/registry/review.mjs";
@@ -110,3 +113,74 @@ export async function run(
 
 export const index = (hub: FakeRegistry) =>
   listingIndexSchema.parse(JSON.parse(hub.files()["index.json"] as string)).listings;
+
+/** Sends a script's calls to GitHub's API to the address in GITHUB_STAND_IN instead. */
+const TO_STAND_IN = `data:text/javascript,${encodeURIComponent(
+  'const real = fetch; globalThis.fetch = (url, init) => real(String(url).replace("https://api.github.com", process.env.GITHUB_STAND_IN), init);',
+)}`;
+
+/**
+ * registry.yml started by hand with one input, as its own check and answer steps run it: the
+ * scripts' command lines, in bash, over HTTP. Answers the failed step's words, or the last one's.
+ */
+export async function startByHand(
+  hub: FakeRegistry,
+  /** registry.yml, read. */
+  { jobs }: { jobs: Record<string, { steps: { run?: string }[] }> },
+  input: { DETAILS: string } | { PICTURES_DOWN: string },
+  env: Record<string, string> = {},
+) {
+  const steps = ["check.ts", "settle.mjs settle"].map((script) =>
+    Object.values(jobs)
+      .flatMap((job) => job.steps)
+      .find(({ run }) => run?.includes(`scripts/registry/${script}`)),
+  );
+  const server = createServer(async (request, response) => {
+    let body = "";
+    for await (const part of request) body += part;
+    const answer = await hub.fetch(`https://api.github.com${request.url}`, {
+      method: request.method as string,
+      ...(body ? { body } : {}),
+    });
+    response.writeHead(answer.status).end(await answer.text());
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
+  const temp = scratchDir("registry-by-hand");
+  let said = "";
+  try {
+    for (const step of steps) {
+      // The answer job downloads what the check job uploaded.
+      const run = step?.run?.replaceAll("$RUNNER_TEMP/registry", "$RUNNER_TEMP/check") as string;
+      const ended = await new Promise<{ ok: boolean; said: string }>((done) =>
+        execFile(
+          "bash",
+          ["-e", "-c", run],
+          {
+            env: {
+              ...process.env,
+              PULL: "",
+              REPORT: "",
+              DETAILS: "",
+              PICTURES_DOWN: "",
+              ...input,
+              RUNNER_TEMP: temp,
+              GITHUB_OUTPUT: join(temp, "output"),
+              GITHUB_REPOSITORY: "octo-org/apps",
+              GITHUB_TOKEN: "stand-in",
+              GITHUB_STAND_IN: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
+              NODE_OPTIONS: `--import=${TO_STAND_IN}`,
+              ...env,
+            },
+          },
+          (error, out, err) => done({ ok: !error, said: (error ? err : out).trim() }),
+        ),
+      );
+      said = ended.said;
+      if (!ended.ok) return { ok: false, said };
+    }
+    return { ok: true, said };
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+}

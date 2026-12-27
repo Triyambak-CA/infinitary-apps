@@ -478,6 +478,10 @@ Whoever shows one checks its bytes against `sha256`, so a file changed after the
 
 A maintainer takes a panel's pictures down, and leaves the panel listed, by starting `registry.yml` with its id as `pictures_down`.
 Its line then keeps their SHA-256 under `takenDown`, so a later version with the same picture does not bring it back.
+The run fails and says why when there was nothing it could take down:
+no listing has the id,
+the item never listed a picture,
+or its newest version has no line yet, which starting `registry.yml` with the id as `details` gives it.
 Taking a digest out of `takenDown` on the branch and starting `registry.yml` with the id as `details` shows the picture again.
 A hand edit that leaves `details.json` unreadable stops new listings until it is mended, since making the file again would forget what was taken down.
 
@@ -489,6 +493,9 @@ The nightly job asks the add counter for them in one request (`scripts/registry/
 An item with fewer than ten has no line, and a month under ten reads 0.
 Only ids on the list and not withdrawn are kept.
 When the counter does not answer, answers something else, an older day or no item at all, the file stays as it was and the run's log says why.
+The counter leaves out a total under ten,
+so once every item in the file is corrected to under ten its true answer holds no item, and the old totals stay:
+a maintainer then takes those items' lines out of `adds.json` on the branch, and the next night keeps them out.
 While the counter says days are flagged, because an item's adds jumped far above its usual,
 the job keeps one issue open,
 "The add counter flagged days for a maintainer",

@@ -136,7 +136,9 @@ it("never names a picture taken down, nor a version that is not the newest, in e
         const review = { result: "pass", reason: "" };
         expect(await settlePull({ gh, number: newest + 1, checked, review })).toBe("merged");
       } else if (step === "down") {
-        await settleDetails({ gh, checked: { action: "pictures-down", id } });
+        const taken = settleDetails({ gh, checked: { action: "pictures-down", id } });
+        if (newest < 0) await expect(taken).rejects.toThrow(`no listing has the id "${id}"`);
+        else await taken;
         for (const picture of shown) down.add(picture);
       } else {
         const read = step === "read" ? Math.max(newest, 0) : 0;

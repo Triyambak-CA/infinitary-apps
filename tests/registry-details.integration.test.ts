@@ -35,6 +35,7 @@ import {
   registry,
   run,
   SAFE,
+  startByHand,
   tools,
 } from "./helpers/registryRun";
 import { loadYamlFile } from "./helpers/releaseWorkflows";
@@ -287,5 +288,41 @@ describe("a picture a maintainer looks at", () => {
     const dir = panelAt("1.1.0", { "preview-dark.png": DARK, "preview-light.png": fixed });
     expect(await run(hub, 2, { dir })).toBe("merged");
     expect(details(hub)[0]?.pictures).toEqual([pictured("preview-light.png", fixed)]);
+  });
+
+  it("comes down by the workflow's own start, which fails when it takes nothing down", async () => {
+    const hub = await listed();
+    const workflow = loadYamlFile(".github/workflows/registry.yml") as Parameters<
+      typeof startByHand
+    >[1];
+    const start = (id: string) => startByHand(hub, workflow, { PICTURES_DOWN: id });
+    const kept = hub.refs.registry;
+    const mistyped = await start("tokyo-clok");
+    expect(mistyped).toMatchObject({ ok: false });
+    expect(mistyped.said).toContain('no listing has the id "tokyo-clok"');
+    expect(hub.refs.registry).toBe(kept);
+    expect(await start("tokyo-clock")).toEqual({ ok: true, said: "written" });
+    expect(details(hub)[0]?.pictures).toEqual([]);
+    expect(await start("tokyo-clock")).toEqual({ ok: true, said: "nothing to change" });
+  });
+
+  it("is not said to be down while the listed version is unread, or when there never was one", async () => {
+    const down = { action: "pictures-down" as const, id: "tokyo-clock" };
+    const none = registry();
+    none.open(1, octocat, file(listing()));
+    await run(none, 1);
+    await expect(settleDetails({ gh: none.client(), checked: down })).rejects.toThrow(
+      "lists no picture",
+    );
+    const { "details.json": _unread, ...files } = none.files();
+    none.refs.registry = none.commit(
+      [none.refs.registry as string],
+      Object.fromEntries(
+        Object.entries(files).map(([path, content]) => [path, { content, mode: "100644" }]),
+      ),
+    );
+    await expect(settleDetails({ gh: none.client(), checked: down })).rejects.toThrow(
+      "not in details.json yet",
+    );
   });
 });

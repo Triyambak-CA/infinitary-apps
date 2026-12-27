@@ -341,6 +341,15 @@ export async function settleReport({ gh, number, checked, review }) {
   return "maintainer";
 }
 
+/** Why a take-down would leave a picture up, or take none; null when it takes one, or took it before. */
+function takeDownRefusal(id, listed, entry) {
+  if (!listed) return `no listing has the id ${JSON.stringify(id)}`;
+  // The hourly start would read this version later and show its pictures.
+  if (entry?.commit !== listed) return `the newest version of ${id} is not in ${DETAILS_PATH} yet. Start registry.yml with the id as details, then this again`;
+  if (!entry.pictures?.length && !entry.takenDown) return `${id} lists no picture`;
+  return null;
+}
+
 /**
  * Writes what the check read of a listed version into details.json, or takes an item's pictures out
  * of it. Neither touches the listing or the index.
@@ -357,6 +366,8 @@ export async function settleDetails({ gh, checked }) {
       // A version listed since the check read this one has been read by its own run.
       const listed = listings.find((each) => each.id === id)?.versions.at(-1).commit;
       if (!down && listed !== checked.item.commit) return null;
+      const refusal = down && takeDownRefusal(id, listed, items.find((each) => each.id === id));
+      if (refusal) throw new Error(`No picture was taken down: ${refusal}.`);
       const next = down ? withoutPictures(items, id) : withItem(items, checked.item);
       if (!next) return null;
       const content = detailsText(next);
