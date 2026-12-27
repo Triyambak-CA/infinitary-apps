@@ -266,7 +266,7 @@ test("Community's tabs: find, what was added, what the person made, and the proj
   expect(getComputedStyle(link).textDecorationLine).toBe("underline");
   link.focus();
   await userEvent.keyboard("{Enter}");
-  // One the list no longer names opens its folder as it is now.
+  // One whose record names no commit opens its folder as it is now.
   button(await added("bad-clock"), "github.com/ana-r/desk/bad-clock").click();
   await expect
     .poll(() => opened)

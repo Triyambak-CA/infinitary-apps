@@ -668,7 +668,7 @@ Settings, Community is four tabs (`src/renderer/src/settings/CommunityTab.tsx`):
   Runbooks and Settings,
   Panels ("Updates and withdrawals"),
   which stay.
-  Its address opens the page of the files at the version added while the list names that version, and otherwise the folder as it is now; a source that is not on GitHub is plain text.
+  Its address opens the page of the files at the commit added, or the folder as it is now for one added some other way than by its listing; a source that is not on GitHub is plain text.
 - **Mine** (`CommunityMine.tsx`) is every runbook and panel the person made, shared or not (`docs/listing-share.md`, "Mine").
 - **GitHub, Discord and X** is the project's own pages (`docs/release-notes.md`, "The star ask").
 

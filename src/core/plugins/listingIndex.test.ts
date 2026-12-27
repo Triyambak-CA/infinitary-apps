@@ -8,8 +8,8 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { LISTINGS_REFRESH_MS, ListingIndex } from "./listingIndex";
 
 // The approved registry plan: the index is read "once a day and on demand: a plain GET that carries
-// no account, identifier or count, cached on disk, with unknown schema versions ignored". INF-19239's approved plan: "An unchanged list is not
-// downloaded again (its ETag)".
+// no account, identifier or count, cached on disk, with unknown schema versions ignored".
+// INF-19239's approved plan: "An unchanged list is not downloaded again (its ETag)".
 
 const COMMIT = "7fd1a60b01f91b314f59955a4e4d4e80d8edf11d";
 const clock = listed("panel", "tokyo-clock", [["1.0.0", COMMIT]]);

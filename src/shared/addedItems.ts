@@ -25,8 +25,8 @@ export type AddedListing = z.infer<typeof addedListingSchema>;
 
 /**
  * What Settings and the phones show of a panel or runbook added from elsewhere
- * (docs/personal-panels.md, "Updates and withdrawals"). `commit` and what follows it are only an item's added by
- * its listing.
+ * (docs/personal-panels.md, "Updates and withdrawals"). `commit` and what
+ * follows it are only an item's added by its listing.
  */
 export const addedItemSchema = z.object({
   /** Its record's id, which Update, Remove and Turn back on name; an unreadable runbook's row has another. */
