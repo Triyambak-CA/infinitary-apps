@@ -17696,7 +17696,13 @@ ${FRAME_KEYBOARD_SCRIPT}
      * the host's `server.invoke` action, which the host declared for this
      * mount alone. Absent, `invoke` rejects at once.
      */
-    server: boolean().optional()
+    server: boolean().optional(),
+    /**
+     * The window hands its sound down to the document (FRAME_ALLOW_WITH_SOUND):
+     * the runtime loads the panel's module only once the window's first view
+     * state is here, which its press comes ahead of (`pressForSound`).
+     */
+    sound: literal(true).optional()
   });
   const panelFrameMountRequestSchema = frameMountBaseSchema.extend({
     /**
@@ -30875,6 +30881,7 @@ ${FRAME_KEYBOARD_SCRIPT}
           this.ready = true;
           this.reuseReads = message.reuseReads === true;
           this.documentId = message.document;
+          this.spec.onReady?.();
           this.port.post(this.themeMessage());
           if (this.spec.state !== void 0) {
             this.port.post({ fm: V, type: "state", state: this.spec.state });
