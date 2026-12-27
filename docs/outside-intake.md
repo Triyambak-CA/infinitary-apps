@@ -2301,6 +2301,9 @@ check and judge jobs names it;
 `scripts/intake/shadow/agent.mjs` hands Claude Code that token and a scratch home and nothing of the job's own variables.
 Its setting that keeps the sign-in out of child processes (`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB`) makes Claude Code on Linux refuse to start without bubblewrap, so `install-claude.sh` installs both.
 When Claude Code gives no result, the job prints one of a few fixed reasons, never Claude Code's own words, which can echo what it read.
+An answer that is not one JSON object as written is read after a mend only when the mend changes nothing but quotation marks or one closing brace outside every string and leaves a single reading;
+otherwise the agent is asked once more within the same time cap,
+and an answer still unread fails the job with nothing stored.
 The reader has no tool; the drafter, the judge and the checker have Read, Glob and Grep, allowed only inside the checkout, and no role has a shell, a web tool or a write tool.
 An agent's answer that holds anything shaped like a sign-in or key is refused before it is stored or printed (`token-shape.mjs`).
 Only the post job holds an issue write and only the job that starts the hand-off holds an Actions write; neither runs an agent or holds the plan's token.
