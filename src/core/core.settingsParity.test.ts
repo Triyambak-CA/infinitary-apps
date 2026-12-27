@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
-import { ACTIONS, type ActionName } from "@shared/actions";
+import { ACTION_NAMES, ACTIONS, type ActionName } from "@shared/actions";
 import { type OwnStyle, ownStyleId, type SavedOwnStyle } from "@shared/ambientOwn";
 import type { DeviceView } from "@shared/devices";
 import type { FmEvent } from "@shared/events";
