@@ -12,7 +12,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ADDS_PATH } from "../scripts/registry/adds.mjs";
 import { DETAILS_PATH, detailsText, type ItemDetails } from "../scripts/registry/details.mjs";
 import { CHECKED_PATH, markGone } from "../scripts/registry/gone.mjs";
-import { blobId, commentBody, INDEX_NOTICE_BYTES, indexText } from "../scripts/registry/rules.mjs";
+import {
+  blobId,
+  commentBody,
+  INDEX_NOTICE_BYTES,
+  indexText,
+  listingPath,
+  listingText,
+} from "../scripts/registry/rules.mjs";
 import { listingsAt, settlePull, settleReport } from "../scripts/registry/settle.mjs";
 import { startDetails, sweep } from "../scripts/registry/upkeep.mjs";
 import { type Listing, readListingIndex } from "../src/shared/listings";
@@ -133,7 +140,7 @@ describe("the nightly check of 5,000 listings", () => {
     const octocat = { id: 583231, login: "octocat" };
     const merge = async (number: number, listing: Listing, item?: ItemDetails) => {
       const pull = hub.open(number, octocat, {
-        [`listings/${listing.id}.json`]: JSON.stringify(listing),
+        [listingPath(listing.id)]: listingText(listing),
       });
       const checked = { action: "review", head: pull.head.sha, author: octocat.id, listing, item };
       return settlePull({

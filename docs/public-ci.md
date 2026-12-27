@@ -479,6 +479,7 @@ Whoever shows one checks its bytes against `sha256`, so a file changed after the
 A maintainer takes a panel's pictures down, and leaves the panel listed, by starting `registry.yml` with its id as `pictures_down`.
 Its line then keeps their SHA-256 under `takenDown`, so a later version with the same picture does not bring it back.
 Taking a digest out of `takenDown` on the branch and starting `registry.yml` with the id as `details` shows the picture again.
+A hand edit that leaves `details.json` unreadable stops new listings until it is mended, since making the file again would forget what was taken down.
 
 `adds.json` holds how often people added each item:
 its `id`,
