@@ -132,6 +132,13 @@ class PhoneCard private constructor(val value: JsonObject, internal val worded: 
     fun with(key: String, field: JsonElement): PhoneCard =
         PhoneCard(JsonObject(value + (key to field)), if (key == "body") PhoneCardWorded() else worded)
 
+    /**
+     * The host's status line, which the body's page split off a merge card, as a card of its own that draws only it and
+     * takes no answers: the iPhone's `factsStrip`.
+     */
+    fun factsStrip(facts: String): PhoneCard =
+        with("body", JsonPrimitive(facts)).with("actions", JsonArray(emptyList())).with("changes", JsonNull)
+
     /** A copy without one field the intent layer folded away. */
     internal fun without(key: String): PhoneCard = PhoneCard(JsonObject(value - key), worded)
 
