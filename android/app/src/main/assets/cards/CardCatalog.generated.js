@@ -196211,37 +196211,37 @@ var PhoneCardCatalog = (function(exports) {
     const version = input.version;
     switch (currentLanguage()) {
       case "ar":
-        return `من ${author} · ${source} · النسخة ${version}`;
+        return `من ${author} ${source} النسخة ${version}`;
       case "cs":
-        return `Autor ${author} · ${source} · verze ${version}`;
+        return `Autor ${author} ${source} verze ${version}`;
       case "de":
-        return `Von ${author} · ${source} · Version ${version}`;
+        return `Von ${author} ${source} Version ${version}`;
       case "es":
-        return `De ${author} · ${source} · versión ${version}`;
+        return `De ${author} ${source} versión ${version}`;
       case "fr":
-        return `Par ${author} · ${source} · version ${version}`;
+        return `Par ${author} ${source} version ${version}`;
       case "ja":
-        return `作者 ${author} · ${source} · バージョン ${version}`;
+        return `作者 ${author} ${source} バージョン ${version}`;
       case "ko":
-        return `제작 ${author} · ${source} · 버전 ${version}`;
+        return `제작 ${author} ${source} 버전 ${version}`;
       case "pl":
-        return `Od ${author} · ${source} · wersja ${version}`;
+        return `Od ${author} ${source} wersja ${version}`;
       case "pt-BR":
-        return `De ${author} · ${source} · versão ${version}`;
+        return `De ${author} ${source} versão ${version}`;
       case "ru":
-        return `Автор: ${author} · ${source} · версия ${version}`;
+        return `Автор: ${author} ${source} версия ${version}`;
       case "vi":
-        return `Của ${author} · ${source} · phiên bản ${version}`;
+        return `Của ${author} ${source} phiên bản ${version}`;
       case "zh-Hans":
-        return `作者 ${author} · ${source} · 版本 ${version}`;
+        return `作者 ${author} ${source} 版本 ${version}`;
       case "zh-Hant":
-        return `作者 ${author} · ${source} · 版本 ${version}`;
+        return `作者 ${author} ${source} 版本 ${version}`;
       case "en-XA":
-        return `[Ɓý ${author} · ${source} · ṽéŕšîöñ ${version} ~~~~~~]`;
+        return `[Ɓý ${author} ${source} ṽéŕšîöñ ${version} ~~~~~]`;
       case "ar-XB":
-        return `‮By ‬${author}‮ · ‬${source}‮ · version ‬${version}`;
+        return `‮By ‬${author}‮ ‬${source}‮ version ‬${version}`;
     }
-    return `By ${author} · ${source} · version ${version}`;
+    return `By ${author} ${source} version ${version}`;
   }
   function settingsAddedPanelRemoveAsk(input) {
     const name = input.name;
@@ -325787,37 +325787,37 @@ var PhoneCardCatalog = (function(exports) {
   function shellSectionSearchHint() {
     switch (currentLanguage()) {
       case "ar":
-        return `مفاتيح الأسهم للاختيار · Enter للانتقال · Escape للرجوع`;
+        return `مفاتيح الأسهم للاختيار Enter للانتقال Escape للرجوع`;
       case "cs":
-        return `Šipky vybírají · Enter tam přejde · Escape vrátí zpět`;
+        return `Šipky vybírají Enter tam přejde Escape vrátí zpět`;
       case "de":
-        return `Pfeiltasten wählen · Enter springt hin · Esc geht zurück`;
+        return `Pfeiltasten wählen Enter springt hin Esc geht zurück`;
       case "es":
-        return `Las flechas eligen · Enter va allí · Escape vuelve`;
+        return `Las flechas eligen Enter va allí Escape vuelve`;
       case "fr":
-        return `Flèches pour choisir · Enter pour y aller · Esc pour revenir`;
+        return `Flèches pour choisir Enter pour y aller Esc pour revenir`;
       case "ja":
-        return `矢印キーで選択 · Enter で移動 · Escape で戻る`;
+        return `矢印キーで選択 Enter で移動 Escape で戻る`;
       case "ko":
-        return `화살표 키로 고르기 · Enter로 이동 · Escape로 돌아가기`;
+        return `화살표 키로 고르기 Enter로 이동 Escape로 돌아가기`;
       case "pl":
-        return `Strzałki wybierają · Enter przechodzi · Escape cofa`;
+        return `Strzałki wybierają Enter przechodzi Escape cofa`;
       case "pt-BR":
-        return `Setas escolhem · Enter vai até lá · Esc volta`;
+        return `Setas escolhem Enter vai até lá Esc volta`;
       case "ru":
-        return `Стрелки — выбор · Enter — перейти · Escape — назад`;
+        return `Стрелки — выбор Enter — перейти Escape — назад`;
       case "vi":
-        return `Phím mũi tên để chọn · Enter để đi tới · Escape để quay lại`;
+        return `Phím mũi tên để chọn Enter để đi tới Escape để quay lại`;
       case "zh-Hans":
-        return `方向键选择 · Enter 前往 · Escape 返回`;
+        return `方向键选择 Enter 前往 Escape 返回`;
       case "zh-Hant":
-        return `方向鍵選擇 · Enter 前往 · Escape 返回`;
+        return `方向鍵選擇 Enter 前往 Escape 返回`;
       case "en-XA":
-        return `[Åŕŕöŵ ķéýš çĥööšé · Éñţéŕ ĝöéš ţĥéŕé · Éšçáþé ĝöéš ƀáçķ ~~~~~~~~~~~~~~~~~~~]`;
+        return `[Åŕŕöŵ ķéýš çĥööšé Éñţéŕ ĝöéš ţĥéŕé Éšçáþé ĝöéš ƀáçķ ~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Arrow keys choose · Enter goes there · Escape goes back‬`;
+        return `‮Arrow keys choose Enter goes there Escape goes back‬`;
     }
-    return `Arrow keys choose · Enter goes there · Escape goes back`;
+    return `Arrow keys choose Enter goes there Escape goes back`;
   }
   function shellSectionSearchLabel() {
     switch (currentLanguage()) {
