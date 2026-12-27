@@ -75,7 +75,7 @@ const PRACTICE_BASE_REF = `${PRACTICE_REFS}base`;
 
 /**
  * How long a batch that forms before anything fits its tip tries the waiting changes itself: it
- * goes then with those that fit, and whoever writes the project's record waits no longer for it.
+ * goes then with those that fit, so its start waits no longer for the rest.
  */
 const FIRST_TRIES_MS = 30_000;
 
