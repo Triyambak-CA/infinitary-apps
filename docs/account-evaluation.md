@@ -804,7 +804,11 @@ The Claude crewmate keeps the run inside its turn:
 ## Sign-in boundary
 
 - Claude uses production `createClaudeSessionFactory`, production environment stripping and `settingSources: []`, in the folder production binds the named account to: its own folder when the profile's account registry gives it one (`claudeStoreDirOf`), else, for an account connected before accounts had folders, the Terminal's `~/.claude` (`docs/claude-client.md`, "Each Claude account's own folder").
-  Name the app profile that holds the account with `--user-data`; a disabled or cut-off account is refused before its session opens.
+  Without `--user-data` the runner opens the app data folder whose registry holds every named account (`accountDataFolder`).
+  It reads the installed app's folder, then its `work/` folder, where a computer that runs another computer's work keeps its crew's accounts.
+  When `INFINITARY_USER_DATA_DIR` is set, it reads only that folder.
+  It prints the folder it opened, and a refusal names each folder it read; name another with `--user-data`.
+  A disabled or cut-off account is refused before its session opens.
   The client owns its sign-in; no sign-in, login probe, Keychain command or credential copy runs.
   The client keeps its own scratch in the case's folder, which goes with the case: a builder's words name fixed stand-in folders so the sheet's hash holds, and a stand-in, which exists nowhere, never becomes that scratch; a case whose builder writes in real folders (`crewFolders`) keeps it in that case's temporary folder, as a crewmate's client does in the app.
 - The runner reads the profile's `AccountVault` through `list`, `get`, `runtimeFor` and `binding` only; `binding` names a Claude account's folder, never a credential.
