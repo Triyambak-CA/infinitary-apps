@@ -83,6 +83,7 @@ import { ClaudeSafeStop } from "./claudeSafeStop";
 import {
   autoModeSettings,
   CLAUDE_STEER_PRIORITY,
+  claudeFreesTurn,
   claudeSessionOptions,
 } from "./claudeSessionOptions";
 import { ClaudeSessionRecord, type Pushed, sha256 } from "./claudeSessionRecord";
@@ -135,6 +136,8 @@ type Connection = {
   input: MessageQueue;
   /** The effort the client is serving at right now. */
   effort: ThinkingLevel | "off";
+  /** The client moves a command that holds the turn by itself (`claudeFreesTurn`). */
+  freesTurn: boolean;
   /** The session is ending this attachment itself; its stream's end is expected. */
   closing: boolean;
   /** When the session ended its input; a client still running a tick later is stopped. */
@@ -632,12 +635,15 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
 
   /**
    * Asks the client for each waiting shell command by its call, since asking
-   * for all of them would move a running subagent too. A command moved this
-   * way outlives its own time limit (measured on 2.1.234 and 2.1.358).
+   * for all of them would move a running subagent too. A client that frees
+   * the turn by itself is never asked: its own move keeps the command's time
+   * limit, and this one leaves it 30 minutes, even of 3 days (measured on
+   * 2.1.358), so a steer waits at most those two minutes for it.
    */
   async backgroundCommands(): Promise<boolean> {
     const connection = this.connection;
     if (this.life !== "open" || !connection || connection.closing) return false;
+    if (connection.freesTurn) return false;
     if (this.turn.kind !== "running" || this.safeStop.stopping) return false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const late = new Promise<false>((resolve) => {
@@ -956,7 +962,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     const env = this.config.env;
     // The machine's own client (F14), checked at every attachment: refuse
     // with its sentence, before anything is leased, when it is gone or old.
-    await refuseMissingClient(this.deps, env);
+    const clientVersion = await refuseMissingClient(this.deps, env);
     this.stillServing(mine);
     // This client holds the account's store for as long as it runs: it
     // refreshes its own login inside the run, and the refresh token behind
@@ -1025,6 +1031,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
         env,
         configDir,
         executable: resolveClaudeExecutable(env),
+        ...(clientVersion ? { clientVersion } : {}),
         stderr: (data) => this.note((costReports?.redact(data) ?? data).trimEnd()),
         exit,
         ...(access ? { access } : {}),
@@ -1089,6 +1096,7 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       query,
       input,
       effort: this.spec.thinking.quick ? "off" : this.spec.thinking.level,
+      freesTurn: claudeFreesTurn(clientVersion),
       closing: false,
       done: Promise.resolve(),
       release,

@@ -382,17 +382,31 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   The client counts a command's limit from its start, so a heavy run waiting in its computer's line ([heavy runs](heavy-runs.md)) spends its limit while it waits, and left to its default the client stops a background command after 2 hours at most.
   The client honors a command's own limit up to that ceiling, so a heavy run started with a 3-day limit outlives its wait; one started without a limit still gets the 30-minute background default.
   `BASH_DEFAULT_TIMEOUT_MS` stays the client's own, since it is also the 2-minute limit of every ordinary command started without one.
-  A foreground command the app moves to the client's background (`ClaudeRollingSession.backgroundCommands`,
+  No command of its own holds a crewmate's turn for more than two minutes on a client from 2.1.354:
+  the app hands each coding session the client's documented `CLAUDE_CODE_AUTO_BACKGROUND_TIMEOUT_MS` (`CLAUDE_TURN_FREED_ENV`),
+  and the client moves a foreground command still running then to its background.
+  The command keeps running and is announced when it ends,
+  the turn goes on,
+  and a message sent meanwhile is read (outside request #1246).
+  A moved command keeps the rest of a time limit longer than 30 minutes that it asked for,
+  so a 3-day run keeps its 3 days,
+  and any other gets 30 minutes from the move.
+  A helper agent's commands never move this way.
+  `claudeFreesTurn` reads the version the client gives at each attach and holds back the setting from older clients and from one that names no version,
+  whose commands hold the turn as before.
+  Measured on published clients:
+  every one tried from 2.1.285 to 2.1.353 leaves a moved command 30 minutes whatever it asked for,
+  which would stop a heavy run,
+  and an older one never moves a loop (before 2.1.260) or a command that starts with `sleep` (before 2.1.349).
+  On those clients the heavy-run nudge asks for a move of its own (`ClaudeRollingSession.backgroundCommands`,
   the SDK's `backgroundTasks` for that one call;
   [heavy runs](heavy-runs.md),
-  "A run past its ask") outlives its own limit and the ceiling:
-  measured on 2.1.234 and 2.1.358,
-  a 12-second command with a 6-second limit,
-  moved after 4 seconds,
-  ran to its end,
-  and so it did on 2.1.358 with the ceiling at 8 seconds,
-  where a command started in the background stopped at its 6.
-  `claudeCommandTimeLimit.integration.test.ts` holds it on the client the product would run: the Bash tool the client serves states a 3-day ceiling, for background commands too where the client has a background limit, beside the client's own background default, and a control serves the client's own ceilings once the setting is taken out.
+  "A run past its ask").
+  A command moved that way ignores its own limit and the ceiling,
+  and a client with a background limit (from 2.1.285) stops it 30 minutes after the move.
+  `claudeTurnFreed.integration.test.ts` holds the client's own move on the client the product would run,
+  when it is one that gets the setting.
+  `claudeCommandTimeLimit.integration.test.ts` holds the 3-day ceiling on the client the product would run: the Bash tool the client serves states a 3-day ceiling, for background commands too where the client has a background limit, beside the client's own background default, and a control serves the client's own ceilings once the setting is taken out.
   Of the client's own tools a crewmate is sent only a kept list whole: Bash, Read, Edit, Write, Skill, ToolSearch and Agent (`claudeClientTools.ts`).
   Workflow, ScheduleWakeup, ReportFindings and ListAgents are removed through the query's `disallowedTools`, and so is WebSearch when the session's spec sets `providerSearch: false` (Claude's row of the Web search list off, `docs/web-search.md`): the app's programs replace Workflow, the report tool's check-back replaces ScheduleWakeup, the app has no review view for ReportFindings, and ListAgents' messages between sessions would bypass the task record.
   Every other client tool, a future one included, goes by name only: each attach stages the app's own plugin, `infinitary-tools`, whose hooks module answers the client's `tool.describe` with `isDeferred` for each client tool off the kept list, and the client's ToolSearch loads one when the crewmate asks for it.
