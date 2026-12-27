@@ -266,7 +266,7 @@ La misma pregunta puede aparecer cuando permites la cámara a un sitio web en el
 Ese sí vale para todos los programas que inicia Infinitary, así que Infinitary detiene el programa de un tripulante que abre la cámara o el micrófono y lo nombra en la Actividad de la tarea.
 Actúa justo después de que el programa los abre, no antes, y solo en una cuenta de administrador.
 
-Una tarjeta en tu teléfono, una tarjeta anterior y una tarjeta compartida como enlace no pueden usar ninguno de los dos.
+Una tarjeta en tu teléfono, una tarjeta en un navegador, una tarjeta anterior y una tarjeta compartida como enlace no pueden usar ninguno de los dos.
 
 ## Compartir una tarjeta {#sharing-a-card}
 

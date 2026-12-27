@@ -14,6 +14,7 @@ import { initAttachmentsDir } from "./attachments";
 import { afterDueTimers, recoverAtBoot, sweepAtBoot } from "./bootRecovery";
 import { startHomeBrowsers } from "./browser/homeBrowsers";
 import { openTaskChannel } from "./browser/homeTaskBrowsers";
+import { startPairedBrowsers } from "./browsers/startPairedBrowsers";
 import { openHomeCalls } from "./call/homeCalls";
 import { homeCallCardDoors } from "./call/homeCardActs";
 import { startHomeCardLinks } from "./cardLinks/homeCardLinks";
@@ -556,6 +557,7 @@ async function buildServices(
     ...(starter ? { homeBuild: starterBuild(starter) } : {}),
   });
   startTimings.mark("devices");
+  const paired = startPairedBrowsers({ paths, app: host.app, standIns, policy, emit });
   const {
     work: workDevices,
     loadLine,
@@ -1675,6 +1677,7 @@ async function buildServices(
     stopLivenessSweep: () => {
       awake.stop();
       stopPolicyPush();
+      const browsersSaved = paired.stopPairedBrowsers();
       yesAtHome.stop();
       stopTailscalePolicy();
       if (!options.policy) policy.stop();
@@ -1683,7 +1686,10 @@ async function buildServices(
       notifier.stop();
       // Each shared card's owner connection to the share service.
       cardLinkInput.stop();
-      return usageRoutes.stop(() => usage.usageReporter.stop().then(() => org.telemetry.stop()));
+      const usageStopped = usageRoutes.stop(() =>
+        usage.usageReporter.stop().then(() => org.telemetry.stop()),
+      );
+      return Promise.all([usageStopped, browsersSaved]).then(() => {});
     },
     stopWorkPresentation: () => workPresentation.dispose(),
     stopStartReads: startReads.stop,
@@ -1749,6 +1755,7 @@ async function buildServices(
     ownAwakeLine: () => awake.line(null),
     settledBeforeAct,
     computers,
+    pairedBrowsers: paired.pairedBrowsers,
     // The committed source a computer matched to this run from source builds.
     homeSource: () => (starter ? homeSourceOf(starter) : null),
     tailscale,

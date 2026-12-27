@@ -1,3 +1,4 @@
+import { windowFrameMessage } from "@shared/browserFrames";
 import type { CardSection } from "@shared/cardSectionName";
 import type { CardAnswer, CardWidth } from "@shared/cards";
 import type { MoveKey } from "@shared/keyboard";
@@ -642,7 +643,7 @@ export class FrameController {
       noteDroppedLinkMessage(data, "its frame is gone");
       return;
     }
-    const parsed = frameMessageSchema.safeParse(data);
+    const parsed = frameMessageSchema.safeParse(windowFrameMessage(data));
     if (!parsed.success) {
       // i18n-exempt: not shown (a console line, or an error for the panel's code)
       noteDroppedLinkMessage(data, "its message is not one the bridge sends");

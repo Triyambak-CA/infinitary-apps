@@ -596,7 +596,7 @@ export type FirstmateApi = SignInsApi & {
     keep: (draft: import("./overlayDraft").MainDraft) => Promise<{ ok: true }>;
   };
   /** Settings -> Devices (docs/devices.md): the captain's own, on this Mac's window. */
-  devices: {
+  devices: import("./browsers").PairedBrowsersApi & {
     adminStep: (source: AdminSource) => Promise<AdminOffer | null>;
     runAdminStep: (offer: AdminOffer, password: Uint8Array<ArrayBuffer>) => Promise<AdminResult>;
     macPrompt: (taskId?: string) => Promise<MacPrompt | null>;

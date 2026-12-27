@@ -266,7 +266,7 @@ Dieselbe Frage kann erscheinen, wenn du einer Website im [Browser der Crew](/de/
 Dieses Ja gilt für jedes Programm, das Infinitary startet. Deshalb beendet Infinitary ein Programm eines Crewmitglieds, das Kamera oder Mikrofon öffnet, und nennt es in der Aktivität der Aufgabe.
 Das geschieht kurz nach dem Öffnen, nicht davor, und nur in einem Administratorkonto.
 
-Eine Karte auf deinem Telefon, eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
+Eine Karte auf deinem Telefon, eine Karte in einem Browser, eine frühere Karte und eine als Link geteilte Karte können keines von beiden verwenden.
 
 ## Eine Karte teilen {#sharing-a-card}
 

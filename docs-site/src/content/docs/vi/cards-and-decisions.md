@@ -266,7 +266,7 @@ Câu hỏi này cũng có thể hiện ra khi bạn cho phép một trang web d�
 Sự đồng ý đó áp dụng cho mọi chương trình Infinitary khởi chạy, nên Infinitary dừng chương trình của thủy thủ mở camera hoặc micro và nêu tên chương trình đó trong Hoạt động của tác vụ.
 Việc này diễn ra ngay sau khi chương trình mở thiết bị, không phải trước đó, và chỉ trên tài khoản quản trị viên.
 
-Thẻ trên điện thoại của bạn, thẻ đã qua và thẻ được chia sẻ dưới dạng liên kết không dùng được cả hai.
+Thẻ trên điện thoại của bạn, thẻ trong trình duyệt, thẻ đã qua và thẻ được chia sẻ dưới dạng liên kết không dùng được cả hai.
 
 ## Chia sẻ thẻ {#sharing-a-card}
 

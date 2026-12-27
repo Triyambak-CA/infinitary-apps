@@ -62,6 +62,7 @@ import { dictationHandlers } from "./dispatcher/dictationHandlers";
 import { integrationHandlers } from "./dispatcher/integrationHandlers";
 import { knowledgeHandlers } from "./dispatcher/knowledgeHandlers";
 import { localYesHandlers } from "./dispatcher/localYesHandlers";
+import { answerBrowserFrames, pairedBrowserHandlers } from "./dispatcher/pairedBrowserHandlers";
 import { pluginHandlers } from "./dispatcher/pluginHandlers";
 import { saveFollowingFolder } from "./dispatcher/projectFolder";
 import { projectHandlers } from "./dispatcher/projectHandlers";
@@ -186,6 +187,9 @@ export const VIEWER_CHANNELS: ReadonlySet<CoreInvokeChannel> = new Set<CoreInvok
   "inf:call:moved",
   "inf:call:output",
   "inf:call:end",
+  // A paired browser's frames are its own: its key, and the mounts it made (docs/browser-door.md, "Frames").
+  "inf:browsers:frame-mount",
+  "inf:browsers:frame-unmount",
 ]);
 
 /** A request that names the window asking it, asked by something that is not a window. */
@@ -642,6 +646,7 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     // Every build offers them on the Mac where Firstmate lives, + A phone
     // included (docs/devices.md, "Settings -> Devices").
     "inf:devices:shown": () => ({ shown: true }),
+    ...pairedBrowserHandlers(services),
     "inf:devices:stop": (linkId) => {
       services.devices.stop(linkId);
       return { ok: true as const };
@@ -1505,15 +1510,10 @@ export function createCoreDispatcher(options: CoreDispatcherOptions): CoreDispat
     rawArgs: unknown,
     viewer: BrowserViewer,
   ): Promise<unknown> => {
-    if (channel === "inf:browser:watch") {
-      const [taskId, options] = parseInvokeRequest("inf:browser:watch", rawArgs);
-      return browserViews.watch(viewer, taskId, options);
-    }
-    if (channel === "inf:browser:unwatch") {
-      const [taskId] = parseInvokeRequest("inf:browser:unwatch", rawArgs);
-      browserViews.unwatch(viewer, taskId);
-      return { ok: true };
-    }
+    if (channel === "inf:browsers:frame-mount" || channel === "inf:browsers:frame-unmount")
+      return answerBrowserFrames(services, channel, rawArgs, viewer);
+    const watched = browserViews.answer(channel, rawArgs, viewer);
+    if (watched) return watched;
     if (channel === "inf:own-window:here") {
       parseInvokeRequest("inf:own-window:here", rawArgs);
       if (ownWindow) {

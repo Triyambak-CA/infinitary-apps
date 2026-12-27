@@ -266,7 +266,7 @@ A mesma pergunta pode aparecer quando você permite a câmera a um site no [nave
 Esse sim vale para todos os programas que o Infinitary inicia, então o Infinitary para o programa de um tripulante que abre a câmera ou o microfone e mostra o nome dele na Atividade da tarefa.
 Ele age logo depois que o programa os abre, não antes, e só em uma conta de administrador.
 
-Um cartão no seu celular, um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
+Um cartão no seu celular, um cartão em um navegador, um cartão anterior e um cartão compartilhado como link não podem usar nenhum dos dois.
 
 ## Compartilhar um cartão {#sharing-a-card}
 
