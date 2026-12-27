@@ -977,6 +977,7 @@
         "!tests/own-files-checks.test.ts",
         "!tests/share-page-checks.test.ts",
         "!tests/release-checkouts.test.ts",
+        "!tests/edited-rounds-checkout.test.ts",
         "!tests/typecheck.test.ts",
         "!tests/export-tasks.test.ts",
         "!tests/corpus-tools-plain-node.test.ts",
