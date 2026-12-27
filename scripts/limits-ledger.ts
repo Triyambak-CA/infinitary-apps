@@ -858,6 +858,11 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
   "src/core/orchestrator/workflowEvidence.ts": {
     SHORT_READ_MAX_CHARS: physical("jobs past it are left out; the answer counts how many"),
   },
+  "src/core/pi/settingsLines.ts": {
+    LINE_VALUE_MAX: physical(
+      "an area's line gives a longer value's length; the first mate reads it whole on the action's page",
+    ),
+  },
   "src/core/overflow.ts": {
     MESSAGE_EXCERPT_LIMIT: physical("spilled whole to a file; the excerpt carries a pointer to it"),
   },

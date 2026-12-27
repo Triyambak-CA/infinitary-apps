@@ -1490,9 +1490,121 @@ function verbHelpAnswer(
       examples,
     };
     // i18n-exempt: served to the crew in English
-    if (cut) answer.help = [`Run \`${commandName} ${verb} --help --full\` for every word`];
+    if (cut)
+      answer.help = [
+        `Run \`${commandName} ${verb} --help --full\` for every word`,
+        ...(files ? [] : [`Run \`${commandName} ${verb} --help <option>\` for one option's`]),
+      ];
     return answer;
   };
+}
+
+/**
+ * The words of a help call that may name options: those after `--help`, and those before it when
+ * none of them is a flag, as in `update hold --help`. A flag before `--help` belongs to a call its
+ * writer had begun, which asks for the whole help.
+ */
+function askedWords(words: readonly string[]): string[] {
+  const at = words.indexOf("--help");
+  const before = words.slice(0, at < 0 ? words.length : at);
+  const after = at < 0 ? [] : words.slice(at + 1);
+  return [...(before.some((word) => word.startsWith("-")) ? [] : before), ...after].filter(
+    (word) => word !== "--help" && word !== "--full",
+  );
+}
+
+/** How a model points at an option in a help call: `--field hold`, `--option hold`. */
+const OPTION_POINTERS = new Set(["field", "flag", "option"]);
+
+/**
+ * A verb's help for the options a help call names, by flag or by field name, a field inside a JSON
+ * flag included: each one's type and every word of its description and of its own fields'. It names
+ * the verb's other options and the whole help, and answers nothing when no word names an option, so
+ * the call gets the whole help. Before, a call for one option got every option's words, up to about
+ * 12,000 characters.
+ */
+function verbOptionHelp(
+  commandName: string,
+  verb: string,
+  tool: BridgeToolSpec,
+  fields: readonly FieldDescriptor[],
+  files: boolean,
+): (words: readonly string[]) => Record<string, unknown> | undefined {
+  return (words) => {
+    const asked = new Map<FieldDescriptor, string[][]>();
+    const unknown: string[] = [];
+    let valueOfFlag = false;
+    for (const word of askedWords(words)) {
+      const names = word
+        .split("=")
+        .map((part) => part.replace(/^-+/, "").replaceAll("_", "-"))
+        .filter((part) => /^[a-z][a-z0-9-]*$/i.test(part));
+      let found = false;
+      for (const name of names) {
+        const own = fields.find((field) => ownsFlag(field, `--${name}`));
+        const inside = own ? undefined : nestedHome(fields, name);
+        const field = own ?? inside?.field;
+        if (!field) continue;
+        found = true;
+        asked.set(field, [...(asked.get(field) ?? []), inside?.path ?? []]);
+      }
+      const [name] = names;
+      if (!found && !valueOfFlag && name && !OPTION_POINTERS.has(name)) unknown.push(word);
+      valueOfFlag = found && word.startsWith("-") && !word.includes("=");
+    }
+    if (asked.size === 0) return undefined;
+    const under = (path: string, root: string) =>
+      path === root || [".", "[", "|"].some((mark) => path.startsWith(`${root}${mark}`));
+    const nested = collectFieldDescriptions(tool.parameters).filter(({ path }) =>
+      [...asked].some(([field, paths]) => {
+        if (path === field.name || !under(path, field.name)) return false;
+        const inner = paths.filter((entry) => entry.length > 0);
+        // A whole field asked for beside one of its own fields is asked for whole.
+        return (
+          inner.length < paths.length ||
+          inner.some((entry) => under(plainPath(path), [field.name, ...entry].join(".")))
+        );
+      }),
+    );
+    const { input: _input, ...forms } = verbForms(
+      [...asked.keys()],
+      nested.length > 0,
+      true,
+      files,
+    );
+    const others = fields.filter((field) => !asked.has(field)).map((field) => field.flag);
+    // i18n-exempt: served to the first mate in English
+    return {
+      options: [...asked.keys()].map((field) => ({
+        flag: field.flag,
+        required: field.required,
+        type: helpType(field),
+        description: field.description ?? "",
+      })),
+      ...(nested.length > 0 ? { fields: nested } : {}),
+      ...(Object.keys(forms).length > 0 ? { forms } : {}),
+      ...(unknown.length > 0 ? { not_options: unknown.join(" ") } : {}),
+      ...(others.length > 0 ? { other_options: others.join(" ") } : {}),
+      help: [`Run \`${commandName} ${verb} --help --full\` for ${verb}'s whole help`],
+    };
+  };
+}
+
+/** Whether `flag` is one the field is given with, in any of its forms. */
+function ownsFlag(field: FieldDescriptor, flag: string): boolean {
+  return [
+    field.flag,
+    `--${field.kebab}`,
+    field.noFlag,
+    field.fileFlag,
+    field.jsonFlag,
+    ...(field.flat ?? []).map((entry) => entry.flag),
+  ].includes(flag);
+}
+
+/** A described field's path without its list and union marks, as `nestedHome` writes one. */
+function plainPath(path: string): string {
+  return path.replace(/\[\d*\]|\|\d+/g, "");
 }
 
 function buildVerbCommand(
@@ -1553,6 +1665,7 @@ function buildVerbCommand(
     flags,
     flagHelp,
     helpAnswer: verbHelpAnswer(commandName, verb, tool, fields, files),
+    optionHelp: verbOptionHelp(commandName, verb, tool, fields, files),
     parse: { underscores: true, refusalHelp: flagLines },
     run: async (args, connection) => {
       const params = parseAppToolParams(commandName, verb, tool, args, cwd, files);

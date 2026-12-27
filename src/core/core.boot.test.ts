@@ -557,18 +557,13 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
           return "offered";
         },
       });
-      const catalog = JSON.parse(
-        (await tools.find((tool) => tool.name === "app_state")?.run({ area: "general" }))?.text ??
-          "[]",
-      ) as { action: string }[];
+      const area = async (name: string) =>
+        (await tools.find((tool) => tool.name === "app_state")?.run({ area: name }))?.text ?? "";
+      const general = await area("general");
       for (const action of ["device-invite", "device-remove", "device-address", "device-update"])
-        expect(catalog.some((line) => line.action === action)).toBe(true);
+        expect(general).toContain(`\n- ${action} (`);
       // Signing a computer that runs work in to its own subscriptions.
-      const intelligence = JSON.parse(
-        (await tools.find((tool) => tool.name === "app_state")?.run({ area: "intelligence" }))
-          ?.text ?? "[]",
-      ) as { action: string }[];
-      expect(intelligence.some((line) => line.action === "device-sign-in")).toBe(true);
+      expect(await area("intelligence")).toContain("\n- device-sign-in (");
       expect(await booted.dispatch("inf:devices:sign-ins", [])).toEqual([]);
       // Each device line offers its card, and the captain's click alone acts.
       const change = tools.find((tool) => tool.name === "app_change");
@@ -589,12 +584,9 @@ describe("the dev-only local orchestrator (roadmap 1.7)", () => {
         "No computer that runs work has that deviceId. Look with app_state.",
       );
       // A project's Runs on is offered to the Firstmate and asked by the captain.
-      const projects = JSON.parse(
-        (await tools.find((tool) => tool.name === "app_state")?.run({ area: "projects" }))?.text ??
-          "[]",
-      ) as { action: string }[];
-      expect(projects.some((line) => line.action === "project-runs-on")).toBe(true);
-      expect(projects.some((line) => line.action === "project-settings")).toBe(true);
+      const projects = await area("projects");
+      expect(projects).toContain("\n- project-runs-on (");
+      expect(projects).toContain("\n- project-settings (");
       const { repo } = await booted.dispatch("inf:repos:setup", [
         { kind: "init", name: "website" },
       ]);
