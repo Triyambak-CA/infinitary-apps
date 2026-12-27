@@ -1,0 +1,9 @@
+{
+  "entries": [],
+  "exclusions": [
+    {
+      "id": "spaced-temp-folder-test-paths",
+      "reason": "The Mac download, join and Remote Login tests now quote their stand-in program and SSH settings paths, so they pass when the temporary folder's path has a space; the released app always checks downloads with the system's own codesign, so nothing people see changes."
+    }
+  ]
+}

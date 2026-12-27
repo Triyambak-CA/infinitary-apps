@@ -6,6 +6,7 @@ import { createServer } from "node:https";
 import { connect, type Socket } from "node:net";
 import { basename, join } from "node:path";
 import { RELEASE_REQUIREMENT } from "../../src/core/devices/remoteDownload";
+import { shellWord } from "../../src/core/devices/shellWord";
 import { BUILDS_FILE } from "../../src/core/update/releaseBuilds";
 import { buildDownloadUrl, publicTagFor } from "../../src/core/update/updateChannels";
 import { writeNodeStandIn } from "./nodeStandIn";
@@ -163,7 +164,11 @@ if (fs.readFileSync(${JSON.stringify(signature)}, 'utf8') === 'hold') {
         return [];
       }
     },
-    programs: { "/usr/bin/codesign": verifier },
+    /** The stand-in codesign's path, for a check that takes a program rather than shell text. */
+    verifier,
+    // Shell text stood in for the real path in a command, so a folder with a
+    // space in its name stays one word.
+    programs: { "/usr/bin/codesign": shellWord(verifier) },
     downloads: { [publicUrl]: `https://127.0.0.1:${address.port}/redirect` },
     proxy: `http://127.0.0.1:${tunnelAt.port}`,
     mode: (value: typeof mode) => {
