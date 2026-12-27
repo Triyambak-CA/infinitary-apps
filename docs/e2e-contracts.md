@@ -205,6 +205,9 @@ and a read in flight then fails with its page's context destroyed,
 which stops `expect.poll` instead of letting it look again.
 A poll that can meet such a moment reads through `unlessReplaced(read, replaced)` (`tests/e2e/replacedPage.ts`), which answers `replaced` for that failure alone and throws any other.
 A journey whose window opens beside a command waits for the command's welcome with `untilWelcomed(page)` in the same file, which allows for that new page.
+A journey that joins another first mate by its link does it with `joinByLink(page, link)` there,
+since the join starts the window over and may replace the page before the call answers;
+the journey then waits for what the joined window shows.
 
 ## Input waits for focus
 

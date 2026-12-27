@@ -19,6 +19,7 @@ import { disposableCustody } from "../helpers/disposableCustody";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { LaunchedApp } from "./launch";
 import { promptInput } from "./prompt";
+import { joinByLink } from "./replacedPage";
 import { launchSecrets, type SecretsJourneyGlobal } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { commandSearch, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
@@ -330,9 +331,7 @@ test("Secrets needing recovery on a computer that cannot confirm the person says
       window.infinitary.devices.invite({ kind: "mac" }),
     );
     desk = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: "Desk PC" } });
-    await desk.page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(desk.page, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(desk.page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",

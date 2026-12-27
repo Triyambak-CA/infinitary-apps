@@ -19,6 +19,7 @@ import {
 } from "./listedItems";
 import { recordOpened } from "./openedPages";
 import { feedLine } from "./rails";
+import { joinByLink } from "./replacedPage";
 import { expectNoCard, shownCard } from "./stack";
 import { commandSearch, pressKey, pressWindowKey, runFromSearch } from "./windowKeys";
 
@@ -340,10 +341,7 @@ test("a window on another computer reads and adds what the first mate's computer
     // Its own list address answers nothing, so what it shows is the home's.
     air = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
     const { app, page } = air;
-    // Joining starts the window over as the other computer's, so the call is not awaited in it.
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",

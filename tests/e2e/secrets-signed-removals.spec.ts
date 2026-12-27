@@ -10,6 +10,7 @@ import {
   secretsNamed,
 } from "../../src/shared/secrets";
 import type { LaunchedApp } from "./launch";
+import { joinByLink } from "./replacedPage";
 import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
@@ -108,9 +109,7 @@ for (const fromHome of [false, true])
       );
       air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
       const page = air.page;
-      await page.evaluate((link) => {
-        void window.infinitary.devices.join(link);
-      }, invite.link);
+      await joinByLink(page, invite.link);
       await expect(page.locator("[data-remote-control]")).toHaveAttribute(
         "data-remote-control",
         "in-reach",
