@@ -40,6 +40,7 @@ import type { SecretsCatalog, SecretsCommand } from "../secrets/requests";
 import type { BoundTool } from "../session/tools";
 import type { LeftBehindHere } from "../tasks/leftBehind";
 import { keepsThere, taskStopsCommand } from "../tasks/taskStops";
+import { taskCloneAt } from "../workspace/taskCloneFile";
 
 /**
  * The browsers of the tasks a computer that runs work holds
@@ -496,6 +497,7 @@ export class ComputerBrowsers {
               Date.now,
               this.options.leftBehind,
               keepsThere(tools.keeps),
+              Boolean(taskCloneAt(this.options.workingCopy?.(task) ?? "")),
             ),
           }
         : {}),
