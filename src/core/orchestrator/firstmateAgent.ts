@@ -977,6 +977,7 @@ export class FirstmateAgent {
       this.engaged() ||
       this.seat.creating !== undefined ||
       this.seat.cutting !== undefined ||
+      this.seat.opening.leaving !== undefined ||
       Boolean(this.seat.session?.isStreaming())
     );
   }

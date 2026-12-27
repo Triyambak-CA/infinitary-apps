@@ -131,6 +131,10 @@ A conversation still opening is ended by the same press.
 With no press it has `OPENING_LIMIT_MS` (5 minutes), after which the failure card says it did not open.
 One that opens after either is let go of unused.
 
+A purge waits for the last write of what a press or that limit let go of,
+for at most about 10 seconds,
+before it removes the conversation's folders (`SeatOpening.quiet`).
+
 A turn's end always frees the first mate: a fault in the record keeping around it is written to the log, and what it left in flight is served again (`FirstmateStop.freeTurn`).
 
 ## Close protocol

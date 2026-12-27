@@ -104,8 +104,7 @@ export class FirstmateStop {
     const { inbox } = this.host.options;
     const live = this.host.turn.liveCaptain;
     this.host.turn.liveCaptain = undefined;
-    const parked = [...(live && unanswered ? [live] : []), ...this.host.steers.accepted];
-    this.host.steers.accepted = [];
+    const parked = [...(live && unanswered ? [live] : []), ...this.host.steers.leaveFreed()];
     const interrupted = this.host.turn.interrupted !== undefined;
     this.host.ended();
     const steps: (() => void)[] = [
@@ -292,7 +291,7 @@ export class FirstmateStop {
       const on = [
         ...words.map((steer) => this.host.steers.park(steer)),
         ...messages.map((row) => row.id),
-        ...this.host.steers.leaveInterrupted(this.host.turn.read),
+        ...this.host.steers.parkInterrupted(this.host.turn.read),
       ];
       const rest = served.filter((row) => !messages.includes(row));
       // This interrupt's own line replaces an earlier one's the turn was opened with.
@@ -304,6 +303,7 @@ export class FirstmateStop {
       settings.setFirstmateInterrupted(run);
       return this.holdForTryAgain(on, run);
     });
+    this.host.steers.leftInterrupted(this.host.turn.read);
     this.host.turn.liveCaptain = undefined;
     this.host.takeBacks.beforeFloor();
     this.host.asks.select(undefined);

@@ -254,6 +254,9 @@ export class FirstmateLane {
     // wake of their own: the batch is read after it.
     const served = this.host.pictures.serve(this.rowsForTurn(), admitted);
     const pending = served.rows;
+    // Why the last turn stopped opens the very next one, those served alone
+    // included: said later, "your last turn" is another one.
+    const told = pending.filter((row) => row.facts?.kind === "turn-resumed");
     // A card click has its own turn: no operational report can borrow its
     // authority. Ordinary parked captain words retain their prior co-batching.
     const choice = pending.find(
@@ -271,13 +274,10 @@ export class FirstmateLane {
       choice || retry || words
         ? undefined
         : pending.find((row) => this.host.delivery.waitingOn(row).length > 0);
-    const batch = choice
-      ? [choice]
-      : retry
-        ? [retry]
-        : answer
-          ? [answer]
-          : pending.filter((row) => this.host.delivery.waitingOn(row).length === 0);
+    const alone = choice ?? retry ?? answer;
+    const batch = alone
+      ? [...told, alone]
+      : pending.filter((row) => this.host.delivery.waitingOn(row).length === 0);
     if (batch.length === 0) return;
     // A choice's turn carries only that choice's own pictures (`choice-attachments.md`).
     const batchImages = choice ? this.host.pictures.serve([choice]).images : served.images;

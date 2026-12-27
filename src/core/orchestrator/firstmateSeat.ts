@@ -355,11 +355,13 @@ export class FirstmateSeat {
     // supervision session retired with S7c; a leftover transcripts dir still goes.
     // The client's own copies under ~/.claude/projects stay. An attach in flight
     // writes there too, until it has stopped and what it opened has closed, and
-    // so does a late turn's cut, until it finds its session closed.
+    // so does a late turn's cut, until it finds its session closed, and what an
+    // interrupt or the opening's limit let go of.
     await Promise.all([
       session?.closed().catch(() => {}),
       this.creating?.catch(() => {}),
       this.cutting,
+      this.opening.quiet(),
     ]);
     const refusals = await Promise.all([
       removePastRefusals(this.options.paths.firstmateSessionsDir),
@@ -557,8 +559,8 @@ export class FirstmateSeat {
     );
     if (over()) {
       session.dispose();
-      // The purge removes the folders it writes its last copy into next.
-      if (this.purging) await session.closed().catch(() => {});
+      // A purge removes the folders it writes its last copy into next.
+      if (this.purging || opening.over) await session.closed().catch(() => {});
       return undefined;
     }
     // A session resumed on the conversation the delivery view was read in

@@ -1,4 +1,5 @@
-import { writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { parseServedInput } from "@shared/servedFrame";
 import { describe, expect, it, vi } from "vitest";
@@ -14,6 +15,7 @@ import {
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BoundsWatcher } from "../session/bounds";
 import type { ModelSession } from "../session/session";
+import { COMMAND_WAIT_MS } from "../session/stillRunning";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import { OPENING_LIMIT_MS } from "./seatOpening";
@@ -161,6 +163,34 @@ const delivers = (input: string, words: string): boolean =>
     (segment) => segment.kind !== "context" && segment.body.includes(words),
   );
 
+const ASKED = "start the next batch now";
+const COMMAND_ANSWER = "The answer you were told to wait for";
+
+/** The first mate's own command, which runs until `answer`. */
+function heldCommand(f: ReturnType<typeof app>) {
+  const answers: (() => void)[] = [];
+  const value = { repoId: "infinitary", control: "start-now" };
+  f.agent.bindAppDispatch(async (channel) => {
+    if (channel !== "inf:repos:batch-control") return [] as never;
+    await new Promise<void>((answer) => answers.push(answer));
+    f.agent.appActionRecorded("op-1", "project-batch-control", value);
+    return { outcome: "started" } as never;
+  });
+  return {
+    run: () => {
+      const tool = f.specs[0]?.tools.find(({ name }) => name === "app_change");
+      if (!tool) throw new Error("the first mate holds no app_change");
+      return tool.run({ action: "project-batch-control", value, evidence: ASKED }, undefined);
+    },
+    answer: async () => {
+      expect(answers).toHaveLength(1);
+      answers[0]?.();
+      await tick();
+      await tick();
+    },
+  };
+}
+
 const toolStart = {
   type: "tool_start",
   taskId: "firstmate",
@@ -206,6 +236,8 @@ describe("a turn that will not stop, once the captain interrupts it", () => {
     expect(f.letGo).toEqual([]);
     expect(f.turns).toEqual([{ trigger: "captain", failed: false }]);
     expect(f.cards()).toEqual([]);
+    expect(f.waiting()).toHaveLength(1);
+    expect(f.reply()).toEqual({ text: "Interrupted", interrupted: true });
     f.agent.dispose();
   });
 
@@ -332,6 +364,127 @@ describe("the message an interrupted turn was on", () => {
   });
 });
 
+describe("the stopped command's late answer", () => {
+  // "It waits, marked Interrupted, with Try again beside it": the answer is no press.
+  it("leaves the message it was asked for waiting, unread and unjudged", async () => {
+    const f = app({ setup: { silent: true } });
+    const command = heldCommand(f);
+    await f.agent.converse(ASKED);
+    const askId = f.askId();
+    const called = command.run();
+    await vi.advanceTimersByTimeAsync(0);
+    await f.press();
+    await called;
+    await command.answer();
+    expect(f.at(1).prompts).toHaveLength(1);
+    expect(delivers(f.at(1).prompts[0] ?? "", COMMAND_ANSWER)).toBe(true);
+    await f.finish("The batch started.");
+    expect(f.reply()).toEqual({ text: "Interrupted", interrupted: true });
+    expect(f.tasks.capture.getAsk(askId)).toMatchObject({ delivery: "held", answeredAt: null });
+    expect(f.at(1).prompts).toHaveLength(1);
+    expect(f.lane.allFor(FIRSTMATE_RECIPIENT)).toHaveLength(1);
+    expect(f.agent.stop.tryAgain(askId)).toBe(true);
+    f.agent.dispose();
+  });
+});
+
+describe("the very next turn, when it is one served alone", () => {
+  it("is told on a card's choice it serves again", async () => {
+    const f = app();
+    const card = f.supervisor.addFirstmateCard({
+      title: "The work is blocked",
+      body: "<p>Try another model?</p>",
+      actions: [{ id: "premium", label: "Try an on demand model", default: true }],
+    });
+    f.supervisor.cardActions.act(card, "premium");
+    await tick();
+    const choice = 'Choice on card "The work is blocked"';
+    expect(f.at(0).prompts[0]).toContain(choice);
+    await f.press();
+    expect(f.at(1).prompts).toHaveLength(1);
+    expect(f.at(1).prompts[0]).toContain(choice);
+    expect(f.at(1).prompts[0]).toContain(BY_HAND);
+    f.agent.dispose();
+  });
+
+  it("is told on the one retry of a missing answer", async () => {
+    const f = app({ setup: { silent: true } });
+    await f.agent.converse(MESSAGE);
+    await f.finish();
+    expect(f.at(0).prompts).toHaveLength(2);
+    const retry = (parseServedInput(f.at(0).prompts[1] ?? "") ?? []).at(-1)?.body ?? "no retry";
+    await f.press();
+    expect(f.at(1).prompts).toHaveLength(1);
+    expect(delivers(f.at(1).prompts[0] ?? "", retry)).toBe(true);
+    expect(f.at(1).prompts[0]).toContain(BY_HAND);
+    f.agent.dispose();
+  });
+
+  it("is told on a command's answer another message waits on", async () => {
+    const f = app();
+    const command = heldCommand(f);
+    await f.agent.converse(ASKED);
+    const called = command.run();
+    await vi.advanceTimersByTimeAsync(COMMAND_WAIT_MS);
+    await called;
+    await f.finish();
+    await f.agent.converse(MESSAGE);
+    await f.press();
+    expect(f.sessions).toHaveLength(1);
+    await command.answer();
+    expect(f.at(1).prompts).toHaveLength(1);
+    expect(delivers(f.at(1).prompts[0] ?? "", COMMAND_ANSWER)).toBe(true);
+    expect(f.at(1).prompts[0]).toContain(BY_HAND);
+    f.agent.dispose();
+  });
+});
+
+describe("a purge of the conversation right after an interrupt", () => {
+  /** Starts the purge, and has what the interrupt let go of write its last copy during it. */
+  async function purgeWhile(f: ReturnType<typeof app>, stops: () => void) {
+    const purge = f.agent.reset();
+    // As long as many removals take, since `tick` would wait for the purge itself.
+    for (let turn = 0; turn < 20; turn += 1)
+      await rm(scratchDir("interrupt-purge-"), { recursive: true });
+    mkdirSync(f.paths.firstmateClaudeDir, { recursive: true });
+    const copy = join(f.paths.firstmateClaudeDir, "last-copy.jsonl");
+    writeFileSync(copy, "the last write");
+    stops();
+    await purge;
+    return existsSync(copy);
+  }
+
+  it("waits for the interrupted session's last write", async () => {
+    const f = app({ answers: true });
+    await f.agent.converse(MESSAGE);
+    const session = f.at(0);
+    session.dispose = vi.fn();
+    await f.agent.stop.interrupt(f.agent.stop.interruptible()?.id ?? "");
+    expect(await purgeWhile(f, () => f.close(session))).toBe(false);
+    f.agent.dispose();
+  });
+
+  it("waits for a stopped opening's last write", async () => {
+    const f = app({ hungOpenings: 1 });
+    void f.agent.converse(MESSAGE);
+    await vi.waitFor(() => expect(f.lateOpenings).toHaveLength(1));
+    await f.press();
+    expect(await purgeWhile(f, () => f.lateOpenings[0]?.())).toBe(false);
+    f.agent.dispose();
+  });
+
+  it("goes on without an opening that never ends", async () => {
+    const f = app({ hungOpenings: 1 });
+    void f.agent.converse(MESSAGE);
+    await vi.waitFor(() => expect(f.lateOpenings).toHaveLength(1));
+    await f.press();
+    const purged = vi.fn();
+    void f.agent.reset().then(purged);
+    await vi.waitFor(() => expect(purged).toHaveBeenCalled(), { timeout: 2 * STOP_WAIT_MS });
+    f.agent.dispose();
+  });
+});
+
 describe("what the turn after an interrupt reads", () => {
   it("opens with who interrupted, why, what ran and for how long, once", async () => {
     const f = app();
@@ -441,21 +594,16 @@ describe("what an interrupt is not", () => {
 });
 
 describe("a fault in the record keeping at a turn's end", () => {
-  it.each([
-    ["a turn that ended", false],
-    ["an interrupted turn", true],
-  ])("never holds the first mate, after %s", async (_, interrupted) => {
+  const locked = () => {
+    throw new Error("the record is locked");
+  };
+
+  it("never holds the first mate after a turn that ended", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     const f = app();
     await f.agent.converse(MESSAGE);
-    const locked = () => {
-      throw new Error("the record is locked");
-    };
-    const fault = interrupted
-      ? vi.spyOn(f.settings, "setFirstmateInterrupted").mockImplementation(locked)
-      : vi.spyOn(InboxStore.prototype, "endOutage").mockImplementation(locked);
-    if (interrupted) await f.press();
-    else await f.finish();
+    const fault = vi.spyOn(InboxStore.prototype, "endOutage").mockImplementation(locked);
+    await f.finish();
     fault.mockRestore();
     expect(f.agent.isBusy()).toBe(false);
     expect(warned.mock.calls.flat().map(String)).toContainEqual(
@@ -464,6 +612,26 @@ describe("a fault in the record keeping at a turn's end", () => {
     await f.agent.converse("are you there?");
     await tick();
     expect(f.at(-1).prompts.at(-1)).toContain("are you there?");
+    f.agent.dispose();
+  });
+
+  it("loses no message of an interrupted turn, and serves each again once", async () => {
+    const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const f = app();
+    await f.agent.converse(MESSAGE);
+    f.at(0).holdSteers();
+    await f.agent.converse("mind the anchor");
+    const fault = vi.spyOn(f.settings, "setFirstmateInterrupted").mockImplementation(locked);
+    await f.press();
+    fault.mockRestore();
+    expect(warned.mock.calls.flat().map(String)).toContainEqual(
+      expect.stringContaining("the record is locked"),
+    );
+    await f.finish();
+    const again = f.sessions.slice(1).flatMap((session) => session.prompts);
+    expect(again.filter((input) => delivers(input, MESSAGE))).toHaveLength(1);
+    expect(again.filter((input) => delivers(input, "mind the anchor"))).toHaveLength(1);
+    expect(f.agent.isBusy()).toBe(false);
     f.agent.dispose();
   });
 });

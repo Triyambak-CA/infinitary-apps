@@ -350,7 +350,10 @@ A first mate's turn the captain interrupted (`docs/firstmate-runaway-hardening.m
 - `FirstmateStop.tryAgain` puts it back in its own place (`InboxStore.putBack`) and tells the turn that serves it about the interrupt; a second press finds nothing to put back.
 - A message sent into the turn that it never read, and every other row it was serving, is due at once with its attempt given back.
 
-A message set aside this way does not keep another message's answer waiting (`AnswerDeliveryCheck.laneEmpty`), and one the captain takes back leaves the lane as any other does.
+The stopped command's late answer does not take a message set aside this way up again:
+it is an ordinary wake,
+which neither reads nor judges that message (`AnswerDeliveryCheck.waitingOn`).
+Such a message does not keep another message's answer waiting (`AnswerDeliveryCheck.laneEmpty`), and one the captain takes back leaves the lane as any other does.
 
 ## A turn the app stops under twice
 
@@ -447,6 +450,7 @@ The rule is `src/core/orchestrator/routineWakes.ts`; `FirstmateLane` reads it fo
 - **A card click keeps its turn alone.**
   A closing choice on a card is its own captain turn, so no report borrows its authority; the reports it left go by their own times.
   So is an answer a captain's message still waits on (`docs/task-capture.md`, "Waiting for an answer"): it goes at once and alone.
+  Only the line saying why the first mate's last turn stopped (`turn-resumed`) goes with one served alone, since it is about the turn just before.
 - **A close takes its waiting report with it.**
   Closing a task deletes the rows still waiting for it (`InboxStore.purgeTask`), as it always has, so a report whose task closes before its turn is never read.
 - **At once means at once.**

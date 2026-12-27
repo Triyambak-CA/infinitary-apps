@@ -27,7 +27,32 @@ export class SeatOpening {
   /** The session an interrupt let go of, until nothing of it writes to the conversation any more. */
   leaving: Promise<void> | undefined;
 
+  /** What a stop left running that may still write to the conversation's folders. */
+  private readonly leftRunning = new Set<Promise<unknown>>();
+
   constructor(private readonly clock: () => number) {}
+
+  /**
+   * Settles once nothing a stop let go of writes to the conversation's
+   * folders any more, or once its wait is up: one that never ends holds no
+   * purge.
+   */
+  async quiet(): Promise<void> {
+    await this.leaving;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<void>((resolve) => {
+      timer = setTimeout(resolve, END_TURN_WAIT_MS);
+    });
+    await Promise.race([Promise.all(this.leftRunning), late]);
+    clearTimeout(timer);
+  }
+
+  private leave(running: Promise<unknown>): void {
+    const left: Promise<unknown> = running
+      .catch(() => {})
+      .finally(() => this.leftRunning.delete(left));
+    this.leftRunning.add(left);
+  }
 
   /** The next opening waits for this session to go; one still there after the stop's own wait is ended. */
   after(session: ModelSession): void {
@@ -35,6 +60,7 @@ export class SeatOpening {
       if (this.leaving === leaving) this.leaving = undefined;
     });
     this.leaving = leaving;
+    this.leave(session.closed());
   }
 
   /** The captain interrupts the conversation while it opens: whoever asked for it goes without. */
@@ -64,7 +90,9 @@ export class SeatOpening {
     this.now = opening;
     const timer = setTimeout(() => opening.stop("late"), OPENING_LIMIT_MS);
     try {
-      const ended = await Promise.race([attach(opening), stopped]);
+      const attached = attach(opening);
+      const ended = await Promise.race([attached, stopped]);
+      if (opening.over) this.leave(attached);
       if (ended === "late")
         throw new Error(
           `The first mate's conversation did not open within ${OPENING_LIMIT_MS / 60_000} minutes.`,
