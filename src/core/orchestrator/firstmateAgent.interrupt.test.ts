@@ -17,7 +17,12 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BoundsWatcher } from "../session/bounds";
 import type { ModelSession } from "../session/session";
 import { COMMAND_WAIT_MS } from "../session/stillRunning";
-import { FIRSTMATE_RECIPIENT, INBOX_GRACE_MS, InboxStore } from "../storage/inboxStore";
+import {
+  FIRSTMATE_RECIPIENT,
+  INBOX_GRACE_MS,
+  InboxStore,
+  WAKE_COALESCE_MS,
+} from "../storage/inboxStore";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import { TURN_ROWS } from "./routineWakes";
 import { OPENING_LIMIT_MS } from "./seatOpening";
@@ -476,7 +481,8 @@ describe("the very next turn, when it is one served alone", () => {
 describe("the very next turn, when more updates wait than one turn takes", () => {
   /** A turn on the captain's message, with one more update waiting than a turn holds. */
   async function crowded(answers = false) {
-    const f = app({ answers });
+    // The app's own window: with the harness's none, the updates race the captain's message.
+    const f = app({ answers, setup: { coalesceMs: WAKE_COALESCE_MS } });
     await f.agent.converse(MESSAGE);
     for (let update = 0; update <= TURN_ROWS; update += 1)
       f.lane.enqueueWake(FIRSTMATE_RECIPIENT, `[fm-op] update ${update} is in`, "agent");
