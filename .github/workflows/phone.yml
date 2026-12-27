@@ -357,6 +357,9 @@ jobs:
           LAST_PASS: ${{ steps.last-pass.outputs.commit }}
           FAILED: ${{ steps.last-pass.outputs.failed }}
           BATCH_RUNS_TOKEN: ${{ github.token }}
+          # INF-19357: the deleted practice version reader counts only another task branch's push, as in the branch check.
+          OWN_BRANCH: ${{ github.ref_name }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           DEVICE: ${{ inputs.device }}
           AFFECTED: ${{ inputs.affected }}
           REQUESTED_PARTS: ${{ inputs.parts }}
