@@ -186,6 +186,21 @@ export class BatchControls {
     }
   }
 
+  /**
+   * A batch is open on the record: it answers a start that failed before it, and the Start now it
+   * came from, whose turn can still start over while it follows that batch. Carried out again
+   * there, the start would undo a Stop pressed meanwhile. One that waits to lift a pause still
+   * waits.
+   */
+  opened(repoId: string, { paused }: BatchRecord): void {
+    const { repos } = this.owner.options;
+    const asks = repos.get(repoId)?.batchAsks;
+    if (!asks) return;
+    const [first, ...behind] = asks.waiting;
+    const waiting = first?.control === "start-now" && !paused ? behind : asks.waiting;
+    if (asks.failed || waiting !== asks.waiting) repos.recordBatchAsks(repoId, { waiting });
+  }
+
   /** Form the batch a saved Start now asked for; one already open, as from an earlier try, answers it. */
   private async carryStart(repo: RepoView, ask: BatchAsk): Promise<void> {
     let failed: Pick<NonNullable<BatchAsks["failed"]>, "reason" | "said"> | undefined;
@@ -214,9 +229,12 @@ export class BatchControls {
         failed = whyFailed(caught);
       } else this.owner.turnFailed(repo.id, caught);
     }
+    const [first] = this.owner.options.repos.get(repo.id)?.batchAsks?.waiting ?? [];
+    // The batch it formed answered it as it opened (`opened`): what waits now was asked since.
+    if (first?.control !== "start-now" || first.at !== ask.at) return;
     const at = this.owner.options.now();
     // A second press while this one ran joined it, and may have added the first mate's mark.
-    const wake = this.owner.options.repos.get(repo.id)?.batchAsks?.waiting[0]?.wake;
+    const { wake } = first;
     this.askDone(repo.id, failed ? { at, ...failed } : undefined);
     if (!failed) return;
     this.owner.options.note(BATCH_WORDS.startFailed(repo.name, failed.said ?? failed.reason));

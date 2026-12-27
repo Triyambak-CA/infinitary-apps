@@ -188,6 +188,27 @@ describe("a press while a pass runs", () => {
     expect(shown(home).startFailed).toBeUndefined();
   });
 
+  // The review of INF-19761 found this Stop undone: its Start now was carried out a second time.
+  it("leaves a batch stopped that its Start now still followed when Stop was pressed", async () => {
+    const home = await gapRunning();
+    const letGo = home.slowRead("checks");
+    await home.batches.control(REPO, { control: "start-now" });
+    await settle();
+    const { number, head } = home.open();
+    expect(number).toBe(32);
+    expect(
+      await answeredNow(home.batches.control(REPO, { control: "stop", head })),
+    ).toBeUndefined();
+
+    letGo();
+    await home.pass();
+    expect(home.record().open).toBeUndefined();
+    expect(home.record().paused).toBeDefined();
+    expect(home.record().line).toMatchObject([{ taskId: LEGEND.taskId }]);
+    expect(home.host.pulls.size).toBe(2);
+    expect(shown(home).startFailed).toBeUndefined();
+  });
+
   it("forms no batch from a line it was combining when a Pause was pressed", async () => {
     const home = setup();
     const letGo = home.slowRead("combine");

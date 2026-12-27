@@ -470,7 +470,7 @@ function standInHost(ways: MergeWays) {
  */
 export type PushCut = "landed" | "lands-later" | "lost";
 /** A read a pass makes that a test can keep waiting (`slowRead`). */
-export type SlowRead = "combine" | "builtOnVersion" | "story";
+export type SlowRead = "combine" | "builtOnVersion" | "story" | "checks";
 
 export function setup(
   ways: MergeWays = EVERY_WAY,
@@ -514,6 +514,11 @@ export function setup(
     } finally {
       land?.();
     }
+  };
+  const { checks } = forge;
+  forge.checks = async (change) => {
+    await slowReads.get("checks");
+    return checks(change);
   };
   /** Each task's standing merge approval: the version the captain approved. */
   const approvals = new Map<string, string>();

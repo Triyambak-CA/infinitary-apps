@@ -1792,9 +1792,7 @@ export class Batches {
     if (!kept.open && this.readings.delete(repoId)) this.options.checksRead?.(repoId);
     this.options.repos.recordBatch(repoId, kept);
     this.turns.changed(repoId);
-    // A batch that opened answers a start that failed before it.
-    const asks = kept.open ? this.options.repos.get(repoId)?.batchAsks : undefined;
-    if (asks?.failed) this.options.repos.recordBatchAsks(repoId, { waiting: asks.waiting });
+    if (kept.open) this.controls.opened(repoId, kept);
     return kept;
   }
 }
