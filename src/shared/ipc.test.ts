@@ -347,6 +347,9 @@ describe("ipc contract", () => {
       "inf:app:start-details",
       "inf:app:start-here",
       "inf:app:stop-command",
+      // A browser window's own notifications, which the desktop app answers with none (docs/browser-door.md).
+      "inf:browsers:notifications-here",
+      "inf:browsers:notify-here",
       // INF-15581's approved plan: one call drawn in every page of this program, the card
       // overlay's panel included, and what those pages ask of the one holding it.
       "inf:call:ask",
@@ -606,6 +609,8 @@ describe("ipc contract", () => {
       "inf:browsers:frame-unmount",
       "inf:browsers:invite",
       "inf:browsers:list",
+      "inf:browsers:push",
+      "inf:browsers:push-key",
       "inf:browsers:remove",
       "inf:browsers:stop",
       "inf:browsers:tailscale-certificate",

@@ -99,6 +99,7 @@ export function openHomeConnection(
         tailscale: () => browsers.doorTailscale(),
         tailnet: () => browsers.doorTailnet(),
         onServed: () => browsers.noteServed(),
+        shown: (said) => browsers.pushes.noteShown(said),
         port: browsers.port,
         ...(browserFrames ? { frames: browserFrames } : {}),
         facts: () => ({

@@ -56,6 +56,7 @@ async function opened() {
   closing.push(() => device.close(true));
   const home = new HomeBrowserDoor({
     dir: join(root, "browsers"),
+    computer: "harbour",
     tailscaleCommand: Promise.resolve(null),
     allows: () => true,
     emit: () => {},

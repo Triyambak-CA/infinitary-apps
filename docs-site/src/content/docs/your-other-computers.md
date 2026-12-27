@@ -129,6 +129,12 @@ While built-in Tailscale is on, the second link uses its own name, which starts 
 
 A browser has no dictation, card overlay key or updates of its own.
 
+A browser can notify you of new cards, and of answers to your replies, even while its page is closed.
+In that browser, open Settings → **Devices**, press **Turn on notifications** and allow them when the browser asks.
+Each browser's row says whether its notifications are on and when one last showed.
+Nothing is sent while you are at a computer or page that shows your first mate.
+On an iPhone or iPad, first add the page to your Home Screen from Safari's **Share** menu, then pair it there with a new link from **Control from a web browser**.
+
 To cut a browser off, press **Remove** on its row; any tab it has open stops at once.
 
 ## Keep several first mates

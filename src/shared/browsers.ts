@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { NotificationsHere } from "./browserPush";
 
 /**
  * A browser the captain pairs with the first mate's computer (docs/browser-door.md):
@@ -96,6 +97,14 @@ export const browserViewSchema = z.strictObject({
    * names it: shown beside the browser, and never read to let one in.
    */
   tailscaleCaller: z.string().min(1).max(255).optional(),
+  /**
+   * Whether cards notify it, and when one last showed there, ms since the
+   * epoch (docs/browser-door.md, "Notifications"); absent from a home before
+   * contract change `browser-push`.
+   */
+  notifications: z
+    .strictObject({ on: z.boolean(), shownAt: z.number().int().nonnegative().optional() })
+    .optional(),
 });
 export type BrowserView = z.infer<typeof browserViewSchema>;
 
@@ -200,5 +209,9 @@ export interface PairedBrowsersApi {
     /** Get the certificate: asks the Tailscale app here for the computer's HTTPS certificate. */
     tailscaleCertificate: () => Promise<BrowsersView>;
     onBrowsers: (listener: (view: BrowsersView) => void) => () => void;
+    /** Whether cards notify the browser this window runs in (docs/browser-door.md, "Notifications"). */
+    notificationsHere: () => Promise<NotificationsHere>;
+    /** Turn on notifications: the browser asks the person, then subscribes. */
+    notifyHere: () => Promise<NotificationsHere>;
   };
 }

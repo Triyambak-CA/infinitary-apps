@@ -41201,6 +41201,22 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
+                },
+                "notifications": {
+                  "type": "object",
+                  "properties": {
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "shownAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "on"
+                  ]
                 }
               },
               "required": [
@@ -41453,6 +41469,22 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
+                },
+                "notifications": {
+                  "type": "object",
+                  "properties": {
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "shownAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "on"
+                  ]
                 }
               },
               "required": [
@@ -41957,6 +41989,107 @@
         },
         "required": [
           "ok"
+        ]
+      }
+    },
+    "inf:browsers:push-key": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{87}$"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      }
+    },
+    "inf:browsers:push": {
+      "effect": "change",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "endpoint": {
+                    "type": "string",
+                    "maxLength": 2048,
+                    "format": "uri"
+                  },
+                  "p256dh": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{87}$"
+                  },
+                  "auth": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{22}$"
+                  }
+                },
+                "required": [
+                  "endpoint",
+                  "p256dh",
+                  "auth"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        ],
+        "items": false,
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kept": {
+                "type": "boolean",
+                "const": true
+              }
+            },
+            "required": [
+              "kept"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kept": {
+                "type": "boolean",
+                "const": false
+              },
+              "why": {
+                "type": "string",
+                "enum": [
+                  "off",
+                  "service",
+                  "gone"
+                ]
+              }
+            },
+            "required": [
+              "kept",
+              "why"
+            ]
+          }
         ]
       }
     },
@@ -216881,6 +217014,22 @@
                   "type": "string",
                   "minLength": 1,
                   "maxLength": 255
+                },
+                "notifications": {
+                  "type": "object",
+                  "properties": {
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "shownAt": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "on"
+                  ]
                 }
               },
               "required": [

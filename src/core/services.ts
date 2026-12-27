@@ -30,7 +30,7 @@ import { startTaskTagger } from "./decisions/taskTagger";
 import { CaptainPlaces } from "./devices/captainPlaces";
 import { ownComputerName } from "./devices/computerName";
 import { homeDeviceServices, startHomeDevices } from "./devices/homeDevices";
-import { homeSourceOf, starterBuild } from "./devices/sourceArchive";
+import { homeSourceOf, ownSourceLocation, starterBuild } from "./devices/sourceArchive";
 import { createEventSeam } from "./eventSeam";
 import type { CoreEventSink } from "./events";
 import { startHomeFeedback } from "./feedback/feedbackHost";
@@ -557,7 +557,10 @@ async function buildServices(
     ...(starter ? { homeBuild: starterBuild(starter) } : {}),
   });
   startTimings.mark("devices");
-  const paired = startPairedBrowsers({ paths, app: host.app, standIns, policy, emit });
+  const paired = startPairedBrowsers(
+    { paths, app: host.app, standIns, policy, emit },
+    { localYes: yesAtHome.localYes, computer: homeDevices.computer },
+  );
   const {
     work: workDevices,
     loadLine,
@@ -645,6 +648,7 @@ async function buildServices(
     devices,
     relayUrl: standIns.pushRelayUrl,
     remoteAccessSignal: () => policy.remoteAccessSignal(["phones"]),
+    browsers: paired.browserPushes,
     tasks,
     repos,
     cardStore,
@@ -652,14 +656,7 @@ async function buildServices(
     homeName,
   });
   atHome = () => someoneHere.atHome();
-  const sourceLocation = {
-    isPackaged: host.app.packaged,
-    resourcesPath: host.app.resourcesDir,
-    appPath: host.app.appDir,
-    version: host.app.version,
-    computer: sourceComputer,
-    ...(starter && !starter.edited ? { sourceCommit: starter.commit } : {}),
-  };
+  const sourceLocation = ownSourceLocation(host.app, sourceComputer, starter);
   const source = () => readSelfSource(sourceLocation);
   const selfSourceDir = runbookSource;
   // What someone else's Infinitary wrote about their pull request (docs/forge.md, "Someone else's own story").

@@ -11,6 +11,7 @@ import {
 } from "@shared/browsers";
 import type { FrameMountAnswer, FrameMountRequest } from "@shared/plugins/frameDocument";
 import { BrowserPairing } from "./browserPairing";
+import { BrowserPushRecords } from "./browserPushRecords";
 import {
   type BuiltInTailscale,
   builtInCertificate,
@@ -55,6 +56,8 @@ export type ServingDoor = {
 export type HomeBrowserDoorOptions = {
   /** `userData/browsers`: the list, and the Tailscale certificate the door serves. */
   dir: string;
+  /** This computer as the paired phones' record names it (`startHomeDevices`). */
+  computer: string | null;
   /** The Tailscale app's command on this computer, or null where none is installed, looked for off the main thread. */
   tailscaleCommand: Promise<string | null>;
   /** Whether the organization's policy allows other computers' windows, which a browser is, here or over Tailscale. */
@@ -63,6 +66,8 @@ export type HomeBrowserDoorOptions = {
   port?: number;
   now?: () => number;
   readMs?: number;
+  /** A development run's own push service (`StandIns.browserPushService`). */
+  pushService?: string;
   onProblem?: (text: string) => void;
 };
 
@@ -81,6 +86,8 @@ export type HomeBrowserDoorOptions = {
  */
 export class HomeBrowserDoor {
   readonly pairing: BrowserPairing;
+  /** Where each paired browser's cards are pushed (docs/browser-door.md, "Notifications"). */
+  readonly pushes: BrowserPushRecords;
   private reading: TailscaleAppReading = { state: "none" };
   private readonly appName: DoorName;
   private builtIn: BuiltInTailscale | null = null;
@@ -131,6 +138,15 @@ export class HomeBrowserDoor {
       now: this.now,
       ...(options.onProblem ? { onProblem: options.onProblem } : {}),
     });
+    this.pushes = new BrowserPushRecords({
+      dir: options.dir,
+      computer: options.computer,
+      pairing: this.pairing,
+      now: this.now,
+      changed: () => this.changed(),
+      onProblem: (text) => options.onProblem?.(text),
+      ...(options.pushService !== undefined ? { standIn: options.pushService } : {}),
+    });
     this.framed = new Set(this.pairing.list().map((browser) => browser.id));
     this.pairing.subscribe(() => {
       for (const id of this.framed) if (!this.pairing.holds(id)) this.frameServer?.forget(id);
@@ -157,6 +173,7 @@ export class HomeBrowserDoor {
           name: browser.name,
           pairedAt: browser.pairedAt,
           connected: (this.connected.get(browser.id) ?? 0) > 0,
+          notifications: this.pushes.notificationsOf(browser.id),
           ...(tailscaleCaller ? { tailscaleCaller } : {}),
         };
       }),
@@ -305,9 +322,15 @@ export class HomeBrowserDoor {
     return () => this.listeners.delete(listener);
   }
 
+  /** Once every change to the lists asked so far is on disk. */
+  async saved(): Promise<void> {
+    await Promise.all([this.pairing.saved(), this.pushes.written()]);
+  }
+
   close(): void {
     clearInterval(this.timer);
     this.stopBuiltIn?.();
+    this.pushes.close();
     this.pairing.close();
     this.listeners.clear();
   }

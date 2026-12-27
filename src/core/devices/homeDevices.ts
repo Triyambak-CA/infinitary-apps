@@ -131,6 +131,8 @@ import { runWindowsDnsSd } from "./windowsDnsSd";
  * (`attachCrew`).
  */
 export type HomeDevices = {
+  /** This computer's own identity, or its hostname where none is read; the paired browsers' record keeps the same. */
+  computer: string | null;
   /**
    * The computers that run work for this home (docs/helper.md, "Holding a
    * conversation"): the connection reaches them once the shell attaches it,
@@ -963,6 +965,7 @@ export async function startHomeDevices(options: {
     },
   };
   return {
+    computer,
     work: workDevices,
     loadLine,
     scheduler,
