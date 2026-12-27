@@ -219,7 +219,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
       f.create("tell", "when-ready");
       f.tasks.graph.link("fix", "tell", "blocks", "firstmate");
       expect(f.line("tell")?.line).toMatch(
-        new RegExp(`^Waiting for ${fix.key} \\(not started\\) · `),
+        new RegExp(`^Waiting for ${fix.key} \\(not started\\)\\u2003`),
       );
       expect(f.view("tell").waits?.map((wait) => wait.label)).toContain(`${fix.key} (not started)`);
       f.tasks.starts.dispatch("fix", {
@@ -227,7 +227,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
         accountId: null,
         assignee: "crewmate",
       });
-      expect(f.line("tell")?.line).toMatch(new RegExp(`^Waiting for ${fix.key} · `));
+      expect(f.line("tell")?.line).toMatch(new RegExp(`^Waiting for ${fix.key}\\u2003`));
       expect(f.view("tell").waits?.map((wait) => wait.label)).toContain(fix.key);
     } finally {
       f.protocol.dispose();
@@ -384,7 +384,7 @@ describe("queued task wait facts (nightly audit finding 4)", () => {
     const words = (id: string, f: ReturnType<typeof fixture>) => {
       const shown = f.view(id);
       return {
-        line: shown.queueWait?.line.split(" · ")[0],
+        line: shown.queueWait?.line.split("\u2003")[0],
         said: shown.queueWait?.said,
         tile: shown.waits?.find((wait) => wait.kind === "backlog")?.label,
         filing: shown.crewFiling,
@@ -481,7 +481,7 @@ describe("a failed start ahead of the wait it still has", () => {
     const { f, base, failedAt } = failedBehind();
     try {
       const shown = f.view("part").queueWait;
-      expect(shown?.line.split(" · ")[0]).toBe(
+      expect(shown?.line.split("\u2003")[0]).toBe(
         `Could not start. ${reason} Also: Waiting for ${base.key}`,
       );
       expect(shown?.since).toBe(failedAt);
@@ -503,7 +503,7 @@ describe("a failed start ahead of the wait it still has", () => {
     const { f } = failedBehind();
     try {
       f.tasks.close("base", { status: "done", reason: "merged", actor: "host" });
-      expect(f.view("part").queueWait?.line.split(" · ")[0]).toBe(`Could not start. ${reason}`);
+      expect(f.view("part").queueWait?.line.split("\u2003")[0]).toBe(`Could not start. ${reason}`);
     } finally {
       f.protocol.dispose();
       f.db.close();
