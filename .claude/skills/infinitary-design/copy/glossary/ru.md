@@ -201,6 +201,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | message box | поле сообщения | |
 | microphone | микрофон | Masculine. |
 | middle half (Usage, Cost per task) | средняя половина | The band between the quarter and three-quarter marks of a week's tasks. |
+| Mine (Community's tab, and the mark on the person's own item) | Мои | What the person made, whether or not it is shared; the mark on one item in Find is "Моё". |
 | model | модель | |
 | Models (Settings section) | Модели | |
 | Models board | Доска моделей | The board of models under Интеллект in Settings. |
@@ -312,6 +313,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1, 21, 31, "few
 | tablet | планшет | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | тег | Git's own word, as Russian developer tools say it; "тег достигнут" for work a tag holds. |
 | tag (a project's name for a kind of task) | метка | As GitHub's Russian docs name labels; tagging a task is "пометить меткой", and a task "носит" its tags. |
+| Take back (a listing the person shared) | Отозвать | Ends the listing only; copies people added stay, so it never reads as deleting. |
 | Take over (become your first mate's computer) | Принять роль | The button; "взять работу на себя" or "подхватить" in a sentence. |
 | task | задача | Feminine. |
 | task board | доска задач | "Доска" alone for the board itself. |

@@ -93,7 +93,7 @@ import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
 import type { MainCommandId, PanelCommand, PanelCommandId, ShellCommandId } from "./keyboard";
 import type { KeymapSnapshot, SavedKeymap } from "./keymap";
 import type { LastTurn } from "./lastTurn";
-import type { ShareItem, ShareStart } from "./listingShare";
+import type { ShareRequest, ShareStart } from "./listingShare";
 import type { ListingsApi } from "./listings";
 import type {
   CallLive,
@@ -1136,8 +1136,8 @@ export type FirstmateApi = SignInsApi & {
     /** Applies a project panel's waiting change at the commit shown, or puts its add card up when it asks for more. */
     applyProjectPanel: (id: string, commit: string) => Promise<ProjectPanelView[]>;
     removeRunbook: (id: string) => Promise<RunbookView[]>;
-    /** Starts the task that prepares one of the captain's own panels or runbooks for others (docs/listing-share.md). */
-    share: (item: ShareItem) => Promise<ShareStart>;
+    /** Starts the task that shares one of the captain's own panels or runbooks, or takes its listing back (docs/listing-share.md). */
+    share: (item: ShareRequest) => Promise<ShareStart>;
     /** What the public list says of an added panel or runbook changed. */
     onAddedChange: (listener: () => void) => () => void;
     /** The panels added from elsewhere, with what the public list last said of each. */

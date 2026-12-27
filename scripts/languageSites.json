@@ -2204,22 +2204,12 @@
     "settings/subscriptions": [
       {
         "on": [
-          "ar-XB settings/subscriptions",
-          "pl settings/subscriptions"
-        ],
-        "issues": [
-          "fm-tab-strip vertical overflow"
-        ]
-      },
-      {
-        "on": [
           "en-XA settings/subscriptions"
         ],
         "issues": [
           "fm-connect-chip-note text: API key",
           "fm-custom-mono text: https://llm.example.test/v1",
           "fm-custom-mono text: qwen3-coder-480b",
-          "fm-tab-strip vertical overflow",
           "fm-tab-strip-words text: This computer",
           "span text: Amazon Bedrock",
           "span text: Antigravity",
