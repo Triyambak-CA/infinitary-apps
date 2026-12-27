@@ -8,7 +8,7 @@ import { ownComputerName } from "./devices/computerName";
 import { type CoreDispatch, createCoreDispatcher } from "./dispatcher";
 import { CoreEventBus } from "./events";
 import { unstepped } from "./freeze/passSteps";
-import { repairHandedOver } from "./homeMove/handOverRepair";
+import { bringKeptAside, repairHandedOver } from "./homeMove/handOverRepair";
 import {
   JoinHeldError,
   type JoinWorkOptions,
@@ -367,6 +367,14 @@ export async function startCore(given: HostCapabilities, options: CoreOptions = 
       log(`could not delete the copy left here, tried again at the next start: ${String(error)}`),
     );
   }
+  // The kept working files an earlier version's hand-over set aside come back
+  // to the folder Settings lists, and the hourly pass ends those due.
+  if (!paused)
+    void bringKeptAside(
+      host.app.userDataDir,
+      (taskId) => services.savedOutsideData.readAgain(taskId),
+      (line) => console.warn(`[devices] ${line}`),
+    ).catch(() => {});
   // Saved work whose ref is gone from its project's folder is named again,
   // in the background (docs/task-record.md, "Saved work named again").
   const savedWork = new AbortController();

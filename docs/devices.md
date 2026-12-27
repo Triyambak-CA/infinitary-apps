@@ -1435,7 +1435,14 @@ It runs inside the arrive, after the record is placed and before the first mate 
    A copy that cannot be re-linked, such as one with submodules or in the middle of a merge, is packed and unpacked anew as a task move does, with the same check; one neither way carries stays a worktree of the service's clone, which stays with it, so nothing it holds is lost.
 5. Each started task's conversation reopens on the first mate from its own file, before any turn on its lane (`computer_move` with `joined` and `preparing`, `ComputerMoves.reopenMovedTask`), and its crewmate is told once that its task folders moved (the `work-handed-over` notice), which starts a turn only when one was under way as the work was handed over.
    A conversation that cannot reopen here opens anew on the next look instead, told the same (`restartFrom`).
-6. Runs on choices and kept jobs naming the device name this computer, and its entry, name, switches, reach records and copy go from the record.
+6. Runs on choices and kept jobs naming the device name this computer,
+   the working files the person chose to keep there move into the first mate's own Kept working files folder (`bringKeptFiles`,
+   `docs/task-retention.md`,
+   "Kept files a hand-over brings"),
+   and its entry,
+   name,
+   switches,
+   reach records and copy go from the record.
 7. The rest of the work folder goes aside in `moved-away/<move>/work/`,
    deleting nothing,
    keeping the app copy the first mate starts from,
@@ -1577,12 +1584,13 @@ which holds files a person chose to keep,
 and `work/kept/`,
 which holds the kept folders of background jobs the captain asked to keep (`docs/leftover-programs.md`,
 "A job the captain asked to keep").
-A hand-over sets the kept working files aside with the rest of the work,
-and one by an earlier version set the kept jobs' folders aside too,
-which now stay at their path (above,
+Only a hand-over by an earlier version set either aside with the rest of the work (above,
 "The work already there"),
 so the copy there can be the only one of a file,
 or of a job's script and what it made.
+The first mate living there brings such kept working files into its own folder at its next start (`docs/task-retention.md`,
+"Kept files a hand-over brings"),
+so they stay in a set-aside folder only on a computer where no first mate lives.
 Either of the last two stays as well when it cannot be read.
 A folder with nothing else in it is not listed.
 
