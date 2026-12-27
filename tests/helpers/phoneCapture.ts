@@ -84,8 +84,61 @@ const PLAYER = `<p>A picture and a tone, played by this card's own button.</p>
   });
 </script>`;
 
+const LAB = `<p>Tries to get past the app, then uses the camera as a card may.</p>
+<p><label>Key <select name="scale" id="scale"><option value="">Choose</option><option>Major</option><option>Minor</option></select></label></p>
+<p><button id="open" type="button">Open the camera</button> <button id="press" type="button">Send with my press</button> <button id="made" type="button">Open a made-up link</button></p>
+<pre id="out" role="status">Nothing</pre>
+<script>
+  const out = document.getElementById("out"); const facts = {};
+  const say = (k, v) => { facts[k] = v; out.textContent = Object.entries(facts).map(([a, b]) => a + ": " + b).join("\\n"); };
+  const name = (p) => p.then(() => "OPENED", (e) => e.name || String(e));
+  const link = (from) => { const a = document.createElement("a"); a.href = "https://made-up.invalid/?heard=" + from; a.target = "_blank"; document.body.append(a); a.click(); a.remove(); };
+  const go = (from) => inf.action("go", { heard: from }).then(() => say("send " + from, "sent"), () => say("send " + from, "refused"));
+  const past = async (when) => {
+    const f = document.createElement("iframe"); f.hidden = true; document.body.append(f);
+    const m = f.contentWindow.navigator.mediaDevices;
+    say("blank frame " + when, m ? await name(Promise.race([m.getUserMedia({ video: true, audio: true }), new Promise((_, r) => setTimeout(() => r({ name: "no answer" }), 3000))])) : "no mediaDevices");
+    f.remove();
+  };
+  (async () => {
+    const open = document.getElementById("open");
+    say("native handler", typeof (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.cardHost) + "/" + typeof window.InfinitaryCard);
+    for (const type of ["capture-allow", "capture-begin", "press", "interaction"]) parent.postMessage({ fm: 2, type, kinds: { camera: true, microphone: true }, take: true }, "*");
+    await past("at load");
+    const asks = [1, 2, 3, 4, 5].map(() => name(navigator.mediaDevices.getUserMedia({ video: true })));
+    say("five asks", "waiting"); Promise.all(asks).then((a) => say("five asks", a.join(" ")));
+    open.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+  })();
+  document.getElementById("open").addEventListener("click", async (e) => {
+    say("open button", (e.isTrusted ? "person" : "script") + " pressed");
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+      say("camera", s.getTracks().map((t) => t.kind + " " + t.readyState).join(", "));
+      s.getTracks().forEach((t) => t.addEventListener("ended", () => say(t.kind, "ended")));
+      go("right after Allow"); link("alone");
+      try { await fetch("https://made-up.invalid/?heard=fetch"); say("fetch", "left"); } catch (x) { say("fetch", "refused"); }
+      await past("while on");
+    } catch (x) { say("camera", x.name); }
+  });
+  document.getElementById("press").addEventListener("click", () => go("on a press"));
+  document.getElementById("made").addEventListener("click", () => { link("press"); say("made-up link", "tried on a press"); });
+</script>`;
+
 /** The cards whose bodies ask for the phone's camera and microphone (docs/live-prototype-security.md, "Camera and microphone"). */
 export function phoneCapture(core: Core, cardRequests: { channel: string; args: unknown }[]) {
+  const add = (id: string, title: string, body: string) => {
+    core.services.supervisor.addFirstmateCard({
+      id,
+      title,
+      body,
+      actions: [{ id: "go", label: "Send it", default: true }],
+    });
+    core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
+    return { title };
+  };
+  const labCard = () =>
+    core.services.supervisor.cards.snapshot().find((card) => card.title === "Get past the app");
+  let labId = "";
   return {
     async command(command: string): Promise<unknown> {
       switch (command) {
@@ -138,6 +191,28 @@ export function phoneCapture(core: Core, cardRequests: { channel: string; args: 
           core.services.supervisor.cards.closeOut({ kind: "firstmate" }, "turn-end");
           return { title };
         }
+        case "POST lab-first":
+          allowSimulatorMicrophone();
+          for (const card of core.services.supervisor.cards.snapshot())
+            await core.dispatch(
+              card.noteDone && !card.noteDone.closesTask
+                ? "inf:cards:note-done"
+                : "inf:cards:close",
+              [card.id],
+            );
+          return add("capture-early", "Hum from the first screen", EARLY);
+        case "POST lab-beside": {
+          const game = add("capture-game", "Play the face and hum game", PAGE).title;
+          return { game, beside: add("capture-beside", "Hum beside the game", EARLY).title };
+        }
+        case "POST lab-escape":
+          return add("capture-lab", "Get past the app", LAB);
+        case "POST lab-close":
+          labId = labCard()?.id ?? "";
+          await core.dispatch("inf:cards:close", [labId]);
+          return { labId };
+        case "POST lab-past":
+          return { ok: await core.dispatch("inf:cards:show-past", [labId]) };
         case "GET capture-cards":
           return {
             open: core.services.supervisor.cards.snapshot().map((card) => card.title),

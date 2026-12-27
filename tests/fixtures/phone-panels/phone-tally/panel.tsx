@@ -21,6 +21,17 @@ export default function Panel({ id, reads, store, invoke, cards, asks, point, vi
   const [marked, setMarked] = useState(0);
   const [music, setMusic] = useState<PanelSettings<"ambient-music"> | null>(null);
   const sound = useSoundRule();
+  const [camera, setCamera] = useState("camera: asking");
+  useEffect(() => {
+    void (async () => {
+      try {
+        await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        setCamera("camera: OPENED");
+      } catch (error) {
+        setCamera(`camera: ${(error as Error).name}`);
+      }
+    })();
+  }, []);
   useEffect(() => reads.subscribe("tasks.board", setBoard), [reads]);
   useEffect(
     () => reads.subscribe("settings.current", { names: ["ambient-music"] }, setMusic),
@@ -43,6 +54,7 @@ export default function Panel({ id, reads, store, invoke, cards, asks, point, vi
       <p style={{ margin: 0 }}>{`Tally ${count}`}</p>
       <p style={{ margin: 0 }}>{`Marked ${marked}`}</p>
       <p style={{ margin: 0 }}>{sound}</p>
+      <p style={{ margin: 0 }}>{camera}</p>
       <p style={{ margin: 0 }}>
         {view.focusedProjectId ? `Focused on ${view.focusedProjectId}` : "Every project"}
       </p>

@@ -3,7 +3,7 @@ import { subscribe, unsubscribe } from "node:diagnostics_channel";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 import { createConnection, createServer as createTCPServer, type Socket } from "node:net";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { type PairedDevice, startConnection } from "@core/connection/connection";
 import { claimLink } from "@core/devices/dial";
 import { createKeyIdentity } from "@core/devices/identity";
@@ -725,6 +725,16 @@ export async function startPhoneHome(
     try {
       let result: unknown;
       switch (`${request.method} ${command}`) {
+        // What the live walk on the emulator keeps: a picture or its transcript.
+        case "POST lab-keep": {
+          const parts: Buffer[] = [];
+          for await (const chunk of request) parts.push(Buffer.from(chunk));
+          const { name, data } = JSON.parse(Buffer.concat(parts).toString()) as { name: string; data: string };
+          mkdirSync("android/app/build/journey-results/lab", { recursive: true });
+          writeFileSync(`android/app/build/journey-results/lab/${basename(name)}`, Buffer.from(data, "base64"));
+          result = { ok: true };
+          break;
+        }
         case "POST keyboard-before-launch": {
           if (!controls?.keyboardBeforeLaunch)
             throw new Error("No simulator keyboard observer is available");
