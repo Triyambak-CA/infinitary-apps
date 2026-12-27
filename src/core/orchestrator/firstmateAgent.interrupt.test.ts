@@ -570,9 +570,9 @@ describe("a purge of the conversation right after an interrupt", () => {
     void f.agent.converse(MESSAGE);
     await vi.waitFor(() => expect(f.lateOpenings).toHaveLength(1));
     await f.press();
-    const purged = vi.fn();
-    void f.agent.reset().then(purged);
-    await vi.waitFor(() => expect(purged).toHaveBeenCalled(), { timeout: 2 * STOP_WAIT_MS });
+    const purge = f.agent.reset();
+    await vi.advanceTimersByTimeAsync(STOP_WAIT_MS);
+    expect(await purge).toEqual([]);
     f.agent.dispose();
   });
 });
