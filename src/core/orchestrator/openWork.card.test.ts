@@ -129,7 +129,7 @@ describe("open_work card", () => {
       '<figure aria-label="Trees by field"><svg aria-label="Trees by field"><text>North</text></svg></figure>' +
       '<figure aria-label="How counting runs"><ol><li>Walk<style>li { color: red }</style></li></ol></figure>' +
       "<svg><text>East<style>text { fill: red }</style></text></svg>" +
-      '<input type="checkbox" name="wet"><input type="radio" name="start" value="spring" data-fm-recommended>' +
+      '<input type="checkbox" name="wet"><input type="radio" name="start" value="spring" data-inf-recommended>' +
       '<input type="radio" name="start" value="winter" disabled><input name="old" value="1" disabled>' +
       '<fieldset disabled><input name="closed"></fieldset>' +
       '<select name="field"><option value="">Choose</option><option> North\n field </option><option disabled>South</option></select>' +
