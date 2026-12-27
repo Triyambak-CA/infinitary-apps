@@ -1532,23 +1532,28 @@ function verbOptionHelp(
   return (words) => {
     const asked = new Set<FieldDescriptor>();
     const unknown: string[] = [];
-    let valueOfFlag = false;
-    for (const word of askedWords(words)) {
+    const spoken = askedWords(words).map((word) => {
       const names = word
         .split("=")
         .map((part) => part.replace(/^-+/, "").replaceAll("_", "-"))
         .filter((part) => /^[a-z][a-z0-9-]*$/i.test(part));
-      let found = false;
-      for (const name of names) {
-        const field =
-          fields.find((entry) => ownsFlag(entry, `--${name}`)) ?? nestedHome(fields, name)?.field;
-        if (!field) continue;
-        found = true;
-        asked.add(field);
-      }
-      const [name] = names;
-      if (!found && !valueOfFlag && name && !OPTION_POINTERS.has(name)) unknown.push(word);
-      valueOfFlag = found && word.startsWith("-") && !word.includes("=");
+      const found = names.flatMap(
+        (name) =>
+          fields.find((entry) => ownsFlag(entry, `--${name}`)) ??
+          nestedHome(fields, name)?.field ??
+          [],
+      );
+      return { word, name: names[0], found };
+    });
+    for (const [at, { word, name, found }] of spoken.entries()) {
+      const pointer = name !== undefined && OPTION_POINTERS.has(name);
+      // `tasks` has a --field of its own, and `--field project` still asks for --project.
+      if (pointer && (spoken[at + 1]?.found.length ?? 0) > 0) continue;
+      for (const field of found) asked.add(field);
+      const before = spoken[at - 1];
+      const value =
+        before?.word.startsWith("--") && before.found.length > 0 && !word.startsWith("-");
+      if (found.length === 0 && name && !pointer && !value) unknown.push(word);
     }
     if (asked.size === 0) return undefined;
     const nested = collectFieldDescriptions(tool.parameters).filter(({ path }) =>
