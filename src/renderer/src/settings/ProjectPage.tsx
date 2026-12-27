@@ -182,7 +182,6 @@ export function ProjectPage({
             fontSize: "var(--text-md)",
             fontWeight: 500,
             color: "var(--fg-1)",
-            fontFamily: several ? undefined : "var(--font-mono)",
             overflowWrap: "anywhere",
           }}
         >
@@ -191,17 +190,13 @@ export function ProjectPage({
         <span
           data-project-heading-words=""
           style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "var(--text-xs)",
+            fontSize: "var(--text-sm)",
             color: "var(--fg-3)",
           }}
         >
-          {[
-            project?.key,
-            personal ? null : m.settingsProjectsRepositoryCount({ count: members.length }),
-          ]
-            .filter(Boolean)
-            .join(FACT_GAP)}
+          {project?.key && <span className="inf-mono">{project.key}</span>}
+          {project?.key && !personal && FACT_GAP}
+          {!personal && m.settingsProjectsRepositoryCount({ count: members.length })}
         </span>
         {project && !several && !adding && (
           <Button
@@ -592,7 +587,7 @@ function stripTabStyle(selected: boolean): React.CSSProperties {
     border: 0,
     borderBottom: `2px solid ${selected ? "var(--accent)" : "transparent"}`,
     background: "transparent",
-    fontFamily: "var(--font-mono)",
+    fontFamily: "var(--font-ui)",
     fontSize: "var(--text-sm)",
     fontWeight: 400,
     color: selected ? "var(--fg-1)" : "var(--fg-3)",

@@ -410,7 +410,7 @@ struct PhoneTasks: View {
                         }
                     }
                     if let wait {
-                        Text(wait).font(PhoneFont.mono).foregroundStyle(PhoneTheme.secondary)
+                        Text(wait).font(PhoneFont.caption).foregroundStyle(PhoneTheme.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
