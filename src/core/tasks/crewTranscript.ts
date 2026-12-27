@@ -12,6 +12,7 @@ import {
   type CrewDiff,
   type CrewDiffLine,
   type CrewLine,
+  type CrewLineHidden,
   type CrewLive,
   type CrewPicture,
   type CrewPictureRef,
@@ -22,13 +23,23 @@ import {
   type CrewTranscriptTail,
 } from "@shared/crewTranscript";
 import type { FmEvent } from "@shared/events";
+import type { SecretAsk, SecretMark, ShownSecret } from "@shared/hiddenSecrets";
 import { userTextOf, withoutWordsMarks } from "@shared/servedFrame";
 import { planItemStateSchema } from "@shared/taskPlan";
 import { cutText, cutTextEnd } from "@shared/textCut";
 import { z } from "zod";
 import { bridgedToolFromShellCommand } from "../axi/appToolRegistry";
 import { APP_COMMAND_TOOL_NAME, runsTaskCommand, taskCommandShown } from "../axi/names";
-import { redactObserveText } from "../observe/redact";
+import {
+  clipHidden,
+  firstLineHidden,
+  type HiddenText,
+  linesHidden,
+  plainText,
+  sliceHidden,
+  trimHidden,
+} from "../observe/hiddenText";
+import { hideObserveText, redactObserveText } from "../observe/redact";
 import { CAPTAIN_MESSAGE_OPENINGS, CAPTAIN_WORDS_HEAD } from "../orchestrator/captainWakes";
 import { shortCallId } from "../session/shortCallId";
 import { withoutOutsideWords } from "../storage/outsideDataScrub";
@@ -45,8 +56,17 @@ import {
 import type { TaskEvent, TranscriptMarks } from "../storage/taskEventStore";
 import type { TaskRecord } from "../storage/taskRecords";
 import { CaptainPrompts, entryTimeOf } from "./captainPrompts";
-import { actionText } from "./crewActions";
+import { actionRead } from "./crewActions";
 import { TranscriptTails } from "./crewTranscriptTails";
+import {
+  type MarkedText,
+  type MarksOf,
+  marksFrom,
+  ReportSecrets,
+  SECRET_REFS_MARK,
+  secretMarks,
+  seekSecret,
+} from "./hiddenSecrets";
 
 type JsonRecord = Record<string, unknown>;
 
@@ -175,6 +195,7 @@ export class CrewTranscripts {
     const revision = [
       ...sessions.map((session) => `${basename(session.path)}:${session.generation}`),
       ...recordMarks(transcriptMarksOf(events), closed),
+      SECRET_REFS_MARK,
     ].join("|");
     const held = this.built.get(task.id);
     if (held?.revision === revision) return held;
@@ -300,6 +321,7 @@ export class CrewTranscripts {
     events: readonly TaskEvent[],
     closed: boolean,
     servedBrief: (receipt: TaskEvent) => string = (receipt) => receipt.text,
+    marks: MarksOf = secretMarks,
   ): CrewLine[] {
     const { steers, stops } = recordParts(events);
     const ordered = [...sessions].sort(
@@ -317,6 +339,7 @@ export class CrewTranscripts {
         events.find((event) => event.kind === "briefed"),
         servedBrief,
       ),
+      marks,
     );
   }
 
@@ -329,15 +352,57 @@ export class CrewTranscripts {
     return this.tails.tail(transcript, base);
   }
 
+  /**
+   * The one value a press asks for (docs/private-details.md, "Hidden secrets"), read again from the
+   * task's sessions and kept nowhere; null when they no longer hold it, or do not say for sure which
+   * value it is. `writing` is what the crewmate writes in a turn its session does not hold yet.
+   */
+  secret(
+    task: TaskRecord,
+    events: readonly TaskEvent[],
+    closed: boolean,
+    servedBrief: (receipt: TaskEvent) => string,
+    ask: SecretAsk,
+    writing: HiddenText,
+  ): ShownSecret | null {
+    const reports = new ReportSecrets(events, () =>
+      this.files(task).map((path) => this.follower(path).read().entries),
+    );
+    if (!("ref" in ask)) {
+      const value = reports.value(ask);
+      return value === undefined ? null : reports.shown(value);
+    }
+    const { marks, found } = seekSecret(ask.ref);
+    marks(writing);
+    if (found() === undefined && ask.result !== undefined) this.result(task, ask.result, marks);
+    if (found() === undefined)
+      this.linesOf(
+        this.files(task).map((path) => {
+          const { entries } = this.follower(path).read();
+          return { path, entries, start: startOf(entries) };
+        }),
+        task,
+        events,
+        closed,
+        servedBrief,
+        marks,
+      );
+    const value = found();
+    return value === undefined ? null : reports.shown(value);
+  }
+
   /** A call's whole result, by the ref its line carries, cut at its bound; null when it is gone. */
-  result(task: TaskRecord, ref: string): CrewResultText | null {
+  result(task: TaskRecord, ref: string, marks: MarksOf = secretMarks): CrewResultText | null {
     const entry = this.entryAt(task, ref);
     const message = entry?.message as JsonRecord | undefined;
     if (message?.role !== "toolResult") return null;
-    const text = redactObserveText(textOf(message.content)).replace(/\s+$/, "");
+    const read = hideObserveText(textOf(message.content));
+    const length = read.text.replace(/\s+$/, "").length;
+    const text = cutText(read.text.slice(0, length), CREW_RESULT_TEXT_MAX);
     return {
-      text: cutText(text, CREW_RESULT_TEXT_MAX),
-      cut: Math.max(0, text.length - CREW_RESULT_TEXT_MAX),
+      text,
+      cut: Math.max(0, length - CREW_RESULT_TEXT_MAX),
+      ...marksField(marks(sliceHidden(read, 0, text.length))),
     };
   }
 
@@ -540,9 +605,33 @@ export class CrewLiveText {
   }
 
   read(taskId: string, since: number | null): CrewLive {
-    return { taskId, text: redactObserveText(this.text.get(taskId) ?? ""), since };
+    const read = this.writing(taskId);
+    return { taskId, text: read.text, since, ...marksField(secretMarks(read)) };
+  }
+
+  /** What the crewmate is writing now, with the secrets hidden in it. */
+  writing(taskId: string): HiddenText {
+    return hideObserveText(this.text.get(taskId) ?? "");
   }
 }
+
+/** A line's texts, each under its field, and the marks the ones that hide a secret carry. */
+function marked<F extends keyof CrewLineHidden>(
+  marks: MarksOf,
+  texts: Record<F, MarkedText>,
+): Record<F, string> & { hidden?: CrewLineHidden } {
+  const fields = Object.entries(texts) as [F, MarkedText][];
+  const hidden = fields.flatMap(([field, read]) => {
+    const found = marks(read);
+    return found ? [[field, found] as const] : [];
+  });
+  return {
+    ...(Object.fromEntries(fields.map(([field, { text }]) => [field, text])) as Record<F, string>),
+    ...(hidden.length > 0 ? { hidden: Object.fromEntries(hidden) } : {}),
+  };
+}
+
+const marksField = (hidden: SecretMark[] | undefined) => (hidden ? { hidden } : {});
 
 type SessionEntries = { file: string; entries: readonly JsonRecord[] };
 
@@ -581,6 +670,7 @@ export function transcriptLines(
   stops: readonly TaskEvent[],
   closed: boolean,
   servedBrief?: ServedBrief,
+  marks: MarksOf = secretMarks,
 ): CrewLine[] {
   const lines: CrewLine[] = [];
   const calls = new Map<string, Extract<CrewLine, { kind: "tool" }>>();
@@ -621,7 +711,12 @@ export function transcriptLines(
             : []),
         ];
         lines.push(
-          ...sentLines(id, at, text, steers, delivered, briefed ? undefined : receipt, false, held),
+          ...sentLines(
+            { marks, id, at, text, steers, delivered },
+            briefed ? undefined : receipt,
+            false,
+            held,
+          ),
         );
         briefed = true;
         return;
@@ -637,7 +732,7 @@ export function transcriptLines(
               kind: "said",
               id: `${id}#${part}`,
               at,
-              text: bounded(redactObserveText(said)),
+              ...marked(marks, { text: bounded(hideObserveText(said)) }),
             });
           }
         };
@@ -652,12 +747,12 @@ export function transcriptLines(
           const args = (
             part.arguments && typeof part.arguments === "object" ? part.arguments : {}
           ) as JsonRecord;
-          const block = blockLine(part.name, args, `${id}#${partIndex}`, at);
+          const block = blockLine(marks, part.name, args, `${id}#${partIndex}`, at);
           if (block) {
             lines.push(block);
             return;
           }
-          const line = callLine(part.name, args, shortCallId(callId), at, worktree);
+          const line = callLine(marks, part.name, args, shortCallId(callId), at, worktree);
           calls.set(callId, line);
           lines.push(line);
         });
@@ -665,7 +760,12 @@ export function transcriptLines(
         if (message.stopReason === "error") {
           const error =
             typeof message.errorMessage === "string" ? message.errorMessage : "The turn failed.";
-          lines.push({ kind: "failed", id: `${id}#error`, at, text: redactObserveText(error) });
+          lines.push({
+            kind: "failed",
+            id: `${id}#error`,
+            at,
+            ...marked(marks, { text: hideObserveText(error) }),
+          });
         }
         return;
       }
@@ -673,7 +773,7 @@ export function transcriptLines(
         const callId = typeof message.toolCallId === "string" ? message.toolCallId : "";
         const call = calls.get(callId);
         if (!call) return;
-        call.result = resultOf(message, `${file}#${entryIdOf(entry, index)}`);
+        call.result = resultOf(marks, message, `${file}#${entryIdOf(entry, index)}`);
       }
     });
   }
@@ -692,7 +792,7 @@ export function transcriptLines(
   // says so.
   for (const steer of steers) {
     if (delivered.has(steer.id) || steer.actor !== "captain") continue;
-    const line = steerLine(steer, `steer#${steer.id}`, steer.at, false);
+    const line = steerLine(marks, steer, `steer#${steer.id}`, steer.at, false);
     // One its session read reads as sent even where no entry is known; only an older one goes by clock.
     const waiting = neverRead(steer) || (unnoted(steer) && steer.at >= lastPrompt);
     if (waiting && !closed) lines.push({ ...line, queued: true });
@@ -713,11 +813,21 @@ export function transcriptLines(
  * can send together with a steer.
  */
 function sentLines(
-  id: string,
-  at: number,
-  text: string,
-  steers: readonly TaskEvent[],
-  delivered: Set<number>,
+  {
+    marks,
+    id,
+    at,
+    text,
+    steers,
+    delivered,
+  }: {
+    marks: MarksOf;
+    id: string;
+    at: number;
+    text: string;
+    steers: readonly TaskEvent[];
+    delivered: Set<number>;
+  },
   brief?: ServedBrief | null,
   carriedKnown = false,
   held: readonly string[] = [],
@@ -727,6 +837,8 @@ function sentLines(
   const noted = carriedKnown
     ? []
     : steers.filter((steer) => readsOf(steer)?.some((note) => notes.has(note)));
+  const briefLines = (shown: HiddenText): CrewLine[] =>
+    shown.text ? [{ kind: "brief", id, at, ...marked(marks, { text: bounded(shown) }) }] : [];
   if (brief) {
     // The brief the receipt served, whole, ends where it ends in the prompt. The lane's messages
     // that rode with it follow it, and the context its turn added follows them, as the receipt kept
@@ -743,8 +855,7 @@ function sentLines(
       const rows = (kept as { rows?: unknown } | undefined)?.rows;
       if (typeof length !== "number" || !Array.isArray(rows)) {
         const opens = CAPTAIN_MESSAGE_OPENINGS.some((opening) => text.includes(opening, end));
-        const shown = redactObserveText(opens ? text.slice(0, end) : text).trim();
-        return shown ? [{ kind: "brief", id, at, text: bounded(shown) }] : [];
+        return briefLines(trimHidden(hideObserveText(opens ? text.slice(0, end) : text)));
       }
       // The rows the turn handed, those its session read here or recorded before reads were noted.
       const carried = steers.filter(
@@ -752,22 +863,29 @@ function sentLines(
       );
       const context = Math.max(end, text.length - length);
       const lane = text.slice(end, context);
-      const shown = redactObserveText(
-        lane.trim()
-          ? [text.slice(0, end), text.slice(context)].map((part) => part.trim()).join("\n\n")
-          : text,
-      ).trim();
+      const shown = trimHidden(
+        hideObserveText(
+          lane.trim()
+            ? [text.slice(0, end), text.slice(context)].map((part) => part.trim()).join("\n\n")
+            : text,
+        ),
+      );
       return [
-        ...(shown ? [{ kind: "brief" as const, id, at, text: bounded(shown) }] : []),
+        ...briefLines(shown),
         ...(lane.trim()
-          ? sentLines(`${id}#sent`, at, lane, carried, delivered, undefined, true)
+          ? sentLines(
+              { marks, id: `${id}#sent`, at, text: lane, steers: carried, delivered },
+              undefined,
+              true,
+            )
           : []),
       ];
     }
   }
   // The record keeps a steer's text as `TaskTurns.recordSteer` wrote it - outside words noted,
   // then redacted - so it is found in the prompt written the same way.
-  const prompt = redactObserveText(withoutOutsideWords(text, at));
+  const read = hideObserveText(withoutOutsideWords(text, at));
+  const prompt = read.text;
   // Where in the prompt a steer stands, each place read once, so two steers with the same words
   // (two lines of pictures or files alone) are two places, never one place twice.
   const taken = new Set<number>();
@@ -789,7 +907,8 @@ function sentLines(
   if (brief !== undefined) {
     // The brief reads as it was sent, outside words included, up to the first message after it: a
     // steer it carries, or any captain's message, matched or not, whose files follow its opening.
-    const sent = redactObserveText(text);
+    const whole = hideObserveText(text);
+    const sent = whole.text;
     const cuts = [
       ...fresh
         .map(steerHead)
@@ -799,16 +918,13 @@ function sentLines(
     ].filter((start) => start >= 0);
     const briefText =
       cuts.length > 0 || fresh.length === 0
-        ? sent.slice(0, cuts.length > 0 ? Math.min(...cuts) : sent.length).trim()
-        : prompt.slice(0, Math.min(...taken)).trim();
-    const briefLine: CrewLine[] = briefText
-      ? [{ kind: "brief", id, at, text: bounded(briefText) }]
-      : [];
+        ? sliceHidden(whole, 0, cuts.length > 0 ? Math.min(...cuts) : sent.length)
+        : sliceHidden(read, 0, Math.min(...taken));
     return [
-      ...briefLine,
+      ...briefLines(trimHidden(briefText)),
       ...fresh.map((steer, index) => {
         delivered.add(steer.id);
-        return steerLine(steer, `${id}#${index}`, at, false);
+        return steerLine(marks, steer, `${id}#${index}`, at, false, read);
       }),
     ];
   }
@@ -818,12 +934,21 @@ function sentLines(
   if (carried.length === 0) {
     // A captain's message no steer was matched to stops at its lead: what follows is theirs and
     // its files, which the app's own line never shows.
-    const shown = captainLead(prompt) ?? prompt;
-    return [{ kind: "sent", id, at, from: "app", text: bounded(shown), queued: false }];
+    const shown = sliceHidden(read, 0, (captainLead(prompt) ?? prompt).length);
+    return [
+      {
+        kind: "sent",
+        id,
+        at,
+        from: "app",
+        ...marked(marks, { text: bounded(shown) }),
+        queued: false,
+      },
+    ];
   }
   return carried.map((steer, index) => {
     delivered.add(steer.id);
-    return steerLine(steer, carried.length === 1 ? id : `${id}#${index}`, at, false);
+    return steerLine(marks, steer, carried.length === 1 ? id : `${id}#${index}`, at, false, read);
   });
 }
 
@@ -948,11 +1073,14 @@ function captainLead(prompt: string): string | undefined {
   return head < 0 ? undefined : prompt.slice(0, head).trimEnd();
 }
 
+/** `prompt` is the input that carried the steer, the one place its hidden values still stand: the record has none. */
 function steerLine(
+  marks: MarksOf,
   steer: TaskEvent,
   id: string,
   at: number,
   queued: boolean,
+  prompt?: HiddenText,
 ): Extract<CrewLine, { kind: "sent" }> {
   const from = senderOf(steer);
   const via = steer.data?.via;
@@ -964,24 +1092,26 @@ function steerLine(
   // never their previews; one whose words cannot be found shows its whole text.
   const typed = steerTyped(steer);
   const files = typed !== undefined ? sentFilesOf(steerFiles(steer)) : undefined;
+  const kept = (words: string) =>
+    marksFrom(bounded(plainText(redactObserveText(words))).text, prompt);
+  const text = kept(
+    typed !== undefined && files
+      ? wordsWithFiles(typed, files, sent?.pictures)
+      : (captainWords(steer) ?? steer.text),
+  );
   return {
     kind: "sent",
     id,
     at,
     from,
-    text: bounded(
-      redactObserveText(
-        typed !== undefined && files
-          ? wordsWithFiles(typed, files, sent?.pictures)
-          : (captainWords(steer) ?? steer.text),
-      ),
-    ),
+    ...(files && typed !== undefined
+      ? { files, ...marked(marks, { text, words: kept(typed) }) }
+      : marked(marks, { text })),
     queued,
     ...(from === "captain"
       ? { via: via === "crewmate-tab" ? "crewmate-tab" : via === "thread" ? "thread" : "other" }
       : {}),
     ...(sent ? { sent } : {}),
-    ...(files && typed !== undefined ? { files, words: bounded(redactObserveText(typed)) } : {}),
   };
 }
 
@@ -1013,39 +1143,49 @@ function placeByTime(lines: CrewLine[], line: CrewLine): void {
 }
 
 /** A call to one of the app's own tools that reads as a block, or null for an ordinary call. */
-function blockLine(name: string, args: JsonRecord, id: string, at: number): CrewLine | null {
+function blockLine(
+  marks: MarksOf,
+  name: string,
+  args: JsonRecord,
+  id: string,
+  at: number,
+): CrewLine | null {
   if (name === CREW_BLOCK_TOOLS.plan) {
     const items = Array.isArray(args.plan)
       ? (args.plan as JsonRecord[]).flatMap((item) => {
           const state = planItemStateSchema.safeParse(item?.state);
-          return typeof item?.label === "string" && state.success
-            ? [{ label: redactObserveText(item.label), state: state.data }]
-            : [];
+          if (typeof item?.label !== "string" || !state.success) return [];
+          const label = hideObserveText(item.label);
+          return [{ label: label.text, state: state.data, ...marksField(marks(label)) }];
         })
       : [];
-    return { kind: "plan", id, at, text: redactObserveText(stringOf(args.text)), items };
+    const text = hideObserveText(stringOf(args.text));
+    return { kind: "plan", id, at, ...marked(marks, { text }), items };
   }
   if (name === CREW_BLOCK_TOOLS.report) {
-    const text = bounded(redactObserveText(stringOf(args.text)));
-    const summary = redactObserveText(firstLine(args.summary)) || firstLine(text);
-    return { kind: "report", id, at, summary, text };
+    const text = bounded(hideObserveText(stringOf(args.text)));
+    const given = hideObserveText(firstLine(args.summary));
+    const summary = given.text ? given : firstLineHidden(text);
+    return { kind: "report", id, at, ...marked(marks, { summary, text }) };
   }
   if (name === CREW_BLOCK_TOOLS.card) {
     return {
       kind: "card",
       id,
       at,
-      title: redactObserveText(firstLine(args.title)),
+      ...marked(marks, { title: hideObserveText(firstLine(args.title)) }),
       cardId: typeof args.id === "string" && args.id ? args.id : null,
     };
   }
   if (name === CREW_BLOCK_TOOLS.change) {
-    return { kind: "change", id, at, title: redactObserveText(firstLine(args.title)) };
+    const title = hideObserveText(firstLine(args.title));
+    return { kind: "change", id, at, ...marked(marks, { title }) };
   }
   return null;
 }
 
 function callLine(
+  marks: MarksOf,
   name: string,
   args: JsonRecord,
   id: string,
@@ -1058,22 +1198,21 @@ function callLine(
       : undefined;
   const shownName = bridged?.tool ?? name;
   const target = bridged?.verb
-    ? `${bridged.command} ${bridged.verb}`
-    : clip(redactObserveText(targetOf(name, args, worktree)));
+    ? plainText(`${bridged.command} ${bridged.verb}`)
+    : clip(hideObserveText(targetOf(name, args, worktree)));
   const described = firstLine(args.description);
   const reading = described
-    ? clip(redactObserveText(described))
-    : target
-      ? ""
-      : actionText({ at, name: shownName, arguments: args }, worktree);
-  const diff = diffOf(shownName, args);
+    ? clip(hideObserveText(described))
+    : target.text
+      ? plainText("")
+      : actionRead({ at, name: shownName, arguments: args }, worktree);
+  const diff = diffOf(shownName, args, marks);
   return {
     kind: "tool",
     id,
     at,
     name: shownName,
-    target,
-    reading,
+    ...marked(marks, { target, reading }),
     result: null,
     ...(diff ? { diff } : {}),
   };
@@ -1135,7 +1274,7 @@ function targetOf(name: string, args: JsonRecord, worktree: string): string {
 }
 
 /** What a call's result answered: its line count, its first line, and its pictures by ref. */
-function resultOf(message: JsonRecord, entryRef: string): CrewResult {
+function resultOf(marks: MarksOf, message: JsonRecord, entryRef: string): CrewResult {
   const content = Array.isArray(message.content) ? (message.content as JsonRecord[]) : [];
   const text = textOf(content).replace(/\s+$/, "");
   const pictures: CrewPictureRef[] = [];
@@ -1147,10 +1286,12 @@ function resultOf(message: JsonRecord, entryRef: string): CrewResult {
       });
     }
   });
+  const preview = clip(hideObserveText(firstLine(text)));
   return {
     ref: entryRef,
     lines: text ? text.split("\n").length : 0,
-    preview: clip(redactObserveText(firstLine(text))),
+    preview: preview.text,
+    ...marksField(marks(preview)),
     error: message.isError === true,
     pictures,
   };
@@ -1162,7 +1303,11 @@ function resultOf(message: JsonRecord, entryRef: string): CrewResult {
  * what it kept on either side, and a whole new file as its lines. Redacted
  * before it is split, so a secret over several lines goes whole.
  */
-export function diffOf(name: string, args: JsonRecord): CrewDiff | undefined {
+export function diffOf(
+  name: string,
+  args: JsonRecord,
+  marks: MarksOf = secretMarks,
+): CrewDiff | undefined {
   const pairs: { before: string; after: string }[] = [];
   const tool = name.toLowerCase();
   if (tool === "edit" || tool === "multiedit") {
@@ -1183,7 +1328,7 @@ export function diffOf(name: string, args: JsonRecord): CrewDiff | undefined {
   let removed = 0;
   pairs.forEach((pair, index) => {
     if (index > 0) lines.push({ kind: "gap", text: "" });
-    const hunk = hunkOf(redactObserveText(pair.before), redactObserveText(pair.after));
+    const hunk = hunkOf(marks, hideObserveText(pair.before), hideObserveText(pair.after));
     for (const line of hunk) {
       if (line.kind === "added") added += 1;
       if (line.kind === "removed") removed += 1;
@@ -1201,25 +1346,43 @@ export function diffOf(name: string, args: JsonRecord): CrewDiff | undefined {
 /** How many unchanged lines a hunk keeps on either side of what changed. */
 const CONTEXT_LINES = 2;
 
-function hunkOf(before: string, after: string): CrewDiffLine[] {
-  const old = before ? before.replace(/\n$/, "").split("\n") : [];
-  const next = after ? after.replace(/\n$/, "").split("\n") : [];
+function hunkOf(marks: MarksOf, before: HiddenText, after: HiddenText): CrewDiffLine[] {
+  const linesOf = (read: HiddenText) =>
+    read.text ? linesHidden(sliceHidden(read, 0, read.text.replace(/\n$/, "").length)) : [];
+  const old = linesOf(before);
+  const next = linesOf(after);
   let head = 0;
-  while (head < old.length && head < next.length && old[head] === next[head]) head += 1;
+  while (head < old.length && head < next.length && old[head]?.text === next[head]?.text) head += 1;
   let tail = 0;
   while (
     tail < old.length - head &&
     tail < next.length - head &&
-    old[old.length - 1 - tail] === next[next.length - 1 - tail]
+    old[old.length - 1 - tail]?.text === next[next.length - 1 - tail]?.text
   ) {
     tail += 1;
   }
-  const context = (text: string): CrewDiffLine => ({ kind: "context", text });
+  const drawn = (kind: CrewDiffLine["kind"]) => (read: MarkedText) => ({
+    kind,
+    text: read.text,
+    ...marksField(marks(read)),
+  });
+  // A line whose only change is a hidden value reads as kept, so its mark names a value only when both sides hold it.
+  const kept = (from: number, to: number, shift: number) =>
+    old.slice(from, to).map((read, index) => {
+      const other = next[from + index + shift];
+      return drawn("context")({
+        text: read.text,
+        hidden: read.hidden.map(({ value, ...mark }, piece) =>
+          other?.hidden[piece]?.value === value ? { ...mark, value } : mark,
+        ),
+      });
+    });
+  const tailAt = old.length - tail;
   return [
-    ...old.slice(Math.max(0, head - CONTEXT_LINES), head).map(context),
-    ...old.slice(head, old.length - tail).map((text): CrewDiffLine => ({ kind: "removed", text })),
-    ...next.slice(head, next.length - tail).map((text): CrewDiffLine => ({ kind: "added", text })),
-    ...old.slice(old.length - tail, old.length - tail + CONTEXT_LINES).map(context),
+    ...kept(Math.max(0, head - CONTEXT_LINES), head, 0),
+    ...old.slice(head, tailAt).map(drawn("removed")),
+    ...next.slice(head, next.length - tail).map(drawn("added")),
+    ...kept(tailAt, tailAt + CONTEXT_LINES, next.length - old.length),
   ];
 }
 
@@ -1260,12 +1423,10 @@ function firstLine(value: unknown): string {
 }
 
 /** A call's target or reading in one line, ending in an ellipsis past its bound. */
-function clip(text: string): string {
-  return text.length > CREW_CALL_TEXT_MAX
-    ? `${cutText(text, CREW_CALL_TEXT_MAX - 1).trimEnd()}…`
-    : text;
+function clip(read: HiddenText): HiddenText {
+  return clipHidden(read, CREW_CALL_TEXT_MAX);
 }
 
-function bounded(text: string): string {
-  return text.length > CREW_TEXT_MAX ? `${cutText(text, CREW_TEXT_MAX - 1).trimEnd()}…` : text;
+function bounded(read: HiddenText): HiddenText {
+  return clipHidden(read, CREW_TEXT_MAX);
 }
