@@ -435,6 +435,21 @@ Thủy thủ đoàn chỉ tạo hình ảnh bằng Grok khi đồng hồ Grok c�
 Tắt một công tắc thì thủy thủ đoàn không tạo hình ảnh bằng mục đó nữa.
 Tab tới từng công tắc, và Space bật hoặc tắt nó.
 
+## Tạo video {#video-generation}
+
+Dưới **Trí tuệ**, sau **Tạo hình ảnh**, **Tạo video** cho phép thủy thủ đoàn của bạn tạo video ngắn bằng Grok Imagine của xAI qua gói đăng ký Grok của bạn.
+Mục này hiện khi có một gói đăng ký Grok được kết nối, trên máy tính nơi thuyền phó của bạn sống hoặc trên một máy tính chạy công việc của bạn; một khóa API Grok không bao giờ tạo video.
+
+Ban đầu mục này được bật.
+Thủy thủ chỉ tạo video khi công việc cần, chẳng hạn một clip ra mắt hay một hình nền chuyển động, và lưu nó thành một tệp MP4 mới trong bản sao làm việc hoặc thư mục tác vụ, không bao giờ ghi đè lên một tệp.
+Một video dài từ 1 đến 15 giây: 6 giây ở 720p không có âm thanh, trừ khi công việc cần khác đi.
+**Mô hình** chọn thứ dùng để tạo mọi video, và mỗi lựa chọn hiển thị giá của xAI cho một giây.
+Video tính vào hạn mức Grok của bạn và dùng nhiều hơn hình ảnh rất nhiều.
+Thủy thủ đoàn chỉ bắt đầu một video khi đồng hồ Grok còn hiển thị ít nhất 10%, và mỗi lần chỉ tạo một video trên mỗi gói đăng ký.
+Thủy thủ làm việc trên một máy tính khác của bạn tạo video ở đó, bằng gói đăng ký Grok được kết nối trên máy tính đó.
+Tắt công tắc thì thủy thủ đoàn không tạo video nữa.
+Tab tới công tắc và mô hình, và Space bật hoặc tắt công tắc.
+
 ## Cuộc trò chuyện dài {#long-conversations}
 
 Khi một cuộc trò chuyện trở nên dài, thuyền phó và thủy thủ đoàn tóm tắt nó và tiếp tục từ bản tóm tắt, để mỗi tin nhắn tốn ít chi phí hơn mà vẫn vừa với mô hình.

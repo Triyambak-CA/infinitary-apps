@@ -338,6 +338,7 @@ The plural forms are "one", "few", "many" and "other": "one" for 1 alone ("1 zad
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | „Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | użytkownik | "jako {user}"; "Działa jako {user}" for running as that user. |
 | version (replaces SHA, hash) | wersja | |
+| video generation, video (Settings > Intelligence list) | generowanie filmów, film | A video a crewmate makes as part of its work; a card's own recording keeps the demo words. |
 | vote (on a shared card's options) | głos, głosowanie | "głosy", "głosów"; to vote is "zagłosować". |
 | waiting on others (sub-line under Working) | czeka na innych | |
 | Waiting on you (board lane) | Czeka na ciebie | |

@@ -33,6 +33,13 @@ Nada mais do seu projeto vai junto.
 Desligue **Geração de imagens** em Ajustes → **Inteligência** e nada sai.
 Veja [Geração de imagens](/pt-br/subscriptions-and-quota/#image-generation).
 
+## Vídeos que sua tripulação cria {#videos-your-crew-makes}
+
+Quando um tripulante cria um vídeo, o prompt dele e a imagem inicial que ele indica, se houver, saem para a xAI pela sua assinatura do Grok, e o vídeo volta.
+Nada mais do seu projeto vai junto.
+Desligue **Geração de vídeos** em Ajustes → **Inteligência** e nada sai.
+Veja [Geração de vídeos](/pt-br/subscriptions-and-quota/#video-generation).
+
 ## Seus projetos vão para onde eles ficam {#your-projects-go-where-they-live}
 
 Um tripulante trabalha em uma cópia de trabalho do seu projeto no seu computador.

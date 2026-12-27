@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Stop the command";
 "accountsUseSavedResetsSignInFirst" = "Codex is not signed in to %1$@ yet, so Use saved resets on their own stays off. Turn it on from the account's row in Settings to sign Codex in.";
 "activityMadeAPicture" = "Made a picture";
+"activityMadeAVideo" = "Made a video";
 "activityMadePicture" = "Made a picture: %1$@";
+"activityMadeVideo" = "Made a video: %1$@";
 "activityPanelLinesLabel" = "Activity lines";
 "activitySearchedWebWith" = "Searched the web with %2$@ for \"%1$@\"";
 "attachCancelled" = "Cancelled %1$@";
@@ -9154,6 +9156,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Show more";
 "settingsVersionTitle" = "Version";
+"settingsVideoGenerationAllow" = "Allow %1$@ for video generation";
+"settingsVideoGenerationHeading" = "Video generation";
+"settingsVideoGenerationIntro" = "Crewmates make short videos with this when their work needs one, such as a launch clip or a moving background.";
+"settingsVideoGenerationModel" = "Model";
+"settingsVideoGenerationModelNote" = "These are xAI's listed prices, and each video counts on your Grok allowance. A new choice starts with the next video.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ a second at 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (standard)";
+"settingsVideoGenerationSaveFailed" = "The Video generation list could not be saved. Try again.";
 "settingsWebSearchAdd" = "Add";
 "settingsWebSearchAddExaKey" = "Exa with your key";
 "settingsWebSearchAddFailed" = "The service could not be added. Try again.";

@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Zastavit příkaz";
 "accountsUseSavedResetsSignInFirst" = "Codex ještě není přihlášen k účtu %1$@, takže volba „Uplatňovat uložené resety automaticky“ zůstává vypnutá. Zapnutím na řádku účtu v Nastavení Codex přihlásíte.";
 "activityMadeAPicture" = "Vytvořil obrázek";
+"activityMadeAVideo" = "Vytvořil video";
 "activityMadePicture" = "Vytvořil obrázek: %1$@";
+"activityMadeVideo" = "Vytvořil video: %1$@";
 "activityPanelLinesLabel" = "Řádky aktivity";
 "activitySearchedWebWith" = "Hledal na webu „%1$@“ pomocí služby %2$@";
 "attachCancelled" = "Zrušeno: %1$@";
@@ -9154,6 +9156,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Zobrazit více";
 "settingsVersionTitle" = "Verze";
+"settingsVideoGenerationAllow" = "Povolit %1$@ pro generování videí";
+"settingsVideoGenerationHeading" = "Generování videí";
+"settingsVideoGenerationIntro" = "Členové posádky s ním vytvářejí krátká videa, když je jejich práce potřebuje, například klip k uvedení nebo pohyblivé pozadí.";
+"settingsVideoGenerationModel" = "Model";
+"settingsVideoGenerationModelNote" = "Jde o ceny z ceníku xAI a každé video čerpá váš limit Grok. Nová volba platí od dalšího videa.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ za sekundu při 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (výchozí)";
+"settingsVideoGenerationSaveFailed" = "Seznam „Generování videí“ se nepodařilo uložit. Zkuste to znovu.";
 "settingsWebSearchAdd" = "Přidat";
 "settingsWebSearchAddExaKey" = "Exa s vlastním klíčem";
 "settingsWebSearchAddFailed" = "Službu se nepodařilo přidat. Zkuste to znovu.";

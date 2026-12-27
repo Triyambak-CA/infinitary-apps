@@ -435,6 +435,21 @@ Sua tripulação só cria imagens com o Grok enquanto o medidor do Grok mostra c
 Desligue um botão e sua tripulação não cria imagens com ele.
 Tab chega a cada botão, e Espaço liga ou desliga.
 
+## Geração de vídeos {#video-generation}
+
+Em **Inteligência**, depois de **Geração de imagens**, **Geração de vídeos** permite que sua tripulação crie vídeos curtos com o Grok Imagine da xAI pela sua assinatura do Grok.
+Ela aparece enquanto uma assinatura do Grok está conectada, no computador onde seu imediato mora ou em um que executa o seu trabalho; uma chave de API do Grok nunca cria vídeos.
+
+Ela começa ligada.
+Um tripulante só cria um vídeo quando o trabalho precisa de um, como um clipe de lançamento ou um fundo em movimento, e o salva como um MP4 novo na cópia de trabalho ou na pasta da tarefa, nunca por cima de um arquivo.
+Um vídeo dura de 1 a 15 segundos: 6 segundos em 720p sem som, a menos que o trabalho peça outra coisa.
+**Modelo** escolhe com o que cada vídeo é criado, e cada opção mostra o preço da xAI por segundo.
+Os vídeos contam na sua franquia do Grok e gastam muito mais dela do que as imagens.
+Sua tripulação só começa um vídeo enquanto o medidor do Grok mostra pelo menos 10% restantes, e cria um de cada vez em cada assinatura.
+Um tripulante que trabalha em outro dos seus computadores cria os vídeos lá, com a assinatura do Grok conectada naquele computador.
+Desligue o botão e sua tripulação não cria vídeos.
+Tab chega ao botão e ao modelo, e Espaço liga ou desliga o botão.
+
 ## Conversas longas {#long-conversations}
 
 Quando uma conversa fica longa, seu imediato e sua tripulação a resumem e continuam a partir do resumo, para que cada mensagem custe menos e ainda caiba no modelo.

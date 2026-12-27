@@ -33,6 +33,13 @@ Codex나 Claude로 하는 검색은 내 요금제를 통해 OpenAI나 Anthropic�
 설정 → **지능**에서 **이미지 생성**을 끄면 아무것도 가지 않아요.
 [이미지 생성](/ko/subscriptions-and-quota/#image-generation)을 보세요.
 
+## 선원이 만드는 동영상 {#videos-your-crew-makes}
+
+선원이 동영상을 만들 때, 그 프롬프트와 선원이 지정한 시작 그림이 있으면 그 그림이 내 Grok 구독을 통해 xAI로 가고, 동영상이 돌아와요.
+프로젝트의 다른 것은 함께 가지 않아요.
+설정 → **지능**에서 **동영상 생성**을 끄면 아무것도 가지 않아요.
+[동영상 생성](/ko/subscriptions-and-quota/#video-generation)을 보세요.
+
 ## 프로젝트는 프로젝트가 있는 곳으로 가요 {#your-projects-go-where-they-live}
 
 선원은 컴퓨터에 있는 프로젝트의 작업 사본에서 일해요.

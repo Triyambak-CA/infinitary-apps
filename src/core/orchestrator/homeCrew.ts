@@ -100,6 +100,7 @@ import type { WorkflowEvidenceService } from "./workflowEvidence";
 export function startHomeCrew({
   webSearch,
   images,
+  videos,
   captainPlaces,
   decisions,
   tasks,
@@ -186,6 +187,8 @@ export function startHomeCrew({
   webSearch?: import("../search/webSearchService").HomeWebSearch;
   /** The crew's pictures from a Codex plan (docs/image-generation.md). */
   images?: import("../image/homeImages").HomeImages;
+  /** The crew's videos from a Grok subscription (docs/video-generation.md). */
+  videos?: import("../video/homeVideos").HomeVideos;
   captainPlaces: CaptainPlaces;
   decisions: DecisionModels;
   tasks: TaskService;
@@ -412,6 +415,7 @@ export function startHomeCrew({
     },
     ...(webSearch ? { webSearch } : {}),
     ...(images ? { images } : {}),
+    ...(videos ? { videos } : {}),
     personalVersion: async (plugins) => (await homePersonalSet.current(plugins)).version,
     runbooks,
     build: host.app.version,

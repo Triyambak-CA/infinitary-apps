@@ -82,11 +82,11 @@ import type { FileViewAnswer } from "./fileViewer";
 import type { MoveLeave } from "./firstMateRoles";
 import type { FirstMatesView, ShowFirstMateAnswer } from "./firstMates";
 import type { CrewWord, FirstRunView } from "./firstRun";
+import type { GenerationSettingsApi } from "./generationSettings";
 import type { HomeAtAnswer, HomeAtOptions } from "./homeAt";
 import type { HomeMoveProgress, HomeMoveReady } from "./homeMove";
 import type { HomeUpdate } from "./homeUpdate";
 import type { HookFileText, HooksChange, HooksView } from "./hooks";
-import type { ImageGenerationRow, ImageGenerationView } from "./imageGeneration";
 import type { AppInfo, InvokeResponse, RecordedKey } from "./ipc";
 import type { JoinAtAnswer, JoinAtOptions, SetUpHere, SetUpReads } from "./joinByAddress";
 import type { KeptJobsView, KeptJobView, KeptRemoveResult } from "./keptJobs";
@@ -1101,7 +1101,7 @@ export type FirstmateApi = SignInsApi & {
     models: () => Promise<ModelsCatalogView | null>;
     onSnapshot: (listener: (snapshot: QuotaSnapshotView) => void) => () => void;
   };
-  settings: {
+  settings: GenerationSettingsApi & {
     getRouting: () => Promise<RoutingSettings>;
     setRouting: (settings: RoutingSettings) => Promise<RoutingSettings>;
     getFirstmateModel: () => Promise<PiModelRefView | null>;
@@ -1167,9 +1167,6 @@ export type FirstmateApi = SignInsApi & {
     /** Where long conversations summarize (Settings → Intelligence; INF-6693). */
     getSummaryPoint: () => Promise<SummaryPointView>;
     setSummaryPoint: (point: SummaryPoint) => Promise<SummaryPointView>;
-    /** The Image generation list (docs/image-generation.md). */
-    getImageGeneration: () => Promise<ImageGenerationView>;
-    setImageGeneration: (row: ImageGenerationRow, allowed: boolean) => Promise<ImageGenerationView>;
     getWebSearch: () => Promise<WebSearchView>;
     setWebSearch: (row: WebSearchRow, allowed: boolean) => Promise<WebSearchView>;
     /** Keeps the key in Secrets and adds the service to the Web search list. */

@@ -409,7 +409,9 @@
 "accountsStopCommand" = "명령 중단";
 "accountsUseSavedResetsSignInFirst" = "Codex가 아직 %1$@에 로그인하지 않아 ‘저장된 재설정 자동 사용’은 꺼져 있어요. 설정에서 계정 행에서 켜면 Codex에 로그인해요.";
 "activityMadeAPicture" = "그림을 만듦";
+"activityMadeAVideo" = "동영상을 만듦";
 "activityMadePicture" = "그림을 만듦: %1$@";
+"activityMadeVideo" = "동영상을 만듦: %1$@";
 "activityPanelLinesLabel" = "활동 줄";
 "activitySearchedWebWith" = "%2$@(으)로 웹에서 \"%1$@\" 검색";
 "attachCancelled" = "%1$@ 취소됨";
@@ -9156,6 +9158,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "더 보기";
 "settingsVersionTitle" = "버전";
+"settingsVideoGenerationAllow" = "동영상 생성에 %1$@ 허용";
+"settingsVideoGenerationHeading" = "동영상 생성";
+"settingsVideoGenerationIntro" = "선원은 출시 클립이나 움직이는 배경처럼 작업에 동영상이 필요할 때 이 목록으로 짧은 동영상을 만들어요.";
+"settingsVideoGenerationModel" = "모델";
+"settingsVideoGenerationModelNote" = "xAI가 공개한 가격이고, 동영상마다 내 Grok 한도에 포함돼요. 새로 고른 모델은 다음 동영상부터 써요.";
+"settingsVideoGenerationModelPrice" = "%1$@: 720p에서 1초에 %2$@";
+"settingsVideoGenerationModelStandard" = "%1$@ (기본)";
+"settingsVideoGenerationSaveFailed" = "동영상 생성 목록을 저장하지 못했어요. 다시 시도해 주세요.";
 "settingsWebSearchAdd" = "추가";
 "settingsWebSearchAddExaKey" = "내 키로 Exa";
 "settingsWebSearchAddFailed" = "서비스를 추가하지 못했어요. 다시 시도해 주세요.";

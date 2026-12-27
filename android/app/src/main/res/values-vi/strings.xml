@@ -436,7 +436,9 @@
     <string name="accountsStopCommand">Dừng lệnh</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex chưa đăng nhập vào %1$s, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.</string>
     <string name="activityMadeAPicture">Đã tạo hình ảnh</string>
+    <string name="activityMadeAVideo">Đã tạo video</string>
     <string name="activityMadePicture">Đã tạo hình ảnh: %1$s</string>
+    <string name="activityMadeVideo">Đã tạo video: %1$s</string>
     <string name="activityPanelLinesLabel">Các dòng hoạt động</string>
     <string name="activitySearchedWebWith">Đã tìm trên web bằng %2$s: \"%1$s\"</string>
     <string name="attachCancelled">Đã hủy %1$s</string>
@@ -10105,6 +10107,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Xem thêm</string>
     <string name="settingsVersionTitle">Phiên bản</string>
+    <string name="settingsVideoGenerationAllow">Cho phép %1$s tạo video</string>
+    <string name="settingsVideoGenerationHeading">Tạo video</string>
+    <string name="settingsVideoGenerationIntro">Thủy thủ tạo video ngắn bằng nguồn này khi công việc cần, chẳng hạn một clip ra mắt hay một hình nền chuyển động.</string>
+    <string name="settingsVideoGenerationModel">Mô hình</string>
+    <string name="settingsVideoGenerationModelNote">Đây là giá xAI niêm yết, và mỗi video tính vào hạn mức Grok của bạn. Lựa chọn mới áp dụng từ video tiếp theo.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s mỗi giây ở 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (chuẩn)</string>
+    <string name="settingsVideoGenerationSaveFailed">Không lưu được danh sách tạo video. Hãy thử lại.</string>
     <string name="settingsWebSearchAdd">Thêm</string>
     <string name="settingsWebSearchAddExaKey">Exa bằng khóa của bạn</string>
     <string name="settingsWebSearchAddFailed">Không thêm được dịch vụ. Hãy thử lại.</string>

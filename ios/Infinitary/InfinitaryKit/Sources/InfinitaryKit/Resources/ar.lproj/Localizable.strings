@@ -409,7 +409,9 @@
 "accountsStopCommand" = "إيقاف الأمر";
 "accountsUseSavedResetsSignInFirst" = "لم يسجّل Codex الدخول إلى %1$@ بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.";
 "activityMadeAPicture" = "صنع صورة";
+"activityMadeAVideo" = "صنع مقطع فيديو";
 "activityMadePicture" = "صنع صورة: %1$@";
+"activityMadeVideo" = "صنع مقطع فيديو: %1$@";
 "activityPanelLinesLabel" = "أسطر النشاط";
 "activitySearchedWebWith" = "بحث في الويب باستخدام %2$@ عن \"%1$@\"";
 "attachCancelled" = "أُلغي %1$@";
@@ -9154,6 +9156,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "عرض المزيد";
 "settingsVersionTitle" = "الإصدار";
+"settingsVideoGenerationAllow" = "السماح بـ %1$@ لإنشاء الفيديو";
+"settingsVideoGenerationHeading" = "إنشاء الفيديو";
+"settingsVideoGenerationIntro" = "يصنع أفراد الطاقم مقاطع فيديو قصيرة بهذا المصدر عندما يحتاج عملهم إلى مقطع، مثل مقطع إطلاق أو خلفية متحركة.";
+"settingsVideoGenerationModel" = "النموذج";
+"settingsVideoGenerationModelNote" = "هذه أسعار xAI المعلنة، ويُحتسب كل مقطع فيديو من حصتك في Grok. يسري الاختيار الجديد من مقطع الفيديو التالي.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ للثانية بدقة 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (قياسي)";
+"settingsVideoGenerationSaveFailed" = "تعذّر حفظ قائمة إنشاء الفيديو. حاول مرة أخرى.";
 "settingsWebSearchAdd" = "إضافة";
 "settingsWebSearchAddExaKey" = "Exa بمفتاحك";
 "settingsWebSearchAddFailed" = "تعذّرت إضافة الخدمة. حاول مرة أخرى.";

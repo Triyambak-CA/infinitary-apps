@@ -460,7 +460,9 @@
     <string name="accountsStopCommand">Zastavit příkaz</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ještě není přihlášen k účtu %1$s, takže volba „Uplatňovat uložené resety automaticky“ zůstává vypnutá. Zapnutím na řádku účtu v Nastavení Codex přihlásíte.</string>
     <string name="activityMadeAPicture">Vytvořil obrázek</string>
+    <string name="activityMadeAVideo">Vytvořil video</string>
     <string name="activityMadePicture">Vytvořil obrázek: %1$s</string>
+    <string name="activityMadeVideo">Vytvořil video: %1$s</string>
     <string name="activityPanelLinesLabel">Řádky aktivity</string>
     <string name="activitySearchedWebWith">Hledal na webu „%1$s“ pomocí služby %2$s</string>
     <string name="attachCancelled">Zrušeno: %1$s</string>
@@ -11053,6 +11055,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Zobrazit více</string>
     <string name="settingsVersionTitle">Verze</string>
+    <string name="settingsVideoGenerationAllow">Povolit %1$s pro generování videí</string>
+    <string name="settingsVideoGenerationHeading">Generování videí</string>
+    <string name="settingsVideoGenerationIntro">Členové posádky s ním vytvářejí krátká videa, když je jejich práce potřebuje, například klip k uvedení nebo pohyblivé pozadí.</string>
+    <string name="settingsVideoGenerationModel">Model</string>
+    <string name="settingsVideoGenerationModelNote">Jde o ceny z ceníku xAI a každé video čerpá váš limit Grok. Nová volba platí od dalšího videa.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s za sekundu při 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (výchozí)</string>
+    <string name="settingsVideoGenerationSaveFailed">Seznam „Generování videí“ se nepodařilo uložit. Zkuste to znovu.</string>
     <string name="settingsWebSearchAdd">Přidat</string>
     <string name="settingsWebSearchAddExaKey">Exa s vlastním klíčem</string>
     <string name="settingsWebSearchAddFailed">Službu se nepodařilo přidat. Zkuste to znovu.</string>

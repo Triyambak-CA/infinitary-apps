@@ -476,7 +476,9 @@
     <string name="accountsStopCommand">إيقاف الأمر</string>
     <string name="accountsUseSavedResetsSignInFirst">لم يسجّل Codex الدخول إلى %1$s بعد، لذا يبقى «استخدام إعادات التعيين المحفوظة تلقائيًا» متوقفًا. شغّله من صف الحساب في الإعدادات ليسجّل Codex الدخول.</string>
     <string name="activityMadeAPicture">صنع صورة</string>
+    <string name="activityMadeAVideo">صنع مقطع فيديو</string>
     <string name="activityMadePicture">صنع صورة: %1$s</string>
+    <string name="activityMadeVideo">صنع مقطع فيديو: %1$s</string>
     <string name="activityPanelLinesLabel">أسطر النشاط</string>
     <string name="activitySearchedWebWith">بحث في الويب باستخدام %2$s عن \"%1$s\"</string>
     <string name="attachCancelled">أُلغي %1$s</string>
@@ -11685,6 +11687,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">عرض المزيد</string>
     <string name="settingsVersionTitle">الإصدار</string>
+    <string name="settingsVideoGenerationAllow">السماح بـ %1$s لإنشاء الفيديو</string>
+    <string name="settingsVideoGenerationHeading">إنشاء الفيديو</string>
+    <string name="settingsVideoGenerationIntro">يصنع أفراد الطاقم مقاطع فيديو قصيرة بهذا المصدر عندما يحتاج عملهم إلى مقطع، مثل مقطع إطلاق أو خلفية متحركة.</string>
+    <string name="settingsVideoGenerationModel">النموذج</string>
+    <string name="settingsVideoGenerationModelNote">هذه أسعار xAI المعلنة، ويُحتسب كل مقطع فيديو من حصتك في Grok. يسري الاختيار الجديد من مقطع الفيديو التالي.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s للثانية بدقة 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (قياسي)</string>
+    <string name="settingsVideoGenerationSaveFailed">تعذّر حفظ قائمة إنشاء الفيديو. حاول مرة أخرى.</string>
     <string name="settingsWebSearchAdd">إضافة</string>
     <string name="settingsWebSearchAddExaKey">Exa بمفتاحك</string>
     <string name="settingsWebSearchAddFailed">تعذّرت إضافة الخدمة. حاول مرة أخرى.</string>

@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Parar o comando";
 "accountsUseSavedResetsSignInFirst" = "O Codex ainda não fez login em %1$@, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex.";
 "activityMadeAPicture" = "Criou uma imagem";
+"activityMadeAVideo" = "Criou um vídeo";
 "activityMadePicture" = "Criou uma imagem: %1$@";
+"activityMadeVideo" = "Criou um vídeo: %1$@";
 "activityPanelLinesLabel" = "Linhas de atividade";
 "activitySearchedWebWith" = "Pesquisou na web com %2$@: \"%1$@\"";
 "attachCancelled" = "%1$@ cancelado";
@@ -9154,6 +9156,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Mostrar mais";
 "settingsVersionTitle" = "Versão";
+"settingsVideoGenerationAllow" = "Permitir %1$@ para geração de vídeos";
+"settingsVideoGenerationHeading" = "Geração de vídeos";
+"settingsVideoGenerationIntro" = "Os tripulantes criam vídeos curtos com esta fonte quando o trabalho precisa de um, como um clipe de lançamento ou um fundo em movimento.";
+"settingsVideoGenerationModel" = "Modelo";
+"settingsVideoGenerationModelNote" = "Estes são os preços divulgados pela xAI, e cada vídeo conta na sua franquia do Grok. Uma nova escolha vale a partir do próximo vídeo.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ por segundo em 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (padrão)";
+"settingsVideoGenerationSaveFailed" = "Não foi possível salvar a lista de geração de vídeos. Tente de novo.";
 "settingsWebSearchAdd" = "Adicionar";
 "settingsWebSearchAddExaKey" = "Exa com sua chave";
 "settingsWebSearchAddFailed" = "Não foi possível adicionar o serviço. Tente de novo.";

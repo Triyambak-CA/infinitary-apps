@@ -435,6 +435,21 @@ Deine Crew erstellt Grok-Bilder nur, solange die Grok-Anzeige noch geteiltes Gut
 Schalte einen Schalter aus, und deine Crew erstellt damit keine Bilder.
 Tab erreicht jeden Schalter, und die Leertaste schaltet ihn ein oder aus.
 
+## Videoerzeugung {#video-generation}
+
+Unter **Intelligenz** lässt **Videoerzeugung** nach **Bilderzeugung** deine Crew kurze Videos mit Grok Imagine von xAI über dein Grok-Abo erstellen.
+Es erscheint, solange ein Grok-Abo verbunden ist, auf dem Computer, auf dem dein erster Offizier lebt, oder auf einem, der deine Arbeit ausführt; ein Grok-API-Schlüssel erstellt nie Videos.
+
+Es ist anfangs an.
+Ein Crewmitglied erstellt ein Video nur, wenn seine Arbeit eines braucht, etwa einen Clip zum Start oder einen bewegten Hintergrund, und speichert es als neue MP4-Datei in seiner Arbeitskopie oder seinem Aufgabenordner, nie über eine vorhandene Datei.
+Ein Video dauert 1 bis 15 Sekunden: 6 Sekunden bei 720p ohne Ton, außer die Arbeit verlangt etwas anderes.
+**Modell** legt fest, womit jedes Video erstellt wird, und jede Auswahl zeigt den Preis von xAI pro Sekunde.
+Videos zählen auf dein Grok-Kontingent und verbrauchen weit mehr davon als Bilder.
+Deine Crew beginnt ein Video nur, solange die Grok-Anzeige noch mindestens 10 % zeigt, und erstellt auf jedem Abo immer nur eines gleichzeitig.
+Ein Crewmitglied auf einem deiner anderen Computer erstellt seine Videos dort, mit dem Grok-Abo, das auf diesem Computer verbunden ist.
+Schalte den Schalter aus, und deine Crew erstellt keine Videos.
+Tab erreicht den Schalter und das Modell, und die Leertaste schaltet den Schalter ein oder aus.
+
 ## Lange Unterhaltungen {#long-conversations}
 
 Wenn eine Unterhaltung lang wird, fassen dein erster Offizier und deine Crew sie zusammen und machen mit der Zusammenfassung weiter, damit jede Nachricht weniger kostet und weiter in das Modell passt.

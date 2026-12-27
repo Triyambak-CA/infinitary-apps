@@ -460,7 +460,9 @@
     <string name="accountsStopCommand">Zatrzymaj polecenie</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex nie jest jeszcze zalogowany na konto %1$s, więc przełącznik „Samodzielnie używaj zapisanych resetów” pozostaje wyłączony. Włącz go w wierszu konta w Ustawieniach, aby zalogować Codex.</string>
     <string name="activityMadeAPicture">Utworzono obraz</string>
+    <string name="activityMadeAVideo">Utworzono film</string>
     <string name="activityMadePicture">Utworzono obraz: %1$s</string>
+    <string name="activityMadeVideo">Utworzono film: %1$s</string>
     <string name="activityPanelLinesLabel">Wiersze aktywności</string>
     <string name="activitySearchedWebWith">Wyszukano w sieci przez %2$s: „%1$s”</string>
     <string name="attachCancelled">Anulowano: %1$s</string>
@@ -11053,6 +11055,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Pokaż więcej</string>
     <string name="settingsVersionTitle">Wersja</string>
+    <string name="settingsVideoGenerationAllow">Zezwól na generowanie filmów przez %1$s</string>
+    <string name="settingsVideoGenerationHeading">Generowanie filmów</string>
+    <string name="settingsVideoGenerationIntro">Członkowie załogi tworzą nim krótkie filmy, gdy wymaga tego ich praca – na przykład klip na premierę albo ruchome tło.</string>
+    <string name="settingsVideoGenerationModel">Model</string>
+    <string name="settingsVideoGenerationModelNote">To ceny z cennika xAI, a każdy film liczy się do Twojego limitu Grok. Nowy wybór działa od następnego filmu.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s za sekundę przy 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (domyślny)</string>
+    <string name="settingsVideoGenerationSaveFailed">Nie udało się zapisać listy „Generowanie filmów”. Spróbuj ponownie.</string>
     <string name="settingsWebSearchAdd">Dodaj</string>
     <string name="settingsWebSearchAddExaKey">Exa z twoim kluczem</string>
     <string name="settingsWebSearchAddFailed">Nie udało się dodać usługi. Spróbuj ponownie.</string>

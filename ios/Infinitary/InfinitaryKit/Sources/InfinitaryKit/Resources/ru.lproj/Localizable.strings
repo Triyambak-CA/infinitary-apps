@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Остановить команду";
 "accountsUseSavedResetsSignInFirst" = "Codex ещё не вошёл в аккаунт %1$@, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.";
 "activityMadeAPicture" = "Создал изображение";
+"activityMadeAVideo" = "Создал видео";
 "activityMadePicture" = "Создал изображение: %1$@";
+"activityMadeVideo" = "Создал видео: %1$@";
 "activityPanelLinesLabel" = "Строки активности";
 "activitySearchedWebWith" = "Искал в интернете с помощью %2$@: «%1$@»";
 "attachCancelled" = "Отменено: %1$@";
@@ -9154,6 +9156,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Показать больше";
 "settingsVersionTitle" = "Версия";
+"settingsVideoGenerationAllow" = "Разрешить %1$@ для создания видео";
+"settingsVideoGenerationHeading" = "Создание видео";
+"settingsVideoGenerationIntro" = "Члены экипажа создают с его помощью короткие видео, когда этого требует работа, например ролик к запуску или движущийся фон.";
+"settingsVideoGenerationModel" = "Модель";
+"settingsVideoGenerationModelNote" = "Это цены из прайс-листа xAI, и каждое видео расходует ваш лимит Grok. Новый выбор действует со следующего видео.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ за секунду при 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (по умолчанию)";
+"settingsVideoGenerationSaveFailed" = "Не удалось сохранить список создания видео. Попробуйте ещё раз.";
 "settingsWebSearchAdd" = "Добавить";
 "settingsWebSearchAddExaKey" = "Exa с вашим ключом";
 "settingsWebSearchAddFailed" = "Не удалось добавить сервис. Попробуйте ещё раз.";

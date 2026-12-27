@@ -82,6 +82,7 @@ export const SETTINGS_ROWS_WITHOUT_PLACES = [
   "project-accounts",
   "project-integrations",
   "runbooks-community",
+  "video-generation-grok",
 ] as const;
 
 const FONT_TITLES = {

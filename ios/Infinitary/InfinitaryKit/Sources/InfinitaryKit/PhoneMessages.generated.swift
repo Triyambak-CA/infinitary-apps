@@ -422,7 +422,9 @@ public enum PhoneMessages {
     public static func `accountsStopCommand`() -> String { PhoneWords.format("accountsStopCommand", []) }
     public static func `accountsUseSavedResetsSignInFirst`(`account`: String) -> String { PhoneWords.format("accountsUseSavedResetsSignInFirst", [`account`]) }
     public static func `activityMadeAPicture`() -> String { PhoneWords.format("activityMadeAPicture", []) }
+    public static func `activityMadeAVideo`() -> String { PhoneWords.format("activityMadeAVideo", []) }
     public static func `activityMadePicture`(`path`: String) -> String { PhoneWords.format("activityMadePicture", [`path`]) }
+    public static func `activityMadeVideo`(`path`: String) -> String { PhoneWords.format("activityMadeVideo", [`path`]) }
     public static func `activityPanelLinesLabel`() -> String { PhoneWords.format("activityPanelLinesLabel", []) }
     public static func `activitySearchedWebWith`(`query`: String, `source`: String) -> String { PhoneWords.format("activitySearchedWebWith", [`query`, `source`]) }
     public static func `attachCancelled`(`name`: String) -> String { PhoneWords.format("attachCancelled", [`name`]) }
@@ -9475,6 +9477,14 @@ public enum PhoneMessages {
     public static func `settingsVersionRunning`(`name`: String) -> String { PhoneWords.format("settingsVersionRunning", [`name`]) }
     public static func `settingsVersionShowMore`() -> String { PhoneWords.format("settingsVersionShowMore", []) }
     public static func `settingsVersionTitle`() -> String { PhoneWords.format("settingsVersionTitle", []) }
+    public static func `settingsVideoGenerationAllow`(`source`: String) -> String { PhoneWords.format("settingsVideoGenerationAllow", [`source`]) }
+    public static func `settingsVideoGenerationHeading`() -> String { PhoneWords.format("settingsVideoGenerationHeading", []) }
+    public static func `settingsVideoGenerationIntro`() -> String { PhoneWords.format("settingsVideoGenerationIntro", []) }
+    public static func `settingsVideoGenerationModel`() -> String { PhoneWords.format("settingsVideoGenerationModel", []) }
+    public static func `settingsVideoGenerationModelNote`() -> String { PhoneWords.format("settingsVideoGenerationModelNote", []) }
+    public static func `settingsVideoGenerationModelPrice`(`name`: String, `price`: String) -> String { PhoneWords.format("settingsVideoGenerationModelPrice", [`name`, `price`]) }
+    public static func `settingsVideoGenerationModelStandard`(`name`: String) -> String { PhoneWords.format("settingsVideoGenerationModelStandard", [`name`]) }
+    public static func `settingsVideoGenerationSaveFailed`() -> String { PhoneWords.format("settingsVideoGenerationSaveFailed", []) }
     public static func `settingsWebSearchAdd`() -> String { PhoneWords.format("settingsWebSearchAdd", []) }
     public static func `settingsWebSearchAddExaKey`() -> String { PhoneWords.format("settingsWebSearchAddExaKey", []) }
     public static func `settingsWebSearchAddFailed`() -> String { PhoneWords.format("settingsWebSearchAddFailed", []) }
@@ -11165,7 +11175,9 @@ extension PhoneWords {
         "accountsStopCommand": [],
         "accountsUseSavedResetsSignInFirst": ["account"],
         "activityMadeAPicture": [],
+        "activityMadeAVideo": [],
         "activityMadePicture": ["path"],
+        "activityMadeVideo": ["path"],
         "activityPanelLinesLabel": [],
         "activitySearchedWebWith": ["query", "source"],
         "attachCancelled": ["name"],
@@ -20218,6 +20230,14 @@ extension PhoneWords {
         "settingsVersionRunning": ["name"],
         "settingsVersionShowMore": [],
         "settingsVersionTitle": [],
+        "settingsVideoGenerationAllow": ["source"],
+        "settingsVideoGenerationHeading": [],
+        "settingsVideoGenerationIntro": [],
+        "settingsVideoGenerationModel": [],
+        "settingsVideoGenerationModelNote": [],
+        "settingsVideoGenerationModelPrice": ["name", "price"],
+        "settingsVideoGenerationModelStandard": ["name"],
+        "settingsVideoGenerationSaveFailed": [],
         "settingsWebSearchAdd": [],
         "settingsWebSearchAddExaKey": [],
         "settingsWebSearchAddFailed": [],

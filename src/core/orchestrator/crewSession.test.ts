@@ -43,6 +43,7 @@ import { answersDir, savedAnswerText } from "../session/answerFiles";
 import { LOCAL_MACHINE_ID, type RenewalParts, type SessionEvent } from "../session/session";
 import {
   CREWMATE_PICTURES_LINE,
+  CREWMATE_VIDEOS_LINE,
   crewmateContractStamp,
   crewmateRenewedNote,
   crewmateRestartText,
@@ -760,3 +761,27 @@ it.each([{ commands: true }, { commands: false }])(
     expect(shown(true)).not.toContain('"markers"');
   },
 );
+
+// The approved video plan: `generate_video` and its one line are served
+// together, and only to a session the serving rule marked (`videos`).
+it.each([
+  { videos: true as const, bound: true, served: true },
+  { videos: undefined, bound: true, served: false },
+  { videos: true as const, bound: false, served: false },
+])("generate_video and its line: videos $videos, bound $bound", ({ videos, bound, served }) => {
+  const root = scratchDir("crew-videos-");
+  const session = crewmateSessionSpec(
+    appPathsFor(root),
+    {
+      machineId: LOCAL_MACHINE_ID,
+      taskId: "task-1",
+      cwd: root,
+      model: { provider: "openai-codex", id: "gpt-5.5" },
+      ...(videos ? { videos } : {}),
+      ...(bound ? { onGenerateVideo: async () => ({ text: "made" }) } : {}),
+    },
+    fakeBinding("test-account"),
+  );
+  expect(session.tools.some((tool) => tool.name === "generate_video")).toBe(served);
+  expect(session.instructions.base.includes(CREWMATE_VIDEOS_LINE)).toBe(served);
+});

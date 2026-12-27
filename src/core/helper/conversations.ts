@@ -32,8 +32,10 @@ import { diskPausesAt } from "../placed/diskPauses";
 import { type AccountPool, AccountSelector } from "../routing/accountRouter";
 import { exaFreeUrl } from "../search/exaSearch";
 import type { SessionBinding, SessionFactories } from "../session/session";
+import { grokVideoStandIns, readStandIns } from "../standIns";
 import { placedLeftovers } from "../tasks/leftoverPrograms";
 import { RESTING_PASS_MS, RestingTaskFiles } from "../tasks/restingTaskFiles";
+import { VideoRequests } from "../video/videoRequests";
 import { sessionCommitName } from "../workspace/commitName";
 import type { ComputerAccounts } from "./accounts";
 import { ComputerBrowsers, type ComputerBrowsersOptions } from "./browsers";
@@ -538,6 +540,13 @@ export async function startConversations(options: {
       },
       allowance: async () => (await options.signedIn?.())?.allowance?.() ?? undefined,
       refusals: new PlanRefusals(),
+    },
+    // Its videos likewise, on this computer's own Grok subscriptions (docs/video-generation.md).
+    videos: {
+      accounts: async () => (await options.signedIn?.())?.vault.list(GROK_PROVIDER_ID) ?? [],
+      refusals: new PlanRefusals(),
+      requests: new VideoRequests(options.dataDir),
+      ...grokVideoStandIns(readStandIns(options.packaged ?? false, process.env)),
     },
     runningJobCount: (task) => jobs.runningJobCount(task),
     oldestRunningJob: (task) => jobs.oldestRunningJob(task),
