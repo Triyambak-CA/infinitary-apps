@@ -292833,6 +292833,43 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `change it on ${site}`;
   }
+  function settingsSubscriptionsCreditsWhereRefresh(input) {
+    const refresh = input.refresh;
+    const site = input.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّره على ${site}، ثم اضغط ${refresh}`;
+      case "cs":
+        return `změňte to na webu ${site}, pak stiskněte ${refresh}`;
+      case "de":
+        return `auf ${site} ändern, dann ${refresh} drücken`;
+      case "es":
+        return `cámbialo en ${site} y pulsa ${refresh}`;
+      case "fr":
+        return `modifiable sur ${site}, puis appuyez sur ${refresh}`;
+      case "ja":
+        return `${site} で変更してから ${refresh} を押す`;
+      case "ko":
+        return `${site}에서 변경한 뒤 ${refresh} 누르기`;
+      case "pl":
+        return `zmień to na stronie ${site}, potem naciśnij ${refresh}`;
+      case "pt-BR":
+        return `altere em ${site} e pressione ${refresh}`;
+      case "ru":
+        return `измените это на сайте ${site}, затем нажмите ${refresh}`;
+      case "vi":
+        return `thay đổi trên ${site}, rồi nhấn ${refresh}`;
+      case "zh-Hans":
+        return `在 ${site} 更改，然后按 ${refresh}`;
+      case "zh-Hant":
+        return `在 ${site} 變更，然後按 ${refresh}`;
+      case "en-XA":
+        return `[çĥáñĝé îţ öñ ${site}, ţĥéñ þŕéšš ${refresh} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮change it on ‬${site}‮, then press ‬${refresh}`;
+    }
+    return `change it on ${site}, then press ${refresh}`;
+  }
   function settingsSubscriptionsCrewPreferredMarkTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -364666,6 +364703,7 @@ var PhoneCardCatalog = (function(exports) {
     settingsSubscriptionsCreditsRefusedHoldLabel,
     settingsSubscriptionsCreditsRefusedHoldText,
     settingsSubscriptionsCreditsWhere,
+    settingsSubscriptionsCreditsWhereRefresh,
     settingsSubscriptionsCrewPreferredMarkTitle,
     settingsSubscriptionsDotNoReading,
     settingsSubscriptionsDotNotSignedInYet,
@@ -373956,6 +373994,7 @@ var PhoneCardCatalog = (function(exports) {
     "settingsSubscriptionsCreditsRefusedHoldLabel": [],
     "settingsSubscriptionsCreditsRefusedHoldText": [],
     "settingsSubscriptionsCreditsWhere": ["site"],
+    "settingsSubscriptionsCreditsWhereRefresh": ["refresh", "site"],
     "settingsSubscriptionsCrewPreferredMarkTitle": [],
     "settingsSubscriptionsDotNoReading": ["signedIn"],
     "settingsSubscriptionsDotNotSignedInYet": [],
@@ -383251,6 +383290,7 @@ var PhoneCardCatalog = (function(exports) {
     settingsSubscriptionsCreditsRefusedHoldLabel,
     settingsSubscriptionsCreditsRefusedHoldText,
     settingsSubscriptionsCreditsWhere,
+    settingsSubscriptionsCreditsWhereRefresh,
     settingsSubscriptionsCrewPreferredMarkTitle,
     settingsSubscriptionsDotNoReading,
     settingsSubscriptionsDotNotSignedInYet,

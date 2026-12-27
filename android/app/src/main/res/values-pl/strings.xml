@@ -1229,7 +1229,7 @@
     <string name="cardCreditsKeepWaiting">Czekaj dalej</string>
     <string name="cardCreditsUnknownCrew">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie załoga może pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.</string>
     <string name="cardCreditsUnknownCrewThere">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie praca załogi %1$s może iść dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a praca czeka.</string>
-    <string name="cardCreditsUnknownFirstmate">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają.</string>
+    <string name="cardCreditsUnknownFirstmate">OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają. Twoje wiadomości są zachowane.</string>
     <string name="cardCrewRefusedHeld">Na tym koncie nie rusza żadna nowa praca załogi, a ta, która już na nim jest, czeka, dopóki jej nie wznowisz. Zapauzowanie lub usunięcie konta pozostaje w Ustawieniach.</string>
     <string name="cardCrewRefusedKeep">Zostaw zablokowane</string>
     <string name="cardCrewRefusedMoved">Twój pierwszy oficer odczytał raport zadania %2$s jako odmowę dostawcy %1$s dla tego konta i przeniósł zadanie do innego dostawcy. Treść raportu:</string>

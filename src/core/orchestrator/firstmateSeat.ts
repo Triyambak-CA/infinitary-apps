@@ -1189,13 +1189,9 @@ export class FirstmateSeat {
       }`;
       const resets = this.savedResetsWords(accountId, providerName);
       const offer = flagship.creditsOffer(accountId);
-      if (offer) {
-        // The unknown offer's own words already say when the messages wait.
-        const kept = offer.unknown
-          ? "Your messages are kept."
-          : "Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.";
-        return `${spent} ${creditsOfferSentence(offer)} ${kept}${checked}${resets}`;
-      }
+      if (offer?.unknown) return `${spent} ${creditsOfferSentence(offer)}${checked}${resets}`;
+      if (offer)
+        return `${spent} ${creditsOfferSentence(offer)} Your messages are kept, and your first mate and crew wait until then unless you keep going on credits.${checked}${resets}`;
       if (pause.model)
         return moveTo
           ? `${spent} ${m.cardModelCreditsOthers()}${checked} ${m.cardModelCreditsMove({ model: moveTo })}`

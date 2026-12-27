@@ -14518,6 +14518,43 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `change it on ${site}`;
   }
+  function settingsSubscriptionsCreditsWhereRefresh(input) {
+    const refresh = input.refresh;
+    const site = input.site;
+    switch (currentLanguage()) {
+      case "ar":
+        return `غيّره على ${site}، ثم اضغط ${refresh}`;
+      case "cs":
+        return `změňte to na webu ${site}, pak stiskněte ${refresh}`;
+      case "de":
+        return `auf ${site} ändern, dann ${refresh} drücken`;
+      case "es":
+        return `cámbialo en ${site} y pulsa ${refresh}`;
+      case "fr":
+        return `modifiable sur ${site}, puis appuyez sur ${refresh}`;
+      case "ja":
+        return `${site} で変更してから ${refresh} を押す`;
+      case "ko":
+        return `${site}에서 변경한 뒤 ${refresh} 누르기`;
+      case "pl":
+        return `zmień to na stronie ${site}, potem naciśnij ${refresh}`;
+      case "pt-BR":
+        return `altere em ${site} e pressione ${refresh}`;
+      case "ru":
+        return `измените это на сайте ${site}, затем нажмите ${refresh}`;
+      case "vi":
+        return `thay đổi trên ${site}, rồi nhấn ${refresh}`;
+      case "zh-Hans":
+        return `在 ${site} 更改，然后按 ${refresh}`;
+      case "zh-Hant":
+        return `在 ${site} 變更，然後按 ${refresh}`;
+      case "en-XA":
+        return `[çĥáñĝé îţ öñ ${site}, ţĥéñ þŕéšš ${refresh} ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮change it on ‬${site}‮, then press ‬${refresh}`;
+    }
+    return `change it on ${site}, then press ${refresh}`;
+  }
   function settingsSubscriptionsCrewPreferredMarkTitle() {
     switch (currentLanguage()) {
       case "ar":
@@ -15432,6 +15469,41 @@ var PhoneSettingsWords = (function(exports) {
         return `‮reading…‬`;
     }
     return `reading…`;
+  }
+  function settingsSubscriptionsRefresh() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تحديث`;
+      case "cs":
+        return `Obnovit`;
+      case "de":
+        return `Aktualisieren`;
+      case "es":
+        return `Actualizar`;
+      case "fr":
+        return `Actualiser`;
+      case "ja":
+        return `更新`;
+      case "ko":
+        return `새로 고침`;
+      case "pl":
+        return `Odśwież`;
+      case "pt-BR":
+        return `Atualizar`;
+      case "ru":
+        return `Обновить`;
+      case "vi":
+        return `Làm mới`;
+      case "zh-Hans":
+        return `刷新`;
+      case "zh-Hant":
+        return `重新整理`;
+      case "en-XA":
+        return `[Ŕéƒŕéšĥ ~~~]`;
+      case "ar-XB":
+        return `‮Refresh‬`;
+    }
+    return `Refresh`;
   }
   function settingsSubscriptionsRefusedHoldLabel() {
     switch (currentLanguage()) {
@@ -33401,7 +33473,10 @@ ${events}` : prompt;
     const fact = known ? creditsFact(provider, credits) : settingsSubscriptionsCreditsOpenCodeUnknown();
     if (!fact) return void 0;
     const refused = learned && (credits?.state === "off" || credits?.state === "spent");
-    const after = keepsGoing && !refused ? settingsSubscriptionsCreditsKeepsGoing() : settingsSubscriptionsCreditsWhere({ site });
+    const after = !keepsGoing ? settingsSubscriptionsCreditsWhere({ site }) : refused ? settingsSubscriptionsCreditsWhereRefresh({
+      site,
+      refresh: settingsSubscriptionsRefresh()
+    }) : settingsSubscriptionsCreditsKeepsGoing();
     return `${fact} · ${after}`;
   }
   function savedResetsLine(provider, savedResets) {

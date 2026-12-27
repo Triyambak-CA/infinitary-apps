@@ -902,7 +902,7 @@
 "cardCreditsKeepWaiting" = "Keep waiting";
 "cardCreditsUnknownCrew" = "OpenCode does not say whether Use balance is on for this account. If it is, your crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.";
 "cardCreditsUnknownCrewThere" = "OpenCode does not say whether Use balance is on for this account. If it is, crew work %1$@ can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and the work waits.";
-"cardCreditsUnknownFirstmate" = "OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait.";
+"cardCreditsUnknownFirstmate" = "OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.";
 "cardCrewRefusedHeld" = "No new crew work starts on this account, and crew work already on it waits, until you resume it. Pausing or removing the account stays in Settings.";
 "cardCrewRefusedKeep" = "Keep it held";
 "cardCrewRefusedMoved" = "Your first mate read %2$@'s report as %1$@ refusing this account, and moved the task to another provider. The report said:";
