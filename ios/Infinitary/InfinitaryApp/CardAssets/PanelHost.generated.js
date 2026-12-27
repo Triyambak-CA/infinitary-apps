@@ -6682,6 +6682,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     return left.truncated === right.truncated && JSON.stringify(left.columns) === JSON.stringify(right.columns) && JSON.stringify(left.rows) === JSON.stringify(right.rows);
   }
+  const FACT_GAP = " ";
   const SOURCE_LANGUAGE = "en";
   const RIGHT_TO_LEFT_SCRIPTS = /* @__PURE__ */ new Set([
     "Arab",
@@ -6763,7 +6764,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
   const SAID_TALLY = "[tally]";
   function wordTally(fills) {
-    return wordNumbered(fills)?.join(" · ");
+    return wordNumbered(fills)?.join(FACT_GAP);
   }
   const SAID_WORDS = "[words]";
   const SAID_NOTED = "[noted]";
@@ -14996,7 +14997,7 @@ ${FRAME_TAG_SCRIPT}
       button.type = "button";
       button.setAttribute("data-inf-demo-play", "");
       button.setAttribute("aria-label", "Play the demo" + (demo.sound ? " with sound" : "") + ", " + seconds + (seconds === 1 ? " second" : " seconds"));
-      button.textContent = "Play · " + seconds + " s" + (demo.sound ? " · sound" : "");
+      button.textContent = "Play " + seconds + " s" + (demo.sound ? " sound" : "");
       demo.poster.insertAdjacentElement("afterend", button);
       drawn = true;
     }
@@ -15742,7 +15743,7 @@ ${FRAME_PRIVATE_FINDER}
       button.type = "button";
       button.setAttribute("data-inf-sound-play", "");
       button.setAttribute("aria-label", ms ? "Listen, " + soundWords(ms) : "Listen");
-      button.textContent = ms ? "Listen \\u00b7 " + soundClock(ms) : "Listen";
+      button.textContent = ms ? "Listen\\u2003" + soundClock(ms) : "Listen";
       listen.call(button, "click", function (event) {
         var at = event.currentTarget.closest("figure[data-inf-sound]");
         if (!at) return;
@@ -17459,7 +17460,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-/2k+QzCnb2k08iTTQJBa0n+jdJH1bcOPgMeppWDE7p8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-FaaHdKPQnIyZ1WiAffi3z7Ntm/VaJ9GZxN8YpelP1Qw=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
@@ -31906,7 +31907,7 @@ details[open]::details-content {
   --font-text: var(--font-text-face), var(--font-script-ui, system-ui), system-ui, sans-serif;
   --font-mono:
     var(--font-mono-face), var(--font-script-mono, ui-monospace), ui-monospace, monospace;
-  --text-xs: 11px; /* micro labels, uppercase tracked */
+  --text-xs: 11px; /* tags, badges and quiet facts */
   --text-sm: 12.5px; /* secondary, metadata */
   --text-base: 14px; /* body */
   --text-md: 16px; /* card titles, input text */
@@ -31915,7 +31916,7 @@ details[open]::details-content {
   --text-display: 44px; /* null-state greeting */
   --leading-tight: 1.15;
   --leading-body: 1.55;
-  --tracking-label: 0.09em; /* uppercase micro labels */
+  --tracking-label: 0; /* labels take no tracking; kept for the cards and panels people saved that name it */
   --tracking-display: -0.02em;
   --weight-light: 300;
   --weight-regular: 400;
