@@ -36,6 +36,7 @@ import {
 import { claimStagingFolder, type StagingFolder } from "../session/stagingFolders";
 import type { SessionRecordStore } from "../storage/sessionRecordStore";
 import {
+  accessForClient,
   CLAUDE_BYPASS_TURNED_OFF_TEXT,
   CLAUDE_BYPASS_WITHHELD_TEXT,
   readClaudeWorkSettings,
@@ -43,7 +44,7 @@ import {
 import { claudeActionGate } from "./claudeActionGate";
 import { ClaudeBackgroundWork } from "./claudeBackgroundWork";
 import { ClaudeCallUsage, requestTokens } from "./claudeCallUsage";
-import { resolveClaudeExecutable } from "./claudeCli";
+import { claudeEnvFor, resolveClaudeExecutable } from "./claudeCli";
 import { ClaudeClientExit } from "./claudeClientProcess";
 import type { ClaudeCostSubscription } from "./claudeCostReports";
 import {
@@ -87,6 +88,7 @@ import {
   claudeSessionOptions,
 } from "./claudeSessionOptions";
 import { ClaudeSessionRecord, type Pushed, sha256 } from "./claudeSessionRecord";
+import { type HandedSettings, handedSettings } from "./claudeSettingsFile";
 import { folderToRestore, lastRecordedFolder, shellFolderRestore } from "./claudeShellFolder";
 import { acquireSessionLease } from "./claudeStoreLease";
 import { ClaudeTranscriptLookup, carryTranscript } from "./claudeTranscript";
@@ -142,7 +144,7 @@ type Connection = {
   closedAt?: number;
   /** Resolves once the stream is over, the client has exited and the lease is back. */
   done: Promise<void>;
-  /** Hands this client's lease on the account's store back. */
+  /** Hands this client's lease on the account's store back, and removes its settings file. */
   release: () => void;
   costReports?: ClaudeCostSubscription;
 };
@@ -962,11 +964,16 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     // This client holds the account's store for as long as it runs: it
     // refreshes its own login inside the run, and the refresh token behind
     // it is single use. A sign-in in progress is waited out first.
-    const release = await acquireSessionLease(configDirFor(this.deps, this.config.accountId), () =>
+    const lease = await acquireSessionLease(configDirFor(this.deps, this.config.accountId), () =>
       this.record.refreshMirror(this.connection?.sessionId ?? this.id),
     );
+    let flags: HandedSettings | undefined;
     // Every exit before the connection holds the lease hands it back: a
     // resume reads its transcript copy here, and that read can fail.
+    const release = () => {
+      void flags?.remove();
+      lease();
+    };
     const input = new MessageQueue();
     const exit = new ClaudeClientExit();
     let query: Query;
@@ -994,7 +1001,10 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       const requested = claudeRequestedMode(policy, role);
       const permission: PermissionRead = { requested, role, policy };
       this.permission = permission;
-      const access = await this.deps.accessSettings?.().catch(() => undefined);
+      const access = await accessForClient(
+        await this.deps.accessSettings?.().catch(() => undefined),
+        claudeEnvFor(env, configDir),
+      );
       const network = await this.deps.network?.().catch(() => undefined);
       if (network) env = withClaudeNetwork(env, network);
       // A company's reporting keys in the launch environment are a setup the
@@ -1069,6 +1079,8 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
       // The client reports only to the receiver: the setup's own keys leave its environment.
       if (costReports)
         options.env = { ...withoutReportingKeys(options.env ?? {}), ...costReports.env };
+      flags = await handedSettings(options.settings);
+      options.settings = flags.settings;
       this.stillServing(mine);
       query = (this.deps.query ?? sdkQuery)({ prompt: input, options });
     } catch (caught) {
