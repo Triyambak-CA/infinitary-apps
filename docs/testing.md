@@ -1991,7 +1991,14 @@ the docs site's languages check and the review records check (`scripts/languages
 with that version's scripts and the working copy's install,
 so a language `main` gained after the branch left it refuses the branch's missing words or out-of-step pages here rather than holding its batch (INF-10199's velocity review,
 the captain's pick "check language words and pages against main's current version").
-A version that already holds `main`, as a pull request's merge commit does, runs nothing more there, and a branch that does not merge without conflicts is left to `pnpm check`, with a notice; both steps share the merge, `scripts/merged-onto-main.sh`.
+A version that already holds `main`,
+as a pull request's merge commit does,
+runs nothing more there,
+and a branch that does not merge without conflicts is left to `pnpm check`,
+with a notice;
+both steps share the merge,
+`scripts/merged-onto-main.sh`,
+where any other git failure fails the step with an error.
 A branch built on a batch's version, as a held batch's repair is ("A held batch's repair"), starts instead at the newest version of a batch branch, `infinitary-batch/<id>`, that the branch holds and that holds the commit it left `main` at (INF-5379's plan, piece 2).
 The step then names that version as its `batch` output and in a notice,
 `Checked in the batch`,
