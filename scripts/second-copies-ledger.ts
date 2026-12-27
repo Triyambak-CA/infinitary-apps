@@ -374,6 +374,7 @@ export const LEDGER: Ledger = {
       "a standby taking over the home on this computer; folderMove's TakeOver moves the data folder",
     "src/core/tasks/leftBehind.ts LeftBehindHere": "this computer's record of what finished tasks left; LeftBehind is the shape it holds",
     "src/core/tasks/leftoverPrograms.ts leftBehindHere": "reads this computer's left-behind list; folderMove's leftBehind walks a folder tree",
+    "src/web/standIns.ts answerHere": "a request's answer in the browser page itself, not on a computer; answer is a card's or a document's answer",
     "src/main/view/namedHere.ts namedHere": "what this window is named; knowledge's named finds an entry",
     "src/renderer/src/settings/DeviceRow.tsx DeviceRow": "a computer's row in Settings, Devices; Row is a generic list row",
     "src/renderer/src/settings/devicesWords.ts deviceStatus": "words for a computer's state; knowledge's status reads an entry's",
@@ -594,6 +595,9 @@ export const LEDGER: Ledger = {
       },
       reads: {
         "src/core/browser/homeBrowsers.ts": [stands("owns", OWN_POLICY, 3)],
+        "src/core/browsers/startPairedBrowsers.ts": [
+          stands("owns", "the browser door listens only on the home, so the home's own policy says whether a computer window may open through it", 1),
+        ],
         "src/core/cardLinks/homeCardLinks.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/connection/connection.ts": [stands("owns", OWN_POLICY, 1)],
         "src/core/dispatcher.ts": [stands("owns", SETTINGS_ROWS, 2), stands("owns", OWN_POLICY, 1)],

@@ -266,7 +266,7 @@ A website you allow the camera in the [crew's browser](/the-crews-browser/) can 
 That yes covers every program Infinitary starts, so Infinitary stops a crewmate's program that opens the camera or microphone and names it in the task's Activity.
 It acts just after the program opened it, not before, and only on an administrator account.
 
-A card on your phone, a past card and a card shared as a link can use neither.
+A card on your phone, a card in a web browser, a past card and a card shared as a link can use neither.
 
 ## Sharing a card
 

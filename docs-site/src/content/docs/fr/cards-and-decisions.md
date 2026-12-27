@@ -266,7 +266,7 @@ La même question peut apparaître quand vous autorisez la caméra à un site we
 Ce oui vaut pour tous les programmes que lance Infinitary : Infinitary arrête donc le programme d’un équipier qui ouvre la caméra ou le micro et le nomme dans l’Activité de la tâche.
 Il agit juste après l’ouverture, pas avant, et seulement sur un compte administrateur.
 
-Une carte sur votre téléphone, une carte passée et une carte partagée sous forme de lien ne peuvent utiliser ni l'un ni l'autre.
+Une carte sur votre téléphone, une carte dans un navigateur, une carte passée et une carte partagée sous forme de lien ne peuvent utiliser ni l'un ni l'autre.
 
 ## Partager une carte {#sharing-a-card}
 
