@@ -115,9 +115,10 @@ extension PhoneJourney {
         defer { try? voiceOver.disable() }
         var said: [String] = []
         while said.count < 40 {
-            // Past the last stop VoiceOver has nothing to say.
-            do { said.append(try voiceOver.moveForward().utterance) }
-            catch let error as XCUIVoiceOverService.Error where error.code == .noSpeech { break }
+            let next = try voiceOver.moveForward().utterance
+            // At the last stop VoiceOver stays there and says it again.
+            if next == said.last { break }
+            said.append(next)
         }
         return said
     }
