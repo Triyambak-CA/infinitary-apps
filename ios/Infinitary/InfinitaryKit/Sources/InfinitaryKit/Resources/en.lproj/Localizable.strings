@@ -4776,6 +4776,7 @@
 "placeOnThisComputer" = "on this computer";
 "placeOneTaskWait" = "Waiting while another task is at work: one task starts at a time while macOS is short on memory. Existing work stays where it started.";
 "placeOther" = "The other computer";
+"placeOtherComputer" = "the other computer";
 "placePickedAwayWait" = "Waiting for %1$@ to come back: the decision model picked it, reading your standing directions. Existing work stays where it started.";
 "placePickedChose" = "Automatic chose %1$@: the decision model picked it, reading your standing directions.";
 "placePickedChoseBy" = "Automatic chose %1$@: the decision model picked it, reading your standing directions (answered by %2$@).";
@@ -4794,6 +4795,7 @@
 "placeTaskChosenComputerWait" = "\"%1$@\" waits for its chosen computer to confirm preparation. It will not start elsewhere.";
 "placeTaskWait" = "\"%1$@\": %2$@";
 "placeThisComputer" = "this computer";
+"placeThisComputerLead" = "This computer";
 "placeUncomparedWait" = "Waiting for a compatible computer with room to start. Existing work stays where it started.";
 "placeUseOnNoneHere" = "No account on this computer may run this project's work. Add the project to an account's Use on in Settings → Intelligence.";
 "placeUseOnWait" = "Waiting: no account it could use may run %1$@. Add %1$@ to an account's Use on in Settings → Intelligence.";

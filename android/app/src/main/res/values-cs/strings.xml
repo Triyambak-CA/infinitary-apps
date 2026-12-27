@@ -26,18 +26,18 @@
     <string name="accountsAntigravityNoModel">Antigravity nenabídlo žádný model k výběru.</string>
     <string name="accountsAntigravityNoOneShot">Antigravity spouští jen členy posádky, ne prvního důstojníka ani jednorázové dotazy aplikace.</string>
     <string name="accountsAntigravityNoReader">Antigravity nemůže spustit člena posádky, který čte data zvenčí, protože jeho nástroje nelze omezit jen na čtení.</string>
-    <string name="accountsAntigravityNoTools">Antigravity na %1$s nemá přístup k nástrojům aplikace Infinitary. Aktualizujte Antigravity a pak úkol spusťte znovu.</string>
+    <string name="accountsAntigravityNoTools">Antigravity, které používá %1$s, nemá přístup k nástrojům aplikace Infinitary. Aktualizujte Antigravity a pak úkol spusťte znovu.</string>
     <string name="accountsAntigravityNotNow">Teď ne</string>
     <string name="accountsAntigravityOnlyOrchestrator">Antigravity s tímto přihlášením nabízí jen modely Orchestrator a ty aplikace Infinitary nespouští.</string>
     <string name="accountsAntigravityOrchestrator">Model %1$s spojuje plánovač a vykonavatele, každého s vlastní úrovní uvažování, které volí nastavení samotného Antigravity. Aplikace Infinitary je nemůže zvolit ani zobrazit, a proto tento model nespouští.</string>
-    <string name="accountsAntigravityRepositorySkillsOff">Vaše organizace vypnula dovednosti projektů a Antigravity si vlastní dovednosti projektu načítá samo, a proto na %1$s nespustí žádného člena posádky. Modely Claude a modely ostatních poskytovatelů běží dál.</string>
+    <string name="accountsAntigravityRepositorySkillsOff">Vaše organizace vypnula dovednosti projektů a Antigravity si vlastní dovednosti projektu načítá samo, a proto %1$s přes něj nespustí žádného člena posádky. Modely Claude a modely ostatních poskytovatelů běží dál.</string>
     <string name="accountsAntigravitySignInGo">Přihlásit se přes Google</string>
-    <string name="accountsAntigravitySignedOut">Antigravity není na %1$s přihlášeno. Přihlaste se k Antigravity a pak úkol spusťte znovu.</string>
+    <string name="accountsAntigravitySignedOut">Antigravity nemá přihlášení, které by mohl použít %1$s. Přihlaste se k Antigravity a pak úkol spusťte znovu.</string>
     <string name="accountsAntigravitySpent">Google ukončil kolo, protože limit vašeho tarifu pro Antigravity je vyčerpán.</string>
     <string name="accountsAntigravityStopped">Antigravity se zastavilo.</string>
     <string name="accountsAntigravityStoppedSaying">Antigravity se zastavilo: %1$s</string>
-    <string name="accountsAntigravityTooOld">Antigravity na %1$s je příliš staré pro práci s aplikací Infinitary. Aktualizujte ho na verzi %2$s nebo novější.</string>
-    <string name="accountsAntigravityToolCut">Antigravity na %1$s vynechalo nástroj %2$s aplikace Infinitary, aby se vešlo do svého limitu pro nástroje a dovednosti, a proto aplikace Infinitary kolo zastavila. Tento limit mohou zaplňovat dovednosti nebo workflow Antigravity v projektu: některé odeberte, nebo aktualizujte aplikaci Infinitary, a pak úkol spusťte znovu.</string>
+    <string name="accountsAntigravityTooOld">Antigravity, které používá %1$s, je příliš staré pro práci s aplikací Infinitary. Aktualizujte ho na verzi %2$s nebo novější.</string>
+    <string name="accountsAntigravityToolCut">Antigravity, které používá %1$s, vynechalo nástroj %2$s aplikace Infinitary, aby se vešlo do svého limitu pro nástroje a dovednosti, a proto aplikace Infinitary kolo zastavila. Tento limit mohou zaplňovat dovednosti nebo workflow Antigravity v projektu: některé odeberte, nebo aktualizujte aplikaci Infinitary, a pak úkol spusťte znovu.</string>
     <string name="accountsAntigravityToolsOverBudget">Nástroje aplikace Infinitary přesahují limit Antigravity pro nástroje a dovednosti a vynechaly by se tyto: %1$s. Aplikace Infinitary proto Antigravity nespustila. Aktualizujte aplikaci Infinitary a pak úkol spusťte znovu.</string>
     <string name="accountsAntigravityTurnLimit">Antigravity zastavilo kolo kvůli vlastnímu omezení (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">bez udání důvodu</string>
@@ -69,7 +69,7 @@
     <string name="accountsComingSoonNote">již brzy</string>
     <string name="accountsConnectAddAnother">Přidat další účet %1$s</string>
     <string name="accountsConnectAddressCopied">Adresa zkopírována.</string>
-    <string name="accountsConnectAntigravityAgySignIn">Antigravity používá přihlášení Antigravity CLI na %1$s</string>
+    <string name="accountsConnectAntigravityAgySignIn">Antigravity používá přihlášení Antigravity CLI, které má %1$s</string>
     <string name="accountsConnectAntigravityLoginThere">Antigravity používá tamní přihlášení</string>
     <string name="accountsConnectBrowser">Přihlásit se v prohlížeči</string>
     <string name="accountsConnectCancel">Zrušit</string>
@@ -89,7 +89,7 @@
     <string name="accountsConnectNoBrowser">Žádný prohlížeč se neotevřel. Zkopírujte přihlašovací adresu níže a otevřete ji v prohlížeči.</string>
     <string name="accountsConnectNoBrowserCodex">Žádný prohlížeč se neotevřel. Zkopírujte přihlašovací adresu níže a otevřete ji v prohlížeči, nebo přihlášení zrušte a zvolte „Přihlásit se kódem zařízení“.</string>
     <string name="accountsConnectNotSignedIn">nepřihlášeno</string>
-    <string name="accountsConnectNotSignedInYet">Služba %2$s ještě není na %1$s přihlášena.</string>
+    <string name="accountsConnectNotSignedInYet">Ke službě %2$s se %1$s ještě nepřihlásil.</string>
     <string name="accountsConnectOpenFailed">Pro tento odkaz se nepodařilo otevřít prohlížeč.</string>
     <string name="accountsConnectOpenSignIn">Otevřít přihlašovací stránku</string>
     <string name="accountsConnectProvider">Připojit službu %1$s</string>
@@ -157,7 +157,7 @@
     <string name="accountsCustomApiCheckBeforeUse">Před použitím tyto modely ověřte přes Upravit a Uložit.</string>
     <string name="accountsCustomApiCheckDetail">Kde proběhlo ověření</string>
     <string name="accountsCustomApiCheckModelFirst">Nejdřív tento model ověřte přes Upravit a Uložit.</string>
-    <string name="accountsCustomApiCheckedOnHome">Ověřeno na %1$s</string>
+    <string name="accountsCustomApiCheckedOnHome">Ověřil %1$s</string>
     <string name="accountsCustomApiCheckingCount">Ověřování: %1$s z %2$s…</string>
     <string name="accountsCustomApiCheckingPending">Ověřování…</string>
     <string name="accountsCustomApiChooseCertificate">Vybrat soubor certifikátu CA (PEM nebo DER)</string>
@@ -168,7 +168,7 @@
     <string name="accountsCustomApiColumnModel">MODEL</string>
     <string name="accountsCustomApiColumnStatus">STAV</string>
     <string name="accountsCustomApiCommandApproval">Uložit nebo „Načíst ze serveru“ spustí tento příkaz, aby získal token. Aplikace Infinitary ho spustí znovu po uplynutí intervalu obnovení nebo po jednom odmítnutí.</string>
-    <string name="accountsCustomApiCommandHint">Běží na %1$s s vašimi oprávněními. Vypíše jen token. Přihlášení vaší organizace podle potřeby obnovujte mimo aplikaci Infinitary.</string>
+    <string name="accountsCustomApiCommandHint">Spouští ho %1$s s vašimi oprávněními. Vypíše jen token. Přihlášení vaší organizace podle potřeby obnovujte mimo aplikaci Infinitary.</string>
     <string name="accountsCustomApiCommandNeeded">Zadejte příkaz pro token a kladný celý počet sekund.</string>
     <string name="accountsCustomApiConnectWith">Připojit pomocí</string>
     <string name="accountsCustomApiContext">Kontext</string>
@@ -189,7 +189,7 @@
     <string name="accountsCustomApiEdit">Upravit</string>
     <string name="accountsCustomApiEditTitle">Upravit připojení %1$s</string>
     <string name="accountsCustomApiEnterValue">Zadejte hodnotu</string>
-    <string name="accountsCustomApiException">Udělat výjimku pro server %1$s: posílat na cokoli, co DNS vrátí, kromě %2$s samotného, adres link-local a adres cloudových metadat. Dělejte to, jen pokud víte, proč DNS takto odpovídá, například kvůli proxy aplikaci.</string>
+    <string name="accountsCustomApiException">Udělat výjimku pro server %1$s: posílat na cokoli, co DNS vrátí, kromě adres, které ukazují na %2$s, adres link-local a adres cloudových metadat. Dělejte to, jen pokud víte, proč DNS takto odpovídá, například kvůli proxy aplikaci.</string>
     <string name="accountsCustomApiExceptionLine">Pro tuto adresu je udělena výjimka</string>
     <string name="accountsCustomApiExceptionTag">Výjimka adresy</string>
     <string name="accountsCustomApiFetch">Načíst ze serveru</string>
@@ -249,14 +249,14 @@
     <string name="accountsCustomApiHomeChanged">Připojení na %1$s změnilo adresu, protokol nebo hlavičky, a proto je toto připojení na %2$s pozastavené, dokud ho znovu neschválíte.</string>
     <string name="accountsCustomApiHomeGone">Připojení na %1$s už neexistuje, a proto je toto připojení na %2$s pozastavené. Pokud ho už nepotřebujete, odpojte ho.</string>
     <string name="accountsCustomApiHomeReplaced">Používá se novější připojení na %2$s vzniklé ze stejného připojení na %1$s, a proto toto zůstává pozastavené. Pokud ho už nepotřebujete, odpojte ho.</string>
-    <string name="accountsCustomApiHomeSets">Název, adresu, protokol, hlavičky a modely tohoto připojení určuje připojení na %1$s. Zadejte klíč, tajné hodnoty hlaviček a případné velikosti modelů, které neuvádí – uloží se na %2$s. Pak uložením ověřte každý model.</string>
+    <string name="accountsCustomApiHomeSets">Název, adresu, protokol, hlavičky a modely tohoto připojení určuje připojení, které má %1$s. Zadejte klíč, tajné hodnoty hlaviček a případné velikosti modelů, které neuvádí – uloží si je %2$s. Pak uložením ověřte každý model.</string>
     <string name="accountsCustomApiHomeTag">Z %1$s</string>
     <string name="accountsCustomApiHostSlow">Server %1$s odpovídal příliš dlouho.</string>
-    <string name="accountsCustomApiHttp">Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci na %1$s.</string>
+    <string name="accountsCustomApiHttp">Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci, kterou dělá %1$s.</string>
     <string name="accountsCustomApiHttpApproved">Nešifrované HTTP je pro tuto adresu schváleno.</string>
     <string name="accountsCustomApiHttpFirst">Nejdřív schvalte nešifrované HTTP: načítání odešle váš klíč na tuto adresu.</string>
-    <string name="accountsCustomApiHttpPrivate">Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci na %1$s. Ve sdílené síti Wi-Fi může za název vaší organizace odpovědět jiný soukromý server.</string>
-    <string name="accountsCustomApiHttpPublic">Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci na %1$s. To zahrnuje i veřejný internet; používejte jen server a síťovou cestu, kterým důvěřujete.</string>
+    <string name="accountsCustomApiHttpPrivate">Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci, kterou dělá %1$s. Ve sdílené síti Wi-Fi může za název vaší organizace odpovědět jiný soukromý server.</string>
+    <string name="accountsCustomApiHttpPublic">Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci, kterou dělá %1$s. To zahrnuje i veřejný internet; používejte jen server a síťovou cestu, kterým důvěřujete.</string>
     <string name="accountsCustomApiHttpToSave">Chcete-li tuto adresu uložit, schvalte nešifrované HTTP.</string>
     <string name="accountsCustomApiIncompatible">Model %1$s nedokončil testovací volání nástroje. Aplikace Infinitary potřebuje k práci volání nástrojů; zkuste jiný model nebo druhý protokol API.</string>
     <string name="accountsCustomApiIssuer">Vydavatel: %2$s · %1$s – %3$s</string>
@@ -405,7 +405,7 @@
     <string name="accountsCustomApiThisModel">Tento model</string>
     <string name="accountsCustomApiThisModelLower">tento model</string>
     <string name="accountsCustomApiTokenCommand">Příkaz pro token</string>
-    <string name="accountsCustomApiTrustHint">Připojujte jen server, kterému důvěřujete. Dostane váš klíč a vše, co aplikace Infinitary odešle, může si za požadavky účtovat poplatky a jeho model může řídit práci na %1$s. Klíče se ukládají do soukromých souborů na %1$s, ne do šifrovaného úložiště.</string>
+    <string name="accountsCustomApiTrustHint">Připojujte jen server, kterému důvěřujete. Dostane váš klíč a vše, co aplikace Infinitary odešle, může si za požadavky účtovat poplatky a jeho model může řídit práci, kterou dělá %1$s. Klíče ukládá %1$s do soukromých souborů, ne do šifrovaného úložiště.</string>
     <string name="accountsCustomApiUnencrypted">Nešifrováno</string>
     <string name="accountsCustomApiUnreachable">Nepodařilo se spojit se serverem %1$s. Zkontrolujte, že běží a že jste v jeho síti.</string>
     <string name="accountsCustomApiUseFix">Použít adresu %1$s</string>
@@ -2987,7 +2987,7 @@
     <string name="devicesSourceWentBack">Počítač %1$s se vrátil ke kopii, kterou používal předtím, protože se jeho sestavení kódu tohoto počítače včas nepřipojilo k tomuto počítači.</string>
     <string name="devicesStartupDisk">Spouštěcí disk</string>
     <string name="devicesTakesNoWork">Zařízení %1$s nepřijímá práci. Zapněte u něj „Může přijímat práci“ v Nastavení → Zařízení.</string>
-    <string name="devicesTerminalControlOnly">Může ovládat vašeho prvního důstojníka z aplikace Infinitary otevřené na %1$s a nepřijímá práci.</string>
+    <string name="devicesTerminalControlOnly">Může ovládat vašeho prvního důstojníka z aplikace Infinitary, kterou má %1$s, a nepřijímá práci.</string>
     <string name="devicesTerminalJoinNotSaved">%1$s nemohl uložit to, co mu ten příkaz předal, a příkaz je už použitý. Vytvořte nový na počítači %2$s.</string>
     <string name="devicesTerminalJoinedControlOnly">Připojeno. %1$s nepřijímá práci pro počítač %2$s.</string>
     <string name="devicesTerminalStartHeld">Windows to zatím nespustil. Pokud chcete Infinitary použít hned, otevřete jeho okno.</string>
@@ -5823,6 +5823,7 @@
     <string name="placeOnThisComputer">na tomto počítači</string>
     <string name="placeOneTaskWait">Čeká, dokud pracuje jiný úkol: když má macOS málo paměti, spouští se vždy jen jeden úkol. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeOther">Druhý počítač</string>
+    <string name="placeOtherComputer">druhý počítač</string>
     <string name="placePickedAwayWait">Čeká, až se počítač %1$s vrátí: vybral ho model pro rozhodování podle vašich trvalých zásad. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placePickedChose">Režim „Automaticky“ vybral %1$s: vybral ho model pro rozhodování podle vašich trvalých zásad.</string>
     <string name="placePickedChoseBy">Režim „Automaticky“ vybral %1$s: vybral ho model pro rozhodování podle vašich trvalých zásad (odpověděl %2$s).</string>
@@ -5841,6 +5842,7 @@
     <string name="placeTaskChosenComputerWait">„%1$s“ čeká, až zvolený počítač potvrdí přípravu. Jinde se nespustí.</string>
     <string name="placeTaskWait">„%1$s“: %2$s</string>
     <string name="placeThisComputer">tento počítač</string>
+    <string name="placeThisComputerLead">Tento počítač</string>
     <string name="placeUncomparedWait">Ke spuštění čeká na kompatibilní počítač s volnou kapacitou. Rozpracovaná práce zůstává tam, kde začala.</string>
     <string name="placeUseOnNoneHere">Žádný účet na tomto počítači nesmí spouštět práci tohoto projektu. Přidejte projekt do volby „Použít pro“ u některého účtu v Nastavení → Inteligence.</string>
     <string name="placeUseOnWait">Čeká: žádný účet, který by mohl použít, nesmí spouštět projekt %1$s. Přidejte projekt %1$s do volby „Použít pro“ u některého účtu v Nastavení → Inteligence.</string>
@@ -12464,7 +12466,7 @@
     </plurals>
     <string name="updateSourceUpToDate">Aktuální stav větve %1$s.</string>
     <string name="updateStartReturned">vráceno do fronty – nejdřív je potřeba aktualizovat Infinitary na počítači %1$s; pak se spustí samo</string>
-    <string name="updateStartWaits">%1$s čeká na aktualizaci Infinitary na počítači %3$s. Potom se spustí sám a nikdy místo toho nepoběží na %2$s.</string>
+    <string name="updateStartWaits">%1$s čeká na aktualizaci Infinitary na počítači %3$s. Potom se spustí sám a %2$s ho nikdy nepřevezme.</string>
     <string name="updateStillAvailable">Verze %1$s je stále k dispozici.</string>
     <string name="updateUnconfirmed">Aktualizaci se nepodařilo potvrdit. Než to zkusíte znovu, podívejte se v Nastavení na řádek „Verze“.</string>
     <string name="updateUnknownInstallation">Aplikaci Infinitary se nepodařilo zjistit, jak byla tato kopie nainstalována. Nainstalujte ji znovu ze stránky s vydáními; vaše uložená práce zůstane zachována.</string>

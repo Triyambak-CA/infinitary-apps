@@ -175,10 +175,10 @@
     <string name="accountsCustomApiCrewUseRemote">Wie die Crew diese Modelle nutzt, legst du weiter unten unter Intelligenz auf der Modelltafel fest. Ein Modell hier läuft nur auf %1$s.</string>
     <string name="accountsCustomApiCrewUseSettings">Wie die Crew diese Modelle nutzt, legst du in den Einstellungen unter Intelligenz auf der Modelltafel fest.</string>
     <string name="accountsCustomApiDestinationMixed">Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$s geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk.</string>
-    <string name="accountsCustomApiDestinationMixedNever">Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$s geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. Infinitary macht keine Ausnahme für eine Antwort, die auf %2$s, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.</string>
+    <string name="accountsCustomApiDestinationMixedNever">Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$s geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. Infinitary macht keine Ausnahme für eine Antwort, die auf eine Adresse von %2$s, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.</string>
     <string name="accountsCustomApiDestinationRefused">Infinitary kann nicht an diese Adresse senden: Sie verweist auf eine reservierte Adresse oder auf mehr als eine Art von Netzwerk.</string>
     <string name="accountsCustomApiDestinationReserved">Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$s geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet.</string>
-    <string name="accountsCustomApiDestinationReservedNever">Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$s geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet. Infinitary macht keine Ausnahme für eine Antwort, die auf %2$s, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.</string>
+    <string name="accountsCustomApiDestinationReservedNever">Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$s geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet. Infinitary macht keine Ausnahme für eine Antwort, die auf eine Adresse von %2$s, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.</string>
     <string name="accountsCustomApiDialogLabel">Verbindung zu eigener API</string>
     <string name="accountsCustomApiDisconnect">Trennen</string>
     <string name="accountsCustomApiDisconnectFailed">Diese Verbindung konnte nicht getrennt werden.</string>
@@ -187,7 +187,7 @@
     <string name="accountsCustomApiEdit">Bearbeiten</string>
     <string name="accountsCustomApiEditTitle">%1$s bearbeiten</string>
     <string name="accountsCustomApiEnterValue">Wert eingeben</string>
-    <string name="accountsCustomApiException">Ausnahme für %1$s machen: an alles senden, was DNS antwortet, außer an %2$s selbst, Link-Local- und Cloud-Metadatenadressen. Tu das nur, wenn du weißt, warum DNS so antwortet, etwa wegen einer Proxy-App.</string>
+    <string name="accountsCustomApiException">Ausnahme für %1$s machen: an alles senden, was DNS antwortet, außer an Adressen von %2$s selbst, an Link-Local- und an Cloud-Metadatenadressen. Tu das nur, wenn du weißt, warum DNS so antwortet, etwa wegen einer Proxy-App.</string>
     <string name="accountsCustomApiExceptionLine">Ausnahme für diese Adresse erteilt</string>
     <string name="accountsCustomApiExceptionTag">Adressausnahme</string>
     <string name="accountsCustomApiFetch">Vom Server abrufen</string>
@@ -225,7 +225,7 @@
     <string name="accountsCustomApiFileReadThis">Diese Datei lesen</string>
     <string name="accountsCustomApiFileReasoning">In deiner Datei festgelegt</string>
     <string name="accountsCustomApiFileReplaced">Eine neuere Verbindung aus demselben Eintrag deiner Verbindungsdatei ist in Gebrauch, deshalb bleibt diese pausiert. Trenne sie, wenn du sie nicht mehr brauchst.</string>
-    <string name="accountsCustomApiFileSets">Deine Verbindungsdatei legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die die Datei offenlässt, für %1$s ein und speichere, um jedes Modell zu prüfen.</string>
+    <string name="accountsCustomApiFileSets">Deine Verbindungsdatei legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die die Datei offenlässt, zum Speichern auf %1$s ein und speichere, um jedes Modell zu prüfen.</string>
     <string name="accountsCustomApiFileStop">Nicht mehr lesen</string>
     <string name="accountsCustomApiFileTag">Aus deiner Datei</string>
     <string name="accountsCustomApiFileTitle">Verbindungsdatei</string>
@@ -245,7 +245,7 @@
     <string name="accountsCustomApiHomeChanged">Die Verbindung auf %1$s hat Adresse, Protokoll oder Header geändert. Diese hier ist auf %2$s pausiert, bis du sie erneut freigibst.</string>
     <string name="accountsCustomApiHomeGone">Die Verbindung auf %1$s gibt es nicht mehr, deshalb ist diese hier auf %2$s pausiert. Trenne sie, wenn du sie nicht mehr brauchst.</string>
     <string name="accountsCustomApiHomeReplaced">Eine neuere Verbindung auf %2$s aus derselben Verbindung auf %1$s ist in Gebrauch, deshalb bleibt diese pausiert. Trenne sie, wenn du sie nicht mehr brauchst.</string>
-    <string name="accountsCustomApiHomeSets">Die Verbindung auf %1$s legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die sie offenlässt, für %2$s ein und speichere, um jedes Modell zu prüfen.</string>
+    <string name="accountsCustomApiHomeSets">Die Verbindung auf %1$s legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die sie offenlässt, zum Speichern auf %2$s ein und speichere, um jedes Modell zu prüfen.</string>
     <string name="accountsCustomApiHomeTag">Von %1$s</string>
     <string name="accountsCustomApiHostSlow">%1$s hat zu lange gebraucht, um zu antworten.</string>
     <string name="accountsCustomApiHttp">Über unverschlüsseltes HTTP senden. Jeder auf dem Netzwerkweg kann den Schlüssel, Prompts, Projektcode und Antworten lesen oder Antworten ändern, die die Arbeit auf %1$s steuern.</string>
@@ -5475,6 +5475,7 @@
     <string name="placeOnThisComputer">auf diesem Computer</string>
     <string name="placeOneTaskWait">Wartet, solange eine andere Aufgabe arbeitet: Wenn macOS wenig Arbeitsspeicher hat, startet immer nur eine Aufgabe. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeOther">Der andere Computer</string>
+    <string name="placeOtherComputer">dem anderen Computer</string>
     <string name="placePickedAwayWait">Wartet, bis %1$s wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placePickedChose">Automatisch hat die Aufgabe %1$s zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden.</string>
     <string name="placePickedChoseBy">Automatisch hat die Aufgabe %1$s zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden (beantwortet von %2$s).</string>
@@ -5493,6 +5494,7 @@
     <string name="placeTaskChosenComputerWait">„%1$s“ wartet, bis der gewählte Computer die Vorbereitung bestätigt. Sie startet nirgendwo anders.</string>
     <string name="placeTaskWait">„%1$s“: %2$s</string>
     <string name="placeThisComputer">diesem Computer</string>
+    <string name="placeThisComputerLead">Dieser Computer</string>
     <string name="placeUncomparedWait">Wartet auf einen passenden Computer mit Platz zum Starten. Bestehende Arbeit bleibt, wo sie begonnen hat.</string>
     <string name="placeUseOnNoneHere">Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
     <string name="placeUseOnWait">Wartet: Kein Konto, das sie nutzen könnte, darf %1$s ausführen. Füge %1$s unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.</string>
@@ -9496,7 +9498,7 @@
     <string name="settingsProjectsNameLabel">Projektname</string>
     <string name="settingsProjectsNone">Noch keine Projekte</string>
     <string name="settingsProjectsOrigin">Wo es liegt</string>
-    <string name="settingsProjectsOriginDescription">Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer für %1$s.</string>
+    <string name="settingsProjectsOriginDescription">Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer, damit er auf %1$s verweist.</string>
     <string name="settingsProjectsOriginLabel">Wo das Projekt liegt</string>
     <string name="settingsProjectsRemoveCancel">Abbrechen</string>
     <string name="settingsProjectsRemoveCheckFailed">Dieses Projekt konnte nicht geprüft werden. Bitte versuch es erneut.</string>
@@ -9897,7 +9899,7 @@
     <string name="settingsSharingEventOutputReported">Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.</string>
     <string name="settingsSharingHeading">Teilen</string>
     <string name="settingsSharingInstallId">Anonyme Installations-ID</string>
-    <string name="settingsSharingInstallIdNote">Die Installations-ID ist zufällig, mit nichts über dich oder %1$s verknüpft und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.</string>
+    <string name="settingsSharingInstallIdNote">Die Installations-ID ist zufällig, hat keinen Bezug zu dir oder zu %1$s und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.</string>
     <string name="settingsSharingNoInstallId">keine, solange Diagnose aus ist</string>
     <string name="settingsSharingNoRecords">Noch keine Entscheidungsaufzeichnungen.</string>
     <string name="settingsSharingPrivacyPolicy">Datenschutzerklärung</string>
@@ -9909,7 +9911,7 @@
     <string name="settingsSharingReportOnlyPhone">Nur ein verbundenes Telefon sendet eine Meldung zu den Worten eines Modells.</string>
     <string name="settingsSharingTerms">Die Bedingungen</string>
     <string name="settingsSharingUpdateCheck">Unabhängig von Diagnose teilt die Suche nach Updates Infinitary Labs außerdem mit, ob Infinitary auf diesem Computer heute und in diesem Monat schon gesucht hat, damit Infinitary Labs zählen kann, wie viele Computer die App nutzen. Sie enthält keine ID.</string>
-    <string name="settingsSharingWhatWouldLeave">Was %1$s verlassen würde</string>
+    <string name="settingsSharingWhatWouldLeave">Was von %1$s gesendet würde</string>
     <string name="settingsSoundAmbientMusic">Ambient-Musik</string>
     <string name="settingsSoundAmbientMusicDescription">Ruhige Musik, prozedural auf deinem Computer erzeugt, während sie läuft, darum wiederholt sie sich nie. Die Musik folgt der Crew und lässt ein Glockenspiel erklingen, wenn etwas auf dich wartet.</string>
     <string name="settingsSoundHeading">Ton</string>

@@ -23,18 +23,18 @@
 "accountsAntigravityNoModel" = "O Antigravity não ofereceu nenhum modelo para escolher.";
 "accountsAntigravityNoOneShot" = "O Antigravity executa só os tripulantes, não o imediato nem as perguntas avulsas do app.";
 "accountsAntigravityNoReader" = "O Antigravity não pode executar um tripulante que lê dados de fora, porque as ferramentas dele não podem ficar limitadas à leitura.";
-"accountsAntigravityNoTools" = "O Antigravity em %1$@ não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.";
+"accountsAntigravityNoTools" = "O Antigravity que %1$@ usa não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.";
 "accountsAntigravityNotNow" = "Agora não";
 "accountsAntigravityOnlyOrchestrator" = "O Antigravity oferece só modelos Orchestrator com este login, e o Infinitary não os executa.";
 "accountsAntigravityOrchestrator" = "O %1$@ combina um planejador e um executor, cada um com um nível de raciocínio, escolhidos pelos próprios ajustes do Antigravity, e o Infinitary não consegue escolhê-los nem mostrá-los, então não o executa.";
-"accountsAntigravityRepositorySkillsOff" = "Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então ele não inicia nenhum tripulante em %1$@. Os modelos do Claude e os dos outros provedores continuam funcionando.";
+"accountsAntigravityRepositorySkillsOff" = "Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então %1$@ não inicia nenhum tripulante com ele. Os modelos do Claude e os dos outros provedores continuam funcionando.";
 "accountsAntigravitySignInGo" = "Fazer login com o Google";
-"accountsAntigravitySignedOut" = "O Antigravity não tem login feito em %1$@. Faça login no Antigravity e inicie a tarefa de novo.";
+"accountsAntigravitySignedOut" = "O Antigravity não tem um login que %1$@ possa usar. Faça login no Antigravity e inicie a tarefa de novo.";
 "accountsAntigravitySpent" = "O Google encerrou o turno porque a cota do seu plano para o Antigravity acabou.";
 "accountsAntigravityStopped" = "O Antigravity parou.";
 "accountsAntigravityStoppedSaying" = "O Antigravity parou: %1$@";
-"accountsAntigravityTooOld" = "O Antigravity em %1$@ é antigo demais para funcionar com o Infinitary. Atualize para a versão %2$@ ou mais recente.";
-"accountsAntigravityToolCut" = "O Antigravity em %1$@ deixou de fora a ferramenta %2$@ do Infinitary para ficar dentro do seu limite de ferramentas e habilidades, então o Infinitary parou o turno. Habilidades ou fluxos de trabalho do Antigravity no projeto podem ocupar esse limite: remova alguns ou atualize o Infinitary e inicie a tarefa de novo.";
+"accountsAntigravityTooOld" = "O Antigravity que %1$@ usa é antigo demais para funcionar com o Infinitary. Atualize para a versão %2$@ ou mais recente.";
+"accountsAntigravityToolCut" = "O Antigravity que %1$@ usa deixou de fora a ferramenta %2$@ do Infinitary para ficar dentro do seu limite de ferramentas e habilidades, então o Infinitary parou o turno. Habilidades ou fluxos de trabalho do Antigravity no projeto podem ocupar esse limite: remova alguns ou atualize o Infinitary e inicie a tarefa de novo.";
 "accountsAntigravityToolsOverBudget" = "As ferramentas do Infinitary passam do limite do Antigravity para ferramentas e habilidades, que deixaria de fora %1$@, então o Infinitary não iniciou o Antigravity. Atualize o Infinitary e inicie a tarefa de novo.";
 "accountsAntigravityTurnLimit" = "O Antigravity parou o turno no próprio limite (%1$@).";
 "accountsAntigravityTurnLimitUnknown" = "nenhum motivo informado";
@@ -66,7 +66,7 @@
 "accountsComingSoonNote" = "em breve";
 "accountsConnectAddAnother" = "Adicionar outra conta do %1$@";
 "accountsConnectAddressCopied" = "Endereço copiado.";
-"accountsConnectAntigravityAgySignIn" = "O Antigravity usa o login do Antigravity CLI em %1$@";
+"accountsConnectAntigravityAgySignIn" = "O Antigravity usa o login do Antigravity CLI que %1$@ tem";
 "accountsConnectAntigravityLoginThere" = "O Antigravity usa o login de lá";
 "accountsConnectBrowser" = "Fazer login pelo navegador";
 "accountsConnectCancel" = "Cancelar";
@@ -86,7 +86,7 @@
 "accountsConnectNoBrowser" = "Nenhum navegador foi aberto. Copie o endereço de login abaixo e abra-o em um navegador.";
 "accountsConnectNoBrowserCodex" = "Nenhum navegador foi aberto. Copie o endereço de login abaixo e abra-o em um navegador, ou cancele e escolha Fazer login com um código de dispositivo.";
 "accountsConnectNotSignedIn" = "sem login";
-"accountsConnectNotSignedInYet" = "%2$@ ainda não tem login feito em %1$@.";
+"accountsConnectNotSignedInYet" = "%2$@ ainda não tem um login que %1$@ possa usar.";
 "accountsConnectOpenFailed" = "Não foi possível abrir um navegador para este link.";
 "accountsConnectOpenSignIn" = "Abrir a página de login";
 "accountsConnectProvider" = "Conectar %1$@";
@@ -148,7 +148,7 @@
 "accountsCustomApiCheckBeforeUse" = "Edite e salve para verificar estes modelos antes de usá-los.";
 "accountsCustomApiCheckDetail" = "Onde foi verificada";
 "accountsCustomApiCheckModelFirst" = "Edite e salve para verificar este modelo primeiro.";
-"accountsCustomApiCheckedOnHome" = "Verificada em %1$@";
+"accountsCustomApiCheckedOnHome" = "Verificada por %1$@";
 "accountsCustomApiCheckingCount" = "Verificando %1$@ de %2$@…";
 "accountsCustomApiCheckingPending" = "Verificando…";
 "accountsCustomApiChooseCertificate" = "Escolher um arquivo de certificado de CA (PEM ou DER)";
@@ -159,7 +159,7 @@
 "accountsCustomApiColumnModel" = "MODELO";
 "accountsCustomApiColumnStatus" = "STATUS";
 "accountsCustomApiCommandApproval" = "Salvar ou Buscar no servidor executa este comando para obter um token. O Infinitary o executa de novo depois do intervalo de renovação ou de uma recusa.";
-"accountsCustomApiCommandHint" = "Roda em %1$@ com o seu acesso. Mostra só o token. Renove o login da sua organização fora do Infinitary quando for preciso.";
+"accountsCustomApiCommandHint" = "Quem o roda é %1$@, com o seu acesso. Mostra só o token. Renove o login da sua organização fora do Infinitary quando for preciso.";
 "accountsCustomApiCommandNeeded" = "Digite um comando de token e um número inteiro positivo de segundos.";
 "accountsCustomApiConnectWith" = "Conectar com";
 "accountsCustomApiContext" = "Contexto";
@@ -214,7 +214,7 @@
 "accountsCustomApiFileReadThis" = "Ler este arquivo";
 "accountsCustomApiFileReasoning" = "Definido no seu arquivo";
 "accountsCustomApiFileReplaced" = "Uma conexão mais nova da mesma entrada do seu arquivo de conexões está em uso, então esta continua pausada. Desconecte-a se não precisar mais dela.";
-"accountsCustomApiFileSets" = "Seu arquivo de conexões define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que o arquivo omita, que ficam em %1$@, e salve para verificar cada modelo.";
+"accountsCustomApiFileSets" = "Seu arquivo de conexões define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que o arquivo omita, que %1$@ guarda, e salve para verificar cada modelo.";
 "accountsCustomApiFileStop" = "Parar de ler";
 "accountsCustomApiFileTag" = "Do seu arquivo";
 "accountsCustomApiFileTitle" = "Arquivo de conexões";
@@ -234,14 +234,14 @@
 "accountsCustomApiHomeChanged" = "A conexão em %1$@ mudou o endereço, o protocolo ou os cabeçalhos, então esta fica pausada em %2$@ até você aprová-la de novo.";
 "accountsCustomApiHomeGone" = "A conexão em %1$@ não existe mais, então esta ficou pausada em %2$@. Desconecte-a se não precisar mais dela.";
 "accountsCustomApiHomeReplaced" = "Uma conexão mais nova em %2$@, da mesma conexão em %1$@, está em uso, então esta continua pausada. Desconecte-a se não precisar mais dela.";
-"accountsCustomApiHomeSets" = "A conexão em %1$@ define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que ela omita, que ficam em %2$@, e salve para verificar cada modelo.";
+"accountsCustomApiHomeSets" = "A conexão que %1$@ tem define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que ela omita, que %2$@ guarda, e salve para verificar cada modelo.";
 "accountsCustomApiHomeTag" = "De %1$@";
 "accountsCustomApiHostSlow" = "%1$@ demorou demais para responder.";
-"accountsCustomApiHttp" = "Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em %1$@.";
+"accountsCustomApiHttp" = "Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que %1$@ faz.";
 "accountsCustomApiHttpApproved" = "O HTTP sem criptografia está aprovado para este endereço.";
 "accountsCustomApiHttpFirst" = "Aprove o HTTP sem criptografia primeiro: buscar envia sua chave para este endereço.";
-"accountsCustomApiHttpPrivate" = "Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em %1$@. Em um Wi-Fi compartilhado, outro servidor privado pode responder pelo nome da sua organização.";
-"accountsCustomApiHttpPublic" = "Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em %1$@. Isso inclui a internet pública; use só um servidor e um caminho de rede em que você confia.";
+"accountsCustomApiHttpPrivate" = "Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que %1$@ faz. Em um Wi-Fi compartilhado, outro servidor privado pode responder pelo nome da sua organização.";
+"accountsCustomApiHttpPublic" = "Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que %1$@ faz. Isso inclui a internet pública; use só um servidor e um caminho de rede em que você confia.";
 "accountsCustomApiHttpToSave" = "Aprove o HTTP sem criptografia para salvar este endereço.";
 "accountsCustomApiIncompatible" = "%1$@ não concluiu a chamada de ferramenta do teste. O Infinitary precisa de chamadas de ferramenta para trabalhar; tente outro modelo ou o outro protocolo de API.";
 "accountsCustomApiIssuer" = "Emissor: %2$@ · %1$@ – %3$@";
@@ -366,7 +366,7 @@
 "accountsCustomApiThisModel" = "Este modelo";
 "accountsCustomApiThisModelLower" = "este modelo";
 "accountsCustomApiTokenCommand" = "Comando de token";
-"accountsCustomApiTrustHint" = "Conecte só um servidor em que você confia. Ele recebe sua chave e o que o Infinitary envia, pode cobrar pelas solicitações, e o modelo dele pode dirigir o trabalho em %1$@. As chaves ficam em arquivos privados em %1$@, não em um armazenamento criptografado.";
+"accountsCustomApiTrustHint" = "Conecte só um servidor em que você confia. Ele recebe sua chave e o que o Infinitary envia, pode cobrar pelas solicitações, e o modelo dele pode dirigir o trabalho que %1$@ faz. As chaves ficam em arquivos privados que %1$@ guarda, não em um armazenamento criptografado.";
 "accountsCustomApiUnencrypted" = "Sem criptografia";
 "accountsCustomApiUnreachable" = "Não foi possível acessar %1$@. Verifique se ele está em execução e se você está na rede dele.";
 "accountsCustomApiUseFix" = "Usar %1$@";
@@ -773,7 +773,7 @@
 "cardBrowserHttpUpdate" = "O Infinitary no computador em que este navegador roda precisa de uma atualização antes de poder abrir um site por http.";
 "cardBrowserManage" = "Gerenciar";
 "cardBrowserMore" = "Mais";
-"cardBrowserNone" = "Esta tarefa não tem navegador em %1$@.";
+"cardBrowserNone" = "Esta tarefa não tem navegador aberto por %1$@.";
 "cardBrowserNotRead" = "não leu a página";
 "cardBrowserNotSecure" = "Não seguro";
 "cardBrowserNumber1" = "um";
@@ -2402,7 +2402,7 @@
 "devicesSourceWentBack" = "%1$@ voltou para a cópia que usava antes, porque o build do código deste computador não chegou a este computador a tempo.";
 "devicesStartupDisk" = "Disco de inicialização";
 "devicesTakesNoWork" = "%1$@ não aceita trabalho. Ative Pode aceitar trabalho para ele em Ajustes → Dispositivos.";
-"devicesTerminalControlOnly" = "Ele pode controlar seu imediato pelo Infinitary aberto em %1$@ e não aceita trabalho.";
+"devicesTerminalControlOnly" = "Pelo Infinitary aberto, %1$@ pode controlar seu imediato e não aceita trabalho.";
 "devicesTerminalJoinNotSaved" = "%1$@ não conseguiu salvar o que esse comando deu a ele, e o comando já foi usado. Crie um novo em %2$@.";
 "devicesTerminalJoinedControlOnly" = "Entrou. %1$@ não aceita trabalho para %2$@.";
 "devicesTerminalStartHeld" = "O Windows ainda não o iniciou. Para usar o Infinitary agora, abra a janela dele.";
@@ -4776,6 +4776,7 @@
 "placeOnThisComputer" = "neste computador";
 "placeOneTaskWait" = "Aguardando enquanto outra tarefa trabalha: começa uma tarefa por vez enquanto o macOS está com pouca memória. O trabalho existente fica onde começou.";
 "placeOther" = "O outro computador";
+"placeOtherComputer" = "o outro computador";
 "placePickedAwayWait" = "Aguardando %1$@ voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.";
 "placePickedChose" = "O Automático escolheu %1$@: o modelo de decisões o escolheu seguindo suas diretrizes permanentes.";
 "placePickedChoseBy" = "O Automático escolheu %1$@: o modelo de decisões o escolheu seguindo suas diretrizes permanentes (respondido por %2$@).";
@@ -4794,6 +4795,7 @@
 "placeTaskChosenComputerWait" = "“%1$@” aguarda o computador escolhido confirmar a preparação. Ela não vai começar em outro lugar.";
 "placeTaskWait" = "“%1$@”: %2$@";
 "placeThisComputer" = "este computador";
+"placeThisComputerLead" = "Este computador";
 "placeUncomparedWait" = "Aguardando um computador compatível com espaço para começar. O trabalho existente fica onde começou.";
 "placeUseOnNoneHere" = "Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.";
 "placeUseOnWait" = "Aguardando: nenhuma conta que ela poderia usar pode rodar %1$@. Adicione %1$@ ao “Usar em” de uma conta em Ajustes → Inteligência.";
@@ -6259,7 +6261,7 @@
 "settingsAddProjectLimitedAccounts" = "Contas limitadas que este projeto pode usar";
 "settingsAddProjectName" = "Nome";
 "settingsAddProjectNew" = "Novo projeto";
-"settingsAddProjectNewProject" = "Um projeto vazio em %1$@. As alterações dele são mescladas no %2$@; você pode mudar isso na linha dele.";
+"settingsAddProjectNewProject" = "Um projeto vazio em %1$@. Quem mescla as alterações dele é %2$@; você pode mudar isso na linha dele.";
 "settingsAddProjectNoAccountOpens" = "Nenhuma das suas contas do %1$@ pode abrir este projeto. Faça login em uma que possa e tente de novo.";
 "settingsAddProjectNotAllListed" = "Nem todos os seus repositórios do %1$@ foram verificados, então alguns podem faltar aqui. Para adicionar um, cole o link dele abaixo.";
 "settingsAddProjectOrPasteLink" = "Ou cole um link do %1$@";
@@ -6320,7 +6322,7 @@
 "settingsAppearanceCrewNotGrouped" = "Animação da tripulação sem agrupar";
 "settingsAppearanceKeepMaximized" = "Manter os cartões maximizados";
 "settingsAppearanceKeepMaximizedDescription" = "Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.";
-"settingsAppearanceOwnLook" = "Definido só em %2$@. %1$@ mantém o próprio.";
+"settingsAppearanceOwnLook" = "Só %2$@ usa esta definição. %1$@ mantém o próprio.";
 "settingsAppearanceSideBySide" = "Mostrar as visualizações lado a lado em janelas largas";
 "settingsAppearanceSideBySideDescription" = "Em uma janela larga, a lista, o cartão e a conversa aparecem como colunas.";
 "settingsAppearanceSize" = "Tamanho";
@@ -7124,7 +7126,7 @@
 "settingsDevicesSignInsSendTo" = "Enviar para %1$@";
 "settingsDevicesSignInsSigningIn" = "%2$@ está fazendo login no %1$@.";
 "settingsDevicesSignInsTitle" = "Fazer login no %1$@ %2$@";
-"settingsDevicesSignInsUnanswered" = "%2$@ não disse em que está com login. Talvez precise da versão do Infinitary de %1$@.";
+"settingsDevicesSignInsUnanswered" = "%2$@ não disse em que está com login. Talvez precise da mesma versão do Infinitary que %1$@ usa.";
 "settingsDevicesSignedInTo" = "Com login em %1$@";
 "settingsDevicesStandbyAway" = "Cópia das %1$@";
 "settingsDevicesStandbyAwayNone" = "Ainda sem cópia";
@@ -7334,7 +7336,7 @@
 "settingsForgeUnreachable" = "Não foi possível alcançar o %1$@ - tente de novo.";
 "settingsGeneralCustomApi" = "API personalizada";
 "settingsGeneralDictation" = "Ditado";
-"settingsGeneralDictationDescription" = "Pressione ou segure a tecla para falar. Suas palavras são transcritas em %1$@.";
+"settingsGeneralDictationDescription" = "Pressione ou segure a tecla para falar. Quem transcreve suas palavras é %1$@.";
 "settingsGeneralDictationKey" = "Tecla de ditado";
 "settingsGeneralDictationOnView" = "Pressione ou segure a tecla para ditar. O áudio, a tecla e o ajuste do botão ficam neste computador.";
 "settingsGeneralDictationPicking" = "Pressione o %1$@ direito, o %3$@ direito ou o %4$@ direito para escolher a tecla a segurar no ditado. Esc mantém o %2$@ direito.";
@@ -8694,7 +8696,7 @@
 "settingsSharingReportOnlyPhone" = "Só um celular pareado envia uma denúncia sobre as palavras de um modelo.";
 "settingsSharingTerms" = "Os termos";
 "settingsSharingUpdateCheck" = "Seja qual for o Diagnóstico, a verificação de atualizações também informa à Infinitary Labs se o Infinitary neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.";
-"settingsSharingWhatWouldLeave" = "O que sairia de %1$@";
+"settingsSharingWhatWouldLeave" = "O que %1$@ enviaria";
 "settingsSoundAmbientMusic" = "Música ambiente";
 "settingsSoundAmbientMusicDescription" = "Música tranquila, gerada proceduralmente no seu computador enquanto toca, então nunca se repete. A música acompanha a tripulação e toca um sino quando algo espera por você.";
 "settingsSoundHeading" = "Som";
@@ -8767,7 +8769,7 @@
 "settingsSubscriptionsAsOfJustNow" = "agora mesmo";
 "settingsSubscriptionsAsOfMinutes" = "há %1$@ min";
 "settingsSubscriptionsAsOfTime" = "às %1$@";
-"settingsSubscriptionsClaudeFirstRun" = "Faça login com o Claude em %1$@.";
+"settingsSubscriptionsClaudeFirstRun" = "Faça login com o Claude para que %1$@ possa usá-lo.";
 "settingsSubscriptionsClaudeOwnLogin" = "conectado só para o Infinitary";
 "settingsSubscriptionsClaudeSignIn" = "login do Claude em %1$@";
 "settingsSubscriptionsClaudeTerminalLogin" = "o login do Claude do seu terminal";
@@ -10277,7 +10279,7 @@
 "updateSourceNothingToTake" = "Agora não há nenhuma atualização que esta cópia possa receber.";
 "updateSourceUpToDate" = "Em dia com o %1$@.";
 "updateStartReturned" = "voltou para a fila - o Infinitary em %1$@ precisa ser atualizado antes que ela possa começar; ela começa sozinha assim que ele for atualizado";
-"updateStartWaits" = "%1$@ espera o Infinitary em %3$@ ser atualizado. Ela começa sozinha assim que ele for atualizado e nunca roda em %2$@ no lugar.";
+"updateStartWaits" = "%1$@ espera o Infinitary em %3$@ ser atualizado. Ela começa sozinha assim que ele for atualizado, e %2$@ nunca a roda no lugar.";
 "updateStillAvailable" = "A versão %1$@ continua disponível.";
 "updateUnconfirmed" = "Não foi possível confirmar a atualização. Veja “Versão” em Ajustes antes de tentar de novo.";
 "updateUnknownInstallation" = "O Infinitary não conseguiu confirmar como esta cópia foi instalada. Reinstale-a pela página de versões; seu trabalho salvo é mantido.";

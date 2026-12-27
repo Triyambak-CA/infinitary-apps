@@ -4776,6 +4776,7 @@
 "placeOnThisComputer" = "en esta computadora";
 "placeOneTaskWait" = "Esperando mientras otra tarea trabaja: empieza una tarea a la vez mientras macOS tiene poca memoria. El trabajo existente se queda donde empezó.";
 "placeOther" = "La otra computadora";
+"placeOtherComputer" = "la otra computadora";
 "placePickedAwayWait" = "Esperando a que %1$@ vuelva: el modelo de decisiones eligió esa computadora según tus directrices permanentes. El trabajo existente se queda donde empezó.";
 "placePickedChose" = "Automático eligió %1$@: así lo decidió el modelo de decisiones según tus directrices permanentes.";
 "placePickedChoseBy" = "Automático eligió %1$@: así lo decidió el modelo de decisiones según tus directrices permanentes (respondió %2$@).";
@@ -4794,6 +4795,7 @@
 "placeTaskChosenComputerWait" = "«%1$@» espera a que la computadora elegida confirme la preparación. No empezará en otro lugar.";
 "placeTaskWait" = "«%1$@»: %2$@";
 "placeThisComputer" = "esta computadora";
+"placeThisComputerLead" = "Esta computadora";
 "placeUncomparedWait" = "Esperando una computadora compatible con espacio para empezar. El trabajo existente se queda donde empezó.";
 "placeUseOnNoneHere" = "Ninguna cuenta de este ordenador tiene permitido ejecutar el trabajo de este proyecto. Añade el proyecto al «Usar en» de una cuenta en Configuración → Inteligencia.";
 "placeUseOnWait" = "Esperando: ninguna cuenta que pueda usar tiene permitido ejecutar %1$@. Añade %1$@ al «Usar en» de una cuenta en Configuración → Inteligencia.";

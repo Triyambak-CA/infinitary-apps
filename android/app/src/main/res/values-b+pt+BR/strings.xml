@@ -26,18 +26,18 @@
     <string name="accountsAntigravityNoModel">O Antigravity não ofereceu nenhum modelo para escolher.</string>
     <string name="accountsAntigravityNoOneShot">O Antigravity executa só os tripulantes, não o imediato nem as perguntas avulsas do app.</string>
     <string name="accountsAntigravityNoReader">O Antigravity não pode executar um tripulante que lê dados de fora, porque as ferramentas dele não podem ficar limitadas à leitura.</string>
-    <string name="accountsAntigravityNoTools">O Antigravity em %1$s não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.</string>
+    <string name="accountsAntigravityNoTools">O Antigravity que %1$s usa não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.</string>
     <string name="accountsAntigravityNotNow">Agora não</string>
     <string name="accountsAntigravityOnlyOrchestrator">O Antigravity oferece só modelos Orchestrator com este login, e o Infinitary não os executa.</string>
     <string name="accountsAntigravityOrchestrator">O %1$s combina um planejador e um executor, cada um com um nível de raciocínio, escolhidos pelos próprios ajustes do Antigravity, e o Infinitary não consegue escolhê-los nem mostrá-los, então não o executa.</string>
-    <string name="accountsAntigravityRepositorySkillsOff">Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então ele não inicia nenhum tripulante em %1$s. Os modelos do Claude e os dos outros provedores continuam funcionando.</string>
+    <string name="accountsAntigravityRepositorySkillsOff">Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então %1$s não inicia nenhum tripulante com ele. Os modelos do Claude e os dos outros provedores continuam funcionando.</string>
     <string name="accountsAntigravitySignInGo">Fazer login com o Google</string>
-    <string name="accountsAntigravitySignedOut">O Antigravity não tem login feito em %1$s. Faça login no Antigravity e inicie a tarefa de novo.</string>
+    <string name="accountsAntigravitySignedOut">O Antigravity não tem um login que %1$s possa usar. Faça login no Antigravity e inicie a tarefa de novo.</string>
     <string name="accountsAntigravitySpent">O Google encerrou o turno porque a cota do seu plano para o Antigravity acabou.</string>
     <string name="accountsAntigravityStopped">O Antigravity parou.</string>
     <string name="accountsAntigravityStoppedSaying">O Antigravity parou: %1$s</string>
-    <string name="accountsAntigravityTooOld">O Antigravity em %1$s é antigo demais para funcionar com o Infinitary. Atualize para a versão %2$s ou mais recente.</string>
-    <string name="accountsAntigravityToolCut">O Antigravity em %1$s deixou de fora a ferramenta %2$s do Infinitary para ficar dentro do seu limite de ferramentas e habilidades, então o Infinitary parou o turno. Habilidades ou fluxos de trabalho do Antigravity no projeto podem ocupar esse limite: remova alguns ou atualize o Infinitary e inicie a tarefa de novo.</string>
+    <string name="accountsAntigravityTooOld">O Antigravity que %1$s usa é antigo demais para funcionar com o Infinitary. Atualize para a versão %2$s ou mais recente.</string>
+    <string name="accountsAntigravityToolCut">O Antigravity que %1$s usa deixou de fora a ferramenta %2$s do Infinitary para ficar dentro do seu limite de ferramentas e habilidades, então o Infinitary parou o turno. Habilidades ou fluxos de trabalho do Antigravity no projeto podem ocupar esse limite: remova alguns ou atualize o Infinitary e inicie a tarefa de novo.</string>
     <string name="accountsAntigravityToolsOverBudget">As ferramentas do Infinitary passam do limite do Antigravity para ferramentas e habilidades, que deixaria de fora %1$s, então o Infinitary não iniciou o Antigravity. Atualize o Infinitary e inicie a tarefa de novo.</string>
     <string name="accountsAntigravityTurnLimit">O Antigravity parou o turno no próprio limite (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">nenhum motivo informado</string>
@@ -69,7 +69,7 @@
     <string name="accountsComingSoonNote">em breve</string>
     <string name="accountsConnectAddAnother">Adicionar outra conta do %1$s</string>
     <string name="accountsConnectAddressCopied">Endereço copiado.</string>
-    <string name="accountsConnectAntigravityAgySignIn">O Antigravity usa o login do Antigravity CLI em %1$s</string>
+    <string name="accountsConnectAntigravityAgySignIn">O Antigravity usa o login do Antigravity CLI que %1$s tem</string>
     <string name="accountsConnectAntigravityLoginThere">O Antigravity usa o login de lá</string>
     <string name="accountsConnectBrowser">Fazer login pelo navegador</string>
     <string name="accountsConnectCancel">Cancelar</string>
@@ -89,7 +89,7 @@
     <string name="accountsConnectNoBrowser">Nenhum navegador foi aberto. Copie o endereço de login abaixo e abra-o em um navegador.</string>
     <string name="accountsConnectNoBrowserCodex">Nenhum navegador foi aberto. Copie o endereço de login abaixo e abra-o em um navegador, ou cancele e escolha Fazer login com um código de dispositivo.</string>
     <string name="accountsConnectNotSignedIn">sem login</string>
-    <string name="accountsConnectNotSignedInYet">%2$s ainda não tem login feito em %1$s.</string>
+    <string name="accountsConnectNotSignedInYet">%2$s ainda não tem um login que %1$s possa usar.</string>
     <string name="accountsConnectOpenFailed">Não foi possível abrir um navegador para este link.</string>
     <string name="accountsConnectOpenSignIn">Abrir a página de login</string>
     <string name="accountsConnectProvider">Conectar %1$s</string>
@@ -156,7 +156,7 @@
     <string name="accountsCustomApiCheckBeforeUse">Edite e salve para verificar estes modelos antes de usá-los.</string>
     <string name="accountsCustomApiCheckDetail">Onde foi verificada</string>
     <string name="accountsCustomApiCheckModelFirst">Edite e salve para verificar este modelo primeiro.</string>
-    <string name="accountsCustomApiCheckedOnHome">Verificada em %1$s</string>
+    <string name="accountsCustomApiCheckedOnHome">Verificada por %1$s</string>
     <string name="accountsCustomApiCheckingCount">Verificando %1$s de %2$s…</string>
     <string name="accountsCustomApiCheckingPending">Verificando…</string>
     <string name="accountsCustomApiChooseCertificate">Escolher um arquivo de certificado de CA (PEM ou DER)</string>
@@ -167,7 +167,7 @@
     <string name="accountsCustomApiColumnModel">MODELO</string>
     <string name="accountsCustomApiColumnStatus">STATUS</string>
     <string name="accountsCustomApiCommandApproval">Salvar ou Buscar no servidor executa este comando para obter um token. O Infinitary o executa de novo depois do intervalo de renovação ou de uma recusa.</string>
-    <string name="accountsCustomApiCommandHint">Roda em %1$s com o seu acesso. Mostra só o token. Renove o login da sua organização fora do Infinitary quando for preciso.</string>
+    <string name="accountsCustomApiCommandHint">Quem o roda é %1$s, com o seu acesso. Mostra só o token. Renove o login da sua organização fora do Infinitary quando for preciso.</string>
     <string name="accountsCustomApiCommandNeeded">Digite um comando de token e um número inteiro positivo de segundos.</string>
     <string name="accountsCustomApiConnectWith">Conectar com</string>
     <string name="accountsCustomApiContext">Contexto</string>
@@ -227,7 +227,7 @@
     <string name="accountsCustomApiFileReadThis">Ler este arquivo</string>
     <string name="accountsCustomApiFileReasoning">Definido no seu arquivo</string>
     <string name="accountsCustomApiFileReplaced">Uma conexão mais nova da mesma entrada do seu arquivo de conexões está em uso, então esta continua pausada. Desconecte-a se não precisar mais dela.</string>
-    <string name="accountsCustomApiFileSets">Seu arquivo de conexões define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que o arquivo omita, que ficam em %1$s, e salve para verificar cada modelo.</string>
+    <string name="accountsCustomApiFileSets">Seu arquivo de conexões define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que o arquivo omita, que %1$s guarda, e salve para verificar cada modelo.</string>
     <string name="accountsCustomApiFileStop">Parar de ler</string>
     <string name="accountsCustomApiFileTag">Do seu arquivo</string>
     <string name="accountsCustomApiFileTitle">Arquivo de conexões</string>
@@ -247,14 +247,14 @@
     <string name="accountsCustomApiHomeChanged">A conexão em %1$s mudou o endereço, o protocolo ou os cabeçalhos, então esta fica pausada em %2$s até você aprová-la de novo.</string>
     <string name="accountsCustomApiHomeGone">A conexão em %1$s não existe mais, então esta ficou pausada em %2$s. Desconecte-a se não precisar mais dela.</string>
     <string name="accountsCustomApiHomeReplaced">Uma conexão mais nova em %2$s, da mesma conexão em %1$s, está em uso, então esta continua pausada. Desconecte-a se não precisar mais dela.</string>
-    <string name="accountsCustomApiHomeSets">A conexão em %1$s define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que ela omita, que ficam em %2$s, e salve para verificar cada modelo.</string>
+    <string name="accountsCustomApiHomeSets">A conexão que %1$s tem define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que ela omita, que %2$s guarda, e salve para verificar cada modelo.</string>
     <string name="accountsCustomApiHomeTag">De %1$s</string>
     <string name="accountsCustomApiHostSlow">%1$s demorou demais para responder.</string>
-    <string name="accountsCustomApiHttp">Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em %1$s.</string>
+    <string name="accountsCustomApiHttp">Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que %1$s faz.</string>
     <string name="accountsCustomApiHttpApproved">O HTTP sem criptografia está aprovado para este endereço.</string>
     <string name="accountsCustomApiHttpFirst">Aprove o HTTP sem criptografia primeiro: buscar envia sua chave para este endereço.</string>
-    <string name="accountsCustomApiHttpPrivate">Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em %1$s. Em um Wi-Fi compartilhado, outro servidor privado pode responder pelo nome da sua organização.</string>
-    <string name="accountsCustomApiHttpPublic">Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em %1$s. Isso inclui a internet pública; use só um servidor e um caminho de rede em que você confia.</string>
+    <string name="accountsCustomApiHttpPrivate">Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que %1$s faz. Em um Wi-Fi compartilhado, outro servidor privado pode responder pelo nome da sua organização.</string>
+    <string name="accountsCustomApiHttpPublic">Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que %1$s faz. Isso inclui a internet pública; use só um servidor e um caminho de rede em que você confia.</string>
     <string name="accountsCustomApiHttpToSave">Aprove o HTTP sem criptografia para salvar este endereço.</string>
     <string name="accountsCustomApiIncompatible">%1$s não concluiu a chamada de ferramenta do teste. O Infinitary precisa de chamadas de ferramenta para trabalhar; tente outro modelo ou o outro protocolo de API.</string>
     <string name="accountsCustomApiIssuer">Emissor: %2$s · %1$s – %3$s</string>
@@ -399,7 +399,7 @@
     <string name="accountsCustomApiThisModel">Este modelo</string>
     <string name="accountsCustomApiThisModelLower">este modelo</string>
     <string name="accountsCustomApiTokenCommand">Comando de token</string>
-    <string name="accountsCustomApiTrustHint">Conecte só um servidor em que você confia. Ele recebe sua chave e o que o Infinitary envia, pode cobrar pelas solicitações, e o modelo dele pode dirigir o trabalho em %1$s. As chaves ficam em arquivos privados em %1$s, não em um armazenamento criptografado.</string>
+    <string name="accountsCustomApiTrustHint">Conecte só um servidor em que você confia. Ele recebe sua chave e o que o Infinitary envia, pode cobrar pelas solicitações, e o modelo dele pode dirigir o trabalho que %1$s faz. As chaves ficam em arquivos privados que %1$s guarda, não em um armazenamento criptografado.</string>
     <string name="accountsCustomApiUnencrypted">Sem criptografia</string>
     <string name="accountsCustomApiUnreachable">Não foi possível acessar %1$s. Verifique se ele está em execução e se você está na rede dele.</string>
     <string name="accountsCustomApiUseFix">Usar %1$s</string>
@@ -991,7 +991,7 @@
     <string name="cardBrowserHttpUpdate">O Infinitary no computador em que este navegador roda precisa de uma atualização antes de poder abrir um site por http.</string>
     <string name="cardBrowserManage">Gerenciar</string>
     <string name="cardBrowserMore">Mais</string>
-    <string name="cardBrowserNone">Esta tarefa não tem navegador em %1$s.</string>
+    <string name="cardBrowserNone">Esta tarefa não tem navegador aberto por %1$s.</string>
     <string name="cardBrowserNotRead">não leu a página</string>
     <string name="cardBrowserNotSecure">Não seguro</string>
     <string name="cardBrowserNumber1">um</string>
@@ -2890,7 +2890,7 @@
     <string name="devicesSourceWentBack">%1$s voltou para a cópia que usava antes, porque o build do código deste computador não chegou a este computador a tempo.</string>
     <string name="devicesStartupDisk">Disco de inicialização</string>
     <string name="devicesTakesNoWork">%1$s não aceita trabalho. Ative Pode aceitar trabalho para ele em Ajustes → Dispositivos.</string>
-    <string name="devicesTerminalControlOnly">Ele pode controlar seu imediato pelo Infinitary aberto em %1$s e não aceita trabalho.</string>
+    <string name="devicesTerminalControlOnly">Pelo Infinitary aberto, %1$s pode controlar seu imediato e não aceita trabalho.</string>
     <string name="devicesTerminalJoinNotSaved">%1$s não conseguiu salvar o que esse comando deu a ele, e o comando já foi usado. Crie um novo em %2$s.</string>
     <string name="devicesTerminalJoinedControlOnly">Entrou. %1$s não aceita trabalho para %2$s.</string>
     <string name="devicesTerminalStartHeld">O Windows ainda não o iniciou. Para usar o Infinitary agora, abra a janela dele.</string>
@@ -5649,6 +5649,7 @@
     <string name="placeOnThisComputer">neste computador</string>
     <string name="placeOneTaskWait">Aguardando enquanto outra tarefa trabalha: começa uma tarefa por vez enquanto o macOS está com pouca memória. O trabalho existente fica onde começou.</string>
     <string name="placeOther">O outro computador</string>
+    <string name="placeOtherComputer">o outro computador</string>
     <string name="placePickedAwayWait">Aguardando %1$s voltar: o modelo de decisões escolheu esse computador seguindo suas diretrizes permanentes. O trabalho existente fica onde começou.</string>
     <string name="placePickedChose">O Automático escolheu %1$s: o modelo de decisões o escolheu seguindo suas diretrizes permanentes.</string>
     <string name="placePickedChoseBy">O Automático escolheu %1$s: o modelo de decisões o escolheu seguindo suas diretrizes permanentes (respondido por %2$s).</string>
@@ -5667,6 +5668,7 @@
     <string name="placeTaskChosenComputerWait">“%1$s” aguarda o computador escolhido confirmar a preparação. Ela não vai começar em outro lugar.</string>
     <string name="placeTaskWait">“%1$s”: %2$s</string>
     <string name="placeThisComputer">este computador</string>
+    <string name="placeThisComputerLead">Este computador</string>
     <string name="placeUncomparedWait">Aguardando um computador compatível com espaço para começar. O trabalho existente fica onde começou.</string>
     <string name="placeUseOnNoneHere">Nenhuma conta deste computador pode rodar o trabalho deste projeto. Adicione o projeto ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
     <string name="placeUseOnWait">Aguardando: nenhuma conta que ela poderia usar pode rodar %1$s. Adicione %1$s ao “Usar em” de uma conta em Ajustes → Inteligência.</string>
@@ -7502,7 +7504,7 @@
     <string name="settingsAddProjectLimitedAccounts">Contas limitadas que este projeto pode usar</string>
     <string name="settingsAddProjectName">Nome</string>
     <string name="settingsAddProjectNew">Novo projeto</string>
-    <string name="settingsAddProjectNewProject">Um projeto vazio em %1$s. As alterações dele são mescladas no %2$s; você pode mudar isso na linha dele.</string>
+    <string name="settingsAddProjectNewProject">Um projeto vazio em %1$s. Quem mescla as alterações dele é %2$s; você pode mudar isso na linha dele.</string>
     <string name="settingsAddProjectNoAccountOpens">Nenhuma das suas contas do %1$s pode abrir este projeto. Faça login em uma que possa e tente de novo.</string>
     <string name="settingsAddProjectNotAllListed">Nem todos os seus repositórios do %1$s foram verificados, então alguns podem faltar aqui. Para adicionar um, cole o link dele abaixo.</string>
     <string name="settingsAddProjectOrPasteLink">Ou cole um link do %1$s</string>
@@ -7563,7 +7565,7 @@
     <string name="settingsAppearanceCrewNotGrouped">Animação da tripulação sem agrupar</string>
     <string name="settingsAppearanceKeepMaximized">Manter os cartões maximizados</string>
     <string name="settingsAppearanceKeepMaximizedDescription">Depois que você maximiza um cartão, todos ficam maximizados até você restaurar um.</string>
-    <string name="settingsAppearanceOwnLook">Definido só em %2$s. %1$s mantém o próprio.</string>
+    <string name="settingsAppearanceOwnLook">Só %2$s usa esta definição. %1$s mantém o próprio.</string>
     <string name="settingsAppearanceSideBySide">Mostrar as visualizações lado a lado em janelas largas</string>
     <string name="settingsAppearanceSideBySideDescription">Em uma janela larga, a lista, o cartão e a conversa aparecem como colunas.</string>
     <string name="settingsAppearanceSize">Tamanho</string>
@@ -8447,7 +8449,7 @@
     <string name="settingsDevicesSignInsSendTo">Enviar para %1$s</string>
     <string name="settingsDevicesSignInsSigningIn">%2$s está fazendo login no %1$s.</string>
     <string name="settingsDevicesSignInsTitle">Fazer login no %1$s %2$s</string>
-    <string name="settingsDevicesSignInsUnanswered">%2$s não disse em que está com login. Talvez precise da versão do Infinitary de %1$s.</string>
+    <string name="settingsDevicesSignInsUnanswered">%2$s não disse em que está com login. Talvez precise da mesma versão do Infinitary que %1$s usa.</string>
     <string name="settingsDevicesSignedInTo">Com login em %1$s</string>
     <string name="settingsDevicesStandbyAway">Cópia das %1$s</string>
     <string name="settingsDevicesStandbyAwayNone">Ainda sem cópia</string>
@@ -8677,7 +8679,7 @@
     <string name="settingsForgeUnreachable">Não foi possível alcançar o %1$s - tente de novo.</string>
     <string name="settingsGeneralCustomApi">API personalizada</string>
     <string name="settingsGeneralDictation">Ditado</string>
-    <string name="settingsGeneralDictationDescription">Pressione ou segure a tecla para falar. Suas palavras são transcritas em %1$s.</string>
+    <string name="settingsGeneralDictationDescription">Pressione ou segure a tecla para falar. Quem transcreve suas palavras é %1$s.</string>
     <string name="settingsGeneralDictationKey">Tecla de ditado</string>
     <string name="settingsGeneralDictationOnView">Pressione ou segure a tecla para ditar. O áudio, a tecla e o ajuste do botão ficam neste computador.</string>
     <string name="settingsGeneralDictationPicking">Pressione o %1$s direito, o %3$s direito ou o %4$s direito para escolher a tecla a segurar no ditado. Esc mantém o %2$s direito.</string>
@@ -10212,7 +10214,7 @@
     <string name="settingsSharingReportOnlyPhone">Só um celular pareado envia uma denúncia sobre as palavras de um modelo.</string>
     <string name="settingsSharingTerms">Os termos</string>
     <string name="settingsSharingUpdateCheck">Seja qual for o Diagnóstico, a verificação de atualizações também informa à Infinitary Labs se o Infinitary neste computador já verificou hoje e neste mês, para contar quantos computadores usam o app. Ela não leva nenhum ID.</string>
-    <string name="settingsSharingWhatWouldLeave">O que sairia de %1$s</string>
+    <string name="settingsSharingWhatWouldLeave">O que %1$s enviaria</string>
     <string name="settingsSoundAmbientMusic">Música ambiente</string>
     <string name="settingsSoundAmbientMusicDescription">Música tranquila, gerada proceduralmente no seu computador enquanto toca, então nunca se repete. A música acompanha a tripulação e toca um sino quando algo espera por você.</string>
     <string name="settingsSoundHeading">Som</string>
@@ -10300,7 +10302,7 @@
     <string name="settingsSubscriptionsAsOfJustNow">agora mesmo</string>
     <string name="settingsSubscriptionsAsOfMinutes">há %1$s min</string>
     <string name="settingsSubscriptionsAsOfTime">às %1$s</string>
-    <string name="settingsSubscriptionsClaudeFirstRun">Faça login com o Claude em %1$s.</string>
+    <string name="settingsSubscriptionsClaudeFirstRun">Faça login com o Claude para que %1$s possa usá-lo.</string>
     <string name="settingsSubscriptionsClaudeOwnLogin">conectado só para o Infinitary</string>
     <string name="settingsSubscriptionsClaudeSignIn">login do Claude em %1$s</string>
     <string name="settingsSubscriptionsClaudeTerminalLogin">o login do Claude do seu terminal</string>
@@ -12100,7 +12102,7 @@
     </plurals>
     <string name="updateSourceUpToDate">Em dia com o %1$s.</string>
     <string name="updateStartReturned">voltou para a fila - o Infinitary em %1$s precisa ser atualizado antes que ela possa começar; ela começa sozinha assim que ele for atualizado</string>
-    <string name="updateStartWaits">%1$s espera o Infinitary em %3$s ser atualizado. Ela começa sozinha assim que ele for atualizado e nunca roda em %2$s no lugar.</string>
+    <string name="updateStartWaits">%1$s espera o Infinitary em %3$s ser atualizado. Ela começa sozinha assim que ele for atualizado, e %2$s nunca a roda no lugar.</string>
     <string name="updateStillAvailable">A versão %1$s continua disponível.</string>
     <string name="updateUnconfirmed">Não foi possível confirmar a atualização. Veja “Versão” em Ajustes antes de tentar de novo.</string>
     <string name="updateUnknownInstallation">O Infinitary não conseguiu confirmar como esta cópia foi instalada. Reinstale-a pela página de versões; seu trabalho salvo é mantido.</string>

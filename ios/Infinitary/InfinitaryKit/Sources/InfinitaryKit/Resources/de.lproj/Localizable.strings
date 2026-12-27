@@ -168,10 +168,10 @@
 "accountsCustomApiCrewUseRemote" = "Wie die Crew diese Modelle nutzt, legst du weiter unten unter Intelligenz auf der Modelltafel fest. Ein Modell hier läuft nur auf %1$@.";
 "accountsCustomApiCrewUseSettings" = "Wie die Crew diese Modelle nutzt, legst du in den Einstellungen unter Intelligenz auf der Modelltafel fest.";
 "accountsCustomApiDestinationMixed" = "Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$@ geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk.";
-"accountsCustomApiDestinationMixedNever" = "Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$@ geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. Infinitary macht keine Ausnahme für eine Antwort, die auf %2$@, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.";
+"accountsCustomApiDestinationMixedNever" = "Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$@ geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. Infinitary macht keine Ausnahme für eine Antwort, die auf eine Adresse von %2$@, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.";
 "accountsCustomApiDestinationRefused" = "Infinitary kann nicht an diese Adresse senden: Sie verweist auf eine reservierte Adresse oder auf mehr als eine Art von Netzwerk.";
 "accountsCustomApiDestinationReserved" = "Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$@ geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet.";
-"accountsCustomApiDestinationReservedNever" = "Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$@ geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet. Infinitary macht keine Ausnahme für eine Antwort, die auf %2$@, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.";
+"accountsCustomApiDestinationReservedNever" = "Infinitary kann nicht an diese Adresse senden. DNS hat mit %1$@ geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet. Infinitary macht keine Ausnahme für eine Antwort, die auf eine Adresse von %2$@, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.";
 "accountsCustomApiDialogLabel" = "Verbindung zu eigener API";
 "accountsCustomApiDisconnect" = "Trennen";
 "accountsCustomApiDisconnectFailed" = "Diese Verbindung konnte nicht getrennt werden.";
@@ -180,7 +180,7 @@
 "accountsCustomApiEdit" = "Bearbeiten";
 "accountsCustomApiEditTitle" = "%1$@ bearbeiten";
 "accountsCustomApiEnterValue" = "Wert eingeben";
-"accountsCustomApiException" = "Ausnahme für %1$@ machen: an alles senden, was DNS antwortet, außer an %2$@ selbst, Link-Local- und Cloud-Metadatenadressen. Tu das nur, wenn du weißt, warum DNS so antwortet, etwa wegen einer Proxy-App.";
+"accountsCustomApiException" = "Ausnahme für %1$@ machen: an alles senden, was DNS antwortet, außer an Adressen von %2$@ selbst, an Link-Local- und an Cloud-Metadatenadressen. Tu das nur, wenn du weißt, warum DNS so antwortet, etwa wegen einer Proxy-App.";
 "accountsCustomApiExceptionLine" = "Ausnahme für diese Adresse erteilt";
 "accountsCustomApiExceptionTag" = "Adressausnahme";
 "accountsCustomApiFetch" = "Vom Server abrufen";
@@ -214,7 +214,7 @@
 "accountsCustomApiFileReadThis" = "Diese Datei lesen";
 "accountsCustomApiFileReasoning" = "In deiner Datei festgelegt";
 "accountsCustomApiFileReplaced" = "Eine neuere Verbindung aus demselben Eintrag deiner Verbindungsdatei ist in Gebrauch, deshalb bleibt diese pausiert. Trenne sie, wenn du sie nicht mehr brauchst.";
-"accountsCustomApiFileSets" = "Deine Verbindungsdatei legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die die Datei offenlässt, für %1$@ ein und speichere, um jedes Modell zu prüfen.";
+"accountsCustomApiFileSets" = "Deine Verbindungsdatei legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die die Datei offenlässt, zum Speichern auf %1$@ ein und speichere, um jedes Modell zu prüfen.";
 "accountsCustomApiFileStop" = "Nicht mehr lesen";
 "accountsCustomApiFileTag" = "Aus deiner Datei";
 "accountsCustomApiFileTitle" = "Verbindungsdatei";
@@ -234,7 +234,7 @@
 "accountsCustomApiHomeChanged" = "Die Verbindung auf %1$@ hat Adresse, Protokoll oder Header geändert. Diese hier ist auf %2$@ pausiert, bis du sie erneut freigibst.";
 "accountsCustomApiHomeGone" = "Die Verbindung auf %1$@ gibt es nicht mehr, deshalb ist diese hier auf %2$@ pausiert. Trenne sie, wenn du sie nicht mehr brauchst.";
 "accountsCustomApiHomeReplaced" = "Eine neuere Verbindung auf %2$@ aus derselben Verbindung auf %1$@ ist in Gebrauch, deshalb bleibt diese pausiert. Trenne sie, wenn du sie nicht mehr brauchst.";
-"accountsCustomApiHomeSets" = "Die Verbindung auf %1$@ legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die sie offenlässt, für %2$@ ein und speichere, um jedes Modell zu prüfen.";
+"accountsCustomApiHomeSets" = "Die Verbindung auf %1$@ legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die sie offenlässt, zum Speichern auf %2$@ ein und speichere, um jedes Modell zu prüfen.";
 "accountsCustomApiHomeTag" = "Von %1$@";
 "accountsCustomApiHostSlow" = "%1$@ hat zu lange gebraucht, um zu antworten.";
 "accountsCustomApiHttp" = "Über unverschlüsseltes HTTP senden. Jeder auf dem Netzwerkweg kann den Schlüssel, Prompts, Projektcode und Antworten lesen oder Antworten ändern, die die Arbeit auf %1$@ steuern.";
@@ -4776,6 +4776,7 @@
 "placeOnThisComputer" = "auf diesem Computer";
 "placeOneTaskWait" = "Wartet, solange eine andere Aufgabe arbeitet: Wenn macOS wenig Arbeitsspeicher hat, startet immer nur eine Aufgabe. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeOther" = "Der andere Computer";
+"placeOtherComputer" = "dem anderen Computer";
 "placePickedAwayWait" = "Wartet, bis %1$@ wieder erreichbar ist: Das Entscheidungsmodell hat diesen Computer nach deinen dauerhaften Vorgaben gewählt. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placePickedChose" = "Automatisch hat die Aufgabe %1$@ zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden.";
 "placePickedChoseBy" = "Automatisch hat die Aufgabe %1$@ zugewiesen: Das Entscheidungsmodell hat sich nach deinen dauerhaften Vorgaben dafür entschieden (beantwortet von %2$@).";
@@ -4794,6 +4795,7 @@
 "placeTaskChosenComputerWait" = "„%1$@“ wartet, bis der gewählte Computer die Vorbereitung bestätigt. Sie startet nirgendwo anders.";
 "placeTaskWait" = "„%1$@“: %2$@";
 "placeThisComputer" = "diesem Computer";
+"placeThisComputerLead" = "Dieser Computer";
 "placeUncomparedWait" = "Wartet auf einen passenden Computer mit Platz zum Starten. Bestehende Arbeit bleibt, wo sie begonnen hat.";
 "placeUseOnNoneHere" = "Kein Konto auf diesem Computer darf die Arbeit dieses Projekts ausführen. Füge das Projekt unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.";
 "placeUseOnWait" = "Wartet: Kein Konto, das sie nutzen könnte, darf %1$@ ausführen. Füge %1$@ unter Einstellungen → Intelligenz zu „Verwenden für“ eines Kontos hinzu.";
@@ -8309,7 +8311,7 @@
 "settingsProjectsNameLabel" = "Projektname";
 "settingsProjectsNone" = "Noch keine Projekte";
 "settingsProjectsOrigin" = "Wo es liegt";
-"settingsProjectsOriginDescription" = "Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer für %1$@.";
+"settingsProjectsOriginDescription" = "Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer, damit er auf %1$@ verweist.";
 "settingsProjectsOriginLabel" = "Wo das Projekt liegt";
 "settingsProjectsRemoveCancel" = "Abbrechen";
 "settingsProjectsRemoveCheckFailed" = "Dieses Projekt konnte nicht geprüft werden. Bitte versuch es erneut.";
@@ -8682,7 +8684,7 @@
 "settingsSharingEventOutputReported" = "Telefon: eine Meldung zu den Worten eines Modells, gesendet mit Melden, einmal und unabhängig von Diagnose, mit einer neuen zufälligen ID statt der Installations-ID.";
 "settingsSharingHeading" = "Teilen";
 "settingsSharingInstallId" = "Anonyme Installations-ID";
-"settingsSharingInstallIdNote" = "Die Installations-ID ist zufällig, mit nichts über dich oder %1$@ verknüpft und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.";
+"settingsSharingInstallIdNote" = "Die Installations-ID ist zufällig, hat keinen Bezug zu dir oder zu %1$@ und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.";
 "settingsSharingNoInstallId" = "keine, solange Diagnose aus ist";
 "settingsSharingNoRecords" = "Noch keine Entscheidungsaufzeichnungen.";
 "settingsSharingPrivacyPolicy" = "Datenschutzerklärung";
@@ -8694,7 +8696,7 @@
 "settingsSharingReportOnlyPhone" = "Nur ein verbundenes Telefon sendet eine Meldung zu den Worten eines Modells.";
 "settingsSharingTerms" = "Die Bedingungen";
 "settingsSharingUpdateCheck" = "Unabhängig von Diagnose teilt die Suche nach Updates Infinitary Labs außerdem mit, ob Infinitary auf diesem Computer heute und in diesem Monat schon gesucht hat, damit Infinitary Labs zählen kann, wie viele Computer die App nutzen. Sie enthält keine ID.";
-"settingsSharingWhatWouldLeave" = "Was %1$@ verlassen würde";
+"settingsSharingWhatWouldLeave" = "Was von %1$@ gesendet würde";
 "settingsSoundAmbientMusic" = "Ambient-Musik";
 "settingsSoundAmbientMusicDescription" = "Ruhige Musik, prozedural auf deinem Computer erzeugt, während sie läuft, darum wiederholt sie sich nie. Die Musik folgt der Crew und lässt ein Glockenspiel erklingen, wenn etwas auf dich wartet.";
 "settingsSoundHeading" = "Ton";

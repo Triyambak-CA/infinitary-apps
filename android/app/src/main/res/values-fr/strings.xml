@@ -5649,6 +5649,7 @@
     <string name="placeOnThisComputer">sur cet ordinateur</string>
     <string name="placeOneTaskWait">En attente pendant qu’une autre tâche travaille : une seule tâche à la fois démarre tant que macOS manque de mémoire. Le travail existant reste là où il a commencé.</string>
     <string name="placeOther">L’autre ordinateur</string>
+    <string name="placeOtherComputer">l’autre ordinateur</string>
     <string name="placePickedAwayWait">En attente du retour de %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes. Le travail existant reste là où il a commencé.</string>
     <string name="placePickedChose">Automatique a choisi %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes.</string>
     <string name="placePickedChoseBy">Automatique a choisi %1$s : le modèle de décision l’a choisi d’après vos consignes permanentes (réponse de %2$s).</string>
@@ -5667,6 +5668,7 @@
     <string name="placeTaskChosenComputerWait">« %1$s » attend que l’ordinateur choisi confirme la préparation. Elle ne démarrera pas ailleurs.</string>
     <string name="placeTaskWait">« %1$s » : %2$s</string>
     <string name="placeThisComputer">cet ordinateur</string>
+    <string name="placeThisComputerLead">Cet ordinateur</string>
     <string name="placeUncomparedWait">En attente d’un ordinateur compatible avec de la place pour démarrer. Le travail existant reste là où il a commencé.</string>
     <string name="placeUseOnNoneHere">Aucun compte de cet ordinateur ne peut faire tourner le travail de ce projet. Ajoutez le projet au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>
     <string name="placeUseOnWait">En attente : aucun compte utilisable ne peut faire tourner %1$s. Ajoutez %1$s au réglage « Utiliser pour » d’un compte dans Réglages → Intelligence.</string>

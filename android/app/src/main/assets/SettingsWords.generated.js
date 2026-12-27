@@ -2335,6 +2335,41 @@ var PhoneSettingsWords = (function(exports) {
     }
     return `Running as ${user}`;
   }
+  function placeThisComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الحاسوب`;
+      case "cs":
+        return `tento počítač`;
+      case "de":
+        return `diesem Computer`;
+      case "es":
+        return `esta computadora`;
+      case "fr":
+        return `cet ordinateur`;
+      case "ja":
+        return `このコンピューター`;
+      case "ko":
+        return `이 컴퓨터`;
+      case "pl":
+        return `ten komputer`;
+      case "pt-BR":
+        return `este computador`;
+      case "ru":
+        return `этот компьютер`;
+      case "vi":
+        return `máy tính này`;
+      case "zh-Hans":
+        return `这台电脑`;
+      case "zh-Hant":
+        return `這台電腦`;
+      case "en-XA":
+        return `[ţĥîš çöɱþûţéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮this computer‬`;
+    }
+    return `this computer`;
+  }
   function projectFilesAfter() {
     switch (currentLanguage()) {
       case "ar":
@@ -6876,9 +6911,9 @@ var PhoneSettingsWords = (function(exports) {
       case "ko":
         return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Infinitary 버전이 필요할 수 있어요.`;
       case "pl":
-        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Infinitary, co na komputerze ${home}.`;
+        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Infinitary, której używa ${home}.`;
       case "pt-BR":
-        return `${who} não disse em que está com login. Talvez precise da versão do Infinitary de ${home}.`;
+        return `${who} não disse em que está com login. Talvez precise da mesma versão do Infinitary que ${home} usa.`;
       case "ru":
         return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Infinitary, что у компьютера старпома (${home}).`;
       case "vi":
@@ -13639,7 +13674,7 @@ var PhoneSettingsWords = (function(exports) {
       case "pl":
         return `Zaloguj się w Claude, aby mógł z niego korzystać ${here}.`;
       case "pt-BR":
-        return `Faça login com o Claude em ${here}.`;
+        return `Faça login com o Claude para que ${here} possa usá-lo.`;
       case "ru":
         return `Войдите в Claude, чтобы им пользовался ${here}.`;
       case "vi":
@@ -33249,7 +33284,7 @@ ${events}` : prompt;
   const SUBSCRIPTIONS_WORDS = {
     /** First-run copy when the machine has no Claude login yet (CD-1=B). */
     get claudeFirstRun() {
-      return settingsSubscriptionsClaudeFirstRun({ here: HERE.this });
+      return settingsSubscriptionsClaudeFirstRun({ here: placeThisComputer() });
     },
     /** The Claude row while a sign-out mark holds the account, allowance or not. */
     get signedOutHoldLabel() {

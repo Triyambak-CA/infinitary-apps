@@ -145,7 +145,7 @@
   "cardBrowserHttpUpdate": "Чтобы открывать сайты по http, нужно обновить Infinitary на компьютере, где работает этот браузер.",
   "cardBrowserManage": "Управлять",
   "cardBrowserMore": "Ещё",
-  "cardBrowserNone": "У этой задачи нет браузера на {place}.",
+  "cardBrowserNone": "Для этой задачи {place} не держит браузер.",
   "cardBrowserNotRead": "страница не прочитана",
   "cardBrowserNotSecure": "Не защищено",
   "cardBrowserNumber1": "Один",

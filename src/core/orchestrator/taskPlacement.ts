@@ -385,7 +385,7 @@ export class TaskPlacement {
       if (!own)
         throw new Error(
           m.accountsAntigravitySignedOut({
-            here: this.options.machines?.nameOf?.(machine) ?? COMPUTER.one,
+            here: this.options.machines?.nameOf?.(machine) ?? m.placeOtherComputer(),
           }),
         );
       return { backend: "antigravity", accountId: own };

@@ -138,7 +138,7 @@
   "cardBrowserHttpUpdate": "O Infinitary no computador em que este navegador roda precisa de uma atualização antes de poder abrir um site por http.",
   "cardBrowserManage": "Gerenciar",
   "cardBrowserMore": "Mais",
-  "cardBrowserNone": "Esta tarefa não tem navegador em {place}.",
+  "cardBrowserNone": "Esta tarefa não tem navegador aberto por {place}.",
   "cardBrowserNotRead": "não leu a página",
   "cardBrowserNotSecure": "Não seguro",
   "cardBrowserNumber1": "um",

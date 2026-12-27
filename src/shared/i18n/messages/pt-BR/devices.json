@@ -449,7 +449,7 @@
   "devicesSourceWentBack": "{device} voltou para a cópia que usava antes, porque o build do código deste computador não chegou a este computador a tempo.",
   "devicesStartupDisk": "Disco de inicialização",
   "devicesTakesNoWork": "{device} não aceita trabalho. Ative Pode aceitar trabalho para ele em Ajustes → Dispositivos.",
-  "devicesTerminalControlOnly": "Ele pode controlar seu imediato pelo Infinitary aberto em {here} e não aceita trabalho.",
+  "devicesTerminalControlOnly": "Pelo Infinitary aberto, {here} pode controlar seu imediato e não aceita trabalho.",
   "devicesTerminalJoinNotSaved": "{here} não conseguiu salvar o que esse comando deu a ele, e o comando já foi usado. Crie um novo em {home}.",
   "devicesTerminalJoinedControlOnly": "Entrou. {here} não aceita trabalho para {home}.",
   "devicesTerminalStartHeld": "O Windows ainda não o iniciou. Para usar o Infinitary agora, abra a janela dele.",

@@ -958,7 +958,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `لا يستطيع Antigravity على ${here} الوصول إلى أدوات Infinitary. حدّث Antigravity، ثم ابدأ المهمة من جديد.`;
       case "cs":
-        return `Antigravity na ${here} nemá přístup k nástrojům aplikace Infinitary. Aktualizujte Antigravity a pak úkol spusťte znovu.`;
+        return `Antigravity, které používá ${here}, nemá přístup k nástrojům aplikace Infinitary. Aktualizujte Antigravity a pak úkol spusťte znovu.`;
       case "de":
         return `Antigravity auf ${here} erreicht die Werkzeuge von Infinitary nicht. Aktualisiere Antigravity und starte die Aufgabe dann neu.`;
       case "es":
@@ -970,11 +970,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}의 Antigravity가 Infinitary 도구에 접근할 수 없어요. Antigravity를 업데이트한 뒤 작업을 다시 시작하세요.`;
       case "pl":
-        return `Antigravity na ${here} nie ma dostępu do narzędzi Infinitary. Zaktualizuj Antigravity, a potem uruchom zadanie ponownie.`;
+        return `Antigravity, którego używa ${here}, nie ma dostępu do narzędzi Infinitary. Zaktualizuj Antigravity, a potem uruchom zadanie ponownie.`;
       case "pt-BR":
-        return `O Antigravity em ${here} não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.`;
+        return `O Antigravity que ${here} usa não consegue acessar as ferramentas do Infinitary. Atualize o Antigravity e inicie a tarefa de novo.`;
       case "ru":
-        return `Antigravity на ${here} не может обратиться к инструментам Infinitary. Обновите Antigravity, затем снова запустите задачу.`;
+        return `Antigravity, которым пользуется ${here}, не может обратиться к инструментам Infinitary. Обновите Antigravity, затем снова запустите задачу.`;
       case "vi":
         return `Antigravity trên ${here} không thể truy cập các công cụ của Infinitary. Hãy cập nhật Antigravity, rồi khởi chạy lại tác vụ.`;
       case "zh-Hans":
@@ -1100,7 +1100,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `أوقفت مؤسستك مهارات المشروع، وAntigravity يحمّل مهارات المشروع بنفسه، لذا لا يشغّل أي فرد طاقم على ${here}. ما زالت نماذج Claude ونماذج المزوّدين الآخرين تعمل.`;
       case "cs":
-        return `Vaše organizace vypnula dovednosti projektů a Antigravity si vlastní dovednosti projektu načítá samo, a proto na ${here} nespustí žádného člena posádky. Modely Claude a modely ostatních poskytovatelů běží dál.`;
+        return `Vaše organizace vypnula dovednosti projektů a Antigravity si vlastní dovednosti projektu načítá samo, a proto ${here} přes něj nespustí žádného člena posádky. Modely Claude a modely ostatních poskytovatelů běží dál.`;
       case "de":
         return `Deine Organisation hat Projekt-Skills ausgeschaltet, und Antigravity lädt die Skills eines Projekts selbst, deshalb startet es auf ${here} kein Crewmitglied. Claude-Modelle und die Modelle der anderen Anbieter laufen weiter.`;
       case "es":
@@ -1112,11 +1112,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `조직이 프로젝트 스킬을 껐는데 Antigravity는 프로젝트 스킬을 스스로 불러오기 때문에, ${here}에서는 선원을 시작하지 않아요. Claude 모델과 다른 제공자의 모델은 계속 실행돼요.`;
       case "pl":
-        return `Twoja organizacja wyłączyła umiejętności projektu, a Antigravity samo wczytuje własne umiejętności projektu, więc nie uruchamia żadnego członka załogi na ${here}. Modele Claude i modele innych dostawców nadal działają.`;
+        return `Twoja organizacja wyłączyła umiejętności projektu, a Antigravity samo wczytuje własne umiejętności projektu, więc ${here} nie uruchamia przez nie żadnego członka załogi. Modele Claude i modele innych dostawców nadal działają.`;
       case "pt-BR":
-        return `Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então ele não inicia nenhum tripulante em ${here}. Os modelos do Claude e os dos outros provedores continuam funcionando.`;
+        return `Sua organização desativou as habilidades do projeto, e o Antigravity carrega sozinho as habilidades de um projeto, então ${here} não inicia nenhum tripulante com ele. Os modelos do Claude e os dos outros provedores continuam funcionando.`;
       case "ru":
-        return `Ваша организация отключила навыки проекта, а Antigravity сам загружает навыки проекта, поэтому на ${here} он не запускает членов экипажа. Модели Claude и модели других провайдеров по-прежнему работают.`;
+        return `Ваша организация отключила навыки проекта, а Antigravity сам загружает навыки проекта, поэтому ${here} не запускает через него членов экипажа. Модели Claude и модели других провайдеров по-прежнему работают.`;
       case "vi":
         return `Tổ chức của bạn đã tắt kỹ năng của dự án, và Antigravity tự nạp kỹ năng của dự án, nên nó không khởi động thủy thủ nào trên ${here}. Các mô hình Claude và mô hình của nhà cung cấp khác vẫn chạy.`;
       case "zh-Hans":
@@ -1171,7 +1171,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `لم يُسجَّل الدخول إلى Antigravity على ${here}. سجّل الدخول إلى Antigravity، ثم ابدأ المهمة من جديد.`;
       case "cs":
-        return `Antigravity není na ${here} přihlášeno. Přihlaste se k Antigravity a pak úkol spusťte znovu.`;
+        return `Antigravity nemá přihlášení, které by mohl použít ${here}. Přihlaste se k Antigravity a pak úkol spusťte znovu.`;
       case "de":
         return `Antigravity ist auf ${here} nicht angemeldet. Melde dich bei Antigravity an und starte die Aufgabe dann neu.`;
       case "es":
@@ -1183,11 +1183,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}에서 Antigravity에 로그인하지 않았어요. Antigravity에 로그인한 뒤 작업을 다시 시작하세요.`;
       case "pl":
-        return `Antigravity nie jest zalogowane na ${here}. Zaloguj się do Antigravity, a potem uruchom zadanie ponownie.`;
+        return `Antigravity nie ma logowania, z którego mógłby korzystać ${here}. Zaloguj się do Antigravity, a potem uruchom zadanie ponownie.`;
       case "pt-BR":
-        return `O Antigravity não tem login feito em ${here}. Faça login no Antigravity e inicie a tarefa de novo.`;
+        return `O Antigravity não tem um login que ${here} possa usar. Faça login no Antigravity e inicie a tarefa de novo.`;
       case "ru":
-        return `В Antigravity на ${here} не выполнен вход. Войдите в Antigravity, затем снова запустите задачу.`;
+        return `В Antigravity нет входа, которым мог бы пользоваться ${here}. Войдите в Antigravity, затем снова запустите задачу.`;
       case "vi":
         return `Antigravity chưa đăng nhập trên ${here}. Hãy đăng nhập vào Antigravity, rồi khởi chạy lại tác vụ.`;
       case "zh-Hans":
@@ -1314,7 +1314,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `إصدار Antigravity على ${here} قديم جدًا للعمل مع Infinitary. حدّثه إلى الإصدار ${version} أو أحدث.`;
       case "cs":
-        return `Antigravity na ${here} je příliš staré pro práci s aplikací Infinitary. Aktualizujte ho na verzi ${version} nebo novější.`;
+        return `Antigravity, které používá ${here}, je příliš staré pro práci s aplikací Infinitary. Aktualizujte ho na verzi ${version} nebo novější.`;
       case "de":
         return `Antigravity auf ${here} ist zu alt für Infinitary. Aktualisiere es auf Version ${version} oder neuer.`;
       case "es":
@@ -1326,11 +1326,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}의 Antigravity가 너무 오래되어 Infinitary와 함께 쓸 수 없어요. ${version} 이상으로 업데이트하세요.`;
       case "pl":
-        return `Antigravity na ${here} jest zbyt stare, aby działać z Infinitary. Zaktualizuj je do wersji ${version} lub nowszej.`;
+        return `Antigravity, którego używa ${here}, jest zbyt stare, aby działać z Infinitary. Zaktualizuj je do wersji ${version} lub nowszej.`;
       case "pt-BR":
-        return `O Antigravity em ${here} é antigo demais para funcionar com o Infinitary. Atualize para a versão ${version} ou mais recente.`;
+        return `O Antigravity que ${here} usa é antigo demais para funcionar com o Infinitary. Atualize para a versão ${version} ou mais recente.`;
       case "ru":
-        return `Antigravity на ${here} слишком старый для работы с Infinitary. Обновите его до версии ${version} или новее.`;
+        return `Antigravity, которым пользуется ${here}, слишком старый для работы с Infinitary. Обновите его до версии ${version} или новее.`;
       case "vi":
         return `Antigravity trên ${here} quá cũ để hoạt động với Infinitary. Hãy cập nhật lên phiên bản ${version} trở lên.`;
       case "zh-Hans":
@@ -1351,7 +1351,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `استبعد Antigravity على ${here} أداة ${tool} من Infinitary ليبقى ضمن حده للأدوات والمهارات، لذلك أوقف Infinitary الدور. قد تملأ مهارات Antigravity أو مسارات عمله في المشروع هذا الحد: أزل بعضها أو حدّث Infinitary، ثم ابدأ المهمة من جديد.`;
       case "cs":
-        return `Antigravity na ${here} vynechalo nástroj ${tool} aplikace Infinitary, aby se vešlo do svého limitu pro nástroje a dovednosti, a proto aplikace Infinitary kolo zastavila. Tento limit mohou zaplňovat dovednosti nebo workflow Antigravity v projektu: některé odeberte, nebo aktualizujte aplikaci Infinitary, a pak úkol spusťte znovu.`;
+        return `Antigravity, které používá ${here}, vynechalo nástroj ${tool} aplikace Infinitary, aby se vešlo do svého limitu pro nástroje a dovednosti, a proto aplikace Infinitary kolo zastavila. Tento limit mohou zaplňovat dovednosti nebo workflow Antigravity v projektu: některé odeberte, nebo aktualizujte aplikaci Infinitary, a pak úkol spusťte znovu.`;
       case "de":
         return `Antigravity auf ${here} hat das Werkzeug ${tool} von Infinitary weggelassen, um unter seinem Limit für Werkzeuge und Skills zu bleiben, deshalb hat Infinitary den Durchgang beendet. Antigravity-Skills oder -Workflows im Projekt können dieses Limit füllen: Entferne einige oder aktualisiere Infinitary und starte die Aufgabe dann neu.`;
       case "es":
@@ -1363,11 +1363,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}의 Antigravity가 도구와 스킬 한도에 맞추려고 Infinitary의 ${tool} 도구를 뺐기 때문에 Infinitary가 이번 턴을 멈췄어요. 프로젝트에 있는 Antigravity 스킬이나 워크플로가 이 한도를 채우고 있을 수 있어요. 일부를 지우거나 Infinitary를 업데이트한 뒤 작업을 다시 시작하세요.`;
       case "pl":
-        return `Antigravity na ${here} pominęło narzędzie ${tool} Infinitary, aby zmieścić się w swoim limicie narzędzi i umiejętności, więc Infinitary zatrzymało turę. Ten limit mogą wypełniać umiejętności lub przepływy pracy Antigravity w projekcie: usuń część z nich albo zaktualizuj Infinitary, a potem uruchom zadanie ponownie.`;
+        return `Antigravity, którego używa ${here}, pominęło narzędzie ${tool} Infinitary, aby zmieścić się w swoim limicie narzędzi i umiejętności, więc Infinitary zatrzymało turę. Ten limit mogą wypełniać umiejętności lub przepływy pracy Antigravity w projekcie: usuń część z nich albo zaktualizuj Infinitary, a potem uruchom zadanie ponownie.`;
       case "pt-BR":
-        return `O Antigravity em ${here} deixou de fora a ferramenta ${tool} do Infinitary para ficar dentro do seu limite de ferramentas e habilidades, então o Infinitary parou o turno. Habilidades ou fluxos de trabalho do Antigravity no projeto podem ocupar esse limite: remova alguns ou atualize o Infinitary e inicie a tarefa de novo.`;
+        return `O Antigravity que ${here} usa deixou de fora a ferramenta ${tool} do Infinitary para ficar dentro do seu limite de ferramentas e habilidades, então o Infinitary parou o turno. Habilidades ou fluxos de trabalho do Antigravity no projeto podem ocupar esse limite: remova alguns ou atualize o Infinitary e inicie a tarefa de novo.`;
       case "ru":
-        return `Antigravity на ${here} не включил инструмент Infinitary ${tool}, чтобы уложиться в свой лимит на инструменты и навыки, поэтому Infinitary остановил ход. Этот лимит могут занимать навыки или рабочие процессы Antigravity в проекте: удалите часть из них или обновите Infinitary, затем снова запустите задачу.`;
+        return `Antigravity, которым пользуется ${here}, не включил инструмент Infinitary ${tool}, чтобы уложиться в свой лимит на инструменты и навыки, поэтому Infinitary остановил ход. Этот лимит могут занимать навыки или рабочие процессы Antigravity в проекте: удалите часть из них или обновите Infinitary, затем снова запустите задачу.`;
       case "vi":
         return `Antigravity trên ${here} đã bỏ bớt công cụ ${tool} của Infinitary để nằm trong giới hạn công cụ và kỹ năng, nên Infinitary đã dừng lượt chạy. Các kỹ năng hoặc quy trình Antigravity trong dự án có thể đã chiếm hết giới hạn đó: hãy gỡ bớt một số, hoặc cập nhật Infinitary, rồi khởi chạy lại tác vụ.`;
       case "zh-Hans":
@@ -2487,7 +2487,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `يستخدم Antigravity تسجيل دخول Antigravity CLI على ${here}`;
       case "cs":
-        return `Antigravity používá přihlášení Antigravity CLI na ${here}`;
+        return `Antigravity používá přihlášení Antigravity CLI, které má ${here}`;
       case "de":
         return `Antigravity nutzt die Anmeldung von Antigravity CLI auf ${here}`;
       case "es":
@@ -2499,11 +2499,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `Antigravity는 ${here}의 Antigravity CLI 로그인을 사용해요`;
       case "pl":
-        return `Antigravity używa logowania Antigravity CLI na ${here}`;
+        return `Antigravity używa logowania Antigravity CLI, z którego korzysta ${here}`;
       case "pt-BR":
-        return `O Antigravity usa o login do Antigravity CLI em ${here}`;
+        return `O Antigravity usa o login do Antigravity CLI que ${here} tem`;
       case "ru":
-        return `Antigravity использует вход Antigravity CLI на ${here}`;
+        return `Antigravity использует вход Antigravity CLI, которым пользуется ${here}`;
       case "vi":
         return `Antigravity dùng đăng nhập của Antigravity CLI trên ${here}`;
       case "zh-Hans":
@@ -3194,7 +3194,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `لم يُسجَّل الدخول إلى ${provider} على ${here} بعد.`;
       case "cs":
-        return `Služba ${provider} ještě není na ${here} přihlášena.`;
+        return `Ke službě ${provider} se ${here} ještě nepřihlásil.`;
       case "de":
         return `${provider} ist auf ${here} noch nicht angemeldet.`;
       case "es":
@@ -3206,11 +3206,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}에서 아직 ${provider}에 로그인하지 않았어요.`;
       case "pl":
-        return `${provider} nie ma jeszcze logowania na ${here}.`;
+        return `${provider} nie ma jeszcze logowania, z którego mógłby korzystać ${here}.`;
       case "pt-BR":
-        return `${provider} ainda não tem login feito em ${here}.`;
+        return `${provider} ainda não tem um login que ${here} possa usar.`;
       case "ru":
-        return `На ${here} ещё не выполнен вход в ${provider}.`;
+        return `В ${provider} ещё не вошёл ${here}.`;
       case "vi":
         return `${provider} chưa đăng nhập trên ${here}.`;
       case "zh-Hans":
@@ -5509,7 +5509,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `فُحص على ${home}`;
       case "cs":
-        return `Ověřeno na ${home}`;
+        return `Ověřil ${home}`;
       case "de":
         return `Geprüft auf ${home}`;
       case "es":
@@ -5521,9 +5521,9 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${home}에서 확인됨`;
       case "pl":
-        return `Sprawdzono na ${home}`;
+        return `Sprawdził ${home}`;
       case "pt-BR":
-        return `Verificada em ${home}`;
+        return `Verificada por ${home}`;
       case "ru":
         return `Проверку выполнил ${home}`;
       case "vi":
@@ -5897,7 +5897,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `يعمل على ${who} بصلاحياتك. يطبع رمز الوصول فقط. جدّد تسجيل دخول مؤسستك خارج Infinitary عند الحاجة.`;
       case "cs":
-        return `Běží na ${who} s vašimi oprávněními. Vypíše jen token. Přihlášení vaší organizace podle potřeby obnovujte mimo aplikaci Infinitary.`;
+        return `Spouští ho ${who} s vašimi oprávněními. Vypíše jen token. Přihlášení vaší organizace podle potřeby obnovujte mimo aplikaci Infinitary.`;
       case "de":
         return `Läuft auf ${who} mit deinen Zugriffsrechten. Gibt nur das Token aus. Erneuere die Anmeldung deiner Organisation bei Bedarf außerhalb von Infinitary.`;
       case "es":
@@ -5909,11 +5909,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${who}에서 내 권한으로 실행돼요. 토큰만 출력해야 해요. 필요하면 조직의 로그인은 Infinitary 밖에서 갱신하세요.`;
       case "pl":
-        return `Działa na ${who} z twoimi uprawnieniami. Wypisuje tylko token. W razie potrzeby odnów logowanie swojej organizacji poza Infinitary.`;
+        return `Uruchamia je ${who} z twoimi uprawnieniami. Wypisuje tylko token. W razie potrzeby odnów logowanie swojej organizacji poza Infinitary.`;
       case "pt-BR":
-        return `Roda em ${who} com o seu acesso. Mostra só o token. Renove o login da sua organização fora do Infinitary quando for preciso.`;
+        return `Quem o roda é ${who}, com o seu acesso. Mostra só o token. Renove o login da sua organização fora do Infinitary quando for preciso.`;
       case "ru":
-        return `Выполняется на ${who} с вашими правами доступа. Выводит только токен. При необходимости обновляйте вход в организацию вне Infinitary.`;
+        return `Её запускает ${who} с вашими правами доступа. Выводит только токен. При необходимости обновляйте вход в организацию вне Infinitary.`;
       case "vi":
         return `Chạy trên ${who} bằng quyền truy cập của bạn. Chỉ in ra mã thông báo. Hãy gia hạn đăng nhập của tổ chức bạn bên ngoài Infinitary khi cần.`;
       case "zh-Hans":
@@ -6219,7 +6219,7 @@ var PhoneCardCatalog = (function(exports) {
       case "cs":
         return `Aplikace Infinitary nemůže odesílat na tuto adresu. Odpověď DNS: ${answered}. Tyto odpovědi ukazují do více než jednoho druhu sítě. Aplikace Infinitary nedělá výjimku pro odpověď, která ukazuje na ${here}, na adresu link-local nebo na adresu cloudových metadat.`;
       case "de":
-        return `Infinitary kann nicht an diese Adresse senden. DNS hat mit ${answered} geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. Infinitary macht keine Ausnahme für eine Antwort, die auf ${here}, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.`;
+        return `Infinitary kann nicht an diese Adresse senden. DNS hat mit ${answered} geantwortet. Sie verweisen auf mehr als eine Art von Netzwerk. Infinitary macht keine Ausnahme für eine Antwort, die auf eine Adresse von ${here}, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.`;
       case "es":
         return `Infinitary no puede enviar a esta dirección. El DNS respondió ${answered}. Apuntan a más de un tipo de red. Infinitary no hace excepciones con una respuesta que apunte a ${here}, a una dirección de enlace local o a una dirección de metadatos de la nube.`;
       case "fr":
@@ -6233,7 +6233,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pt-BR":
         return `O Infinitary não pode enviar para este endereço. O DNS respondeu ${answered}. Essas respostas apontam para mais de um tipo de rede. O Infinitary não abre exceção para uma resposta que aponte para ${here}, para um endereço link-local ou para um endereço de metadados de nuvem.`;
       case "ru":
-        return `Infinitary не может отправлять данные на этот адрес. DNS ответил: ${answered}. Эти адреса ведут в сети разных типов. Infinitary не делает исключений для ответа, который указывает на адрес на ${here}, адрес link-local или адрес облачных метаданных.`;
+        return `Infinitary не может отправлять данные на этот адрес. DNS ответил: ${answered}. Эти адреса ведут в сети разных типов. Infinitary не делает исключений для ответа, который указывает на ${here}, на адрес link-local или на адрес облачных метаданных.`;
       case "vi":
         return `Infinitary không thể gửi tới địa chỉ này. DNS trả về ${answered}. Chúng trỏ tới nhiều hơn một loại mạng. Infinitary không tạo ngoại lệ cho kết quả trỏ tới ${here}, địa chỉ link-local hoặc địa chỉ siêu dữ liệu đám mây.`;
       case "zh-Hans":
@@ -6327,7 +6327,7 @@ var PhoneCardCatalog = (function(exports) {
       case "cs":
         return `Aplikace Infinitary nemůže odesílat na tuto adresu. Odpověď DNS: ${answered}. Rezervovaná odpověď často pochází z proxy aplikace nebo z filtru DNS, který odpovídá na každý název. Aplikace Infinitary nedělá výjimku pro odpověď, která ukazuje na ${here}, na adresu link-local nebo na adresu cloudových metadat.`;
       case "de":
-        return `Infinitary kann nicht an diese Adresse senden. DNS hat mit ${answered} geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet. Infinitary macht keine Ausnahme für eine Antwort, die auf ${here}, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.`;
+        return `Infinitary kann nicht an diese Adresse senden. DNS hat mit ${answered} geantwortet. Eine reservierte Antwort kommt oft von einer Proxy-App oder einem DNS-Filter, der für jeden Namen antwortet. Infinitary macht keine Ausnahme für eine Antwort, die auf eine Adresse von ${here}, eine Link-Local-Adresse oder eine Cloud-Metadatenadresse verweist.`;
       case "es":
         return `Infinitary no puede enviar a esta dirección. El DNS respondió ${answered}. Una respuesta reservada suele venir de una app de proxy o de un filtro DNS que responde por cualquier nombre. Infinitary no hace excepciones con una respuesta que apunte a ${here}, a una dirección de enlace local o a una dirección de metadatos de la nube.`;
       case "fr":
@@ -6341,7 +6341,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pt-BR":
         return `O Infinitary não pode enviar para este endereço. O DNS respondeu ${answered}. Uma resposta reservada costuma vir de um app de proxy ou de um filtro de DNS que responde por qualquer nome. O Infinitary não abre exceção para uma resposta que aponte para ${here}, para um endereço link-local ou para um endereço de metadados de nuvem.`;
       case "ru":
-        return `Infinitary не может отправлять данные на этот адрес. DNS ответил: ${answered}. Зарезервированный адрес в ответе часто возвращает прокси-приложение или DNS-фильтр, который отвечает на любое имя. Infinitary не делает исключений для ответа, который указывает на адрес на ${here}, адрес link-local или адрес облачных метаданных.`;
+        return `Infinitary не может отправлять данные на этот адрес. DNS ответил: ${answered}. Зарезервированный адрес в ответе часто возвращает прокси-приложение или DNS-фильтр, который отвечает на любое имя. Infinitary не делает исключений для ответа, который указывает на ${here}, на адрес link-local или на адрес облачных метаданных.`;
       case "vi":
         return `Infinitary không thể gửi tới địa chỉ này. DNS trả về ${answered}. Kết quả dành riêng thường đến từ ứng dụng proxy hoặc bộ lọc DNS trả lời cho mọi tên miền. Infinitary không tạo ngoại lệ cho kết quả trỏ tới ${here}, địa chỉ link-local hoặc địa chỉ siêu dữ liệu đám mây.`;
       case "zh-Hans":
@@ -6645,9 +6645,9 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `استثناء ${host}: الإرسال إليه أيًّا كان ما يجيب به DNS، عدا ${who} نفسه وعناوين الربط المحلي والبيانات الوصفية السحابية. لا تفعل ذلك إلا إذا كنت تعرف سبب إجابة DNS بهذه الطريقة، مثل وجود تطبيق وكيل.`;
       case "cs":
-        return `Udělat výjimku pro server ${host}: posílat na cokoli, co DNS vrátí, kromě ${who} samotného, adres link-local a adres cloudových metadat. Dělejte to, jen pokud víte, proč DNS takto odpovídá, například kvůli proxy aplikaci.`;
+        return `Udělat výjimku pro server ${host}: posílat na cokoli, co DNS vrátí, kromě adres, které ukazují na ${who}, adres link-local a adres cloudových metadat. Dělejte to, jen pokud víte, proč DNS takto odpovídá, například kvůli proxy aplikaci.`;
       case "de":
-        return `Ausnahme für ${host} machen: an alles senden, was DNS antwortet, außer an ${who} selbst, Link-Local- und Cloud-Metadatenadressen. Tu das nur, wenn du weißt, warum DNS so antwortet, etwa wegen einer Proxy-App.`;
+        return `Ausnahme für ${host} machen: an alles senden, was DNS antwortet, außer an Adressen von ${who} selbst, an Link-Local- und an Cloud-Metadatenadressen. Tu das nur, wenn du weißt, warum DNS so antwortet, etwa wegen einer Proxy-App.`;
       case "es":
         return `Hacer una excepción para ${host}: enviarle lo que responda el DNS, salvo ${who}, las direcciones de enlace local y las de metadatos de la nube. Hazlo solo si sabes por qué el DNS responde así, por ejemplo por una app de proxy.`;
       case "fr":
@@ -6661,7 +6661,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pt-BR":
         return `Abrir uma exceção para ${host}: enviar para ele o que o DNS responder, exceto ${who}, endereços link-local e endereços de metadados de nuvem. Faça isso só se souber por que o DNS responde assim, como no caso de um app de proxy.`;
       case "ru":
-        return `Сделать исключение для сервера ${host}: отправлять на любой адрес из ответа DNS, кроме адресов на ${who}, адресов link-local и адресов облачных метаданных. Делайте это, только если знаете, почему DNS так отвечает, — например, из-за прокси-приложения.`;
+        return `Сделать исключение для сервера ${host}: отправлять на любой адрес из ответа DNS, кроме адресов, ведущих на ${who}, адресов link-local и адресов облачных метаданных. Делайте это, только если знаете, почему DNS так отвечает, — например, из-за прокси-приложения.`;
       case "vi":
         return `Tạo ngoại lệ cho ${host}: gửi tới bất kỳ địa chỉ nào DNS trả về, ngoại trừ chính ${who}, địa chỉ link-local và địa chỉ siêu dữ liệu đám mây. Chỉ làm điều này nếu bạn biết rõ lý do DNS trả về như vậy, chẳng hạn khi dùng ứng dụng proxy.`;
       case "zh-Hans":
@@ -7974,7 +7974,7 @@ var PhoneCardCatalog = (function(exports) {
       case "cs":
         return `Název, adresu, protokol, hlavičky a modely tohoto připojení určuje váš soubor připojení. Zadejte klíč, tajné hodnoty hlaviček a případné velikosti modelů, které soubor neuvádí – uloží se na ${who}. Pak uložením ověřte každý model.`;
       case "de":
-        return `Deine Verbindungsdatei legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die die Datei offenlässt, für ${who} ein und speichere, um jedes Modell zu prüfen.`;
+        return `Deine Verbindungsdatei legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die die Datei offenlässt, zum Speichern auf ${who} ein und speichere, um jedes Modell zu prüfen.`;
       case "es":
         return `Tu archivo de conexiones fija el nombre, la dirección, el protocolo, los encabezados y los modelos de esta conexión. Escribe la clave, los valores secretos de encabezado y cualquier tamaño de modelo que el archivo omita, que se guardan en ${who}, y guarda para comprobar cada modelo.`;
       case "fr":
@@ -7986,9 +7986,9 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Twój plik połączeń ustawia nazwę, adres, protokół, nagłówki i modele tego połączenia. Wpisz klucz, wartości tajnych nagłówków i rozmiary modeli, których plik nie podaje – ${who} zachowa je u siebie – a potem zapisz, aby sprawdzić każdy model.`;
       case "pt-BR":
-        return `Seu arquivo de conexões define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que o arquivo omita, que ficam em ${who}, e salve para verificar cada modelo.`;
+        return `Seu arquivo de conexões define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que o arquivo omita, que ${who} guarda, e salve para verificar cada modelo.`;
       case "ru":
-        return `Ваш файл подключений задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых нет в файле, чтобы хранить их на ${who}, затем сохраните, чтобы проверить каждую модель.`;
+        return `Ваш файл подключений задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых нет в файле, — их сохранит ${who}, — затем сохраните, чтобы проверить каждую модель.`;
       case "vi":
         return `Tệp kết nối của bạn thiết lập tên, địa chỉ, giao thức, tiêu đề (header) và các mô hình của kết nối này. Hãy nhập khóa, giá trị tiêu đề bí mật và kích thước mô hình còn thiếu để lưu trên ${who}, rồi nhấn Lưu để kiểm tra từng mô hình.`;
       case "zh-Hans":
@@ -8682,9 +8682,9 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `يحدد الاتصال على ${home} اسم هذا الاتصال وعنوانه وبروتوكوله وترويساته ونماذجه. اكتب المفتاح وقيم الترويسات السرية وأي حجم نموذج لا يذكره، لتُحفظ على ${who}، ثم احفظ لفحص كل نموذج.`;
       case "cs":
-        return `Název, adresu, protokol, hlavičky a modely tohoto připojení určuje připojení na ${home}. Zadejte klíč, tajné hodnoty hlaviček a případné velikosti modelů, které neuvádí – uloží se na ${who}. Pak uložením ověřte každý model.`;
+        return `Název, adresu, protokol, hlavičky a modely tohoto připojení určuje připojení, které má ${home}. Zadejte klíč, tajné hodnoty hlaviček a případné velikosti modelů, které neuvádí – uloží si je ${who}. Pak uložením ověřte každý model.`;
       case "de":
-        return `Die Verbindung auf ${home} legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die sie offenlässt, für ${who} ein und speichere, um jedes Modell zu prüfen.`;
+        return `Die Verbindung auf ${home} legt Name, Adresse, Protokoll, Header und Modelle dieser Verbindung fest. Gib den Schlüssel, die geheimen Header-Werte und jede Modellgröße, die sie offenlässt, zum Speichern auf ${who} ein und speichere, um jedes Modell zu prüfen.`;
       case "es":
         return `La conexión en ${home} fija el nombre, la dirección, el protocolo, los encabezados y los modelos de esta conexión. Escribe la clave, los valores secretos de encabezado y cualquier tamaño de modelo que omita, que se guardan en ${who}, y guarda para comprobar cada modelo.`;
       case "fr":
@@ -8694,11 +8694,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `이 연결의 이름, 주소, 프로토콜, 헤더, 모델은 ${home}의 연결에서 정해요. ${who}에 보관할 키, 비밀 헤더 값, 정해지지 않은 모델 크기를 입력하고 저장하면 모델마다 확인해요.`;
       case "pl":
-        return `Połączenie na komputerze ${home} ustawia nazwę, adres, protokół, nagłówki i modele tego połączenia. Wpisz klucz, wartości tajnych nagłówków i rozmiary modeli, których ono nie podaje – ${who} zachowa je u siebie – a potem zapisz, aby sprawdzić każdy model.`;
+        return `Połączenie, które ma ${home}, ustawia nazwę, adres, protokół, nagłówki i modele tego połączenia. Wpisz klucz, wartości tajnych nagłówków i rozmiary modeli, których ono nie podaje – ${who} zachowa je u siebie – a potem zapisz, aby sprawdzić każdy model.`;
       case "pt-BR":
-        return `A conexão em ${home} define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que ela omita, que ficam em ${who}, e salve para verificar cada modelo.`;
+        return `A conexão que ${home} tem define o nome, o endereço, o protocolo, os cabeçalhos e os modelos desta conexão. Digite a chave, os valores secretos de cabeçalho e qualquer tamanho de modelo que ela omita, que ${who} guarda, e salve para verificar cada modelo.`;
       case "ru":
-        return `Подключение на ${home} задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых в нём нет, чтобы хранить их на ${who}, затем сохраните, чтобы проверить каждую модель.`;
+        return `Подключение, которым пользуется ${home}, задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых в нём нет, — их сохранит ${who}, — затем сохраните, чтобы проверить каждую модель.`;
       case "vi":
         return `Kết nối trên ${home} thiết lập tên, địa chỉ, giao thức, tiêu đề (header) và các mô hình của kết nối này. Hãy nhập khóa, giá trị tiêu đề bí mật và kích thước mô hình còn thiếu để lưu trên ${who}, rồi nhấn Lưu để kiểm tra từng mô hình.`;
       case "zh-Hans":
@@ -8790,7 +8790,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `الإرسال عبر HTTP غير المشفّر. يستطيع أي أحد على مسار الشبكة قراءة المفتاح والتعليمات وشيفرة المشروع والردود، أو تغيير الردود التي توجّه العمل على ${who}.`;
       case "cs":
-        return `Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci na ${who}.`;
+        return `Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci, kterou dělá ${who}.`;
       case "de":
         return `Über unverschlüsseltes HTTP senden. Jeder auf dem Netzwerkweg kann den Schlüssel, Prompts, Projektcode und Antworten lesen oder Antworten ändern, die die Arbeit auf ${who} steuern.`;
       case "es":
@@ -8802,11 +8802,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `암호화되지 않은 HTTP로 보내기. 네트워크 경로에 있는 누구나 키, 프롬프트, 프로젝트 코드, 답을 읽거나 ${who}의 작업을 지시하는 답을 바꿀 수 있어요.`;
       case "pl":
-        return `Wysyłaj przez nieszyfrowany HTTP. Każdy na trasie sieciowej może odczytać klucz, wiadomości, kod projektu i odpowiedzi albo zmienić odpowiedzi, które kierują pracą na komputerze ${who}.`;
+        return `Wysyłaj przez nieszyfrowany HTTP. Każdy na trasie sieciowej może odczytać klucz, wiadomości, kod projektu i odpowiedzi albo zmienić odpowiedzi, które kierują pracą, którą wykonuje ${who}.`;
       case "pt-BR":
-        return `Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em ${who}.`;
+        return `Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que ${who} faz.`;
       case "ru":
-        return `Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой на ${who}.`;
+        return `Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой, которую выполняет ${who}.`;
       case "vi":
         return `Gửi qua HTTP không mã hóa. Bất kỳ ai trên đường mạng đều có thể đọc khóa, yêu cầu, mã dự án và phản hồi, hoặc thay đổi phản hồi điều khiển công việc trên ${who}.`;
       case "zh-Hans":
@@ -8896,7 +8896,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `الإرسال عبر HTTP غير المشفّر. يستطيع أي أحد على مسار الشبكة قراءة المفتاح والتعليمات وشيفرة المشروع والردود، أو تغيير الردود التي توجّه العمل على ${who}. على شبكة Wi-Fi مشتركة، قد يجيب خادم خاص آخر باسم مؤسستك.`;
       case "cs":
-        return `Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci na ${who}. Ve sdílené síti Wi-Fi může za název vaší organizace odpovědět jiný soukromý server.`;
+        return `Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci, kterou dělá ${who}. Ve sdílené síti Wi-Fi může za název vaší organizace odpovědět jiný soukromý server.`;
       case "de":
         return `Über unverschlüsseltes HTTP senden. Jeder auf dem Netzwerkweg kann den Schlüssel, Prompts, Projektcode und Antworten lesen oder Antworten ändern, die die Arbeit auf ${who} steuern. In einem geteilten WLAN kann ein anderer privater Server für den Namen deiner Organisation antworten.`;
       case "es":
@@ -8908,11 +8908,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `암호화되지 않은 HTTP로 보내기. 네트워크 경로에 있는 누구나 키, 프롬프트, 프로젝트 코드, 답을 읽거나 ${who}의 작업을 지시하는 답을 바꿀 수 있어요. 공유 Wi-Fi에서는 다른 사설 서버가 조직의 이름으로 대신 답할 수 있어요.`;
       case "pl":
-        return `Wysyłaj przez nieszyfrowany HTTP. Każdy na trasie sieciowej może odczytać klucz, wiadomości, kod projektu i odpowiedzi albo zmienić odpowiedzi, które kierują pracą na komputerze ${who}. We współdzielonej sieci Wi-Fi inny prywatny serwer może odpowiadać za nazwę twojej organizacji.`;
+        return `Wysyłaj przez nieszyfrowany HTTP. Każdy na trasie sieciowej może odczytać klucz, wiadomości, kod projektu i odpowiedzi albo zmienić odpowiedzi, które kierują pracą, którą wykonuje ${who}. We współdzielonej sieci Wi-Fi inny prywatny serwer może odpowiadać za nazwę twojej organizacji.`;
       case "pt-BR":
-        return `Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em ${who}. Em um Wi-Fi compartilhado, outro servidor privado pode responder pelo nome da sua organização.`;
+        return `Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que ${who} faz. Em um Wi-Fi compartilhado, outro servidor privado pode responder pelo nome da sua organização.`;
       case "ru":
-        return `Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой на ${who}. В общей сети Wi-Fi за имя вашей организации может ответить другой частный сервер.`;
+        return `Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой, которую выполняет ${who}. В общей сети Wi-Fi за имя вашей организации может ответить другой частный сервер.`;
       case "vi":
         return `Gửi qua HTTP không mã hóa. Bất kỳ ai trên đường mạng đều có thể đọc khóa, yêu cầu, mã dự án và phản hồi, hoặc thay đổi phản hồi điều khiển công việc trên ${who}. Trên Wi-Fi dùng chung, một máy chủ riêng khác có thể phản hồi thay cho tên miền của tổ chức bạn.`;
       case "zh-Hans":
@@ -8932,7 +8932,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `الإرسال عبر HTTP غير المشفّر. يستطيع أي أحد على مسار الشبكة قراءة المفتاح والتعليمات وشيفرة المشروع والردود، أو تغيير الردود التي توجّه العمل على ${who}. ويشمل ذلك الإنترنت العام؛ لا تستخدم إلا خادمًا ومسار شبكة تثق بهما.`;
       case "cs":
-        return `Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci na ${who}. To zahrnuje i veřejný internet; používejte jen server a síťovou cestu, kterým důvěřujete.`;
+        return `Odesílat přes nešifrované HTTP. Kdokoli na síťové cestě může číst klíč, prompty, kód projektu a odpovědi, nebo měnit odpovědi, které řídí práci, kterou dělá ${who}. To zahrnuje i veřejný internet; používejte jen server a síťovou cestu, kterým důvěřujete.`;
       case "de":
         return `Über unverschlüsseltes HTTP senden. Jeder auf dem Netzwerkweg kann den Schlüssel, Prompts, Projektcode und Antworten lesen oder Antworten ändern, die die Arbeit auf ${who} steuern. Das schließt das öffentliche Internet ein; verwende nur einen Server und einen Netzwerkweg, denen du vertraust.`;
       case "es":
@@ -8944,11 +8944,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `암호화되지 않은 HTTP로 보내기. 네트워크 경로에 있는 누구나 키, 프롬프트, 프로젝트 코드, 답을 읽거나 ${who}의 작업을 지시하는 답을 바꿀 수 있어요. 여기에는 공용 인터넷도 포함돼요. 신뢰하는 서버와 네트워크 경로만 쓰세요.`;
       case "pl":
-        return `Wysyłaj przez nieszyfrowany HTTP. Każdy na trasie sieciowej może odczytać klucz, wiadomości, kod projektu i odpowiedzi albo zmienić odpowiedzi, które kierują pracą na komputerze ${who}. Dotyczy to także publicznego internetu; używaj tylko serwera i trasy sieciowej, którym ufasz.`;
+        return `Wysyłaj przez nieszyfrowany HTTP. Każdy na trasie sieciowej może odczytać klucz, wiadomości, kod projektu i odpowiedzi albo zmienić odpowiedzi, które kierują pracą, którą wykonuje ${who}. Dotyczy to także publicznego internetu; używaj tylko serwera i trasy sieciowej, którym ufasz.`;
       case "pt-BR":
-        return `Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho em ${who}. Isso inclui a internet pública; use só um servidor e um caminho de rede em que você confia.`;
+        return `Enviar por HTTP sem criptografia. Qualquer pessoa no caminho da rede pode ler a chave, os prompts, o código do projeto e as respostas, ou alterar respostas que dirigem o trabalho que ${who} faz. Isso inclui a internet pública; use só um servidor e um caminho de rede em que você confia.`;
       case "ru":
-        return `Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой на ${who}. Это касается и публичного интернета; используйте только сервер и сетевой путь, которым доверяете.`;
+        return `Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой, которую выполняет ${who}. Это касается и публичного интернета; используйте только сервер и сетевой путь, которым доверяете.`;
       case "vi":
         return `Gửi qua HTTP không mã hóa. Bất kỳ ai trên đường mạng đều có thể đọc khóa, yêu cầu, mã dự án và phản hồi, hoặc thay đổi phản hồi điều khiển công việc trên ${who}. Điều này bao gồm cả internet công cộng; chỉ dùng máy chủ và đường mạng bạn tin cậy.`;
       case "zh-Hans":
@@ -13876,7 +13876,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `لا تربط إلا خادمًا تثق به. فهو يتلقى مفتاحك وما يرسله Infinitary، وقد يفرض رسومًا على الطلبات، ويمكن لنموذجه أن يوجّه العمل على ${who}. تُحفظ المفاتيح في ملفات خاصة على ${who}، لا في تخزين مشفّر.`;
       case "cs":
-        return `Připojujte jen server, kterému důvěřujete. Dostane váš klíč a vše, co aplikace Infinitary odešle, může si za požadavky účtovat poplatky a jeho model může řídit práci na ${who}. Klíče se ukládají do soukromých souborů na ${who}, ne do šifrovaného úložiště.`;
+        return `Připojujte jen server, kterému důvěřujete. Dostane váš klíč a vše, co aplikace Infinitary odešle, může si za požadavky účtovat poplatky a jeho model může řídit práci, kterou dělá ${who}. Klíče ukládá ${who} do soukromých souborů, ne do šifrovaného úložiště.`;
       case "de":
         return `Verbinde nur einen Server, dem du vertraust. Er erhält deinen Schlüssel und alles, was Infinitary sendet, kann Anfragen in Rechnung stellen, und sein Modell kann die Arbeit auf ${who} steuern. Schlüssel liegen in privaten Dateien auf ${who}, nicht in verschlüsseltem Speicher.`;
       case "es":
@@ -13888,11 +13888,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `신뢰하는 서버만 연결하세요. 서버는 키와 Infinitary가 보내는 내용을 받고, 요청에 요금을 청구할 수 있으며, 서버의 모델이 ${who}에서 하는 작업을 지시할 수 있어요. 키는 암호화된 저장소가 아니라 ${who}의 비공개 파일에 보관돼요.`;
       case "pl":
-        return `Łącz się tylko z serwerem, któremu ufasz. Otrzymuje on twój klucz i to, co wysyła Infinitary, może pobierać opłaty za żądania, a jego model może kierować pracą na komputerze ${who}. Klucze są przechowywane na komputerze ${who} w prywatnych plikach, a nie w szyfrowanym magazynie.`;
+        return `Łącz się tylko z serwerem, któremu ufasz. Otrzymuje on twój klucz i to, co wysyła Infinitary, może pobierać opłaty za żądania, a jego model może kierować pracą, którą wykonuje ${who}. Klucze przechowuje ${who} w prywatnych plikach, a nie w szyfrowanym magazynie.`;
       case "pt-BR":
-        return `Conecte só um servidor em que você confia. Ele recebe sua chave e o que o Infinitary envia, pode cobrar pelas solicitações, e o modelo dele pode dirigir o trabalho em ${who}. As chaves ficam em arquivos privados em ${who}, não em um armazenamento criptografado.`;
+        return `Conecte só um servidor em que você confia. Ele recebe sua chave e o que o Infinitary envia, pode cobrar pelas solicitações, e o modelo dele pode dirigir o trabalho que ${who} faz. As chaves ficam em arquivos privados que ${who} guarda, não em um armazenamento criptografado.`;
       case "ru":
-        return `Подключайте только сервер, которому доверяете. Он получает ваш ключ и всё, что отправляет Infinitary, может брать плату за запросы, а его модель может управлять работой на ${who}. Ключи хранятся в закрытых файлах на ${who}, а не в зашифрованном хранилище.`;
+        return `Подключайте только сервер, которому доверяете. Он получает ваш ключ и всё, что отправляет Infinitary, может брать плату за запросы, а его модель может управлять работой, которую выполняет ${who}. Ключи ${who} хранит в закрытых файлах, а не в зашифрованном хранилище.`;
       case "vi":
         return `Chỉ kết nối với máy chủ bạn tin cậy. Máy chủ sẽ nhận khóa của bạn và nội dung Infinitary gửi đi, có thể tính phí cho yêu cầu, và mô hình của nó có thể điều khiển công việc trên ${who}. Khóa được lưu trong các tệp riêng tư trên ${who}, không nằm trong kho lưu trữ mã hóa.`;
       case "zh-Hans":
@@ -24222,9 +24222,9 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `To zadanie nie ma przeglądarki w tym miejscu: ${place}.`;
       case "pt-BR":
-        return `Esta tarefa não tem navegador em ${place}.`;
+        return `Esta tarefa não tem navegador aberto por ${place}.`;
       case "ru":
-        return `У этой задачи нет браузера на ${place}.`;
+        return `Для этой задачи ${place} не держит браузер.`;
       case "vi":
         return `Tác vụ này không có trình duyệt trên ${place}.`;
       case "zh-Hans":
@@ -89105,7 +89105,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `يمكنه التحكم في نائب القبطان من Infinitary المفتوح على ${here}، ولا يأخذ أي عمل.`;
       case "cs":
-        return `Může ovládat vašeho prvního důstojníka z aplikace Infinitary otevřené na ${here} a nepřijímá práci.`;
+        return `Může ovládat vašeho prvního důstojníka z aplikace Infinitary, kterou má ${here}, a nepřijímá práci.`;
       case "de":
         return `Er kann deinen ersten Offizier über das auf ${here} geöffnete Infinitary steuern und übernimmt keine Arbeit.`;
       case "es":
@@ -89117,9 +89117,9 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}에서 연 Infinitary에서 일등항해사를 조작할 수 있고, 작업은 맡지 않아요.`;
       case "pl":
-        return `Może sterować twoim pierwszym oficerem z Infinitary otwartego na komputerze ${here} i nie przyjmuje pracy.`;
+        return `Może sterować twoim pierwszym oficerem: wystarczy otworzyć Infinitary, które ma ${here}. Nie przyjmuje pracy.`;
       case "pt-BR":
-        return `Ele pode controlar seu imediato pelo Infinitary aberto em ${here} e não aceita trabalho.`;
+        return `Pelo Infinitary aberto, ${here} pode controlar seu imediato e não aceita trabalho.`;
       case "ru":
         return `Из Infinitary здесь можно будет управлять старпомом, а ${here} не будет брать работу.`;
       case "vi":
@@ -89154,7 +89154,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${here}은(는) 그 명령으로 받은 내용을 저장하지 못했어요. 명령은 이미 사용됐어요. ${home}에서 새로 만드세요.`;
       case "pl":
-        return `Komputer ${here} nie mógł zapisać tego, co dało mu to polecenie, a polecenie zostało już użyte. Utwórz nowe na komputerze ${home}.`;
+        return `${here} nie mógł zapisać tego, co dało mu to polecenie, a polecenie zostało już użyte. Utwórz nowe na komputerze ${home}.`;
       case "pt-BR":
         return `${here} não conseguiu salvar o que esse comando deu a ele, e o comando já foi usado. Crie um novo em ${home}.`;
       case "ru":
@@ -89191,7 +89191,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `참여했어요. ${here}은(는) ${home}의 작업을 맡지 않아요.`;
       case "pl":
-        return `Połączono. Komputer ${here} nie przyjmuje pracy dla komputera ${home}.`;
+        return `Połączono. ${here} nie przyjmuje pracy dla komputera ${home}.`;
       case "pt-BR":
         return `Entrou. ${here} não aceita trabalho para ${home}.`;
       case "ru":
@@ -135070,6 +135070,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `The other computer`;
   }
+  function placeOtherComputer() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `الحاسوب الآخر`;
+      case "cs":
+        return `druhý počítač`;
+      case "de":
+        return `dem anderen Computer`;
+      case "es":
+        return `la otra computadora`;
+      case "fr":
+        return `l’autre ordinateur`;
+      case "ja":
+        return `もう一方のコンピューター`;
+      case "ko":
+        return `다른 컴퓨터`;
+      case "pl":
+        return `drugi komputer`;
+      case "pt-BR":
+        return `o outro computador`;
+      case "ru":
+        return `другой компьютер`;
+      case "vi":
+        return `máy tính kia`;
+      case "zh-Hans":
+        return `另一台电脑`;
+      case "zh-Hant":
+        return `另一台電腦`;
+      case "en-XA":
+        return `[ţĥé öţĥéŕ çöɱþûţéŕ ~~~~~~]`;
+      case "ar-XB":
+        return `‮the other computer‬`;
+    }
+    return `the other computer`;
+  }
   function placePickedAwayWait(input) {
     const computer = input.computer;
     switch (currentLanguage()) {
@@ -135712,6 +135747,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮this computer‬`;
     }
     return `this computer`;
+  }
+  function placeThisComputerLead() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذا الحاسوب`;
+      case "cs":
+        return `Tento počítač`;
+      case "de":
+        return `Dieser Computer`;
+      case "es":
+        return `Esta computadora`;
+      case "fr":
+        return `Cet ordinateur`;
+      case "ja":
+        return `このコンピューター`;
+      case "ko":
+        return `이 컴퓨터`;
+      case "pl":
+        return `Ten komputer`;
+      case "pt-BR":
+        return `Este computador`;
+      case "ru":
+        return `Этот компьютер`;
+      case "vi":
+        return `Máy tính này`;
+      case "zh-Hans":
+        return `这台电脑`;
+      case "zh-Hant":
+        return `這台電腦`;
+      case "en-XA":
+        return `[Ţĥîš çöɱþûţéŕ ~~~~~]`;
+      case "ar-XB":
+        return `‮This computer‬`;
+    }
+    return `This computer`;
   }
   function placeUncomparedWait() {
     switch (currentLanguage()) {
@@ -197838,7 +197908,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Pusty projekt w folderze ${folder}. Komputer, na którym są scalane jego zmiany: ${place}; możesz to zmienić w wierszu projektu.`;
       case "pt-BR":
-        return `Um projeto vazio em ${folder}. As alterações dele são mescladas no ${place}; você pode mudar isso na linha dele.`;
+        return `Um projeto vazio em ${folder}. Quem mescla as alterações dele é ${place}; você pode mudar isso na linha dele.`;
       case "ru":
         return `Пустой проект в папке ${folder}. Компьютер, где сливаются его изменения: ${place}. Это можно поменять в строке проекта.`;
       case "vi":
@@ -199999,7 +200069,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Ustawione tylko dla jednego komputera: ${place}. Komputer ${computer} zachowuje własny wygląd.`;
       case "pt-BR":
-        return `Definido só em ${place}. ${computer} mantém o próprio.`;
+        return `Só ${place} usa esta definição. ${computer} mantém o próprio.`;
       case "ru":
         return `Задано только для одного компьютера: ${place}. У компьютера ${computer} своё оформление.`;
       case "vi":
@@ -229936,7 +230006,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${who}(으)로 한 번만 보내요. ${home}에는 사본이 남지 않아요.`;
       case "pl":
-        return `Trafia jeden raz do: ${who}. Komputer ${home} nie zachowuje kopii.`;
+        return `Trafia jeden raz do: ${who}. ${home} nie zachowuje kopii.`;
       case "pt-BR":
         return `Vai para ${who} uma única vez. ${home} não guarda cópia.`;
       case "ru":
@@ -230545,9 +230615,9 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${who}이(가) 어디에 로그인되어 있는지 알려 주지 않았어요. ${home}의 Infinitary 버전이 필요할 수 있어요.`;
       case "pl":
-        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Infinitary, co na komputerze ${home}.`;
+        return `${who}: brak informacji o tym, gdzie jest zalogowane. Być może potrzebna jest tam ta sama wersja Infinitary, której używa ${home}.`;
       case "pt-BR":
-        return `${who} não disse em que está com login. Talvez precise da versão do Infinitary de ${home}.`;
+        return `${who} não disse em que está com login. Talvez precise da mesma versão do Infinitary que ${home} usa.`;
       case "ru":
         return `${who} не сообщает, куда выполнен вход. Возможно, ему нужна та же версия Infinitary, что у компьютера старпома (${home}).`;
       case "vi":
@@ -238528,7 +238598,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Naciśnij lub przytrzymaj klawisz, aby mówić. Mowę zamienia na tekst ${place}.`;
       case "pt-BR":
-        return `Pressione ou segure a tecla para falar. Suas palavras são transcritas em ${place}.`;
+        return `Pressione ou segure a tecla para falar. Quem transcreve suas palavras é ${place}.`;
       case "ru":
         return `Нажмите или удерживайте клавишу, чтобы говорить. Речь распознаёт ${place}.`;
       case "vi":
@@ -276732,7 +276802,7 @@ var PhoneCardCatalog = (function(exports) {
       case "cs":
         return `Zadejte adresu, na kterou vaše složka odkazuje, nebo pole nechte prázdné pro ${place}.`;
       case "de":
-        return `Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer für ${place}.`;
+        return `Gib die Adresse ein, auf die dein Ordner verweist, oder lass das Feld leer, damit er auf ${place} verweist.`;
       case "es":
         return `Escribe la dirección a la que apunta tu carpeta, o déjala vacía para ${place}.`;
       case "fr":
@@ -290821,7 +290891,7 @@ var PhoneCardCatalog = (function(exports) {
       case "cs":
         return `ID instalace je náhodné, nesouvisí s ničím, co by prozradilo vás nebo ${place}, a pokaždé, když se Diagnostika vypne a znovu zapne, nahradí se novým.`;
       case "de":
-        return `Die Installations-ID ist zufällig, mit nichts über dich oder ${place} verknüpft und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.`;
+        return `Die Installations-ID ist zufällig, hat keinen Bezug zu dir oder zu ${place} und wird jedes Mal durch eine neue ersetzt, wenn Diagnose aus- und wieder eingeschaltet wird.`;
       case "es":
         return `El ID de instalación es aleatorio, no está ligado a nada sobre ti ni sobre ${place}, y se reemplaza por uno nuevo cada vez que Diagnósticos se desactiva y se vuelve a activar.`;
       case "fr":
@@ -291244,7 +291314,7 @@ var PhoneCardCatalog = (function(exports) {
       case "cs":
         return `Co by opustilo ${place}`;
       case "de":
-        return `Was ${place} verlassen würde`;
+        return `Was von ${place} gesendet würde`;
       case "es":
         return `Lo que saldría de ${place}`;
       case "fr":
@@ -291256,7 +291326,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Co opuściłoby ${place}`;
       case "pt-BR":
-        return `O que sairia de ${place}`;
+        return `O que ${place} enviaria`;
       case "ru":
         return `Что покинет ${place}`;
       case "vi":
@@ -294228,7 +294298,7 @@ var PhoneCardCatalog = (function(exports) {
       case "pl":
         return `Zaloguj się w Claude, aby mógł z niego korzystać ${here}.`;
       case "pt-BR":
-        return `Faça login com o Claude em ${here}.`;
+        return `Faça login com o Claude para que ${here} possa usá-lo.`;
       case "ru":
         return `Войдите в Claude, чтобы им пользовался ${here}.`;
       case "vi":
@@ -355256,7 +355326,7 @@ var PhoneCardCatalog = (function(exports) {
       case "ar":
         return `تنتظر ${handle} تحديث Infinitary على ${name}. ستبدأ من تلقاء نفسها حين يُحدَّث، ولن تعمل على ${here} بدلًا من ذلك أبدًا.`;
       case "cs":
-        return `${handle} čeká na aktualizaci Infinitary na počítači ${name}. Potom se spustí sám a nikdy místo toho nepoběží na ${here}.`;
+        return `${handle} čeká na aktualizaci Infinitary na počítači ${name}. Potom se spustí sám a ${here} ho nikdy nepřevezme.`;
       case "de":
         return `${handle} wartet darauf, dass Infinitary auf ${name} aktualisiert wird. Sie startet von selbst, sobald es aktualisiert ist, und läuft nie stattdessen auf ${here}.`;
       case "es":
@@ -355268,11 +355338,11 @@ var PhoneCardCatalog = (function(exports) {
       case "ko":
         return `${handle}은(는) ${name}의 Infinitary가 업데이트되기를 기다려요. 업데이트되면 알아서 시작하고, 대신 ${here}에서 실행되지는 않아요.`;
       case "pl":
-        return `${handle} czeka na aktualizację Infinitary na komputerze ${name}. Uruchomi się samo, gdy tylko to nastąpi, i nigdy nie uruchomi się zamiast tego na komputerze ${here}.`;
+        return `${handle} czeka na aktualizację Infinitary na komputerze ${name}. Uruchomi się samo, gdy tylko to nastąpi, a ${here} nigdy go nie przejmie.`;
       case "pt-BR":
-        return `${handle} espera o Infinitary em ${name} ser atualizado. Ela começa sozinha assim que ele for atualizado e nunca roda em ${here} no lugar.`;
+        return `${handle} espera o Infinitary em ${name} ser atualizado. Ela começa sozinha assim que ele for atualizado, e ${here} nunca a roda no lugar.`;
       case "ru":
-        return `${handle} ждёт, пока Infinitary на ${name} обновится. Она начнётся сама, как только он обновится, и никогда не запустится вместо этого на ${here}.`;
+        return `${handle} ждёт, пока Infinitary на ${name} обновится. Она начнётся сама, как только он обновится, и ${here} никогда не возьмёт её вместо него.`;
       case "vi":
         return `${handle} chờ Infinitary trên ${name} được cập nhật. Tác vụ tự bắt đầu khi đã cập nhật, và không bao giờ chạy trên ${here} thay vào đó.`;
       case "zh-Hans":
@@ -364357,6 +364427,7 @@ var PhoneCardCatalog = (function(exports) {
     placeOnThisComputer,
     placeOneTaskWait,
     placeOther,
+    placeOtherComputer,
     placePickedAwayWait,
     placePickedChose,
     placePickedChoseBy,
@@ -364375,6 +364446,7 @@ var PhoneCardCatalog = (function(exports) {
     placeTaskChosenComputerWait,
     placeTaskWait,
     placeThisComputer,
+    placeThisComputerLead,
     placeUncomparedWait,
     placeUseOnNoneHere,
     placeUseOnWait,
@@ -373754,6 +373826,7 @@ var PhoneCardCatalog = (function(exports) {
     "placeOnThisComputer": [],
     "placeOneTaskWait": [],
     "placeOther": [],
+    "placeOtherComputer": [],
     "placePickedAwayWait": ["computer"],
     "placePickedChose": ["computer"],
     "placePickedChoseBy": ["computer", "model"],
@@ -373772,6 +373845,7 @@ var PhoneCardCatalog = (function(exports) {
     "placeTaskChosenComputerWait": ["title"],
     "placeTaskWait": ["title", "wait"],
     "placeThisComputer": [],
+    "placeThisComputerLead": [],
     "placeUncomparedWait": [],
     "placeUseOnNoneHere": [],
     "placeUseOnWait": ["project"],
@@ -383156,6 +383230,7 @@ var PhoneCardCatalog = (function(exports) {
     placeOnThisComputer,
     placeOneTaskWait,
     placeOther,
+    placeOtherComputer,
     placePickedAwayWait,
     placePickedChose,
     placePickedChoseBy,
@@ -383174,6 +383249,7 @@ var PhoneCardCatalog = (function(exports) {
     placeTaskChosenComputerWait,
     placeTaskWait,
     placeThisComputer,
+    placeThisComputerLead,
     placeUncomparedWait,
     placeUseOnNoneHere,
     placeUseOnWait,

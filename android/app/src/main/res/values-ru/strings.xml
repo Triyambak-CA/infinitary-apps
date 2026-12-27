@@ -26,18 +26,18 @@
     <string name="accountsAntigravityNoModel">Antigravity не предложил ни одной модели на выбор.</string>
     <string name="accountsAntigravityNoOneShot">Antigravity запускает только членов экипажа, но не старпома и не разовые вопросы приложения.</string>
     <string name="accountsAntigravityNoReader">Antigravity не может запустить члена экипажа, который читает внешние данные, потому что его инструменты нельзя ограничить только чтением.</string>
-    <string name="accountsAntigravityNoTools">Antigravity на %1$s не может обратиться к инструментам Infinitary. Обновите Antigravity, затем снова запустите задачу.</string>
+    <string name="accountsAntigravityNoTools">Antigravity, которым пользуется %1$s, не может обратиться к инструментам Infinitary. Обновите Antigravity, затем снова запустите задачу.</string>
     <string name="accountsAntigravityNotNow">Не сейчас</string>
     <string name="accountsAntigravityOnlyOrchestrator">С этим входом Antigravity предлагает только модели Orchestrator, а Infinitary их не запускает.</string>
     <string name="accountsAntigravityOrchestrator">Модель %1$s объединяет планировщика и исполнителя, у каждого свой уровень рассуждений, и их выбирают собственные настройки Antigravity, а Infinitary не может ни выбрать их, ни показать, поэтому не запускает эту модель.</string>
-    <string name="accountsAntigravityRepositorySkillsOff">Ваша организация отключила навыки проекта, а Antigravity сам загружает навыки проекта, поэтому на %1$s он не запускает членов экипажа. Модели Claude и модели других провайдеров по-прежнему работают.</string>
+    <string name="accountsAntigravityRepositorySkillsOff">Ваша организация отключила навыки проекта, а Antigravity сам загружает навыки проекта, поэтому %1$s не запускает через него членов экипажа. Модели Claude и модели других провайдеров по-прежнему работают.</string>
     <string name="accountsAntigravitySignInGo">Войти через Google</string>
-    <string name="accountsAntigravitySignedOut">В Antigravity на %1$s не выполнен вход. Войдите в Antigravity, затем снова запустите задачу.</string>
+    <string name="accountsAntigravitySignedOut">В Antigravity нет входа, которым мог бы пользоваться %1$s. Войдите в Antigravity, затем снова запустите задачу.</string>
     <string name="accountsAntigravitySpent">Google прервал ход, потому что лимит вашего тарифа для Antigravity исчерпан.</string>
     <string name="accountsAntigravityStopped">Antigravity остановился.</string>
     <string name="accountsAntigravityStoppedSaying">Antigravity остановился: %1$s</string>
-    <string name="accountsAntigravityTooOld">Antigravity на %1$s слишком старый для работы с Infinitary. Обновите его до версии %2$s или новее.</string>
-    <string name="accountsAntigravityToolCut">Antigravity на %1$s не включил инструмент Infinitary %2$s, чтобы уложиться в свой лимит на инструменты и навыки, поэтому Infinitary остановил ход. Этот лимит могут занимать навыки или рабочие процессы Antigravity в проекте: удалите часть из них или обновите Infinitary, затем снова запустите задачу.</string>
+    <string name="accountsAntigravityTooOld">Antigravity, которым пользуется %1$s, слишком старый для работы с Infinitary. Обновите его до версии %2$s или новее.</string>
+    <string name="accountsAntigravityToolCut">Antigravity, которым пользуется %1$s, не включил инструмент Infinitary %2$s, чтобы уложиться в свой лимит на инструменты и навыки, поэтому Infinitary остановил ход. Этот лимит могут занимать навыки или рабочие процессы Antigravity в проекте: удалите часть из них или обновите Infinitary, затем снова запустите задачу.</string>
     <string name="accountsAntigravityToolsOverBudget">Инструменты Infinitary превышают лимит Antigravity на инструменты и навыки — без них остались бы %1$s, — поэтому Infinitary не стал запускать Antigravity. Обновите Infinitary, затем снова запустите задачу.</string>
     <string name="accountsAntigravityTurnLimit">Antigravity остановил ход, достигнув собственного ограничения (%1$s).</string>
     <string name="accountsAntigravityTurnLimitUnknown">причина не указана</string>
@@ -69,7 +69,7 @@
     <string name="accountsComingSoonNote">скоро</string>
     <string name="accountsConnectAddAnother">Добавить ещё один аккаунт %1$s</string>
     <string name="accountsConnectAddressCopied">Адрес скопирован.</string>
-    <string name="accountsConnectAntigravityAgySignIn">Antigravity использует вход Antigravity CLI на %1$s</string>
+    <string name="accountsConnectAntigravityAgySignIn">Antigravity использует вход Antigravity CLI, которым пользуется %1$s</string>
     <string name="accountsConnectAntigravityLoginThere">Antigravity использует вход на том компьютере</string>
     <string name="accountsConnectBrowser">Войти через браузер</string>
     <string name="accountsConnectCancel">Отменить</string>
@@ -89,7 +89,7 @@
     <string name="accountsConnectNoBrowser">Браузер не открылся. Скопируйте адрес входа ниже и откройте его в браузере.</string>
     <string name="accountsConnectNoBrowserCodex">Браузер не открылся. Скопируйте адрес входа ниже и откройте его в браузере или отмените и выберите «Войти по коду устройства».</string>
     <string name="accountsConnectNotSignedIn">вход не выполнен</string>
-    <string name="accountsConnectNotSignedInYet">На %1$s ещё не выполнен вход в %2$s.</string>
+    <string name="accountsConnectNotSignedInYet">В %2$s ещё не вошёл %1$s.</string>
     <string name="accountsConnectOpenFailed">Не удалось открыть браузер для этой ссылки.</string>
     <string name="accountsConnectOpenSignIn">Открыть страницу входа</string>
     <string name="accountsConnectProvider">Подключить %1$s</string>
@@ -168,7 +168,7 @@
     <string name="accountsCustomApiColumnModel">МОДЕЛЬ</string>
     <string name="accountsCustomApiColumnStatus">СТАТУС</string>
     <string name="accountsCustomApiCommandApproval">«Сохранить» или «Получить с сервера» запускает эту команду, чтобы получить токен. Infinitary запускает её снова по истечении интервала обновления или после одного отказа.</string>
-    <string name="accountsCustomApiCommandHint">Выполняется на %1$s с вашими правами доступа. Выводит только токен. При необходимости обновляйте вход в организацию вне Infinitary.</string>
+    <string name="accountsCustomApiCommandHint">Её запускает %1$s с вашими правами доступа. Выводит только токен. При необходимости обновляйте вход в организацию вне Infinitary.</string>
     <string name="accountsCustomApiCommandNeeded">Введите команду для токена и целое положительное число секунд.</string>
     <string name="accountsCustomApiConnectWith">Способ подключения</string>
     <string name="accountsCustomApiContext">Контекст</string>
@@ -177,10 +177,10 @@
     <string name="accountsCustomApiCrewUseRemote">Как экипаж использует эти модели, задаётся на доске моделей ниже в разделе «Интеллект». Модель отсюда работает только на %1$s.</string>
     <string name="accountsCustomApiCrewUseSettings">Как экипаж использует эти модели, задаётся на доске моделей в Настройках, в разделе «Интеллект».</string>
     <string name="accountsCustomApiDestinationMixed">Infinitary не может отправлять данные на этот адрес. DNS ответил: %1$s. Эти адреса ведут в сети разных типов.</string>
-    <string name="accountsCustomApiDestinationMixedNever">Infinitary не может отправлять данные на этот адрес. DNS ответил: %1$s. Эти адреса ведут в сети разных типов. Infinitary не делает исключений для ответа, который указывает на адрес на %2$s, адрес link-local или адрес облачных метаданных.</string>
+    <string name="accountsCustomApiDestinationMixedNever">Infinitary не может отправлять данные на этот адрес. DNS ответил: %1$s. Эти адреса ведут в сети разных типов. Infinitary не делает исключений для ответа, который указывает на %2$s, на адрес link-local или на адрес облачных метаданных.</string>
     <string name="accountsCustomApiDestinationRefused">Infinitary не может отправлять данные на этот адрес: он указывает на зарезервированный адрес или ведёт в сети разных типов.</string>
     <string name="accountsCustomApiDestinationReserved">Infinitary не может отправлять данные на этот адрес. DNS ответил: %1$s. Зарезервированный адрес в ответе часто возвращает прокси-приложение или DNS-фильтр, который отвечает на любое имя.</string>
-    <string name="accountsCustomApiDestinationReservedNever">Infinitary не может отправлять данные на этот адрес. DNS ответил: %1$s. Зарезервированный адрес в ответе часто возвращает прокси-приложение или DNS-фильтр, который отвечает на любое имя. Infinitary не делает исключений для ответа, который указывает на адрес на %2$s, адрес link-local или адрес облачных метаданных.</string>
+    <string name="accountsCustomApiDestinationReservedNever">Infinitary не может отправлять данные на этот адрес. DNS ответил: %1$s. Зарезервированный адрес в ответе часто возвращает прокси-приложение или DNS-фильтр, который отвечает на любое имя. Infinitary не делает исключений для ответа, который указывает на %2$s, на адрес link-local или на адрес облачных метаданных.</string>
     <string name="accountsCustomApiDialogLabel">Подключение к своему API</string>
     <string name="accountsCustomApiDisconnect">Отключить</string>
     <string name="accountsCustomApiDisconnectFailed">Не удалось отключить это подключение.</string>
@@ -189,7 +189,7 @@
     <string name="accountsCustomApiEdit">Изменить</string>
     <string name="accountsCustomApiEditTitle">Изменить %1$s</string>
     <string name="accountsCustomApiEnterValue">Введите значение</string>
-    <string name="accountsCustomApiException">Сделать исключение для сервера %1$s: отправлять на любой адрес из ответа DNS, кроме адресов на %2$s, адресов link-local и адресов облачных метаданных. Делайте это, только если знаете, почему DNS так отвечает, — например, из-за прокси-приложения.</string>
+    <string name="accountsCustomApiException">Сделать исключение для сервера %1$s: отправлять на любой адрес из ответа DNS, кроме адресов, ведущих на %2$s, адресов link-local и адресов облачных метаданных. Делайте это, только если знаете, почему DNS так отвечает, — например, из-за прокси-приложения.</string>
     <string name="accountsCustomApiExceptionLine">Для этого адреса сделано исключение</string>
     <string name="accountsCustomApiExceptionTag">Исключение для адреса</string>
     <string name="accountsCustomApiFetch">Получить с сервера</string>
@@ -229,7 +229,7 @@
     <string name="accountsCustomApiFileReadThis">Читать этот файл</string>
     <string name="accountsCustomApiFileReasoning">Задано в вашем файле</string>
     <string name="accountsCustomApiFileReplaced">Используется более новое подключение из той же записи вашего файла подключений, поэтому это остаётся на паузе. Отключите его, если оно вам больше не нужно.</string>
-    <string name="accountsCustomApiFileSets">Ваш файл подключений задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых нет в файле, чтобы хранить их на %1$s, затем сохраните, чтобы проверить каждую модель.</string>
+    <string name="accountsCustomApiFileSets">Ваш файл подключений задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых нет в файле, — их сохранит %1$s, — затем сохраните, чтобы проверить каждую модель.</string>
     <string name="accountsCustomApiFileStop">Перестать читать</string>
     <string name="accountsCustomApiFileTag">Из вашего файла</string>
     <string name="accountsCustomApiFileTitle">Файл подключений</string>
@@ -249,14 +249,14 @@
     <string name="accountsCustomApiHomeChanged">Подключение на %1$s изменило адрес, протокол или заголовки, поэтому это подключение на %2$s на паузе, пока вы снова его не одобрите.</string>
     <string name="accountsCustomApiHomeGone">Подключения на %1$s больше нет, поэтому это подключение на %2$s на паузе. Отключите его, если оно вам больше не нужно.</string>
     <string name="accountsCustomApiHomeReplaced">Используется более новое подключение на %2$s, созданное из того же подключения на %1$s, поэтому это остаётся на паузе. Отключите его, если оно вам больше не нужно.</string>
-    <string name="accountsCustomApiHomeSets">Подключение на %1$s задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых в нём нет, чтобы хранить их на %2$s, затем сохраните, чтобы проверить каждую модель.</string>
+    <string name="accountsCustomApiHomeSets">Подключение, которым пользуется %1$s, задаёт название, адрес, протокол, заголовки и модели этого подключения. Введите ключ, секретные значения заголовков и размеры моделей, которых в нём нет, — их сохранит %2$s, — затем сохраните, чтобы проверить каждую модель.</string>
     <string name="accountsCustomApiHomeTag">Источник: %1$s</string>
     <string name="accountsCustomApiHostSlow">Сервер %1$s слишком долго не отвечал.</string>
-    <string name="accountsCustomApiHttp">Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой на %1$s.</string>
+    <string name="accountsCustomApiHttp">Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой, которую выполняет %1$s.</string>
     <string name="accountsCustomApiHttpApproved">Для этого адреса разрешён незашифрованный HTTP.</string>
     <string name="accountsCustomApiHttpFirst">Сначала разрешите незашифрованный HTTP: при получении списка ваш ключ отправляется на этот адрес.</string>
-    <string name="accountsCustomApiHttpPrivate">Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой на %1$s. В общей сети Wi-Fi за имя вашей организации может ответить другой частный сервер.</string>
-    <string name="accountsCustomApiHttpPublic">Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой на %1$s. Это касается и публичного интернета; используйте только сервер и сетевой путь, которым доверяете.</string>
+    <string name="accountsCustomApiHttpPrivate">Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой, которую выполняет %1$s. В общей сети Wi-Fi за имя вашей организации может ответить другой частный сервер.</string>
+    <string name="accountsCustomApiHttpPublic">Отправлять по незашифрованному HTTP. Любой на сетевом пути сможет прочитать ключ, сообщения, код проекта и ответы или изменить ответы, которые управляют работой, которую выполняет %1$s. Это касается и публичного интернета; используйте только сервер и сетевой путь, которым доверяете.</string>
     <string name="accountsCustomApiHttpToSave">Разрешите незашифрованный HTTP, чтобы сохранить этот адрес.</string>
     <string name="accountsCustomApiIncompatible">Модель %1$s не завершила вызов инструмента в тесте. Для работы Infinitary нужны вызовы инструментов; попробуйте другую модель или другой протокол API.</string>
     <string name="accountsCustomApiIssuer">Кем выдан: %2$s · %1$s – %3$s</string>
@@ -405,7 +405,7 @@
     <string name="accountsCustomApiThisModel">Эта модель</string>
     <string name="accountsCustomApiThisModelLower">эта модель</string>
     <string name="accountsCustomApiTokenCommand">Команда для токена</string>
-    <string name="accountsCustomApiTrustHint">Подключайте только сервер, которому доверяете. Он получает ваш ключ и всё, что отправляет Infinitary, может брать плату за запросы, а его модель может управлять работой на %1$s. Ключи хранятся в закрытых файлах на %1$s, а не в зашифрованном хранилище.</string>
+    <string name="accountsCustomApiTrustHint">Подключайте только сервер, которому доверяете. Он получает ваш ключ и всё, что отправляет Infinitary, может брать плату за запросы, а его модель может управлять работой, которую выполняет %1$s. Ключи %1$s хранит в закрытых файлах, а не в зашифрованном хранилище.</string>
     <string name="accountsCustomApiUnencrypted">Без шифрования</string>
     <string name="accountsCustomApiUnreachable">Не удалось связаться с сервером %1$s. Проверьте, что он запущен и что вы находитесь в его сети.</string>
     <string name="accountsCustomApiUseFix">Использовать %1$s</string>
@@ -1034,7 +1034,7 @@
     <string name="cardBrowserHttpUpdate">Чтобы открывать сайты по http, нужно обновить Infinitary на компьютере, где работает этот браузер.</string>
     <string name="cardBrowserManage">Управлять</string>
     <string name="cardBrowserMore">Ещё</string>
-    <string name="cardBrowserNone">У этой задачи нет браузера на %1$s.</string>
+    <string name="cardBrowserNone">Для этой задачи %1$s не держит браузер.</string>
     <string name="cardBrowserNotRead">страница не прочитана</string>
     <string name="cardBrowserNotSecure">Не защищено</string>
     <string name="cardBrowserNumber1">Один</string>
@@ -5823,6 +5823,7 @@
     <string name="placeOnThisComputer">на этом компьютере</string>
     <string name="placeOneTaskWait">Ожидание, пока идёт работа над другой задачей: когда macOS не хватает памяти, задачи запускаются по одной. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeOther">Другой компьютер</string>
+    <string name="placeOtherComputer">другой компьютер</string>
     <string name="placePickedAwayWait">Ожидание, пока компьютер %1$s снова станет доступен: модель решений выбрала его по вашим постоянным указаниям. Уже начатая работа остаётся там, где началась.</string>
     <string name="placePickedChose">Автоматически выбран %1$s: его выбрала модель решений по вашим постоянным указаниям.</string>
     <string name="placePickedChoseBy">Автоматически выбран %1$s: его выбрала модель решений по вашим постоянным указаниям (ответ: %2$s).</string>
@@ -5841,6 +5842,7 @@
     <string name="placeTaskChosenComputerWait">«%1$s» ждёт, пока выбранный компьютер подтвердит подготовку. Задача не запустится в другом месте.</string>
     <string name="placeTaskWait">«%1$s»: %2$s</string>
     <string name="placeThisComputer">этот компьютер</string>
+    <string name="placeThisComputerLead">Этот компьютер</string>
     <string name="placeUncomparedWait">Ожидание подходящего компьютера, где есть место для запуска. Уже начатая работа остаётся там, где началась.</string>
     <string name="placeUseOnNoneHere">Ни один аккаунт на этом компьютере не может выполнять работу этого проекта. Добавьте проект в «Использовать в» у аккаунта в разделе Настройки → Интеллект.</string>
     <string name="placeUseOnWait">Ожидание: ни один подходящий аккаунт не может выполнять работу проекта %1$s. Добавьте проект %1$s в «Использовать в» у аккаунта в разделе Настройки → Интеллект.</string>
@@ -12464,7 +12466,7 @@
     </plurals>
     <string name="updateSourceUpToDate">Совпадает с последней версией ветки %1$s.</string>
     <string name="updateStartReturned">вернулась в очередь — Infinitary на %1$s нужно обновить, прежде чем она сможет начаться; она начнётся сама, как только он обновится</string>
-    <string name="updateStartWaits">%1$s ждёт, пока Infinitary на %3$s обновится. Она начнётся сама, как только он обновится, и никогда не запустится вместо этого на %2$s.</string>
+    <string name="updateStartWaits">%1$s ждёт, пока Infinitary на %3$s обновится. Она начнётся сама, как только он обновится, и %2$s никогда не возьмёт её вместо него.</string>
     <string name="updateStillAvailable">Версия %1$s по-прежнему доступна.</string>
     <string name="updateUnconfirmed">Не удалось подтвердить обновление. Прежде чем пробовать снова, посмотрите строку «Версия» в Настройках.</string>
     <string name="updateUnknownInstallation">Infinitary не удалось определить, как была установлена эта копия. Переустановите её со страницы выпусков; ваша сохранённая работа останется.</string>

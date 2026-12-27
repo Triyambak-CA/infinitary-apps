@@ -5301,6 +5301,7 @@
     <string name="placeOnThisComputer">trên máy tính này</string>
     <string name="placeOneTaskWait">Đang chờ vì một tác vụ khác đang làm việc: mỗi lần chỉ một tác vụ bắt đầu khi macOS còn ít bộ nhớ. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeOther">Máy tính kia</string>
+    <string name="placeOtherComputer">máy tính kia</string>
     <string name="placePickedAwayWait">Đang chờ %1$s quay lại: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placePickedChose">Tự động đã chọn %1$s: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn.</string>
     <string name="placePickedChoseBy">Tự động đã chọn %1$s: mô hình quyết định đã chọn máy này theo các chỉ dẫn cố định của bạn (trả lời bởi %2$s).</string>
@@ -5319,6 +5320,7 @@
     <string name="placeTaskChosenComputerWait">“%1$s” đang chờ máy tính đã chọn xác nhận phần chuẩn bị. Tác vụ sẽ không bắt đầu ở nơi khác.</string>
     <string name="placeTaskWait">“%1$s”: %2$s</string>
     <string name="placeThisComputer">máy tính này</string>
+    <string name="placeThisComputerLead">Máy tính này</string>
     <string name="placeUncomparedWait">Đang chờ một máy tính tương thích còn chỗ để bắt đầu. Công việc hiện có vẫn giữ nguyên ở nơi đã bắt đầu.</string>
     <string name="placeUseOnNoneHere">Không có tài khoản nào trên máy tính này được phép chạy công việc của dự án này. Hãy thêm dự án vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>
     <string name="placeUseOnWait">Đang chờ: không có tài khoản phù hợp nào được phép chạy %1$s. Hãy thêm %1$s vào mục Dùng cho của một tài khoản trong Cài đặt → Trí tuệ.</string>

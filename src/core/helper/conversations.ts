@@ -4,7 +4,6 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { UseOnLeftOut, usedOn } from "@shared/accountUseOn";
 import { ANTIGRAVITY_PROVIDER_ID } from "@shared/antigravity";
-import { HERE } from "@shared/deviceNames";
 import * as m from "@shared/i18n/messages.generated";
 import type { WorkInvokeChannel } from "@shared/ipc";
 import { CLAUDE_PROVIDER_ID, CODEX_PROVIDER_ID, GROK_PROVIDER_ID } from "@shared/providers";
@@ -107,7 +106,7 @@ export async function bindHere(
     const here = vault?.list(ANTIGRAVITY_PROVIDER_ID).filter(signedIn) ?? [];
     const account = here.find(({ id }) => allowed(id));
     if (!account && here.length > 0) throw new UseOnLeftOut();
-    if (!account) throw new Error(m.accountsAntigravitySignedOut({ here: HERE.this }));
+    if (!account) throw new Error(m.accountsAntigravitySignedOut({ here: m.placeThisComputer() }));
     return { backend: "antigravity", accountId: account.id };
   }
   const provider =

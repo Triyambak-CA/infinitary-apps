@@ -6171,6 +6171,7 @@
     <string name="placeOnThisComputer">على هذا الحاسوب</string>
     <string name="placeOneTaskWait">في الانتظار ما دامت مهمة أخرى قيد العمل: تبدأ مهمة واحدة في كل مرة ما دامت ذاكرة macOS منخفضة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeOther">الحاسوب الآخر</string>
+    <string name="placeOtherComputer">الحاسوب الآخر</string>
     <string name="placePickedAwayWait">في انتظار عودة %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placePickedChose">اختار التلقائي %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة.</string>
     <string name="placePickedChoseBy">اختار التلقائي %1$s: اختاره نموذج القرارات بعد قراءة توجيهاتك الدائمة (أجاب %2$s).</string>
@@ -6189,6 +6190,7 @@
     <string name="placeTaskChosenComputerWait">«%1$s» تنتظر أن يؤكد الحاسوب المختار التحضير. لن تبدأ في مكان آخر.</string>
     <string name="placeTaskWait">«%1$s»: %2$s</string>
     <string name="placeThisComputer">هذا الحاسوب</string>
+    <string name="placeThisComputerLead">هذا الحاسوب</string>
     <string name="placeUncomparedWait">في انتظار حاسوب متوافق فيه سعة للبدء. يبقى العمل الحالي حيث بدأ.</string>
     <string name="placeUseOnNoneHere">لا يوجد حساب على هذا الكمبيوتر مسموح له بتشغيل عمل هذا المشروع. أضف المشروع إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
     <string name="placeUseOnWait">في الانتظار: لا يوجد حساب يمكن استخدامه مسموح له بتشغيل %1$s. أضف %1$s إلى «الاستخدام في» لحساب من الإعدادات ← الذكاء.</string>
