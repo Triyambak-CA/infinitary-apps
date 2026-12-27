@@ -219,7 +219,7 @@ const addsFlagged = (days) => ({
   state: "open",
   body: [
     `The counter behind \`${ADDS_PATH}\` holds ${days} flagged ${days === 1 ? "day" : "days"}: an item's adds jumped far above its usual. The totals on the list count them.`,
-    "Look at the flagged days on the counter and set each day right, to the same number where it was right, which clears its flag. Then close this issue; while a flagged day still waits, the next night opens another.",
+    "The share service's operator command `adds` lists the flagged days, and `correct-adds` sets a day right, to the same number where it was right, which clears its flag. Then close this issue; while a flagged day still waits, the next night opens another.",
   ],
 });
 
