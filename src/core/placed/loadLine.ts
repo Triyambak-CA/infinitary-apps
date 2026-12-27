@@ -12,6 +12,7 @@ import {
   loadOrders,
   loadPriority,
   NORMAL_PRIORITY,
+  runsNoCommand,
 } from "@shared/load";
 import {
   memoryHeld,
@@ -715,9 +716,14 @@ export class LoadLine {
     if (this.held.length) this.reconsider();
   }
 
-  /** Live declared command groups, including ones awaiting admission; no resource sampling. */
+  /**
+   * Tasks with a declared command group, including ones awaiting admission; no resource
+   * sampling. An admitted container is no command (`runsNoCommand`).
+   */
   taskIds(): string[] {
-    return [...new Set(this.held.map((held) => held.taskId))];
+    return [
+      ...new Set(this.held.filter((held) => !runsNoCommand(held)).map((held) => held.taskId)),
+    ];
   }
 
   snapshot(): LoadSnapshot {
@@ -750,6 +756,7 @@ export class LoadLine {
       const priority = priorities.get(held.taskId) ?? NORMAL_PRIORITY;
       return priority === NORMAL_PRIORITY ? {} : { priority };
     };
+    const container = (held: Held) => (held.container ? { container: true as const } : {});
     const diskOf = (held: Held) => {
       const free = this.diskHeld.get(held.id);
       return free === undefined ? {} : { diskFreeBytes: free };
@@ -762,6 +769,7 @@ export class LoadLine {
             id: held.id,
             taskId: held.taskId,
             demand: held.demand,
+            ...container(held),
             state: held.state,
             ahead: 0,
             ...level(held),
@@ -777,6 +785,7 @@ export class LoadLine {
             id: held.id,
             taskId: held.taskId,
             demand: held.demand,
+            ...container(held),
             state: held.state,
             ahead: this.aheadOf(held, priorities, holdings),
             ...level(held),
@@ -796,6 +805,7 @@ export class LoadLine {
           id: held.id,
           taskId: held.taskId,
           demand: held.demand,
+          ...container(held),
           state: held.state,
           ahead,
           ...level(held),

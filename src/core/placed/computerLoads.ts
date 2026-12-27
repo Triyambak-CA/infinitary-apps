@@ -10,6 +10,7 @@ import {
   loadRunsKey,
   loadSnapshotSchema,
   NORMAL_PRIORITY,
+  runsNoCommand,
 } from "@shared/load";
 import { RESOURCE_MAX_AGE_MS, RESOURCE_READ_TIMEOUT_MS } from "@shared/resources";
 import { type StepRunner, unstepped } from "../freeze/passSteps";
@@ -17,6 +18,10 @@ import type { BoundJob } from "../orchestrator/jobWakes";
 import type { TaskService } from "../tasks/taskService";
 import type { LoadLine } from "./loadLine";
 import type { WorkDevices } from "./workDevices";
+
+/** The tasks whose own commands a line holds (`runsNoCommand`). */
+const commandTasks = (runs: readonly LoadRun[]): string[] =>
+  runs.filter((run) => !runsNoCommand(run)).map((run) => run.taskId);
 
 /** The home's receiver of declared-run facts; it owns no queue on a second computer. */
 export class ComputerLoads {
@@ -133,7 +138,7 @@ export class ComputerLoads {
     const reading = this.readNow(computerId);
     this.projection?.set(computerId, {
       reading,
-      tasks: new Set(reading?.status === "fresh" ? reading.runs.map((run) => run.taskId) : []),
+      tasks: new Set(reading?.status === "fresh" ? commandTasks(reading.runs) : []),
     });
     return reading;
   }
@@ -213,7 +218,7 @@ export class ComputerLoads {
     if (reading?.status !== "fresh") return undefined;
     let oldest: (LoadRun & { ageMs: number }) | undefined;
     for (const run of reading.runs) {
-      if (run.taskId !== taskId || run.ageMs === undefined) continue;
+      if (run.taskId !== taskId || run.ageMs === undefined || runsNoCommand(run)) continue;
       if (!oldest || run.ageMs > oldest.ageMs) oldest = { ...run, ageMs: run.ageMs };
     }
     return oldest;
@@ -227,7 +232,7 @@ export class ComputerLoads {
     }
     const reading = this.read(computerId);
     if (this.projection) return this.projection.get(computerId)?.tasks.has(taskId) ?? false;
-    return reading?.status === "fresh" && reading.runs.some((run) => run.taskId === taskId);
+    return reading?.status === "fresh" && commandTasks(reading.runs).includes(taskId);
   }
 
   /**
