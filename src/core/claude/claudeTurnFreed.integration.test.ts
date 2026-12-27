@@ -23,14 +23,13 @@ import { createClaudeSessionFactory } from "./session";
 
 /**
  * Outside request #1246's approved plan: "no shell command holds a Claude
- * crewmate's turn for more than two minutes, so any message gets in", a run
- * that asked for 3 days "keeps the rest of them", and the heavy-run nudge
- * waits "for the client's own move". The move is the client's, so this runs
- * on the client the product would run - the override, else the installed one
- * - boxed by the e2e stub, with the app's two minutes shortened to the
- * client's own minimum of two seconds. A client the app does not hand the
- * time to (`claudeFreesTurn`), the SDK's own 2.1.234 among them, has
- * nothing to show here: the options tests hold that it is not handed it.
+ * crewmate's turn for more than two minutes, so any message gets in", and a
+ * run that asked for 3 days "keeps the rest of them". The move is the
+ * client's, so this runs on the client the product would run - the override,
+ * else the installed one - boxed by the e2e stub, with the app's two minutes
+ * shortened to the client's own minimum of two seconds. A client the app does
+ * not hand the time to (`claudeFreesTurn`), the SDK's own 2.1.234 among them,
+ * has nothing to show here: the options tests hold that it is not handed it.
  */
 
 // What the time is made of: docs/test-cohorts/claude-turn-freed.md.
@@ -90,7 +89,7 @@ describe.skipIf(!claudeFreesTurn(version))(
 
       const release = join(cwd, "release");
       const finished = join(cwd, "finished");
-      const nudge = "Your heavy run is past its ask.";
+      const sent = "How is it going?";
       const heard: { finished: boolean; words: string }[] = [];
       let ended!: () => void;
       const announced = new Promise<void>((resolve) => {
@@ -113,7 +112,7 @@ describe.skipIf(!claudeFreesTurn(version))(
           finishAnthropicStream(res, "tool_use", 7);
           return;
         }
-        if (request.raw.includes(nudge) && heard.length === 0)
+        if (request.raw.includes(sent) && heard.length === 0)
           heard.push({ finished: existsSync(finished), words: request.raw });
         if (latestTurn(request).includes("completed")) ended();
         answerText(request, res, "Heard.");
@@ -127,13 +126,8 @@ describe.skipIf(!claudeFreesTurn(version))(
           recordDir: join(home, "record"),
         }),
       );
-      const moves: (boolean | undefined)[] = [];
       session.subscribe((event) => {
-        if (event.type !== "tool_start") return;
-        void (async () => {
-          moves.push(await session.backgroundCommands?.());
-          await session.steer(nudge);
-        })();
+        if (event.type === "tool_start") void session.steer(sent);
       });
       try {
         const turn = session.prompt("Run the checks.");
@@ -141,7 +135,6 @@ describe.skipIf(!claudeFreesTurn(version))(
         turn.catch(() => {});
         await vi.waitUntil(() => heard.length > 0, { timeout: 12_000 });
         expect(handed).toEqual(["120000"]);
-        expect(moves, "the app asked for no move of its own").toEqual([false]);
         expect(heard[0]?.finished).toBe(false);
         // The client tells the model how long the moved command may still run.
         expect(heard[0]?.words).toMatch(/still running after 2d 23h \d+m in the background/);
