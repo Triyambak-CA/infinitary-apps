@@ -30238,37 +30238,37 @@ var PhoneCardCatalog = (function(exports) {
   function cardCreditsUnknownFirstmate() {
     switch (currentLanguage()) {
       case "ar":
-        return `لا يوضح OpenCode ما إذا كان خيار Use balance مفعّلًا لهذا الحساب. إذا كان مفعّلًا، يمكن لنائب القبطان والطاقم مواصلة العمل على رصيدك المالي في OpenCode، بعد نفاد كل رصيد مضمّن في باقاتك. وإذا كان متوقفًا، يرفض OpenCode الطلب وتنتظر رسائلك.`;
+        return `لا يوضح OpenCode ما إذا كان خيار Use balance مفعّلًا لهذا الحساب. إذا كان مفعّلًا، يمكن لنائب القبطان والطاقم مواصلة العمل على رصيدك المالي في OpenCode، بعد نفاد كل رصيد مضمّن في باقاتك. وإذا كان متوقفًا، يرفض OpenCode الطلب وتنتظر رسائلك. رسائلك محفوظة.`;
       case "cs":
-        return `OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, mohou váš první důstojník a posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a vaše zprávy počkají.`;
+        return `OpenCode neuvádí, zda je u tohoto účtu zapnuté Use balance. Pokud ano, mohou váš první důstojník a posádka po vyčerpání všech zahrnutých limitů pokračovat z vašeho zůstatku OpenCode. Pokud je vypnuté, OpenCode požadavek odmítne a vaše zprávy počkají. Vaše zprávy zůstávají uložené.`;
       case "de":
-        return `OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, können dein erster Offizier und die Crew nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitermachen. Wenn es aus ist, lehnt OpenCode ab und deine Nachrichten warten.`;
+        return `OpenCode teilt nicht mit, ob Use balance für dieses Konto an ist. Wenn ja, können dein erster Offizier und die Crew nach jedem enthaltenen Kontingent mit deinem OpenCode-Guthaben weitermachen. Wenn es aus ist, lehnt OpenCode ab und deine Nachrichten warten. Deine Nachrichten bleiben gespeichert.`;
       case "es":
-        return `OpenCode no indica si Use balance está activado en esta cuenta. Si lo está, tu primer oficial y la tripulación pueden seguir con tu saldo de OpenCode, después de toda la asignación incluida. Si está desactivado, OpenCode rechaza la solicitud y tus mensajes esperan.`;
+        return `OpenCode no indica si Use balance está activado en esta cuenta. Si lo está, tu primer oficial y la tripulación pueden seguir con tu saldo de OpenCode, después de toda la asignación incluida. Si está desactivado, OpenCode rechaza la solicitud y tus mensajes esperan. Tus mensajes se guardan.`;
       case "fr":
-        return `OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre second et l’équipage peuvent continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et vos messages attendent.`;
+        return `OpenCode n’indique pas si Use balance est activé pour ce compte. Si c’est le cas, votre second et l’équipage peuvent continuer avec votre solde OpenCode, une fois toutes les allocations incluses épuisées. S’il est désactivé, OpenCode refuse et vos messages attendent. Vos messages sont conservés.`;
       case "ja":
-        return `このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、一等航海士と乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、メッセージは待ちます。`;
+        return `このアカウントで Use balance がオンかどうかを、OpenCode は知らせません。オンの場合、一等航海士と乗組員は含まれる利用枠をすべて使った後、OpenCode の残高で続けられます。オフの場合、OpenCode は拒否し、メッセージは待ちます。メッセージは保存されています。`;
       case "ko":
-        return `OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 일등항해사와 선원들은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 메시지는 기다려요.`;
+        return `OpenCode는 이 계정에 Use balance가 켜져 있는지 알려 주지 않아요. 켜져 있으면 일등항해사와 선원들은 포함된 사용 한도를 모두 쓴 뒤 OpenCode 잔액으로 계속할 수 있어요. 꺼져 있으면 OpenCode가 거부하고 메시지는 기다려요. 메시지는 저장돼 있어요.`;
       case "pl":
-        return `OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają.`;
+        return `OpenCode nie podaje, czy na tym koncie włączono Use balance. Jeśli tak, po wyczerpaniu każdego limitu w planie twój pierwszy oficer i załoga mogą pracować dalej z twojego salda OpenCode. Jeśli nie, OpenCode odmawia, a twoje wiadomości czekają. Twoje wiadomości są zachowane.`;
       case "pt-BR":
-        return `O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, seu imediato e a tripulação podem continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e suas mensagens esperam.`;
+        return `O OpenCode não informa se Use balance está ativado nesta conta. Se estiver, seu imediato e a tripulação podem continuar com seu saldo do OpenCode, depois de toda a franquia incluída. Se estiver desativado, o OpenCode recusa e suas mensagens esperam. Suas mensagens ficam guardadas.`;
       case "ru":
-        return `OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, ваш старпом и экипаж смогут продолжить за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и ваши сообщения будут ждать.`;
+        return `OpenCode не сообщает, включена ли для этого аккаунта настройка Use balance. Если да, ваш старпом и экипаж смогут продолжить за счёт вашего баланса OpenCode, когда исчерпаны все включённые лимиты. Если она выключена, OpenCode откажет и ваши сообщения будут ждать. Ваши сообщения сохранены.`;
       case "vi":
-        return `OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, thuyền phó và thủy thủ đoàn của bạn có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và tin nhắn của bạn sẽ chờ.`;
+        return `OpenCode không cho biết Use balance có đang bật cho tài khoản này hay không. Nếu đang bật, thuyền phó và thủy thủ đoàn của bạn có thể tiếp tục bằng số dư OpenCode của bạn, sau khi hết mọi hạn mức kèm theo. Nếu đang tắt, OpenCode từ chối và tin nhắn của bạn sẽ chờ. Tin nhắn của bạn được giữ lại.`;
       case "zh-Hans":
-        return `OpenCode 不会说明此账户是否开启了 Use balance。如果已开启，在所有包含的额度用完之后，你的大副和船员可以用你的 OpenCode 余额继续。如果已关闭，OpenCode 会拒绝，你的消息会等待。`;
+        return `OpenCode 不会说明此账户是否开启了 Use balance。如果已开启，在所有包含的额度用完之后，你的大副和船员可以用你的 OpenCode 余额继续。如果已关闭，OpenCode 会拒绝，你的消息会等待。你的消息已保存。`;
       case "zh-Hant":
-        return `OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，你的大副和船員可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，你的訊息會等待。`;
+        return `OpenCode 不會說明此帳號是否開啟了 Use balance。如果已開啟，在所有包含的額度用完之後，你的大副和船員可以用你的 OpenCode 餘額繼續。如果已關閉，OpenCode 會拒絕，你的訊息會等待。你的訊息已儲存。`;
       case "en-XA":
-        return `[ÖþéñÇöðé ðöéš ñöţ šáý ŵĥéţĥéŕ Ûšé ƀáļáñçé îš öñ ƒöŕ ţĥîš áççöûñţ. Îƒ îţ îš, ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ çáñ ĝö öñ ŵîţĥ ýöûŕ ÖþéñÇöðé ƀáļáñçé, áƒţéŕ éṽéŕý îñçļûðéð áļļöŵáñçé. Îƒ îţ îš öƒƒ, ÖþéñÇöðé ŕéƒûšéš áñð ýöûŕ ɱéššáĝéš ŵáîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ÖþéñÇöðé ðöéš ñöţ šáý ŵĥéţĥéŕ Ûšé ƀáļáñçé îš öñ ƒöŕ ţĥîš áççöûñţ. Îƒ îţ îš, ýöûŕ ƒîŕšţ ɱáţé áñð çŕéŵ çáñ ĝö öñ ŵîţĥ ýöûŕ ÖþéñÇöðé ƀáļáñçé, áƒţéŕ éṽéŕý îñçļûðéð áļļöŵáñçé. Îƒ îţ îš öƒƒ, ÖþéñÇöðé ŕéƒûšéš áñð ýöûŕ ɱéššáĝéš ŵáîţ. Ýöûŕ ɱéššáĝéš áŕé ķéþţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait.‬`;
+        return `‮OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.‬`;
     }
-    return `OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait.`;
+    return `OpenCode does not say whether Use balance is on for this account. If it is, your first mate and crew can go on with your OpenCode balance, after every included allowance. If it is off, OpenCode refuses and your messages wait. Your messages are kept.`;
   }
   function cardCrewRefusedHeld() {
     switch (currentLanguage()) {
