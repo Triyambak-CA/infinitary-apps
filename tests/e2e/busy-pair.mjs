@@ -1,6 +1,6 @@
 // A throwaway reading: two integration cases on this branch and on main, side by side on one busy machine.
 import { execFileSync, spawn } from "node:child_process";
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { cpus, tmpdir } from "node:os";
 import { join } from "node:path";
 const repo = process.cwd();
@@ -40,47 +40,45 @@ for (const tree of [repo, main]) {
     writeFileSync(join(tree, file), READING + text);
   }
 }
-// Git as on a slow machine: each branch deletion holds .git/config.lock for 0.3 s before it deletes.
+// Git as on a slow machine: a branch deletion holds .git/config.lock for 0.3 s before it deletes, and a
+// branch's mark starts SLOW_MARK seconds late. Each deletion and each mark git refuses is logged.
 const shim = mkdtempSync(join(tmpdir(), "slow-git-"));
 const real = execFileSync("which", ["git"], { encoding: "utf8" }).trim();
 writeFileSync(join(shim, "git"), `#!/bin/bash
 if [[ "$3" == "branch" && "$4" == "-D" ]]; then
   common=$("${real}" -C "$2" rev-parse --path-format=absolute --git-common-dir)
   until ( set -C; : > "$common/config.lock" ) 2>/dev/null; do sleep 0.01; done
+  echo "deletion" >> "$SLOW_LOG"
   sleep 0.3; rm -f "$common/config.lock"
+elif [[ "$3" == "config" && "$4" == branch.*.infinitaryTask ]]; then
+  sleep "$SLOW_MARK"
+  "${real}" "$@"; code=$?
+  echo "mark $code" >> "$SLOW_LOG"
+  exit $code
 fi
 exec "${real}" "$@"
 `);
 chmodSync(join(shim, "git"), 0o755);
-
-const all = [];
-const once = (phase, tree, kind, n, slow) =>
+const DELAYS = (process.env.PAIR_DELAYS ?? "0 0.1 0.2 0.3 0.5 0.8").split(" ");
+const ROUNDS = Number(process.env.PAIR_ROUNDS ?? 3);
+const once = (tree, delay) =>
   new Promise((done) => {
     const { NODE_OPTIONS: _node, ...env } = process.env;
-    const args = ["node_modules/vitest/vitest.mjs", "run", "--project", "integration", "--maxWorkers=1", ...(kind === "combine" ? ["-t", "combines two parts begun", COMBINE] : [THREADS])];
-    const run = spawn(process.execPath, args, { cwd: tree === "main" ? main : repo, env: { ...env, PROBE_N: String(n), ...(slow ? { PATH: `${shim}:${env.PATH}` } : {}) }, stdio: ["ignore", "pipe", "pipe"] });
+    const log = join(shim, `${tree}-${delay}.log`);
+    writeFileSync(log, "");
+    const run = spawn(process.execPath, ["node_modules/vitest/vitest.mjs", "run", "--project", "integration", "--maxWorkers=1", "-t", "combines two parts begun", COMBINE], { cwd: tree === "main" ? main : repo, env: { ...env, PROBE_N: String(ROUNDS), SLOW_MARK: delay, SLOW_LOG: log, PATH: `${shim}:${env.PATH}` }, stdio: ["ignore", "pipe", "pipe"] });
     let said = "";
     run.stdout.on("data", (d) => (said += d));
     run.stderr.on("data", (d) => (said += d));
     run.on("close", (code) => {
       const cases = said.split("\n").filter((l) => l.startsWith("PROBE ")).map((l) => JSON.parse(l.slice(6)));
-      const took = /Duration.*?\((.*)\)/.exec(said.replace(/\x1b\[[0-9;]*m/g, ""))?.[1];
-      for (const one of cases) all.push({ phase, tree, kind, ...one });
-      if (code || !cases.length) console.log(`PAIR ${phase} ${tree} ${kind} exit ${code} ${took} ${cases.filter((c) => c.state === "fail").map((c) => `${c.ms} ms: ${c.errors?.[0]}`).join("; ") || said.slice(-1500)}`);
-      if (kind === "threads" && took) all.push({ phase, tree, kind: "threads", name: "file loaded and built, outside any limit", ms: Math.round(1000 * Number(/import ([\d.]+)s/.exec(took)?.[1] ?? (Number(/import ([\d.]+)ms/.exec(took)?.[1]) / 1000))), counted: 0 });
+      const lines = readFileSync(log, "utf8").split("\n").filter(Boolean);
+      const refused = lines.filter((l) => l.startsWith("mark ") && l !== "mark 0");
+      console.log(`RACE ${tree} | mark ${delay} s late | rounds ${cases.length} failed ${cases.filter((c) => c.state === "fail").length} | wall ms ${cases.map((c) => c.ms).join(" ")} | deletions ${lines.filter((l) => l === "deletion").length} marks ${lines.filter((l) => l.startsWith("mark ")).length} refused ${refused.length} ${[...new Set(refused)].join(",")} | ${cases.flatMap((c) => c.errors ?? []).join("; ") || (cases.length ? "" : said.slice(-1500))}`);
       done();
     });
   });
-const quiet = async () => { for (const kind of ["combine", "threads"]) for (const tree of ["main", "branch"]) await once("quiet", tree, kind, 3); };
-const slow = async () => { for (const tree of ["main", "branch"]) await once("slow deletion", tree, "combine", 3, true); };
-const busy = async () => {
-  const until = Date.now() + SPAN_MS;
-  const jobs = [["main", "combine"], ["branch", "combine"], ["main", "threads"], ["branch", "threads"], ["branch", "combine"], ["main", "combine"]];
-  let next = 0;
-  await Promise.all(Array.from({ length: LANES }, async () => { while (Date.now() < until) { const [tree, kind] = jobs[next++ % jobs.length]; await once("busy", tree, kind, EACH); } }));
-};
-await quiet(); await slow(); await busy();
-const groups = Map.groupBy(all, (r) => `${r.phase} | ${r.name.slice(0, 74)} | ${r.tree}`);
-const at = (rows, key, q) => rows.map((r) => r[key]).sort((a, b) => a - b)[Math.min(rows.length - 1, Math.floor(rows.length * q))];
-console.log(`PAIR cpus ${cpus().length} lanes ${LANES} ${execFileSync(real, ["--version"], { encoding: "utf8" }).trim()}`);
-for (const [name, rows] of [...groups].sort()) console.log(`PAIR ${name} | n ${rows.length} | wall median ${at(rows, "ms", 0.5)} p90 ${at(rows, "ms", 0.9)} max ${at(rows, "ms", 1)} | counted median ${at(rows, "counted", 0.5)} max ${at(rows, "counted", 1)} | failed ${rows.filter((r) => r.state === "fail").length}`);
+const jobs = DELAYS.flatMap((delay) => ["main", "branch"].map((tree) => [tree, delay]));
+await Promise.all(Array.from({ length: Number(process.env.PAIR_LANES ?? 3) }, async () => { while (jobs.length) await once(...jobs.shift()); }));
+console.log(`RACE ${execFileSync(real, ["--version"], { encoding: "utf8" }).trim()} on ${process.platform}`);
+rmSync(shim, { recursive: true, force: true });
