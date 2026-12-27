@@ -27,6 +27,7 @@ const FILES: [string, ("skills" | "parts" | "skill a" | "skill b")?][] = [
   ["skills/b/deep/board.HTML", "skill b"],
   ["skills/.hidden/SKILL.md"],
   ["skills/c/inner/SKILL.md"],
+  ["skills/d/SKILL.md/notes.md"],
   ["skills/index.html"],
   ["parts/table.html", "parts"],
 ];
@@ -63,7 +64,7 @@ it("counts the skills the app would serve and their HTML parts, for every set of
         cases++;
       }
   }
-  expect(cases).toBe(3_072);
+  expect(cases).toBe(6_144);
 });
 
 const STEPS = ["list", "down", "read", "read late"] as const;
