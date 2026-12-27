@@ -21,6 +21,7 @@ import { rowMenu } from "./panelRowMenu";
 import { seedPersonalWorkspace } from "./personalFixtures";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
+import { joinByLink } from "./replacedPage";
 import { cardTitles, SHARE_ASKED, shareItem } from "./scenarios/shareItem";
 import { startShareForge } from "./shareForge";
 import { clickInBody, showCard, shownCard } from "./stack";
@@ -227,10 +228,7 @@ test("a window controlling another computer shares a panel kept there", async ()
   const view = await launchApp({ env: { INFINITARY_DEVICE_NAME: "MacBook Air" } });
   try {
     const { page } = view;
-    // Joining starts the window over as the other computer's, so the call is not awaited in it.
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
       "in-reach",

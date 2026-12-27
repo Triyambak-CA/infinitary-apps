@@ -26,6 +26,7 @@ import { selectDevice } from "./deviceFixtures";
 import { cardBody } from "./frames";
 import type { LaunchedApp } from "./launch";
 import { feedLine } from "./rails";
+import { joinByLink } from "./replacedPage";
 import { crewUse, launchSecrets, type SecretsJourneyGlobal, secretsArea } from "./secretsHarness";
 import { settingsSection } from "./settings";
 import { shownCard } from "./stack";
@@ -153,10 +154,7 @@ test("a window on another computer follows Secrets, reviews, cancels and ends us
     // The same build as the first mate's, so no Update the app card takes either window's stage.
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
-    // Joining starts the window over as the other Mac's, so the call is not awaited in it.
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -650,9 +648,7 @@ test("a window on another computer sets up and unlocks a GNOME Keyring there wit
     const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -767,9 +763,7 @@ test("a window on another computer shows Secrets needing recovery there, with St
     const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -828,9 +822,7 @@ test("a window whose first mate lacks the change shows Secrets with the line to 
     const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     // Joining starts the window over, which takes longer than one look.
     await expect(page.locator("[data-remote-control]")).toHaveAttribute(
       "data-remote-control",
@@ -892,9 +884,7 @@ test("a window on another computer reads Secrets again when its link returns", a
     const invite = await pro.page.evaluate(() => window.infinitary.devices.invite({ kind: "mac" }));
     air = await launchSecrets({ env: { INFINITARY_DEVICE_NAME: AIR } });
     const { page } = air;
-    await page.evaluate((link) => {
-      void window.infinitary.devices.join(link);
-    }, invite.link);
+    await joinByLink(page, invite.link);
     const control = page.locator("[data-remote-control]");
     // Joining starts the window over, which takes longer than one look.
     await expect(control).toHaveAttribute("data-remote-control", "in-reach", { timeout: 30_000 });
