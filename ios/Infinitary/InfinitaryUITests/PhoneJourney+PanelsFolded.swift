@@ -22,10 +22,14 @@ extension PhoneJourney {
         for panel in ["phone-survey", "phone-runners"] { tapOnPhone(foldedTitle(panel), repeatDiscarded: false) }
         reads("phone-survey", "2 to review, 14 answers, NPS 61")
         reads("phone-runners", "CPU 5/12, RAM 40/64, 3 queued, mini resting")
-        XCTAssertFalse(app.webViews.staticTexts["The machines answer"].exists, "Collapsed, the panel's body leaves the column")
-        XCTAssertFalse(app.descendants(matching: .any)["panel-body-phone-runners"].exists, "Collapsed, the panel's body is no stop of its own")
         try await appearances("panels-folded-words", showing: foldedTitle("phone-survey"))
         keepsApart("as it is")
+        let said = try voiceOverSays()
+        for words in ["2 to review, 14 answers, NPS 61", "CPU 5/12, RAM 40/64, 3 queued, mini resting"] {
+            XCTAssertTrue(said.contains { $0.contains(words) }, "VoiceOver never said \"\(words)\", it said \(said)")
+        }
+        XCTAssertFalse(said.contains { $0.contains("The machines answer") || $0.contains("answers so far") },
+                       "Collapsed, the panel's body is out of VoiceOver's reach, which said \(said)")
 
         // A collapsed panel's page is handed what it missed four times a minute.
         _ = try await home("panel-folded-later")
@@ -94,12 +98,28 @@ extension PhoneJourney {
         }
     }
 
-    /// VoiceOver reads every part, those the row has no room for included.
+    /// The header's words as a screen reader is given them: every part, those the row has no room for included.
     private func reads(_ panel: String, _ words: String) {
         let said = NSPredicate(format: "label == %@", words)
         let shown = app.descendants(matching: .any).matching(identifier: "panel-summary-\(panel)").matching(said).firstMatch
         XCTAssertTrue(shown.waitForPresence(timeout: 40),
                       "\(panel) never read \"\(words)\", it reads \(foldedWords(panel).exists ? foldedWords(panel).label : "its title alone")")
+    }
+
+    /// What VoiceOver says at each stop after its first, to the end of the screen. XCTest's own tree cannot answer this: on
+    /// iOS 27 it lists views hidden from VoiceOver too.
+    private func voiceOverSays() throws -> [String] {
+        guard #available(iOS 27.0, *) else { XCTFail("XCTest drives VoiceOver from iOS 27"); return [] }
+        let voiceOver = XCUIDevice.shared.voiceOverService
+        try voiceOver.enable()
+        defer { try? voiceOver.disable() }
+        var said: [String] = []
+        while said.count < 40 {
+            // Past the last stop VoiceOver has nothing to say.
+            do { said.append(try voiceOver.moveForward().utterance) }
+            catch let error as XCUIVoiceOverService.Error where error.code == .noSpeech { break }
+        }
+        return said
     }
 
     /// No header's words stand over its title or its buttons, over the other header or past the screen's edge.
