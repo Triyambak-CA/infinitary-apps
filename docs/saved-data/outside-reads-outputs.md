@@ -15,3 +15,12 @@ when the earliest of each kind were read (`OutsideReads`;
 It holds file names and times, none of the words.
 A ledger without them reads as none read, so the next sweep visits those tasks and reads the whole folder once.
 An older build ignores both and drops them at its next write, so a newer one reads everything once more.
+
+It gains `takeOvers` too:
+each takeover that made a home with this ledger,
+by its time,
+with the tasks open then,
+until everything read before it is due and each was read once more (`OutsideReads.oweTakenOver`).
+A ledger without it owes none,
+and an older build drops it at its next write,
+so what only the first mate before the takeover noted then stays until the captain deletes it.

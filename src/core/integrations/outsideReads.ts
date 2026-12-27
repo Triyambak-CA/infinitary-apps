@@ -76,6 +76,12 @@ const fileSchema = z.object({
    * (`readOutputs`), by device id; this one's is empty.
    */
   outputsRead: z.array(z.string().max(128)).default([]),
+  /**
+   * Each takeover that made a home with this ledger, by its time, with the
+   * tasks open in the copy it started from until each was read once more
+   * (`oweTakenOver`): the copy may lack the last hours noted before it.
+   */
+  takeOvers: z.array(z.object({ at: z.number(), tasks: z.array(z.string()) })).default([]),
   overflow: overflowReadSchema.optional(),
 });
 
@@ -83,11 +89,47 @@ const fileSchema = z.object({
 export type OutsideFile = { file: string; label: string; at: number };
 type LedgerFile = z.infer<typeof fileSchema>;
 
+/** The ledger's file in the first mate's `integrations/` folder. */
+export const outsideReadsFile = (root: string): string => join(root, FILE);
+
+function ledgerIn(file: string): LedgerFile {
+  try {
+    return fileSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  } catch {
+    return fileSchema.parse({ deleteBefore: null, hours: {} });
+  }
+}
+
+const ledgerText = (state: LedgerFile): string => `${JSON.stringify(state)}\n`;
+
+/**
+ * What the ledger in `file` says once the first mate it came with lives on
+ * `computer`, whose tasks are its own from then on (docs/devices.md, "The
+ * work already there"). The mark for its own computer spoke of the one it
+ * left, so it stays only where `computer`'s saved outputs were read too:
+ * otherwise the next sweep reads them. Undefined when it stays as it is.
+ */
+export function ledgerArrivedOn(
+  file: string,
+  computer: string,
+  tookOver?: LedgerFile["takeOvers"][number],
+): string | undefined {
+  const state = ledgerIn(file);
+  const read = new Set(state.outputsRead);
+  if (!read.delete(computer)) read.delete("");
+  if (!tookOver && read.size === state.outputsRead.length) return undefined;
+  return ledgerText({
+    ...state,
+    outputsRead: [...read],
+    takeOvers: [...state.takeOvers, ...(tookOver ? [tookOver] : [])],
+  });
+}
+
 export class OutsideReads {
   private state: LedgerFile;
 
   constructor(private readonly root: string) {
-    this.state = this.read();
+    this.state = ledgerIn(outsideReadsFile(root));
   }
 
   /** Words of the kind `label` names reached a conversation at `at`. */
@@ -153,11 +195,28 @@ export class OutsideReads {
    * so no hour names those: each has one from now on, long due.
    */
   oweStores(readers: readonly string[]): void {
+    this.oweWhole(readers);
+    this.state.storesOwed = true;
+    this.write();
+  }
+
+  private oweWhole(readers: readonly string[]): void {
     for (const reader of readers) {
       this.state.storeReads[reader] = { ...this.inStore(reader), [UNKNOWN_KIND]: READ_HOUR_MS };
       this.addHour(reader, 1);
     }
-    this.state.storesOwed = true;
+  }
+
+  /**
+   * The tasks open when a first mate took over are due once more, whole, as
+   * soon as everything read before then is: a computer that kept working may
+   * hold words whose hour only the first mate before it noted.
+   */
+  oweTakenOver(cutoff: number): void {
+    const owed = this.state.takeOvers.filter(({ at }) => at <= cutoff);
+    if (owed.length === 0) return;
+    this.oweWhole(owed.flatMap(({ tasks }) => tasks));
+    this.state.takeOvers = this.state.takeOvers.filter(({ at }) => at > cutoff);
     this.write();
   }
 
@@ -310,20 +369,12 @@ export class OutsideReads {
     this.write();
   }
 
-  private read(): LedgerFile {
-    try {
-      return fileSchema.parse(JSON.parse(readFileSync(join(this.root, FILE), "utf8")));
-    } catch {
-      return fileSchema.parse({ deleteBefore: null, hours: {} });
-    }
-  }
-
   /** Write whole, never readable by anyone else even mid-write. */
   private write(): void {
     mkdirSync(this.root, { recursive: true, mode: 0o700 });
-    const file = join(this.root, FILE);
+    const file = outsideReadsFile(this.root);
     const temp = `${file}.${process.pid}.tmp`;
-    writeFileSync(temp, `${JSON.stringify(this.state)}\n`, { mode: 0o600 });
+    writeFileSync(temp, ledgerText(this.state), { mode: 0o600 });
     renameSync(temp, file);
   }
 }

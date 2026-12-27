@@ -685,6 +685,9 @@ A pass before this one settled conversations without reading their outputs,
 so the first sweep, or a delete before it, visits once more each task that may still hold some,
 once for this computer and once for each computer that runs work,
 when it first lists `outside-words-in-outputs` (`OutsideReads.readOutputs`).
+A first mate that arrives, takes over or joins on a computer brings the ledger it kept elsewhere,
+so the hand-over leaves this computer marked as read only where its own outputs were (`ledgerArrivedOn`),
+and the next sweep reads the rest.
 
 The app's copy of a Claude transcript is rewritten the same way as the client's, so it stays a byte prefix of the original and keeps being copied.
 A reader that follows a file by its offset starts over when the file was replaced (`SessionFollower`, `SessionRecordStore`).
@@ -728,6 +731,10 @@ and each kind's own last delete,
 made when a row of that kind was removed,
 which reaches that kind's words alone.
 `IntegrationsService` writes an hour there whenever it fences an answer or a rule's event summary for a reader.
+A first mate that took over starts from a copy,
+which may lack the last hours the one before it wrote,
+so the tasks open at the takeover are each read whole once more when everything read before it is due (`OutsideReads.oweTakenOver`).
+A file saved from outside after that copy is named in no ledger here, so it stays until its task's temporary folder goes.
 A sweep on the shared ticker, once a minute, reads only the conversations holding an hour that is now due, and only the files written since then, so it never walks every saved session.
 A conversation in a turn is never rewritten under its writer.
 The pass lets go of it between turns, so its next turn opens it from its files, and one that is working is noted to be visited again on the next sweep, whatever its files' age.

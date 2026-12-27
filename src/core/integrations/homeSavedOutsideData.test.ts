@@ -1,15 +1,17 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { GOOGLE_DATA_KEPT } from "@shared/integrations";
 import { fencedAnswer, GOOGLE_DATA_FENCE } from "@shared/outsideData";
 import { outsideDataDeletedNote } from "@shared/savedOutsideData";
 import type { IntegrationAsk } from "@shared/writeAsk";
-import { expect, it } from "vitest";
+import { expect, it, onTestFinished } from "vitest";
 import { freshDatabase } from "../../../tests/helpers/database";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { seedDelivery } from "../../../tests/helpers/taskDelivery";
+import { handOverWork } from "../homeMove/handOver";
+import { HandOverJournal } from "../homeMove/handOverJournal";
 import { type AppPaths, appPathsFor } from "../paths";
-import { openInMemoryDatabase } from "../storage/db";
+import { openDatabase, openInMemoryDatabase } from "../storage/db";
 import { InboxStore } from "../storage/inboxStore";
 import { ScheduleStore } from "../storage/scheduleStore";
 import { SettingsStore } from "../storage/settingsStore";
@@ -116,6 +118,143 @@ it("reads once the outputs of each task that can still hold some, those in kept 
 
   await tick();
   expect(asked).toHaveLength(2);
+});
+
+/**
+ * A work service's folder on `COMPUTER` with one open task, beside the record
+ * of the first mate arriving there and the ledger that came with it.
+ */
+function arrival(ledger: { outputsRead: string[] }) {
+  const homeData = join(scratchDir("infinitary-outside-arrival-"), "userData");
+  const workDir = join(homeData, "work");
+  const paths = appPathsFor(homeData);
+  const put = (file: string, text: string) => {
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+  };
+  put(
+    join(paths.integrationsDir, "outside-reads.json"),
+    JSON.stringify({ deleteBefore: null, hours: {}, storesOwed: true, ...ledger }),
+  );
+  mkdirSync(join(workDir, "tasks", "t-1"), { recursive: true });
+  const db = openDatabase(homeData);
+  onTestFinished(() => {
+    db.close();
+  });
+  const tasks = new TaskService({ db, strict: true });
+  seedTask(tasks, { id: "t-1", title: "Answer Lena", status: "idle", deviceId: COMPUTER });
+  return {
+    paths,
+    tasks,
+    settings: new SettingsStore(db),
+    put,
+    /** A file of the task's, on the service before the hand-over and in the first mate's folder after it. */
+    there: (...file: string[]) => join(workDir, "tasks", "t-1", ...file),
+    here: (...file: string[]) => join(paths.crewmatesDir, "t-1", ...file),
+    handOver: (move: string) =>
+      handOverWork({
+        workDir,
+        homeData,
+        deviceId: COMPUTER,
+        move,
+        journal: new HandOverJournal([], () => {}, join(homeData, "made-since")),
+        log: () => {},
+      }),
+  };
+}
+
+// INF-19875: a first mate arrives with its own ledger, whose mark for its own computer spoke of the
+// one it left. An answer saved here before any pass read such files is due all the same.
+it.each([
+  { outputsRead: [""], says: "this computer's were never read", goes: true },
+  { outputsRead: ["", COMPUTER], says: "this computer's were read already", goes: false },
+])(
+  "reads the outputs a hand-over brings once more only when $says",
+  async ({ outputsRead, goes }) => {
+    const at = arrival({ outputsRead });
+    const now = Date.now();
+    const answer = ["temp", "answers", "read-message-7f3a.txt"];
+    const words = fencedAnswer("Payment is due by Nov 4.", {
+      label: GOOGLE_DATA_FENCE,
+      value: "8c70499a67b71008",
+      at: now - 40 * DAY,
+    });
+    at.put(at.there(...answer), `Read 1 message.\n${words}\n`);
+
+    await at.handOver("move-1");
+    await passOver({ ...at, now: () => now })();
+
+    expect(readFileSync(at.here(...answer), "utf8")).toBe(
+      `Read 1 message.\n${goes ? outsideDataDeletedNote(GOOGLE_DATA_KEPT.what) : words}\n`,
+    );
+  },
+);
+
+// INF-18841: "one check fails when such content is left in a live place". A takeover starts from a
+// copy, so an hour the first mate before it noted after that copy is in no ledger here, while the
+// computers that kept working hold the words.
+it("reads each task open at a takeover once more when everything read before it is due", async () => {
+  const at = arrival({ outputsRead: ["", COMPUTER] });
+  const tookOver = Date.now();
+  const move = "3f0c9a52-6d1e-4b7a-9c58-2e41d7b06f93";
+  const conversation = ["sessions", "2026-09-20T16-05-00-000Z_01a09ddd.jsonl"];
+  const words = fencedAnswer("Payment is due by Nov 4.", {
+    label: GOOGLE_DATA_FENCE,
+    value: "8c70499a67b71008",
+    at: tookOver - DAY,
+  });
+  const message = {
+    role: "toolResult",
+    toolCallId: "call-1",
+    toolName: "bash",
+    content: [{ type: "text", text: `exit 0\n${words}` }],
+    isError: false,
+  };
+  at.put(at.there(...conversation), `${JSON.stringify({ type: "message", id: "m1", message })}\n`);
+  const read = new Date(tookOver - DAY);
+  utimesSync(at.there(...conversation), read, read);
+  at.put(
+    join(at.paths.userData, "devices", "take-over.json"),
+    JSON.stringify({
+      version: 1,
+      id: move,
+      at: tookOver,
+      homeNumber: 2,
+      deviceId: COMPUTER,
+      name: "Mac Studio",
+      stream: "0f6c2f9e-91a4-4e4e-8f0b-5d1c7f3a2b60",
+      seq: 41,
+    }),
+  );
+
+  await at.handOver(move);
+  let now = tookOver;
+  const released: string[] = [];
+  const tick = passOver({
+    ...at,
+    now: () => now,
+    supervisor: {
+      sessions: {
+        conversationBusy: () => false,
+        conversationHeld: () => false,
+        releaseConversation: async (id: string) => released.push(id) > 0,
+      },
+      cards: { scheduleBroadcast: () => {} },
+    },
+  });
+  const saved = () => readFileSync(at.here(...conversation), "utf8");
+
+  for (const days of [0, GOOGLE_DATA_KEPT.days - 2]) {
+    now = tookOver + days * DAY;
+    await tick();
+    expect(saved()).toContain("Payment is due by Nov 4.");
+  }
+
+  now = tookOver + (GOOGLE_DATA_KEPT.days + 1) * DAY;
+  await tick();
+  expect(saved()).toContain(`exit 0\\n${outsideDataDeletedNote(GOOGLE_DATA_KEPT.what)}`);
+  await tick();
+  expect(released).toEqual(["t-1"]);
 });
 
 // INF-18075: "Google or X content past its days also goes from every message still waiting for a

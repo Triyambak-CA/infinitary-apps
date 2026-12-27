@@ -259,6 +259,7 @@ export class SavedOutsideData {
       this.followLeft();
       await this.oweStores();
       this.oweOutputs();
+      this.options.reads.oweTakenOver(cutoff);
       const readers = this.options.reads.due(cutoff, this.cutoffs());
       if (readers.length) await this.visitAll(readers, { full: false });
     });
