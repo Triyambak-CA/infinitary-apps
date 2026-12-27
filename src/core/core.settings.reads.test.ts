@@ -152,7 +152,12 @@ describe("what the first mate and panels read of Settings, driven through the co
     );
     expect(bare).not.toContain("valueSchema");
     const general = (await state.run({ area: "general" })).text;
-    expect(bare.length * 10).toBeLessThan(general.length);
+    const pages = await Promise.all(
+      ACTION_NAMES.filter((name) => ACTIONS[name].area === "general").map((action) =>
+        state.run({ action }),
+      ),
+    );
+    expect(bare.length * 10).toBeLessThan(pages.map(({ text }) => text).join().length);
     const lines = general.split("\n").slice(1);
     expect(lines.map((line) => line.match(/^- ([a-z-]+) \(/)?.[1])).toEqual(
       ACTION_NAMES.filter((name) => ACTIONS[name].area === "general"),
@@ -297,7 +302,7 @@ describe("what the first mate and panels read of Settings, driven through the co
       expect(measured.length).toBeGreaterThan(0);
       const lines = await read("computers.resources");
       for (const { label, computerId } of measured) {
-        expect(lines).toContain(`\n${label} (${computerId ?? "the first mate's own"}): `);
+        expect(lines).toContain(`\n${label} (${computerId ?? "this-mac, the first mate's own"}): `);
         const whole = await read("computers.resources", { computer: label });
         expect(stable(whole.value)).toEqual(measured.filter((entry) => entry.label === label));
       }

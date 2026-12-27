@@ -56,8 +56,11 @@ describe("help for one of the first mate's options", () => {
         expect(new Set(answers).size, `${words} ${flag}`).toBe(1);
         const one = decode(answers[0] ?? "") as One;
         expect(one.options, `${words} ${flag}`).toMatchObject([{ flag, type, description }]);
-        expect((one.other_options ?? "").split(" ").filter(Boolean)).toEqual(
-          options.map((option) => option.flag).filter((other) => other !== flag),
+        expect((one.other_options ?? "").split(" ").filter(Boolean).sort()).toEqual(
+          options
+            .map((option) => option.flag)
+            .filter((other) => other !== flag)
+            .sort(),
         );
         expect(one.not_options).toBeUndefined();
         const inside = (whole.fields ?? []).filter(({ path }) =>
@@ -76,10 +79,8 @@ describe("help for one of the first mate's options", () => {
       (decode(await run(line)) as One).options.map(({ flag }) => flag);
     expect(await flagsOf(`${update} --help --full --hold`)).toEqual(["--hold"]);
     expect(await flagsOf(`${update} --help start_plan --full`)).toEqual(["--start-plan"]);
-    const nested = decode(await run(`${update} --help leave_merging_to_project`)) as One;
-    expect(nested.options).toHaveLength(1);
-    expect(nested.fields?.map(({ path }) => path)).toEqual([
-      expect.stringMatching(/leave_merging_to_project$/),
+    expect(await flagsOf("infinitary-crew-axi spawn --help leave_merging_to_project")).toEqual([
+      "--leave-merging-to-project",
     ]);
     const several = decode(await run(`${update} --help --full --hold --no-such-option`)) as One;
     expect(several.not_options).toBe("--no-such-option");

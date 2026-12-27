@@ -1517,8 +1517,8 @@ function askedWords(words: readonly string[]): string[] {
 const OPTION_POINTERS = new Set(["field", "flag", "option"]);
 
 /**
- * A verb's help for the options a help call names, by flag or by field name, a field inside a JSON
- * flag included: each one's type and every word of its description and of its own fields'. It names
+ * A verb's help for the options a help call names, by flag or by field name, a key inside a JSON
+ * flag naming that flag: each one's type and every word of its description and of its own fields'. It names
  * the verb's other options and the whole help, and answers nothing when no word names an option, so
  * the call gets the whole help.
  */
@@ -1530,7 +1530,7 @@ function verbOptionHelp(
   files: boolean,
 ): (words: readonly string[]) => Record<string, unknown> | undefined {
   return (words) => {
-    const asked = new Map<FieldDescriptor, string[][]>();
+    const asked = new Set<FieldDescriptor>();
     const unknown: string[] = [];
     let valueOfFlag = false;
     for (const word of askedWords(words)) {
@@ -1540,41 +1540,27 @@ function verbOptionHelp(
         .filter((part) => /^[a-z][a-z0-9-]*$/i.test(part));
       let found = false;
       for (const name of names) {
-        const own = fields.find((field) => ownsFlag(field, `--${name}`));
-        const inside = own ? undefined : nestedHome(fields, name);
-        const field = own ?? inside?.field;
+        const field =
+          fields.find((entry) => ownsFlag(entry, `--${name}`)) ?? nestedHome(fields, name)?.field;
         if (!field) continue;
         found = true;
-        asked.set(field, [...(asked.get(field) ?? []), inside?.path ?? []]);
+        asked.add(field);
       }
       const [name] = names;
       if (!found && !valueOfFlag && name && !OPTION_POINTERS.has(name)) unknown.push(word);
       valueOfFlag = found && word.startsWith("-") && !word.includes("=");
     }
     if (asked.size === 0) return undefined;
-    const under = (path: string, root: string) =>
-      path === root || [".", "[", "|"].some((mark) => path.startsWith(`${root}${mark}`));
     const nested = collectFieldDescriptions(tool.parameters).filter(({ path }) =>
-      [...asked].some(([field, paths]) => {
-        if (path === field.name || !under(path, field.name)) return false;
-        const inner = paths.filter((entry) => entry.length > 0);
-        // A whole field asked for beside one of its own fields is asked for whole.
-        return (
-          inner.length < paths.length ||
-          inner.some((entry) => under(plainPath(path), [field.name, ...entry].join(".")))
-        );
-      }),
+      [...asked].some(({ name }) =>
+        [".", "[", "|"].some((mark) => path.startsWith(`${name}${mark}`)),
+      ),
     );
-    const { input: _input, ...forms } = verbForms(
-      [...asked.keys()],
-      nested.length > 0,
-      true,
-      files,
-    );
+    const { input: _input, ...forms } = verbForms([...asked], nested.length > 0, true, files);
     const others = fields.filter((field) => !asked.has(field)).map((field) => field.flag);
     // i18n-exempt: served to the first mate in English
     return {
-      options: [...asked.keys()].map((field) => ({
+      options: [...asked].map((field) => ({
         flag: field.flag,
         required: field.required,
         type: helpType(field),
@@ -1599,11 +1585,6 @@ function ownsFlag(field: FieldDescriptor, flag: string): boolean {
     field.jsonFlag,
     ...(field.flat ?? []).map((entry) => entry.flag),
   ].includes(flag);
-}
-
-/** A described field's path without its list and union marks, as `nestedHome` writes one. */
-function plainPath(path: string): string {
-  return path.replace(/\[\d*\]|\|\d+/g, "");
 }
 
 function buildVerbCommand(
