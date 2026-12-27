@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { onTestFinished, vi } from "vitest";
 import type { Batches } from "../../src/core/batches/batches";
 import type { ConfirmedFix } from "../../src/core/batches/trial";
 import { batchesViewOf } from "../../src/core/batches/viewSources";
@@ -10,6 +11,7 @@ import type { TypedWake } from "../../src/core/orchestrator/wakes";
 import { FIRSTMATE_RECIPIENT, InboxStore } from "../../src/core/storage/inboxStore";
 import type { MergeAuthorization } from "../../src/core/storage/taskRecordTypes";
 import { TaskService } from "../../src/core/tasks/taskService";
+import { gitStarts } from "../../src/core/workspace/gitStarts";
 import { RepoRegistry } from "../../src/core/workspace/repoRegistry";
 import { seedProject } from "../../src/core/workspace/seedProject";
 import type { BatchHoldRow } from "../../src/shared/batches";
@@ -68,6 +70,34 @@ export function approvalOf(
 /** Git as a test gives it; what it leaves out is the app's own. */
 type OwnGit = NonNullable<Parameters<typeof createOwnBatches>[0]["git"]>;
 
+/** The project's folder where a test names none: not there, so git could only refuse it. */
+const NO_FOLDER = "/code/meter";
+
+/** The running test's homes with no folder, each as the end of the tries under way on its tip. */
+const withoutFolder = new Set<() => Promise<unknown>>();
+
+/**
+ * Refuses every git the app starts as git refuses `NO_FOLDER`, with no program started, until the
+ * running test ends: the app asks git more than `standInGit` answers, such as for the tip it kept,
+ * and in a case of 49 homes those starts alone can take most of a unit test's 5 seconds.
+ */
+function refuseGit(triesEnded: () => Promise<unknown>): void {
+  if (withoutFolder.size === 0) {
+    const stderr = `fatal: cannot change to '${NO_FOLDER}': No such file or directory\n`;
+    const refused = vi.spyOn(gitStarts, "start").mockImplementation(async () => {
+      throw Object.assign(new Error(`Command failed: git\n${stderr}`), { code: 128, stderr });
+    });
+    onTestFinished(async () => {
+      const ends = [...withoutFolder];
+      withoutFolder.clear();
+      // No pass waits for its tries, and one still under way would start git once this is undone.
+      await Promise.allSettled(ends.map((ended) => ended()));
+      refused.mockRestore();
+    });
+  }
+  withoutFolder.add(triesEnded);
+}
+
 export function home(
   git: OwnGit | ((forge: BatchHostForge) => OwnGit) | undefined = undefined,
   /** Whether the start reads the stuck rule's sources, as the app's wiring does. */
@@ -75,7 +105,7 @@ export function home(
     stalled?: true;
     mergeDecision?: SettleServiceHost["mergeDecision"];
     approvalsRead?: SettleServiceHost["approvalsRead"];
-    /** The project's folder at home, where a test runs real git; a folder that is not there otherwise. */
+    /** The project's folder at home, where a test runs real git; without one, no git starts. */
     path?: string;
     /** When the batches' clock starts (epoch ms): git refuses to date a commit in 1970's first minutes. */
     startsAt?: number;
@@ -87,7 +117,7 @@ export function home(
   seedProject(db, {
     id: REPO,
     name: "meter",
-    path: options.path ?? "/code/meter",
+    path: options.path ?? NO_FOLDER,
     origin: "https://github.com/acme/meter.git",
     delivery: "queue-pr",
   });
@@ -186,6 +216,10 @@ export function home(
         : {}),
     });
   let batches = start();
+  /** Every run of the app this home has had. */
+  const runs = [batches];
+  if (options.path === undefined)
+    refuseGit(() => Promise.allSettled(runs.map((run) => run.fitted(REPO))));
   /** A change whose merge card the captain approved, put in line as the merge does. */
   const approve = (change: Change, approval: MergeAuthorization = approvalOf(change)) => {
     insertTask(tasks, { id: change.id, repoId: REPO, branch: branchOf(change) });
@@ -235,6 +269,7 @@ export function home(
     restart() {
       heard.ticks.length = 0;
       batches = start();
+      runs.push(batches);
     },
   };
 }

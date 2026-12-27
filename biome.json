@@ -800,6 +800,7 @@
         "!src/core/axi/channel.secrets.test.ts",
         "!tests/helpers/axiChannelFixture.ts",
         "!tests/helpers/axiProcessBundle.test.ts",
+        "!tests/helpers/ownBatchesHome.test.ts",
         "!src/core/axi/windowsLauncher.integration.test.ts",
         "!src/core/axi/secretTaskFolder.test.ts",
         "!src/core/axi/secretAskStatus.test.ts",
