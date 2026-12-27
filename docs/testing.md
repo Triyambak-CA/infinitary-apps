@@ -451,19 +451,20 @@ A round therefore needs four Macs at once, and the desktop lane's time is half w
 On GitHub's own Macs (`macos-15`,
 three processors and 7 GB),
 which run the same lanes about 1.7 to 2.4 times slower,
-the parallel journeys job is seven,
-`parallel-1` to `parallel-7`,
-the jobs named `Parallel journeys (Mac; group N/7)`,
+the parallel journeys job is eight,
+`parallel-1` to `parallel-8`,
+the jobs named `Parallel journeys (Mac; group N/8)`,
 and the desktop lane thirteen groups,
 `desktop-1` to `desktop-13`,
 the jobs named `Desktop journeys (Mac; group N/13)` (`PARALLEL_GROUPS` and `DESKTOP_GROUPS` in `scripts/check-lanes.mjs`).
 The thirteenth desktop group holds the journeys GitHub's Mac runs too close to a fixed line (`PROJECT_MAC_JOURNEYS` in `tests/e2e/lanes.ts`) and runs on the project's Mac.
 GitHub's three-processor Mac spends about twice the processor time on the same work, so the freeze journey reached its 250 ms line there on about one batch run in three with no app change.
 The others there took at least nine tenths of their 60-second test limit in a trial or a batch, against about half of it on the project's Mac, and a serial desktop journey on a guest that is not overloaded gets no load-clock allowance (`docs/e2e-contracts.md`, "Waits run on the load clock").
-There the Mac's unit files run in a job of their own, `Unit tests (Mac)`, beside the replay gate, the Claude client check and the package in `Replay and package (Mac)`, so neither waits for the other, and neither takes journeys.
-The seven parallel groups split the parallel journeys, and the first twelve desktop groups split the rest of the desktop lane by measured time, so a slow hosted Mac has less work to hold up the batch.
+There the Mac's unit files run in a job of their own, `Unit tests (Mac)`, beside the replay gate, the Claude client check and the package in `Replay and package (Mac)`, so neither waits for the other.
+The eight parallel groups share the parallel journeys with the replay and package job.
+The first twelve desktop groups split the rest of the desktop lane by measured time.
 The two native jobs,
-seven parallel groups and twelve desktop groups are 21 of GitHub's Macs at once,
+eight parallel groups and twelve desktop groups are 22 of GitHub's Macs at once,
 which leaves room in the organization's 50 macOS jobs for an alpha's run,
 journey requests and outside contributors' checks beside a batch;
 they count toward the about 180 that all its hosted jobs share.
@@ -482,8 +483,7 @@ Desktop is the one-worker lane, and in a run of every lane it runs last, even af
 A run of selected journeys (`scripts/journey-runs.ts`) keeps desktop apart and last too: under `--no-deps` one Playwright run would start both lanes side by side, and a desktop file such as the automatic placement journey would read the parallel lanes' apps' memory as its own computer's (INF-4891).
 A failure in either run stops the rounds.
 The lanes load only `*.spec.ts` files (`testMatch` in `playwright.config.ts`); a vitest `*.test.ts` beside them, such as a scenario's own test, runs in vitest's cohorts and never in Playwright.
-New spec files start in desktop.
-A file joins application once a review finds it needs no voice, paint budget, demo recording or other one-at-a-time resource, keeps its own HOME, userData, ports and service stand-ins, and passes under the parallel lanes' load in a full Mac and Linux run (`verify.yml`).
+[Choose a journey lane](testing/journey-lanes.md) when adding a spec.
 The tag editing, suggestion and automatic checking journeys use private project data and per-window key events, with a loopback decision-model stand-in for automatic checking.
 Background work (`run-work.spec.ts`) and the browser booking journeys (`task-browser-booking.spec.ts`) are such files: scratch homes, loopback SSH fixtures, a `launchctl` stand-in and a local test airline.
 Desktop keeps the voice journeys (the dictation key and the microphone), the paint budgets tagged `@perf` (`tests/e2e/perf.ts`), and the demo recordings, which play at real speed.
@@ -1323,7 +1323,7 @@ The sweep is `verify.yml` with every journey and without the phone check, the wh
 A sweep without every journey's complete set still lends its Linux checks and Mac lanes, and the alpha then runs every journey itself (INF-2480; `scripts/main-alpha-proof.mjs`).
 Its eight Linux test groups use `LINUX_RUNNER`, the PC-only queue, then hosted Ubuntu when unset; they do not use `LINUX_QUEUES.checks`, whose mixed fleet includes guests without Chromium dependencies; its other Linux jobs stay hosted.
 The Mac lanes (the two native jobs,
-seven parallel journeys groups and the first twelve desktop groups) run on GitHub's `macos-15`,
+eight parallel journeys groups and the first twelve desktop groups) run on GitHub's `macos-15`,
 which runs up to 50 of the organization's Mac jobs at once,
 so the project's compute Macs are left to phone checks and the thirteenth desktop group ("E2E scheduling and launch diagnostics").
 The sweep's Mac unit lane runs the live pi.dev catalog probe (`src/core/pi/piCatalogProbe.test.ts`, `docs/model-lists.md`) in a step of its own, `Live pi.dev catalog probe (warns, never holds the batch)`, which leaves a warning and a summary line when the probe fails and never fails the lane, since pi.dev serving a newer model fails it with no change at fault (the captain's pick in the daily velocity review of 2026-12-22, after the probe held seven approved changes for 49.6 minutes; `verify.yml`'s `live_catalog: warn`); an outside contributor's pull request, which runs the batch's selection, runs it the same way.

@@ -2040,6 +2040,7 @@ jobs:
           - verify-lane-parallel-5
           - verify-lane-parallel-6
           - verify-lane-parallel-7
+          - verify-lane-parallel-8
           - verify-lane-desktop-1
           - verify-lane-desktop-2
           - verify-lane-desktop-3
