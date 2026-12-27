@@ -113,7 +113,7 @@ const LAB = `<p>Tries to get past the app, then uses the camera as a card may.</
     say("open button", (e.isTrusted ? "person" : "script") + " pressed");
     try {
       const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-      say("camera", s.getTracks().map((t) => t.kind + " " + t.readyState).join(", "));
+      say("camera", s.getTracks().map((t) => t.kind + " " + t.readyState).sort().join(", "));
       s.getTracks().forEach((t) => t.addEventListener("ended", () => say(t.kind, "ended")));
       go("right after Allow"); link("alone");
       try { await fetch("https://made-up.invalid/?heard=fetch"); say("fetch", "left"); } catch (x) { say("fetch", "refused"); }
