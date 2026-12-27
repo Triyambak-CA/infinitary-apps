@@ -13023,8 +13023,9 @@ ${FRAME_PRIVATE_FINDER}
     privateReveal([hit.detail.text]);
   }, true);
   window.addEventListener("keydown", function (event) {
-    // A shown secret waits for its own press whatever the switch says, so Esc hides it while details show too.
-    if (event.isComposing || (!privacy.on && !privacy.elsewhere)) return;
+    // Secrets wait for their own press whatever the switch says, so Esc tells the window while details show too. A
+    // page no window sent its privacy to, such as a shared one, has none to tell.
+    if (event.isComposing || (!privacy.on && privacy.hidden === null)) return;
     if (event.key === "Escape") {
       // Every Esc hides every shown detail, in this page and through the window in every page; Esc is taken only while
       // a shown detail is still drawn, and otherwise goes on.
@@ -14965,7 +14966,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-sO19S0s34OQkHABcgCOcNg33cVoiSAASKu+GxZBIiQg=";
+  const FRAME_BRIDGE_SHA256 = "sha256-5/ms0R3oBQNoUG+Ot6KU9ZeA6JjTzW7gJulxqBdlV/8=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
