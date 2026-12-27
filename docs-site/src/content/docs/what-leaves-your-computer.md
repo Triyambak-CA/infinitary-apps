@@ -33,6 +33,13 @@ Nothing else from your project goes with them.
 Turn **Image generation** off in Settings → **Intelligence** and nothing goes.
 See [Image generation](/subscriptions-and-quota/#image-generation).
 
+## Videos your crew makes
+
+When a crewmate makes a video, its prompt and the starting picture it names, if any, leave to xAI through your Grok subscription, and the video comes back.
+Nothing else from your project goes with them.
+Turn **Video generation** off in Settings → **Intelligence** and nothing goes.
+See [Video generation](/subscriptions-and-quota/#video-generation).
+
 ## Your projects go where they live
 
 A crewmate works in a working copy of your project on your computer.

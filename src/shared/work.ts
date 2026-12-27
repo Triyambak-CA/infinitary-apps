@@ -70,6 +70,8 @@ export { CHECKED_FILES_MAX_PER_ORDER } from "./workCopyOrders";
 export { placedSecretsSchema } from "./workSecrets";
 export { HANDOVER_FILE_NAME, type HandoverFile, handoverFileSchema } from "./workTools";
 
+import { videoGenerationChoiceSchema } from "./videoGeneration";
+
 /**
  * A crewmate's conversation held on a computer that runs work (piece 8,
  * docs/helper.md "Holding a conversation"), as the shapes both sides of the
@@ -635,6 +637,26 @@ export const workRequests = {
    * the home under the task on the account and model it ran on there.
    */
   "inf:work:image-usage": {
+    effect: "change",
+    request: asked({
+      accountId: z.string().min(1).max(256),
+      model: modelRefSchema,
+      usage: usageSchema,
+    }),
+    response: doneSchema,
+  },
+  /**
+   * The home's Video generation switch and model, asked before each
+   * `generate_video` request the computer sends beside the crewmate
+   * (`video-generation.md`).
+   */
+  "inf:work:video-choice": {
+    effect: "read",
+    request: asked({}),
+    response: videoGenerationChoiceSchema.required(),
+  },
+  /** What a video the computer made beside the crewmate cost, booked at the home as a picture's is. */
+  "inf:work:video-usage": {
     effect: "change",
     request: asked({
       accountId: z.string().min(1).max(256),

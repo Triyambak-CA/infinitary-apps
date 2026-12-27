@@ -33,6 +33,13 @@ Infinitary 在你的电脑上运行，使用的是你已有的订阅。
 在设置 → **智能** 中关闭 **图像生成**，就不会发送任何内容。
 请参阅[图像生成](/zh-hans/subscriptions-and-quota/#image-generation)。
 
+## 你的船员生成的视频 {#videos-your-crew-makes}
+
+船员生成视频时，其提示词和它指定的起始图片（如果有）会通过你的 Grok 订阅发送给 xAI，视频随后返回。
+你的项目中没有其他内容随之发送。
+在设置 → **智能** 中关闭 **视频生成**，就不会发送任何内容。
+请参阅[视频生成](/zh-hans/subscriptions-and-quota/#video-generation)。
+
 ## 你的项目留在它们所在的地方 {#your-projects-go-where-they-live}
 
 船员在你电脑上的项目工作副本中工作。

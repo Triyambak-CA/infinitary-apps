@@ -307,6 +307,7 @@ The plural forms are "one", "many" and "other"; "many" repeats the "other" wordi
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | “Use this client for an AI-powered agent” | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | usuário | "as {user}" is "como {user}", as in "Rodando como outro usuário". |
 | version (replaces SHA, hash) | versão | Feminine, and a bare {version} takes the article: "a {version}", "uma versão mais nova". |
+| video generation, video (Settings > Intelligence list) | geração de vídeos, vídeo | A video a crewmate makes as part of its work; a card's own recording keeps the demo words. |
 | vote (on a shared card's options) | voto, votar | Voting is "a votação". |
 | waiting on others (sub-line under Working) | aguardando outras pessoas | |
 | warm working copy | cópia de trabalho já preparada |  |

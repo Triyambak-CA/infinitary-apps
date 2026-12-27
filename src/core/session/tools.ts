@@ -13,6 +13,7 @@ import type { RequiredAction, RequiredActionRevisionInput } from "@shared/requir
 import type { ConversationWindowInput, ConversationWindowPage } from "@shared/reviewWindow";
 import type { Rigor } from "@shared/rigor";
 import type { RiskAssessment, RiskDeclaration } from "@shared/risk";
+import type { VideoGenerationChoice } from "@shared/videoGeneration";
 import type {
   SearchService,
   ServiceSearchOutcome,
@@ -52,6 +53,7 @@ import type { FilingPriority } from "../tasks/filingPriority";
 import type { TaskQueryInput, TaskQueryProject, TaskQueryRow } from "../tasks/taskQuery";
 import type { ReportDeclaration } from "../tasks/taskTurns";
 import type { TaskWindowSummary } from "../tasks/taskWindow";
+import type { GenerateVideoInput } from "../video/videoService";
 import type { WebReadInput } from "../web/publicPage";
 import type { PersistentAsk, PersistentSelection } from "./session";
 
@@ -673,6 +675,23 @@ export type CrewmateToolDelegate = {
   };
   /** A picture a computer that runs work made, booked at the home on the account it ran on there. */
   onImageUsage?: (input: {
+    accountId: string;
+    model: { provider: string; id: string };
+    usage: FmUsage;
+  }) => void;
+  /**
+   * A short video from a Grok subscription, run on the crewmate's own
+   * computer with the Video generation switch and the meter read at the call
+   * (docs/video-generation.md). Bound only where its words name it.
+   */
+  onGenerateVideo?: (
+    input: GenerateVideoInput,
+    signal?: AbortSignal,
+  ) => Promise<ToolOutput & { isError?: true }>;
+  /** The home's Video generation switch and model, which a computer that runs work asks (`inf:work:video-choice`). */
+  videoChoice?: () => VideoGenerationChoice;
+  /** What a video a computer that runs work made cost, booked at the home. */
+  onVideoUsage?: (input: {
     accountId: string;
     model: { provider: string; id: string };
     usage: FmUsage;

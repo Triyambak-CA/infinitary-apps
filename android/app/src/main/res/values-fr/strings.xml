@@ -452,7 +452,9 @@
     <string name="accountsStopCommand">Arrêter la commande</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex n’est pas encore connecté à %1$s, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.</string>
     <string name="activityMadeAPicture">A créé une image</string>
+    <string name="activityMadeAVideo">A créé une vidéo</string>
     <string name="activityMadePicture">A créé une image : %1$s</string>
+    <string name="activityMadeVideo">A créé une vidéo : %1$s</string>
     <string name="activityPanelLinesLabel">Lignes d’activité</string>
     <string name="activitySearchedWebWith">A cherché sur le web avec %2$s : « %1$s »</string>
     <string name="attachCancelled">%1$s annulé</string>
@@ -10740,6 +10742,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Afficher plus</string>
     <string name="settingsVersionTitle">Version</string>
+    <string name="settingsVideoGenerationAllow">Autoriser %1$s pour la génération de vidéos</string>
+    <string name="settingsVideoGenerationHeading">Génération de vidéos</string>
+    <string name="settingsVideoGenerationIntro">Les équipiers créent de courtes vidéos avec cette source quand leur travail en demande une, comme un clip de lancement ou un arrière-plan animé.</string>
+    <string name="settingsVideoGenerationModel">Modèle</string>
+    <string name="settingsVideoGenerationModelNote">Ce sont les prix affichés par xAI, et chaque vidéo compte sur votre allocation Grok. Un nouveau choix s’applique dès la vidéo suivante.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s : %2$s par seconde en 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (par défaut)</string>
+    <string name="settingsVideoGenerationSaveFailed">La liste de génération de vidéos n’a pas pu être enregistrée. Réessayez.</string>
     <string name="settingsWebSearchAdd">Ajouter</string>
     <string name="settingsWebSearchAddExaKey">Exa avec votre clé</string>
     <string name="settingsWebSearchAddFailed">Le service n’a pas pu être ajouté. Réessayez.</string>

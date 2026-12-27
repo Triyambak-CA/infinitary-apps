@@ -435,6 +435,21 @@ Votre équipage ne crée des images Grok que tant que la jauge Grok affiche des 
 Désactivez un interrupteur et votre équipage ne crée plus d’images avec lui.
 Tab atteint chaque interrupteur, et Espace l’active ou le désactive.
 
+## Génération de vidéos {#video-generation}
+
+Sous **Intelligence**, après **Génération d’images**, **Génération de vidéos** permet à votre équipage de créer de courtes vidéos avec Grok Imagine de xAI grâce à votre abonnement Grok.
+Elle s’affiche tant qu’un abonnement Grok est connecté, sur l’ordinateur où vit votre second ou sur un ordinateur qui exécute votre travail ; une clé d’API Grok ne crée jamais de vidéos.
+
+Elle est activée au départ.
+Un équipier ne crée une vidéo que quand son travail en demande une, comme un clip de lancement ou un arrière-plan animé, et l’enregistre comme un nouveau MP4 dans sa copie de travail ou le dossier de sa tâche, jamais par-dessus un fichier.
+Une vidéo dure de 1 à 15 secondes : 6 secondes en 720p sans son, sauf si le travail demande autre chose.
+**Modèle** choisit avec quoi chaque vidéo est créée, et chaque choix affiche le prix de xAI par seconde.
+Les vidéos comptent sur votre allocation Grok et en consomment bien plus que les images.
+Votre équipage ne commence une vidéo que tant que la jauge Grok affiche au moins 10 % restants, et n’en crée qu’une à la fois par abonnement.
+Un équipier qui travaille sur un autre de vos ordinateurs y crée ses vidéos, avec l’abonnement Grok connecté sur cet ordinateur.
+Désactivez l’interrupteur et votre équipage ne crée plus de vidéos.
+Tab atteint l’interrupteur et le modèle, et Espace active ou désactive l’interrupteur.
+
 ## Longues conversations {#long-conversations}
 
 Quand une conversation s’allonge, votre second et votre équipage la résument et continuent à partir du résumé, pour que chaque message coûte moins et tienne encore dans le modèle.

@@ -98,6 +98,7 @@ export const CLOSED_STAND_INS: { [K in keyof StandIns]-?: Closed } = {
     "OPENCODE_GO_DECISIONS_BASE_URL",
     at("/inference/go/systemone/v1"),
   ),
+  grokVideoUrl: setting("GROK_VIDEO_URL", at("/v1")),
   liveVoiceGrokUrl: setting("LIVE_VOICE_GROK_URL", "ws://127.0.0.1:9/v1/realtime"),
   liveVoiceGeminiUrl: setting("LIVE_VOICE_GEMINI_URL", "http://127.0.0.1:9"),
   liveVoiceOpenAiUrl: setting("LIVE_VOICE_OPENAI_URL", "ws://127.0.0.1:9/v1"),

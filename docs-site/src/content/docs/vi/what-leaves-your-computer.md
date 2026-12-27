@@ -33,6 +33,13 @@ Không có gì khác từ dự án của bạn đi kèm.
 Tắt **Tạo hình ảnh** trong Cài đặt → **Trí tuệ** thì không có gì được gửi đi.
 Xem [Tạo hình ảnh](/vi/subscriptions-and-quota/#image-generation).
 
+## Video thủy thủ đoàn tạo ra {#videos-your-crew-makes}
+
+Khi một thủy thủ tạo video, câu lệnh của nó và hình ảnh bắt đầu nó chỉ định, nếu có, được gửi tới xAI qua gói đăng ký Grok của bạn, và video được gửi về.
+Không có gì khác từ dự án của bạn đi kèm.
+Tắt **Tạo video** trong Cài đặt → **Trí tuệ** thì không có gì được gửi đi.
+Xem [Tạo video](/vi/subscriptions-and-quota/#video-generation).
+
 ## Dự án của bạn đến nơi lưu trữ dự án {#your-projects-go-where-they-live}
 
 Thủy thủ làm việc trong một bản sao làm việc của dự án trên máy tính của bạn.

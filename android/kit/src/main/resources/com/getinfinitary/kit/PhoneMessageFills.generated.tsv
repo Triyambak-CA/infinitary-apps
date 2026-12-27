@@ -416,7 +416,9 @@ accountsSignInNoAnswer	name
 accountsStopCommand		
 accountsUseSavedResetsSignInFirst	account	
 activityMadeAPicture		
+activityMadeAVideo		
 activityMadePicture	path	
+activityMadeVideo	path	
 activityPanelLinesLabel		
 activitySearchedWebWith	query,source	
 attachCancelled	name	
@@ -9472,6 +9474,14 @@ settingsVersionReleaseNotes
 settingsVersionRunning	name	
 settingsVersionShowMore		
 settingsVersionTitle		
+settingsVideoGenerationAllow	source	
+settingsVideoGenerationHeading		
+settingsVideoGenerationIntro		
+settingsVideoGenerationModel		
+settingsVideoGenerationModelNote		
+settingsVideoGenerationModelPrice	name,price	
+settingsVideoGenerationModelStandard	name	
+settingsVideoGenerationSaveFailed		
 settingsWebSearchAdd		
 settingsWebSearchAddExaKey		
 settingsWebSearchAddFailed		

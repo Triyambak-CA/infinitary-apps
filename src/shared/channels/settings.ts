@@ -51,6 +51,7 @@ import {
   usageConnectionSaveSchema,
   usageConnectionViewSchema,
 } from "../usageConnection";
+import { videoGenerationChoiceSchema, videoGenerationViewSchema } from "../videoGeneration";
 import {
   searchServiceSchema,
   webSearchAddedSchema,
@@ -602,6 +603,21 @@ export const settingsChannels = {
     reach: "views",
     request: z.tuple([imageGenerationRowSchema, z.boolean()]),
     response: imageGenerationViewSchema,
+  },
+  /** The Video generation list (docs/video-generation.md): its switch and its model. */
+  "inf:settings:video-generation:get": {
+    effect: "read",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([]),
+    response: videoGenerationViewSchema,
+  },
+  "inf:settings:video-generation:set": {
+    effect: "change",
+    surface: "core",
+    reach: "views",
+    request: z.tuple([videoGenerationChoiceSchema]),
+    response: videoGenerationViewSchema,
   },
   /**
    * Adds a search service with the person's key, kept in Secrets and never

@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Arrêter la commande";
 "accountsUseSavedResetsSignInFirst" = "Codex n’est pas encore connecté à %1$@, donc « Utiliser les réinitialisations enregistrées d’office » reste désactivé. Activez-le sur la ligne du compte dans les réglages pour connecter Codex.";
 "activityMadeAPicture" = "A créé une image";
+"activityMadeAVideo" = "A créé une vidéo";
 "activityMadePicture" = "A créé une image : %1$@";
+"activityMadeVideo" = "A créé une vidéo : %1$@";
 "activityPanelLinesLabel" = "Lignes d’activité";
 "activitySearchedWebWith" = "A cherché sur le web avec %2$@ : « %1$@ »";
 "attachCancelled" = "%1$@ annulé";
@@ -9157,6 +9159,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Afficher plus";
 "settingsVersionTitle" = "Version";
+"settingsVideoGenerationAllow" = "Autoriser %1$@ pour la génération de vidéos";
+"settingsVideoGenerationHeading" = "Génération de vidéos";
+"settingsVideoGenerationIntro" = "Les équipiers créent de courtes vidéos avec cette source quand leur travail en demande une, comme un clip de lancement ou un arrière-plan animé.";
+"settingsVideoGenerationModel" = "Modèle";
+"settingsVideoGenerationModelNote" = "Ce sont les prix affichés par xAI, et chaque vidéo compte sur votre allocation Grok. Un nouveau choix s’applique dès la vidéo suivante.";
+"settingsVideoGenerationModelPrice" = "%1$@ : %2$@ par seconde en 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (par défaut)";
+"settingsVideoGenerationSaveFailed" = "La liste de génération de vidéos n’a pas pu être enregistrée. Réessayez.";
 "settingsWebSearchAdd" = "Ajouter";
 "settingsWebSearchAddExaKey" = "Exa avec votre clé";
 "settingsWebSearchAddFailed" = "Le service n’a pas pu être ajouté. Réessayez.";

@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Dừng lệnh";
 "accountsUseSavedResetsSignInFirst" = "Codex chưa đăng nhập vào %1$@, nên Tự động dùng lượt đặt lại đã lưu vẫn tắt. Hãy bật tùy chọn này trên dòng của tài khoản trong Cài đặt để đăng nhập Codex.";
 "activityMadeAPicture" = "Đã tạo hình ảnh";
+"activityMadeAVideo" = "Đã tạo video";
 "activityMadePicture" = "Đã tạo hình ảnh: %1$@";
+"activityMadeVideo" = "Đã tạo video: %1$@";
 "activityPanelLinesLabel" = "Các dòng hoạt động";
 "activitySearchedWebWith" = "Đã tìm trên web bằng %2$@: \"%1$@\"";
 "attachCancelled" = "Đã hủy %1$@";
@@ -9157,6 +9159,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Xem thêm";
 "settingsVersionTitle" = "Phiên bản";
+"settingsVideoGenerationAllow" = "Cho phép %1$@ tạo video";
+"settingsVideoGenerationHeading" = "Tạo video";
+"settingsVideoGenerationIntro" = "Thủy thủ tạo video ngắn bằng nguồn này khi công việc cần, chẳng hạn một clip ra mắt hay một hình nền chuyển động.";
+"settingsVideoGenerationModel" = "Mô hình";
+"settingsVideoGenerationModelNote" = "Đây là giá xAI niêm yết, và mỗi video tính vào hạn mức Grok của bạn. Lựa chọn mới áp dụng từ video tiếp theo.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ mỗi giây ở 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (chuẩn)";
+"settingsVideoGenerationSaveFailed" = "Không lưu được danh sách tạo video. Hãy thử lại.";
 "settingsWebSearchAdd" = "Thêm";
 "settingsWebSearchAddExaKey" = "Exa bằng khóa của bạn";
 "settingsWebSearchAddFailed" = "Không thêm được dịch vụ. Hãy thử lại.";

@@ -436,7 +436,9 @@
     <string name="accountsStopCommand">コマンドを停止</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex はまだ %1$s にサインインしていないため、「保存済みのリセットを自動で使う」はオフのままです。設定でこのアカウントの行からオンにすると、Codex がサインインします。</string>
     <string name="activityMadeAPicture">画像を作成</string>
+    <string name="activityMadeAVideo">動画を作成</string>
     <string name="activityMadePicture">画像を作成：%1$s</string>
+    <string name="activityMadeVideo">動画を作成：%1$s</string>
     <string name="activityPanelLinesLabel">アクティビティの行</string>
     <string name="activitySearchedWebWith">%2$s でウェブを検索：「%1$s」</string>
     <string name="attachCancelled">%1$s を取り消しました</string>
@@ -10108,6 +10110,14 @@
     <string name="settingsVersionRunning">%1$s。</string>
     <string name="settingsVersionShowMore">さらに表示</string>
     <string name="settingsVersionTitle">バージョン</string>
+    <string name="settingsVideoGenerationAllow">%1$s を動画生成に許可</string>
+    <string name="settingsVideoGenerationHeading">動画生成</string>
+    <string name="settingsVideoGenerationIntro">乗組員は、公開用のクリップや動く背景など、作業に動画が必要なときにこれで短い動画を作ります。</string>
+    <string name="settingsVideoGenerationModel">モデル</string>
+    <string name="settingsVideoGenerationModelNote">xAI の公開価格です。動画はどれも Grok の利用枠に数えます。新しい選択は次の動画から使われます。</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s：720p で 1 秒あたり %2$s</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s（標準）</string>
+    <string name="settingsVideoGenerationSaveFailed">動画生成のリストを保存できませんでした。もう一度お試しください。</string>
     <string name="settingsWebSearchAdd">追加</string>
     <string name="settingsWebSearchAddExaKey">自分のキーで Exa</string>
     <string name="settingsWebSearchAddFailed">サービスを追加できませんでした。もう一度お試しください。</string>

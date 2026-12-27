@@ -360,6 +360,7 @@ A count, a price or a version a person types keeps the form the app reads, such 
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | „Use this client for an AI-powered agent“ | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | uživatel | "as {user}" is "jako {user}"; "Běží jako {user}". |
 | version (replaces SHA, hash) | verze | |
+| video generation, video (Settings > Intelligence list) | generování videí, video | A video a crewmate makes as part of its work; a card's own recording keeps the demo words. |
 | vote (on a shared card's options) | hlas, hlasovat | "hlasy", "hlasů"; voting is "hlasování". |
 | waiting on others (sub-line under Working) | čeká na ostatní | |
 | Waiting on you (board lane) | Čeká na vás | |

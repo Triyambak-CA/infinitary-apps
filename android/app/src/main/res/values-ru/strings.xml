@@ -460,7 +460,9 @@
     <string name="accountsStopCommand">Остановить команду</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex ещё не вошёл в аккаунт %1$s, поэтому «Использовать сохранённые сбросы автоматически» остаётся выключенным. Включите эту настройку в строке аккаунта в Настройках, чтобы войти в Codex.</string>
     <string name="activityMadeAPicture">Создал изображение</string>
+    <string name="activityMadeAVideo">Создал видео</string>
     <string name="activityMadePicture">Создал изображение: %1$s</string>
+    <string name="activityMadeVideo">Создал видео: %1$s</string>
     <string name="activityPanelLinesLabel">Строки активности</string>
     <string name="activitySearchedWebWith">Искал в интернете с помощью %2$s: «%1$s»</string>
     <string name="attachCancelled">Отменено: %1$s</string>
@@ -11056,6 +11058,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Показать больше</string>
     <string name="settingsVersionTitle">Версия</string>
+    <string name="settingsVideoGenerationAllow">Разрешить %1$s для создания видео</string>
+    <string name="settingsVideoGenerationHeading">Создание видео</string>
+    <string name="settingsVideoGenerationIntro">Члены экипажа создают с его помощью короткие видео, когда этого требует работа, например ролик к запуску или движущийся фон.</string>
+    <string name="settingsVideoGenerationModel">Модель</string>
+    <string name="settingsVideoGenerationModelNote">Это цены из прайс-листа xAI, и каждое видео расходует ваш лимит Grok. Новый выбор действует со следующего видео.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s за секунду при 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (по умолчанию)</string>
+    <string name="settingsVideoGenerationSaveFailed">Не удалось сохранить список создания видео. Попробуйте ещё раз.</string>
     <string name="settingsWebSearchAdd">Добавить</string>
     <string name="settingsWebSearchAddExaKey">Exa с вашим ключом</string>
     <string name="settingsWebSearchAddFailed">Не удалось добавить сервис. Попробуйте ещё раз.</string>

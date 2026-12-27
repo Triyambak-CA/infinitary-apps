@@ -15676,6 +15676,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Made a picture`;
   }
+  function activityMadeAVideo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `صنع مقطع فيديو`;
+      case "cs":
+        return `Vytvořil video`;
+      case "de":
+        return `Video erstellt`;
+      case "es":
+        return `Creó un vídeo`;
+      case "fr":
+        return `A créé une vidéo`;
+      case "ja":
+        return `動画を作成`;
+      case "ko":
+        return `동영상을 만듦`;
+      case "pl":
+        return `Utworzono film`;
+      case "pt-BR":
+        return `Criou um vídeo`;
+      case "ru":
+        return `Создал видео`;
+      case "vi":
+        return `Đã tạo video`;
+      case "zh-Hans":
+        return `生成了视频`;
+      case "zh-Hant":
+        return `生成了影片`;
+      case "en-XA":
+        return `[Ṁáðé á ṽîðéö ~~~~]`;
+      case "ar-XB":
+        return `‮Made a video‬`;
+    }
+    return `Made a video`;
+  }
   function activityMadePicture(input) {
     const path = input.path;
     switch (currentLanguage()) {
@@ -15711,6 +15746,42 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Made a picture: ‬${path}`;
     }
     return `Made a picture: ${path}`;
+  }
+  function activityMadeVideo(input) {
+    const path = input.path;
+    switch (currentLanguage()) {
+      case "ar":
+        return `صنع مقطع فيديو: ${path}`;
+      case "cs":
+        return `Vytvořil video: ${path}`;
+      case "de":
+        return `Video erstellt: ${path}`;
+      case "es":
+        return `Creó un vídeo: ${path}`;
+      case "fr":
+        return `A créé une vidéo : ${path}`;
+      case "ja":
+        return `動画を作成：${path}`;
+      case "ko":
+        return `동영상을 만듦: ${path}`;
+      case "pl":
+        return `Utworzono film: ${path}`;
+      case "pt-BR":
+        return `Criou um vídeo: ${path}`;
+      case "ru":
+        return `Создал видео: ${path}`;
+      case "vi":
+        return `Đã tạo video: ${path}`;
+      case "zh-Hans":
+        return `生成了视频：${path}`;
+      case "zh-Hant":
+        return `生成了影片：${path}`;
+      case "en-XA":
+        return `[Ṁáðé á ṽîðéö: ${path} ~~~~~]`;
+      case "ar-XB":
+        return `‮Made a video: ‬${path}`;
+    }
+    return `Made a video: ${path}`;
   }
   function activitySearchedWebWith(input) {
     const query = input.query;
@@ -309312,6 +309383,290 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Version`;
   }
+  function settingsVideoGenerationAllow(input) {
+    const source = input.source;
+    switch (currentLanguage()) {
+      case "ar":
+        return `السماح بـ ${source} لإنشاء الفيديو`;
+      case "cs":
+        return `Povolit ${source} pro generování videí`;
+      case "de":
+        return `${source} für die Videoerzeugung erlauben`;
+      case "es":
+        return `Permitir ${source} para la generación de vídeos`;
+      case "fr":
+        return `Autoriser ${source} pour la génération de vidéos`;
+      case "ja":
+        return `${source} を動画生成に許可`;
+      case "ko":
+        return `동영상 생성에 ${source} 허용`;
+      case "pl":
+        return `Zezwól na generowanie filmów przez ${source}`;
+      case "pt-BR":
+        return `Permitir ${source} para geração de vídeos`;
+      case "ru":
+        return `Разрешить ${source} для создания видео`;
+      case "vi":
+        return `Cho phép ${source} tạo video`;
+      case "zh-Hans":
+        return `允许 ${source} 用于视频生成`;
+      case "zh-Hant":
+        return `允許 ${source} 用於影片生成`;
+      case "en-XA":
+        return `[Åļļöŵ ${source} ƒöŕ ṽîðéö ĝéñéŕáţîöñ ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Allow ‬${source}‮ for video generation‬`;
+    }
+    return `Allow ${source} for video generation`;
+  }
+  function settingsVideoGenerationHeading() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `إنشاء الفيديو`;
+      case "cs":
+        return `Generování videí`;
+      case "de":
+        return `Videoerzeugung`;
+      case "es":
+        return `Generación de vídeos`;
+      case "fr":
+        return `Génération de vidéos`;
+      case "ja":
+        return `動画生成`;
+      case "ko":
+        return `동영상 생성`;
+      case "pl":
+        return `Generowanie filmów`;
+      case "pt-BR":
+        return `Geração de vídeos`;
+      case "ru":
+        return `Создание видео`;
+      case "vi":
+        return `Tạo video`;
+      case "zh-Hans":
+        return `视频生成`;
+      case "zh-Hant":
+        return `影片生成`;
+      case "en-XA":
+        return `[Ṽîðéö ĝéñéŕáţîöñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Video generation‬`;
+    }
+    return `Video generation`;
+  }
+  function settingsVideoGenerationIntro() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يصنع أفراد الطاقم مقاطع فيديو قصيرة بهذا المصدر عندما يحتاج عملهم إلى مقطع، مثل مقطع إطلاق أو خلفية متحركة.`;
+      case "cs":
+        return `Členové posádky s ním vytvářejí krátká videa, když je jejich práce potřebuje, například klip k uvedení nebo pohyblivé pozadí.`;
+      case "de":
+        return `Crewmitglieder erstellen hiermit kurze Videos, wenn ihre Arbeit eines braucht, etwa einen Clip zum Start oder einen bewegten Hintergrund.`;
+      case "es":
+        return `Los tripulantes crean vídeos cortos con esta fuente cuando su trabajo necesita uno, como un clip de lanzamiento o un fondo en movimiento.`;
+      case "fr":
+        return `Les équipiers créent de courtes vidéos avec cette source quand leur travail en demande une, comme un clip de lancement ou un arrière-plan animé.`;
+      case "ja":
+        return `乗組員は、公開用のクリップや動く背景など、作業に動画が必要なときにこれで短い動画を作ります。`;
+      case "ko":
+        return `선원은 출시 클립이나 움직이는 배경처럼 작업에 동영상이 필요할 때 이 목록으로 짧은 동영상을 만들어요.`;
+      case "pl":
+        return `Członkowie załogi tworzą nim krótkie filmy, gdy wymaga tego ich praca – na przykład klip na premierę albo ruchome tło.`;
+      case "pt-BR":
+        return `Os tripulantes criam vídeos curtos com esta fonte quando o trabalho precisa de um, como um clipe de lançamento ou um fundo em movimento.`;
+      case "ru":
+        return `Члены экипажа создают с его помощью короткие видео, когда этого требует работа, например ролик к запуску или движущийся фон.`;
+      case "vi":
+        return `Thủy thủ tạo video ngắn bằng nguồn này khi công việc cần, chẳng hạn một clip ra mắt hay một hình nền chuyển động.`;
+      case "zh-Hans":
+        return `当工作需要视频时，例如发布短片或动态背景，船员用它生成短视频。`;
+      case "zh-Hant":
+        return `當工作需要影片時，例如發表短片或動態背景，船員用它生成短影片。`;
+      case "en-XA":
+        return `[Çŕéŵɱáţéš ɱáķé šĥöŕţ ṽîðéöš ŵîţĥ ţĥîš ŵĥéñ ţĥéîŕ ŵöŕķ ñééðš öñé, šûçĥ áš á ļáûñçĥ çļîþ öŕ á ɱöṽîñĝ ƀáçķĝŕöûñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Crewmates make short videos with this when their work needs one, such as a launch clip or a moving background.‬`;
+    }
+    return `Crewmates make short videos with this when their work needs one, such as a launch clip or a moving background.`;
+  }
+  function settingsVideoGenerationModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النموذج`;
+      case "cs":
+        return `Model`;
+      case "de":
+        return `Modell`;
+      case "es":
+        return `Modelo`;
+      case "fr":
+        return `Modèle`;
+      case "ja":
+        return `モデル`;
+      case "ko":
+        return `모델`;
+      case "pl":
+        return `Model`;
+      case "pt-BR":
+        return `Modelo`;
+      case "ru":
+        return `Модель`;
+      case "vi":
+        return `Mô hình`;
+      case "zh-Hans":
+        return `模型`;
+      case "zh-Hant":
+        return `模型`;
+      case "en-XA":
+        return `[Ṁöðéļ ~~]`;
+      case "ar-XB":
+        return `‮Model‬`;
+    }
+    return `Model`;
+  }
+  function settingsVideoGenerationModelNote() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `هذه أسعار xAI المعلنة، ويُحتسب كل مقطع فيديو من حصتك في Grok. يسري الاختيار الجديد من مقطع الفيديو التالي.`;
+      case "cs":
+        return `Jde o ceny z ceníku xAI a každé video čerpá váš limit Grok. Nová volba platí od dalšího videa.`;
+      case "de":
+        return `Das sind die Listenpreise von xAI, und jedes Video zählt auf dein Grok-Kontingent. Eine neue Auswahl gilt ab dem nächsten Video.`;
+      case "es":
+        return `Son los precios publicados por xAI, y cada vídeo cuenta para tu asignación de Grok. Una nueva elección se aplica a partir del siguiente vídeo.`;
+      case "fr":
+        return `Ce sont les prix affichés par xAI, et chaque vidéo compte sur votre allocation Grok. Un nouveau choix s’applique dès la vidéo suivante.`;
+      case "ja":
+        return `xAI の公開価格です。動画はどれも Grok の利用枠に数えます。新しい選択は次の動画から使われます。`;
+      case "ko":
+        return `xAI가 공개한 가격이고, 동영상마다 내 Grok 한도에 포함돼요. 새로 고른 모델은 다음 동영상부터 써요.`;
+      case "pl":
+        return `To ceny z cennika xAI, a każdy film liczy się do Twojego limitu Grok. Nowy wybór działa od następnego filmu.`;
+      case "pt-BR":
+        return `Estes são os preços divulgados pela xAI, e cada vídeo conta na sua franquia do Grok. Uma nova escolha vale a partir do próximo vídeo.`;
+      case "ru":
+        return `Это цены из прайс-листа xAI, и каждое видео расходует ваш лимит Grok. Новый выбор действует со следующего видео.`;
+      case "vi":
+        return `Đây là giá xAI niêm yết, và mỗi video tính vào hạn mức Grok của bạn. Lựa chọn mới áp dụng từ video tiếp theo.`;
+      case "zh-Hans":
+        return `这是 xAI 公布的价格，每段视频都计入你的 Grok 额度。新选择从下一段视频开始生效。`;
+      case "zh-Hant":
+        return `這是 xAI 公布的價格，每段影片都計入你的 Grok 額度。新選擇從下一段影片開始生效。`;
+      case "en-XA":
+        return `[Ţĥéšé áŕé ẋÅÎ'š ļîšţéð þŕîçéš, áñð éáçĥ ṽîðéö çöûñţš öñ ýöûŕ Ĝŕöķ áļļöŵáñçé. Å ñéŵ çĥöîçé šţáŕţš ŵîţĥ ţĥé ñéẋţ ṽîðéö. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮These are xAI's listed prices, and each video counts on your Grok allowance. A new choice starts with the next video.‬`;
+    }
+    return `These are xAI's listed prices, and each video counts on your Grok allowance. A new choice starts with the next video.`;
+  }
+  function settingsVideoGenerationModelPrice(input) {
+    const name = input.name;
+    const price = input.price;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name}: ${price} للثانية بدقة 720p`;
+      case "cs":
+        return `${name}: ${price} za sekundu při 720p`;
+      case "de":
+        return `${name}: ${price} pro Sekunde bei 720p`;
+      case "es":
+        return `${name}: ${price} por segundo a 720p`;
+      case "fr":
+        return `${name} : ${price} par seconde en 720p`;
+      case "ja":
+        return `${name}：720p で 1 秒あたり ${price}`;
+      case "ko":
+        return `${name}: 720p에서 1초에 ${price}`;
+      case "pl":
+        return `${name}: ${price} za sekundę przy 720p`;
+      case "pt-BR":
+        return `${name}: ${price} por segundo em 720p`;
+      case "ru":
+        return `${name}: ${price} за секунду при 720p`;
+      case "vi":
+        return `${name}: ${price} mỗi giây ở 720p`;
+      case "zh-Hans":
+        return `${name}：720p 每秒 ${price}`;
+      case "zh-Hant":
+        return `${name}：720p 每秒 ${price}`;
+      case "en-XA":
+        return `[${name}: ${price} á šéçöñð áţ 720þ ~~~~~~~]`;
+      case "ar-XB":
+        return `${name}‮: ‬${price}‮ a second at 720p‬`;
+    }
+    return `${name}: ${price} a second at 720p`;
+  }
+  function settingsVideoGenerationModelStandard(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `${name} (قياسي)`;
+      case "cs":
+        return `${name} (výchozí)`;
+      case "de":
+        return `${name} (Standard)`;
+      case "es":
+        return `${name} (predeterminado)`;
+      case "fr":
+        return `${name} (par défaut)`;
+      case "ja":
+        return `${name}（標準）`;
+      case "ko":
+        return `${name} (기본)`;
+      case "pl":
+        return `${name} (domyślny)`;
+      case "pt-BR":
+        return `${name} (padrão)`;
+      case "ru":
+        return `${name} (по умолчанию)`;
+      case "vi":
+        return `${name} (chuẩn)`;
+      case "zh-Hans":
+        return `${name}（标准）`;
+      case "zh-Hant":
+        return `${name}（標準）`;
+      case "en-XA":
+        return `[${name} (šţáñðáŕð) ~~~~]`;
+      case "ar-XB":
+        return `${name}‮ (standard)‬`;
+    }
+    return `${name} (standard)`;
+  }
+  function settingsVideoGenerationSaveFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر حفظ قائمة إنشاء الفيديو. حاول مرة أخرى.`;
+      case "cs":
+        return `Seznam „Generování videí“ se nepodařilo uložit. Zkuste to znovu.`;
+      case "de":
+        return `Die Liste für die Videoerzeugung konnte nicht gespeichert werden. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudo guardar la lista de generación de vídeos. Inténtalo de nuevo.`;
+      case "fr":
+        return `La liste de génération de vidéos n’a pas pu être enregistrée. Réessayez.`;
+      case "ja":
+        return `動画生成のリストを保存できませんでした。もう一度お試しください。`;
+      case "ko":
+        return `동영상 생성 목록을 저장하지 못했어요. 다시 시도해 주세요.`;
+      case "pl":
+        return `Nie udało się zapisać listy „Generowanie filmów”. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível salvar a lista de geração de vídeos. Tente de novo.`;
+      case "ru":
+        return `Не удалось сохранить список создания видео. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không lưu được danh sách tạo video. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法保存视频生成列表。请重试。`;
+      case "zh-Hant":
+        return `無法儲存影片生成清單。請再試一次。`;
+      case "en-XA":
+        return `[Ţĥé Ṽîðéö ĝéñéŕáţîöñ ļîšţ çöûļð ñöţ ƀé šáṽéð. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The Video generation list could not be saved. Try again.‬`;
+    }
+    return `The Video generation list could not be saved. Try again.`;
+  }
   function settingsWebSearchAdd() {
     switch (currentLanguage()) {
       case "ar":
@@ -359384,7 +359739,9 @@ var PhoneCardCatalog = (function(exports) {
     accountsStopCommand,
     accountsUseSavedResetsSignInFirst,
     activityMadeAPicture,
+    activityMadeAVideo,
     activityMadePicture,
+    activityMadeVideo,
     activitySearchedWebWith,
     attachCancelled,
     authorStoryEarlier,
@@ -367042,6 +367399,14 @@ var PhoneCardCatalog = (function(exports) {
     settingsVersionRunning,
     settingsVersionShowMore,
     settingsVersionTitle,
+    settingsVideoGenerationAllow,
+    settingsVideoGenerationHeading,
+    settingsVideoGenerationIntro,
+    settingsVideoGenerationModel,
+    settingsVideoGenerationModelNote,
+    settingsVideoGenerationModelPrice,
+    settingsVideoGenerationModelStandard,
+    settingsVideoGenerationSaveFailed,
     settingsWebSearchAdd,
     settingsWebSearchAddExaKey,
     settingsWebSearchAddFailed,
@@ -368729,7 +369094,9 @@ var PhoneCardCatalog = (function(exports) {
     "accountsStopCommand": [],
     "accountsUseSavedResetsSignInFirst": ["account"],
     "activityMadeAPicture": [],
+    "activityMadeAVideo": [],
     "activityMadePicture": ["path"],
+    "activityMadeVideo": ["path"],
     "activitySearchedWebWith": ["query", "source"],
     "attachCancelled": ["name"],
     "authorStoryEarlier": [],
@@ -376387,6 +376754,14 @@ var PhoneCardCatalog = (function(exports) {
     "settingsVersionRunning": ["name"],
     "settingsVersionShowMore": [],
     "settingsVersionTitle": [],
+    "settingsVideoGenerationAllow": ["source"],
+    "settingsVideoGenerationHeading": [],
+    "settingsVideoGenerationIntro": [],
+    "settingsVideoGenerationModel": [],
+    "settingsVideoGenerationModelNote": [],
+    "settingsVideoGenerationModelPrice": ["name", "price"],
+    "settingsVideoGenerationModelStandard": ["name"],
+    "settingsVideoGenerationSaveFailed": [],
     "settingsWebSearchAdd": [],
     "settingsWebSearchAddExaKey": [],
     "settingsWebSearchAddFailed": [],
@@ -378079,7 +378454,9 @@ var PhoneCardCatalog = (function(exports) {
     accountsStopCommand,
     accountsUseSavedResetsSignInFirst,
     activityMadeAPicture,
+    activityMadeAVideo,
     activityMadePicture,
+    activityMadeVideo,
     activitySearchedWebWith,
     attachCancelled,
     authorStoryEarlier,
@@ -385737,6 +386114,14 @@ var PhoneCardCatalog = (function(exports) {
     settingsVersionRunning,
     settingsVersionShowMore,
     settingsVersionTitle,
+    settingsVideoGenerationAllow,
+    settingsVideoGenerationHeading,
+    settingsVideoGenerationIntro,
+    settingsVideoGenerationModel,
+    settingsVideoGenerationModelNote,
+    settingsVideoGenerationModelPrice,
+    settingsVideoGenerationModelStandard,
+    settingsVideoGenerationSaveFailed,
     settingsWebSearchAdd,
     settingsWebSearchAddExaKey,
     settingsWebSearchAddFailed,

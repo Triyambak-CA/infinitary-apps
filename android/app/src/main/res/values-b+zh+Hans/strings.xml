@@ -436,7 +436,9 @@
     <string name="accountsStopCommand">停止命令</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex 尚未登录 %1$s，因此“自动使用已保存的重置”保持关闭。请在设置中该账户那一行打开它，让 Codex 登录。</string>
     <string name="activityMadeAPicture">生成了图片</string>
+    <string name="activityMadeAVideo">生成了视频</string>
     <string name="activityMadePicture">生成了图片：%1$s</string>
+    <string name="activityMadeVideo">生成了视频：%1$s</string>
     <string name="activityPanelLinesLabel">动态条目</string>
     <string name="activitySearchedWebWith">用 %2$s 在网上搜索了“%1$s”</string>
     <string name="attachCancelled">已取消 %1$s</string>
@@ -10108,6 +10110,14 @@
     <string name="settingsVersionRunning">%1$s。</string>
     <string name="settingsVersionShowMore">显示更多</string>
     <string name="settingsVersionTitle">版本</string>
+    <string name="settingsVideoGenerationAllow">允许 %1$s 用于视频生成</string>
+    <string name="settingsVideoGenerationHeading">视频生成</string>
+    <string name="settingsVideoGenerationIntro">当工作需要视频时，例如发布短片或动态背景，船员用它生成短视频。</string>
+    <string name="settingsVideoGenerationModel">模型</string>
+    <string name="settingsVideoGenerationModelNote">这是 xAI 公布的价格，每段视频都计入你的 Grok 额度。新选择从下一段视频开始生效。</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s：720p 每秒 %2$s</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s（标准）</string>
+    <string name="settingsVideoGenerationSaveFailed">无法保存视频生成列表。请重试。</string>
     <string name="settingsWebSearchAdd">添加</string>
     <string name="settingsWebSearchAddExaKey">使用你的密钥的 Exa</string>
     <string name="settingsWebSearchAddFailed">无法添加该服务。请重试。</string>

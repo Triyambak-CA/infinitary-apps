@@ -33,6 +33,13 @@ Infinitary 在你的電腦上執行，透過你已經有的訂閱方案運作。
 在設定 → **智慧等級** 中關閉 **圖像生成**，就不會傳送任何內容。
 請看 [圖像生成](/zh-hant/subscriptions-and-quota/#image-generation)。
 
+## 你的船員生成的影片 {#videos-your-crew-makes}
+
+船員生成影片時，其提示詞和它指定的起始圖片（如果有）會透過你的 Grok 訂閱傳送給 xAI，影片隨後傳回。
+你的專案中沒有其他內容隨之傳送。
+在設定 → **智慧等級** 中關閉 **影片生成**，就不會傳送任何內容。
+請看 [影片生成](/zh-hant/subscriptions-and-quota/#video-generation)。
+
 ## 你的專案會送到它所在的地方 {#your-projects-go-where-they-live}
 
 船員在你電腦上的專案工作副本裡工作。

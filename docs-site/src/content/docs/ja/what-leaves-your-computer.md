@@ -33,6 +33,13 @@ Codex や Claude での検索は、プランを通じて OpenAI や Anthropic �
 設定 → **インテリジェンス** で **画像生成** をオフにすると、何も送られません。
 [画像生成](/ja/subscriptions-and-quota/#image-generation)を参照してください。
 
+## 乗組員が作る動画 {#videos-your-crew-makes}
+
+乗組員が動画を作るとき、そのプロンプトと、指定した場合は最初の画像が Grok のサブスクリプションを通じて xAI に送られ、動画が返ってきます。
+プロジェクトのほかのものは一緒に送られません。
+設定 → **インテリジェンス** で **動画生成** をオフにすると、何も送られません。
+[動画生成](/ja/subscriptions-and-quota/#video-generation)を参照してください。
+
 ## プロジェクトは保管先へ送られる {#your-projects-go-where-they-live}
 
 乗組員は、コンピューター上にあるプロジェクトの作業コピーで作業します。

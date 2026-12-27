@@ -409,7 +409,9 @@
 "accountsStopCommand" = "停止命令";
 "accountsUseSavedResetsSignInFirst" = "Codex 尚未登录 %1$@，因此“自动使用已保存的重置”保持关闭。请在设置中该账户那一行打开它，让 Codex 登录。";
 "activityMadeAPicture" = "生成了图片";
+"activityMadeAVideo" = "生成了视频";
 "activityMadePicture" = "生成了图片：%1$@";
+"activityMadeVideo" = "生成了视频：%1$@";
 "activityPanelLinesLabel" = "动态条目";
 "activitySearchedWebWith" = "用 %2$@ 在网上搜索了“%1$@”";
 "attachCancelled" = "已取消 %1$@";
@@ -9157,6 +9159,14 @@
 "settingsVersionRunning" = "%1$@。";
 "settingsVersionShowMore" = "显示更多";
 "settingsVersionTitle" = "版本";
+"settingsVideoGenerationAllow" = "允许 %1$@ 用于视频生成";
+"settingsVideoGenerationHeading" = "视频生成";
+"settingsVideoGenerationIntro" = "当工作需要视频时，例如发布短片或动态背景，船员用它生成短视频。";
+"settingsVideoGenerationModel" = "模型";
+"settingsVideoGenerationModelNote" = "这是 xAI 公布的价格，每段视频都计入你的 Grok 额度。新选择从下一段视频开始生效。";
+"settingsVideoGenerationModelPrice" = "%1$@：720p 每秒 %2$@";
+"settingsVideoGenerationModelStandard" = "%1$@（标准）";
+"settingsVideoGenerationSaveFailed" = "无法保存视频生成列表。请重试。";
 "settingsWebSearchAdd" = "添加";
 "settingsWebSearchAddExaKey" = "使用你的密钥的 Exa";
 "settingsWebSearchAddFailed" = "无法添加该服务。请重试。";

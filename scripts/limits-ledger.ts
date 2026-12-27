@@ -283,6 +283,16 @@ export const LIMITS: Record<string, Record<string, LimitEntry>> = {
       way: "an answer past 16 MB is read as a failed request, which the crewmate reads in fixed words and may ask again",
     },
   },
+  "src/core/video/grokVideo.ts": {
+    MAX_REPLY_BYTES: {
+      rests: "consent",
+      way: "an answer past 256 KB, which holds only ids and states, reads as one that could not be read; the wait goes on, and the crewmate collects the video later",
+    },
+    MAX_CLIP_BYTES: {
+      rests: "consent",
+      way: "a file past 256 MB, several times the longest and finest video, is not kept; the crewmate reads that the video is still waiting under its request",
+    },
+  },
   // A call turn's push crosses the connection to the phone in one message; its schema bounds each text field.
   "src/shared/liveVoice.ts": {
     CALL_TURN_TEXT_MAX: physical(

@@ -315,6 +315,7 @@ A no-break space sits between a number and its unit or the percent sign ("1,6 Go
 | Use this client for an AI-powered agent (Google Cloud's checkbox) | « Use this client for an AI-powered agent » | Google's console shows its own translation, which the app cannot check, so the label stays English in quotes. |
 | user (another user account on this computer) | utilisateur | "as {user}" is "sous l’utilisateur {user}", as in "Sous un autre utilisateur". |
 | version (replaces SHA, hash) | version | Feminine: "la version {version}", "une version plus récente". |
+| video generation, video (Settings > Intelligence list) | génération de vidéos, vidéo | A video a crewmate makes as part of its work; a card's own recording keeps the demo words. |
 | vote (on a shared card's options) | vote, voter | "Le vote est clos". |
 | waiting on others (sub-line under Working) | en attente d'autres personnes | |
 | warm working copy | copie de travail déjà prête |  |

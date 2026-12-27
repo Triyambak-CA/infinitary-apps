@@ -122,6 +122,8 @@ export type StandIns = {
   liveVoiceGeminiUrl?: string;
   /** OpenAI's live voice address, as `ws://…/v1`, for a stand-in voice. */
   liveVoiceOpenAiUrl?: string;
+  /** xAI's API for the crew's videos, as `http://…/v1` (docs/video-generation.md). */
+  grokVideoUrl?: string;
   /** How long a call stays quiet before its session closes, for a journey's own pace. */
   liveVoiceQuietMs?: number;
   openRouterDecisionsBaseUrl?: string;
@@ -225,6 +227,7 @@ export function readStandIns(
     inboxLinkDir: text(env, "INBOX_LINK_DIR"),
     jevUrl: text(env, "JEV_URL"),
     geminiUrl: text(env, "GEMINI_DECISIONS_URL"),
+    grokVideoUrl: text(env, "GROK_VIDEO_URL"),
     liveVoiceGrokUrl: text(env, "LIVE_VOICE_GROK_URL"),
     liveVoiceGeminiUrl: text(env, "LIVE_VOICE_GEMINI_URL"),
     liveVoiceOpenAiUrl: text(env, "LIVE_VOICE_OPENAI_URL"),
@@ -234,5 +237,14 @@ export function readStandIns(
     releaseNotesDir: text(env, "RELEASE_NOTES_DIR"),
     pushRelayUrl: text(env, "PUSH_RELAY_URL"),
     shareServiceUrl: text(env, "SHARE_SERVICE_URL"),
+  };
+}
+
+/** The addresses a clip's requests and its meter reading go to in a run with stand-ins. */
+export function grokVideoStandIns(standIns: StandIns): { grokUrl?: string; meterUrl?: string } {
+  const meterUrl = standIns.quotaEndpoints?.grokUsageUrl;
+  return {
+    ...(standIns.grokVideoUrl ? { grokUrl: standIns.grokVideoUrl } : {}),
+    ...(meterUrl ? { meterUrl } : {}),
   };
 }

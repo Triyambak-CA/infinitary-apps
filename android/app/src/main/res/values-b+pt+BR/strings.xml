@@ -452,7 +452,9 @@
     <string name="accountsStopCommand">Parar o comando</string>
     <string name="accountsUseSavedResetsSignInFirst">O Codex ainda não fez login em %1$s, então “Usar redefinições salvas por conta própria” continua desligado. Ligue na linha da conta nas configurações para fazer login no Codex.</string>
     <string name="activityMadeAPicture">Criou uma imagem</string>
+    <string name="activityMadeAVideo">Criou um vídeo</string>
     <string name="activityMadePicture">Criou uma imagem: %1$s</string>
+    <string name="activityMadeVideo">Criou um vídeo: %1$s</string>
     <string name="activityPanelLinesLabel">Linhas de atividade</string>
     <string name="activitySearchedWebWith">Pesquisou na web com %2$s: \"%1$s\"</string>
     <string name="attachCancelled">%1$s cancelado</string>
@@ -10740,6 +10742,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Mostrar mais</string>
     <string name="settingsVersionTitle">Versão</string>
+    <string name="settingsVideoGenerationAllow">Permitir %1$s para geração de vídeos</string>
+    <string name="settingsVideoGenerationHeading">Geração de vídeos</string>
+    <string name="settingsVideoGenerationIntro">Os tripulantes criam vídeos curtos com esta fonte quando o trabalho precisa de um, como um clipe de lançamento ou um fundo em movimento.</string>
+    <string name="settingsVideoGenerationModel">Modelo</string>
+    <string name="settingsVideoGenerationModelNote">Estes são os preços divulgados pela xAI, e cada vídeo conta na sua franquia do Grok. Uma nova escolha vale a partir do próximo vídeo.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s por segundo em 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (padrão)</string>
+    <string name="settingsVideoGenerationSaveFailed">Não foi possível salvar a lista de geração de vídeos. Tente de novo.</string>
     <string name="settingsWebSearchAdd">Adicionar</string>
     <string name="settingsWebSearchAddExaKey">Exa com sua chave</string>
     <string name="settingsWebSearchAddFailed">Não foi possível adicionar o serviço. Tente de novo.</string>

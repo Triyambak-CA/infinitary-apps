@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Zatrzymaj polecenie";
 "accountsUseSavedResetsSignInFirst" = "Codex nie jest jeszcze zalogowany na konto %1$@, więc przełącznik „Samodzielnie używaj zapisanych resetów” pozostaje wyłączony. Włącz go w wierszu konta w Ustawieniach, aby zalogować Codex.";
 "activityMadeAPicture" = "Utworzono obraz";
+"activityMadeAVideo" = "Utworzono film";
 "activityMadePicture" = "Utworzono obraz: %1$@";
+"activityMadeVideo" = "Utworzono film: %1$@";
 "activityPanelLinesLabel" = "Wiersze aktywności";
 "activitySearchedWebWith" = "Wyszukano w sieci przez %2$@: „%1$@”";
 "attachCancelled" = "Anulowano: %1$@";
@@ -9157,6 +9159,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Pokaż więcej";
 "settingsVersionTitle" = "Wersja";
+"settingsVideoGenerationAllow" = "Zezwól na generowanie filmów przez %1$@";
+"settingsVideoGenerationHeading" = "Generowanie filmów";
+"settingsVideoGenerationIntro" = "Członkowie załogi tworzą nim krótkie filmy, gdy wymaga tego ich praca – na przykład klip na premierę albo ruchome tło.";
+"settingsVideoGenerationModel" = "Model";
+"settingsVideoGenerationModelNote" = "To ceny z cennika xAI, a każdy film liczy się do Twojego limitu Grok. Nowy wybór działa od następnego filmu.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ za sekundę przy 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (domyślny)";
+"settingsVideoGenerationSaveFailed" = "Nie udało się zapisać listy „Generowanie filmów”. Spróbuj ponownie.";
 "settingsWebSearchAdd" = "Dodaj";
 "settingsWebSearchAddExaKey" = "Exa z twoim kluczem";
 "settingsWebSearchAddFailed" = "Nie udało się dodać usługi. Spróbuj ponownie.";

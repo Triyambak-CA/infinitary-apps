@@ -444,7 +444,9 @@
     <string name="accountsStopCommand">Stop the command</string>
     <string name="accountsUseSavedResetsSignInFirst">Codex is not signed in to %1$s yet, so Use saved resets on their own stays off. Turn it on from the account\'s row in Settings to sign Codex in.</string>
     <string name="activityMadeAPicture">Made a picture</string>
+    <string name="activityMadeAVideo">Made a video</string>
     <string name="activityMadePicture">Made a picture: %1$s</string>
+    <string name="activityMadeVideo">Made a video: %1$s</string>
     <string name="activityPanelLinesLabel">Activity lines</string>
     <string name="activitySearchedWebWith">Searched the web with %2$s for \"%1$s\"</string>
     <string name="attachCancelled">Cancelled %1$s</string>
@@ -10424,6 +10426,14 @@
     <string name="settingsVersionRunning">%1$s.</string>
     <string name="settingsVersionShowMore">Show more</string>
     <string name="settingsVersionTitle">Version</string>
+    <string name="settingsVideoGenerationAllow">Allow %1$s for video generation</string>
+    <string name="settingsVideoGenerationHeading">Video generation</string>
+    <string name="settingsVideoGenerationIntro">Crewmates make short videos with this when their work needs one, such as a launch clip or a moving background.</string>
+    <string name="settingsVideoGenerationModel">Model</string>
+    <string name="settingsVideoGenerationModelNote">These are xAI\'s listed prices, and each video counts on your Grok allowance. A new choice starts with the next video.</string>
+    <string name="settingsVideoGenerationModelPrice">%1$s: %2$s a second at 720p</string>
+    <string name="settingsVideoGenerationModelStandard">%1$s (standard)</string>
+    <string name="settingsVideoGenerationSaveFailed">The Video generation list could not be saved. Try again.</string>
     <string name="settingsWebSearchAdd">Add</string>
     <string name="settingsWebSearchAddExaKey">Exa with your key</string>
     <string name="settingsWebSearchAddFailed">The service could not be added. Try again.</string>

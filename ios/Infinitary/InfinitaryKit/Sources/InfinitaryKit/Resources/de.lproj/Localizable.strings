@@ -409,7 +409,9 @@
 "accountsStopCommand" = "Befehl stoppen";
 "accountsUseSavedResetsSignInFirst" = "Codex ist noch nicht bei %1$@ angemeldet, daher bleibt „Gespeicherte Resets selbst einlösen“ aus. Schalte es in den Einstellungen bei der Zeile des Kontos ein, um Codex anzumelden.";
 "activityMadeAPicture" = "Bild erstellt";
+"activityMadeAVideo" = "Video erstellt";
 "activityMadePicture" = "Bild erstellt: %1$@";
+"activityMadeVideo" = "Video erstellt: %1$@";
 "activityPanelLinesLabel" = "Aktivitätszeilen";
 "activitySearchedWebWith" = "Mit %2$@ im Web nach „%1$@“ gesucht";
 "attachCancelled" = "%1$@ abgebrochen";
@@ -9157,6 +9159,14 @@
 "settingsVersionRunning" = "%1$@.";
 "settingsVersionShowMore" = "Mehr anzeigen";
 "settingsVersionTitle" = "Version";
+"settingsVideoGenerationAllow" = "%1$@ für die Videoerzeugung erlauben";
+"settingsVideoGenerationHeading" = "Videoerzeugung";
+"settingsVideoGenerationIntro" = "Crewmitglieder erstellen hiermit kurze Videos, wenn ihre Arbeit eines braucht, etwa einen Clip zum Start oder einen bewegten Hintergrund.";
+"settingsVideoGenerationModel" = "Modell";
+"settingsVideoGenerationModelNote" = "Das sind die Listenpreise von xAI, und jedes Video zählt auf dein Grok-Kontingent. Eine neue Auswahl gilt ab dem nächsten Video.";
+"settingsVideoGenerationModelPrice" = "%1$@: %2$@ pro Sekunde bei 720p";
+"settingsVideoGenerationModelStandard" = "%1$@ (Standard)";
+"settingsVideoGenerationSaveFailed" = "Die Liste für die Videoerzeugung konnte nicht gespeichert werden. Versuch es noch einmal.";
 "settingsWebSearchAdd" = "Hinzufügen";
 "settingsWebSearchAddExaKey" = "Exa mit deinem Schlüssel";
 "settingsWebSearchAddFailed" = "Der Dienst konnte nicht hinzugefügt werden. Versuch es noch einmal.";

@@ -435,6 +435,21 @@ Your crew makes Grok pictures only while the Grok meter shows shared credits lef
 Turn a switch off and your crew makes no pictures with it.
 Tab reaches each switch, and Space turns it on or off.
 
+## Video generation
+
+Under **Intelligence**, after **Image generation**, **Video generation** lets your crew make short videos with xAI's Grok Imagine through your Grok subscription.
+It shows while a Grok subscription is connected, on the computer where your first mate lives or on one that runs your work; a Grok API key never makes videos.
+
+It starts on.
+A crewmate makes a video only when its work needs one, such as a launch clip or a moving background, and saves it as a new MP4 in its working copy or task folder, never over a file.
+A video lasts from 1 to 15 seconds: 6 seconds at 720p with no sound, unless the work calls for something else.
+**Model** chooses what every video is made with, and each choice shows xAI's price for a second.
+Videos count on your Grok allowance and use far more of it than pictures do.
+Your crew starts a video only while the Grok meter shows at least 10% left, and makes one at a time on each subscription.
+A crewmate working on another of your computers makes its videos there, with the Grok subscription connected on that computer.
+Turn the switch off and your crew makes no videos.
+Tab reaches the switch and the model, and Space turns the switch on or off.
+
 ## Long conversations
 
 When a conversation grows long, your first mate and crew summarize it and carry on from the summary, so each message costs less and still fits the model.

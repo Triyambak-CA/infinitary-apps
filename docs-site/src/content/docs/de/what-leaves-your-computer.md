@@ -33,6 +33,13 @@ Nichts anderes aus deinem Projekt geht mit.
 Schalte **Bilderzeugung** in den Einstellungen → **Intelligenz** aus, und nichts geht raus.
 Siehe [Bilderzeugung](/de/subscriptions-and-quota/#image-generation).
 
+## Videos, die deine Crew erstellt {#videos-your-crew-makes}
+
+Wenn ein Crewmitglied ein Video erstellt, gehen sein Prompt und das Startbild, falls es eines nennt, über dein Grok-Abo an xAI, und das Video kommt zurück.
+Nichts anderes aus deinem Projekt geht mit.
+Schalte **Videoerzeugung** in den Einstellungen → **Intelligenz** aus, und nichts geht raus.
+Siehe [Videoerzeugung](/de/subscriptions-and-quota/#video-generation).
+
 ## Deine Projekte gehen dorthin, wo sie liegen {#your-projects-go-where-they-live}
 
 Ein Crewmitglied arbeitet in einer Arbeitskopie deines Projekts auf deinem Computer.

@@ -33,6 +33,13 @@ Rien d’autre de votre projet ne les accompagne.
 Désactivez **Génération d’images** dans Réglages → **Intelligence** et rien ne part.
 Voir [Génération d’images](/fr/subscriptions-and-quota/#image-generation).
 
+## Les vidéos que crée votre équipage {#videos-your-crew-makes}
+
+Quand un équipier crée une vidéo, sa consigne et l’image de départ qu’il nomme, s’il y en a une, partent vers xAI grâce à votre abonnement Grok, et la vidéo revient.
+Rien d’autre de votre projet ne les accompagne.
+Désactivez **Génération de vidéos** dans Réglages → **Intelligence** et rien ne part.
+Voir [Génération de vidéos](/fr/subscriptions-and-quota/#video-generation).
+
 ## Vos projets vont là où ils sont hébergés {#your-projects-go-where-they-live}
 
 Un équipier travaille dans une copie de travail de votre projet sur votre ordinateur.
