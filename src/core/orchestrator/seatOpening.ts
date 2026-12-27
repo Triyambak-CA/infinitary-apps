@@ -25,7 +25,7 @@ export class SeatOpening {
   /** How many openings the captain stopped: an asker left without a session reads whether one was its own. */
   stops = 0;
   /** The session an interrupt let go of, until nothing of it writes to the conversation any more. */
-  private leaving: Promise<void> | undefined;
+  leaving: Promise<void> | undefined;
 
   constructor(private readonly clock: () => number) {}
 
@@ -35,10 +35,6 @@ export class SeatOpening {
       if (this.leaving === leaving) this.leaving = undefined;
     });
     this.leaving = leaving;
-  }
-
-  async clear(): Promise<void> {
-    if (this.leaving) await this.leaving;
   }
 
   /** The captain interrupts the conversation while it opens: whoever asked for it goes without. */

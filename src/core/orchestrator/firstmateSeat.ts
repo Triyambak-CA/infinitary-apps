@@ -460,7 +460,7 @@ export class FirstmateSeat {
   /** Attaches the session, or stops with none once a quit or a purge began, or the opening was stopped. */
   private async doCreateSession(opening: Opening): Promise<ModelSession | undefined> {
     const over = () => this.disposed || this.purging !== undefined || opening.over;
-    await this.opening.clear();
+    if (this.opening.leaving) await this.opening.leaving;
     if (over()) return undefined;
     const left = this.localSeat ? undefined : crewOnlyFirstmate(this.options);
     const model = resolveModel(this.options, this.localSeat);
