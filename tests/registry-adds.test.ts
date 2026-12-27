@@ -147,11 +147,13 @@ describe("the nightly job", () => {
 
 describe("a total", () => {
   it("is rounded down to two figures, and nothing under ten, for every number to 200,000", () => {
+    const wrong: number[] = [];
     for (let count = 0; count <= 200_000; count++) {
       const digits = String(count);
       const expected = count < 10 ? 0 : Number(digits.slice(0, 2).padEnd(digits.length, "0"));
-      if (roundedDown(count) !== expected) expect(roundedDown(count), digits).toBe(expected);
+      if (roundedDown(count) !== expected) wrong.push(count);
     }
+    expect(wrong).toEqual([]);
   });
 
   it("only changes by an answer that holds totals, for every file before and every answer", () => {

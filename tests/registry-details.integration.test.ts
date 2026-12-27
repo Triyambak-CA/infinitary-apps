@@ -197,9 +197,9 @@ describe("a panel's preview", () => {
   it.each([
     ["one byte over 300,000", pngOfBytes(300_001), "is 300,001 bytes"],
     ["another width", pngOf(641, 400), "is 641 pixels wide"],
-    ["a comment", pngOf(640, 400, { parts: [["tEXt", "Author\0Mona"]] }), "holds details nobody"],
-    ["where it was taken", pngOf(640, 400, { parts: [["eXIf", "MM\0*"]] }), "holds details nobody"],
-    ["a program's own data", pngOf(640, 400, { parts: [["prVt", "x"]] }), "holds details nobody"],
+    ["a comment", pngOf(640, 400, { parts: [["tEXt", "Author\0Mona"]] }), "details nobody"],
+    ["where it was taken", pngOf(640, 400, { parts: [["eXIf", "MM\0*"]] }), "details nobody"],
+    ["a program's own data", pngOf(640, 400, { parts: [["prVt", "x"]] }), "details nobody"],
     ["a color profile", pngOf(640, 400, { parts: [["iCCP", "My screen"]] }), "a color profile"],
     [
       "words in a part too long to be drawn",
