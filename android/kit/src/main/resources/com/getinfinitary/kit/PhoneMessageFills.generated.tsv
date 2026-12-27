@@ -10294,6 +10294,9 @@ taskTimeTitle
 taskTimeUnderMinute		
 taskTimeWholeClosed	duration	
 taskTimeWholeOpen	duration	
+taskWaitAllowanceLevel	level	
+taskWaitAllowancePlan		
+taskWaitAllowanceProvider	provider	
 taskWaitBackgroundRunningSince	time	
 taskWaitBackgroundWork		
 taskWaitBacklog		
@@ -10308,6 +10311,8 @@ taskWaitDueRead	time
 taskWaitDueReset	time	
 taskWaitDueStart	time	
 taskWaitLabelRecorded	label,time	
+taskWaitLevelModel	level	
+taskWaitLevelModelPictures	level	
 taskWaitLine	event,label	
 taskWaitLineRecorded	event,label,time	
 taskWaitNextCheckBack	time	

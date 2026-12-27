@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "under 1m";
 "taskTimeWholeClosed" = "%1$@ from created to closed";
 "taskTimeWholeOpen" = "%1$@ from created to now, still open";
+"taskWaitAllowanceLevel" = "%1$@ model allowance";
+"taskWaitAllowancePlan" = "Plan allowance";
+"taskWaitAllowanceProvider" = "%1$@ allowance";
 "taskWaitBackgroundRunningSince" = "Background work · running since %1$@";
 "taskWaitBackgroundWork" = "Background work";
 "taskWaitBacklog" = "Waiting for Start";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "reset was due %1$@";
 "taskWaitDueStart" = "start time was due %1$@";
 "taskWaitLabelRecorded" = "%1$@ · wait recorded %2$@";
+"taskWaitLevelModel" = "%1$@ model";
+"taskWaitLevelModelPictures" = "%1$@ model that reads pictures";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · wait recorded %3$@";
 "taskWaitNextCheckBack" = "check-back %1$@";

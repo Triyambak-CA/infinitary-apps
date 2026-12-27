@@ -11345,6 +11345,9 @@
     <string name="taskTimeUnderMinute">unter 1 Min</string>
     <string name="taskTimeWholeClosed">%1$s von der Erstellung bis zum Abschluss</string>
     <string name="taskTimeWholeOpen">%1$s von der Erstellung bis jetzt, noch offen</string>
+    <string name="taskWaitAllowanceLevel">Kontingent eines Modells der Stufe %1$s</string>
+    <string name="taskWaitAllowancePlan">Kontingent des Tarifs</string>
+    <string name="taskWaitAllowanceProvider">Kontingent von %1$s</string>
     <string name="taskWaitBackgroundRunningSince">Hintergrundarbeit · läuft seit %1$s</string>
     <string name="taskWaitBackgroundWork">Hintergrundarbeit</string>
     <string name="taskWaitBacklog">Wartet auf Starten</string>
@@ -11359,6 +11362,8 @@
     <string name="taskWaitDueReset">Zurücksetzung war fällig %1$s</string>
     <string name="taskWaitDueStart">Startzeit war fällig %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · Warten festgehalten %2$s</string>
+    <string name="taskWaitLevelModel">Modell der Stufe %1$s</string>
+    <string name="taskWaitLevelModelPictures">Modell der Stufe %1$s, das Bilder liest</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · Warten festgehalten %3$s</string>
     <string name="taskWaitNextCheckBack">nächster Blick %1$s</string>

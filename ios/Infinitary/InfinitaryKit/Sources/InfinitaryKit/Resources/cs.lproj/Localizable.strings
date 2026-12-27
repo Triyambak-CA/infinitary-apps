@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "méně než 1 min";
 "taskTimeWholeClosed" = "%1$@ od vytvoření do uzavření";
 "taskTimeWholeOpen" = "%1$@ od vytvoření do této chvíle, stále otevřený";
+"taskWaitAllowanceLevel" = "Limit modelu úrovně %1$@";
+"taskWaitAllowancePlan" = "Limit tarifu";
+"taskWaitAllowanceProvider" = "Limit poskytovatele %1$@";
 "taskWaitBackgroundRunningSince" = "Práce na pozadí · běží od %1$@";
 "taskWaitBackgroundWork" = "Práce na pozadí";
 "taskWaitBacklog" = "Čeká na „Spustit“";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "obnovení mělo proběhnout v %1$@";
 "taskWaitDueStart" = "spuštění mělo proběhnout v %1$@";
 "taskWaitLabelRecorded" = "%1$@ · čekání zaznamenáno v %2$@";
+"taskWaitLevelModel" = "Model úrovně %1$@";
+"taskWaitLevelModelPictures" = "Model úrovně %1$@, který čte obrázky";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · čekání zaznamenáno v %3$@";
 "taskWaitNextCheckBack" = "znovu se podívá v %1$@";

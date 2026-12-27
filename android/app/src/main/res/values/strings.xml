@@ -11345,6 +11345,9 @@
     <string name="taskTimeUnderMinute">under 1m</string>
     <string name="taskTimeWholeClosed">%1$s from created to closed</string>
     <string name="taskTimeWholeOpen">%1$s from created to now, still open</string>
+    <string name="taskWaitAllowanceLevel">%1$s model allowance</string>
+    <string name="taskWaitAllowancePlan">Plan allowance</string>
+    <string name="taskWaitAllowanceProvider">%1$s allowance</string>
     <string name="taskWaitBackgroundRunningSince">Background work · running since %1$s</string>
     <string name="taskWaitBackgroundWork">Background work</string>
     <string name="taskWaitBacklog">Waiting for Start</string>
@@ -11359,6 +11362,8 @@
     <string name="taskWaitDueReset">reset was due %1$s</string>
     <string name="taskWaitDueStart">start time was due %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · wait recorded %2$s</string>
+    <string name="taskWaitLevelModel">%1$s model</string>
+    <string name="taskWaitLevelModelPictures">%1$s model that reads pictures</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · wait recorded %3$s</string>
     <string name="taskWaitNextCheckBack">check-back %1$s</string>

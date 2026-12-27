@@ -12043,6 +12043,9 @@
     <string name="taskTimeUnderMinute">меньше 1 мин</string>
     <string name="taskTimeWholeClosed">%1$s от создания до закрытия</string>
     <string name="taskTimeWholeOpen">%1$s от создания до сейчас, ещё открыта</string>
+    <string name="taskWaitAllowanceLevel">Лимит модели уровня %1$s</string>
+    <string name="taskWaitAllowancePlan">Лимит тарифа</string>
+    <string name="taskWaitAllowanceProvider">Лимит %1$s</string>
     <string name="taskWaitBackgroundRunningSince">Фоновая работа · выполняется с %1$s</string>
     <string name="taskWaitBackgroundWork">Фоновая работа</string>
     <string name="taskWaitBacklog">Ждёт «Запустить»</string>
@@ -12057,6 +12060,8 @@
     <string name="taskWaitDueReset">сброс лимита был назначен на %1$s</string>
     <string name="taskWaitDueStart">запуск был назначен на %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · ожидание записано %2$s</string>
+    <string name="taskWaitLevelModel">Модель уровня %1$s</string>
+    <string name="taskWaitLevelModelPictures">Модель уровня %1$s, которая читает изображения</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · ожидание записано %3$s</string>
     <string name="taskWaitNextCheckBack">возврат к работе в %1$s</string>

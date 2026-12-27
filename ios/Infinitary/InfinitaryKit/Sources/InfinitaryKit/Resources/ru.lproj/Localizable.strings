@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "меньше 1 мин";
 "taskTimeWholeClosed" = "%1$@ от создания до закрытия";
 "taskTimeWholeOpen" = "%1$@ от создания до сейчас, ещё открыта";
+"taskWaitAllowanceLevel" = "Лимит модели уровня %1$@";
+"taskWaitAllowancePlan" = "Лимит тарифа";
+"taskWaitAllowanceProvider" = "Лимит %1$@";
 "taskWaitBackgroundRunningSince" = "Фоновая работа · выполняется с %1$@";
 "taskWaitBackgroundWork" = "Фоновая работа";
 "taskWaitBacklog" = "Ждёт «Запустить»";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "сброс лимита был назначен на %1$@";
 "taskWaitDueStart" = "запуск был назначен на %1$@";
 "taskWaitLabelRecorded" = "%1$@ · ожидание записано %2$@";
+"taskWaitLevelModel" = "Модель уровня %1$@";
+"taskWaitLevelModelPictures" = "Модель уровня %1$@, которая читает изображения";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · ожидание записано %3$@";
 "taskWaitNextCheckBack" = "возврат к работе в %1$@";

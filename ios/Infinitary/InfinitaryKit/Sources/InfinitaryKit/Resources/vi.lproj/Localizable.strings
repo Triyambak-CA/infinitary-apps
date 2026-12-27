@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "dưới 1 phút";
 "taskTimeWholeClosed" = "%1$@ từ lúc tạo đến lúc đóng";
 "taskTimeWholeOpen" = "%1$@ từ lúc tạo đến giờ, vẫn đang mở";
+"taskWaitAllowanceLevel" = "Hạn mức của mô hình mức %1$@";
+"taskWaitAllowancePlan" = "Hạn mức của gói";
+"taskWaitAllowanceProvider" = "Hạn mức của %1$@";
 "taskWaitBackgroundRunningSince" = "Công việc chạy nền · đang chạy từ %1$@";
 "taskWaitBackgroundWork" = "Công việc chạy nền";
 "taskWaitBacklog" = "Đang chờ Bắt đầu";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "đến hạn đặt lại lúc %1$@";
 "taskWaitDueStart" = "đến giờ bắt đầu lúc %1$@";
 "taskWaitLabelRecorded" = "%1$@ · ghi nhận chờ lúc %2$@";
+"taskWaitLevelModel" = "Mô hình mức %1$@";
+"taskWaitLevelModelPictures" = "Mô hình mức %1$@ đọc được hình ảnh";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · ghi nhận chờ lúc %3$@";
 "taskWaitNextCheckBack" = "kiểm tra lại %1$@";

@@ -10300,6 +10300,9 @@ public enum PhoneMessages {
     public static func `taskTimeUnderMinute`() -> String { PhoneWords.format("taskTimeUnderMinute", []) }
     public static func `taskTimeWholeClosed`(`duration`: String) -> String { PhoneWords.format("taskTimeWholeClosed", [`duration`]) }
     public static func `taskTimeWholeOpen`(`duration`: String) -> String { PhoneWords.format("taskTimeWholeOpen", [`duration`]) }
+    public static func `taskWaitAllowanceLevel`(`level`: String) -> String { PhoneWords.format("taskWaitAllowanceLevel", [`level`]) }
+    public static func `taskWaitAllowancePlan`() -> String { PhoneWords.format("taskWaitAllowancePlan", []) }
+    public static func `taskWaitAllowanceProvider`(`provider`: String) -> String { PhoneWords.format("taskWaitAllowanceProvider", [`provider`]) }
     public static func `taskWaitBackgroundRunningSince`(`time`: String) -> String { PhoneWords.format("taskWaitBackgroundRunningSince", [`time`]) }
     public static func `taskWaitBackgroundWork`() -> String { PhoneWords.format("taskWaitBackgroundWork", []) }
     public static func `taskWaitBacklog`() -> String { PhoneWords.format("taskWaitBacklog", []) }
@@ -10314,6 +10317,8 @@ public enum PhoneMessages {
     public static func `taskWaitDueReset`(`time`: String) -> String { PhoneWords.format("taskWaitDueReset", [`time`]) }
     public static func `taskWaitDueStart`(`time`: String) -> String { PhoneWords.format("taskWaitDueStart", [`time`]) }
     public static func `taskWaitLabelRecorded`(`label`: String, `time`: String) -> String { PhoneWords.format("taskWaitLabelRecorded", [`label`, `time`]) }
+    public static func `taskWaitLevelModel`(`level`: String) -> String { PhoneWords.format("taskWaitLevelModel", [`level`]) }
+    public static func `taskWaitLevelModelPictures`(`level`: String) -> String { PhoneWords.format("taskWaitLevelModelPictures", [`level`]) }
     public static func `taskWaitLine`(`event`: String, `label`: String) -> String { PhoneWords.format("taskWaitLine", [`event`, `label`]) }
     public static func `taskWaitLineRecorded`(`event`: String, `label`: String, `time`: String) -> String { PhoneWords.format("taskWaitLineRecorded", [`event`, `label`, `time`]) }
     public static func `taskWaitNextCheckBack`(`time`: String) -> String { PhoneWords.format("taskWaitNextCheckBack", [`time`]) }
@@ -21093,6 +21098,9 @@ extension PhoneWords {
         "taskTimeUnderMinute": [],
         "taskTimeWholeClosed": ["duration"],
         "taskTimeWholeOpen": ["duration"],
+        "taskWaitAllowanceLevel": ["level"],
+        "taskWaitAllowancePlan": [],
+        "taskWaitAllowanceProvider": ["provider"],
         "taskWaitBackgroundRunningSince": ["time"],
         "taskWaitBackgroundWork": [],
         "taskWaitBacklog": [],
@@ -21107,6 +21115,8 @@ extension PhoneWords {
         "taskWaitDueReset": ["time"],
         "taskWaitDueStart": ["time"],
         "taskWaitLabelRecorded": ["label", "time"],
+        "taskWaitLevelModel": ["level"],
+        "taskWaitLevelModelPictures": ["level"],
         "taskWaitLine": ["event", "label"],
         "taskWaitLineRecorded": ["event", "label", "time"],
         "taskWaitNextCheckBack": ["time"],

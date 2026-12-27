@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "1分未満";
 "taskTimeWholeClosed" = "作成から終了まで %1$@";
 "taskTimeWholeOpen" = "作成から現在まで %1$@（まだ終了していません）";
+"taskWaitAllowanceLevel" = "%1$@ のモデルの利用枠";
+"taskWaitAllowancePlan" = "プランの利用枠";
+"taskWaitAllowanceProvider" = "%1$@ の利用枠";
 "taskWaitBackgroundRunningSince" = "バックグラウンド処理 · %1$@ から実行中";
 "taskWaitBackgroundWork" = "バックグラウンド処理";
 "taskWaitBacklog" = "開始待ち";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "リセットは %1$@ の予定でした";
 "taskWaitDueStart" = "開始は %1$@ の予定でした";
 "taskWaitLabelRecorded" = "%1$@ · %2$@ に待機を記録";
+"taskWaitLevelModel" = "%1$@ のモデル";
+"taskWaitLevelModelPictures" = "画像を読める %1$@ のモデル";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · %3$@ に待機を記録";
 "taskWaitNextCheckBack" = "再確認 %1$@";

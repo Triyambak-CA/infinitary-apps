@@ -341555,6 +341555,113 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `${duration} from created to now, still open`;
   }
+  function taskWaitAllowanceLevel(input) {
+    const level = input.level;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رصيد نموذج من مستوى ${level}`;
+      case "cs":
+        return `Limit modelu úrovně ${level}`;
+      case "de":
+        return `Kontingent eines Modells der Stufe ${level}`;
+      case "es":
+        return `Asignación de un modelo de nivel ${level}`;
+      case "fr":
+        return `Allocation d’un modèle de niveau ${level}`;
+      case "ja":
+        return `${level} のモデルの利用枠`;
+      case "ko":
+        return `${level} 모델 사용 한도`;
+      case "pl":
+        return `Limit modelu poziomu ${level}`;
+      case "pt-BR":
+        return `Franquia de um modelo de nível ${level}`;
+      case "ru":
+        return `Лимит модели уровня ${level}`;
+      case "vi":
+        return `Hạn mức của mô hình mức ${level}`;
+      case "zh-Hans":
+        return `${level} 级别模型的额度`;
+      case "zh-Hant":
+        return `${level} 級別模型的額度`;
+      case "en-XA":
+        return `[${level} ɱöðéļ áļļöŵáñçé ~~~~~~]`;
+      case "ar-XB":
+        return `${level}‮ model allowance‬`;
+    }
+    return `${level} model allowance`;
+  }
+  function taskWaitAllowancePlan() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `رصيد الباقة`;
+      case "cs":
+        return `Limit tarifu`;
+      case "de":
+        return `Kontingent des Tarifs`;
+      case "es":
+        return `Asignación del plan`;
+      case "fr":
+        return `Allocation du forfait`;
+      case "ja":
+        return `プランの利用枠`;
+      case "ko":
+        return `요금제 사용 한도`;
+      case "pl":
+        return `Limit planu`;
+      case "pt-BR":
+        return `Franquia do plano`;
+      case "ru":
+        return `Лимит тарифа`;
+      case "vi":
+        return `Hạn mức của gói`;
+      case "zh-Hans":
+        return `套餐额度`;
+      case "zh-Hant":
+        return `方案額度`;
+      case "en-XA":
+        return `[Þļáñ áļļöŵáñçé ~~~~~]`;
+      case "ar-XB":
+        return `‮Plan allowance‬`;
+    }
+    return `Plan allowance`;
+  }
+  function taskWaitAllowanceProvider(input) {
+    const provider = input.provider;
+    switch (currentLanguage()) {
+      case "ar":
+        return `رصيد ${provider}`;
+      case "cs":
+        return `Limit poskytovatele ${provider}`;
+      case "de":
+        return `Kontingent von ${provider}`;
+      case "es":
+        return `Asignación de ${provider}`;
+      case "fr":
+        return `Allocation de ${provider}`;
+      case "ja":
+        return `${provider} の利用枠`;
+      case "ko":
+        return `${provider} 사용 한도`;
+      case "pl":
+        return `Limit dostawcy ${provider}`;
+      case "pt-BR":
+        return `Franquia de ${provider}`;
+      case "ru":
+        return `Лимит ${provider}`;
+      case "vi":
+        return `Hạn mức của ${provider}`;
+      case "zh-Hans":
+        return `${provider} 额度`;
+      case "zh-Hant":
+        return `${provider} 額度`;
+      case "en-XA":
+        return `[${provider} áļļöŵáñçé ~~~~]`;
+      case "ar-XB":
+        return `${provider}‮ allowance‬`;
+    }
+    return `${provider} allowance`;
+  }
   function taskWaitBackgroundRunningSince(input) {
     const time = input.time;
     switch (currentLanguage()) {
@@ -342060,6 +342167,78 @@ var PhoneCardCatalog = (function(exports) {
         return `${label}‮ · wait recorded ‬${time}`;
     }
     return `${label} · wait recorded ${time}`;
+  }
+  function taskWaitLevelModel(input) {
+    const level = input.level;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نموذج من مستوى ${level}`;
+      case "cs":
+        return `Model úrovně ${level}`;
+      case "de":
+        return `Modell der Stufe ${level}`;
+      case "es":
+        return `Modelo de nivel ${level}`;
+      case "fr":
+        return `Modèle de niveau ${level}`;
+      case "ja":
+        return `${level} のモデル`;
+      case "ko":
+        return `${level} 모델`;
+      case "pl":
+        return `Model poziomu ${level}`;
+      case "pt-BR":
+        return `Modelo de nível ${level}`;
+      case "ru":
+        return `Модель уровня ${level}`;
+      case "vi":
+        return `Mô hình mức ${level}`;
+      case "zh-Hans":
+        return `${level} 级别的模型`;
+      case "zh-Hant":
+        return `${level} 級別的模型`;
+      case "en-XA":
+        return `[${level} ɱöðéļ ~~]`;
+      case "ar-XB":
+        return `${level}‮ model‬`;
+    }
+    return `${level} model`;
+  }
+  function taskWaitLevelModelPictures(input) {
+    const level = input.level;
+    switch (currentLanguage()) {
+      case "ar":
+        return `نموذج من مستوى ${level} يقرأ الصور`;
+      case "cs":
+        return `Model úrovně ${level}, který čte obrázky`;
+      case "de":
+        return `Modell der Stufe ${level}, das Bilder liest`;
+      case "es":
+        return `Modelo de nivel ${level} que lee imágenes`;
+      case "fr":
+        return `Modèle de niveau ${level} qui lit les images`;
+      case "ja":
+        return `画像を読める ${level} のモデル`;
+      case "ko":
+        return `이미지를 읽는 ${level} 모델`;
+      case "pl":
+        return `Model poziomu ${level}, który czyta obrazy`;
+      case "pt-BR":
+        return `Modelo de nível ${level} que lê imagens`;
+      case "ru":
+        return `Модель уровня ${level}, которая читает изображения`;
+      case "vi":
+        return `Mô hình mức ${level} đọc được hình ảnh`;
+      case "zh-Hans":
+        return `能读图片的 ${level} 级别模型`;
+      case "zh-Hant":
+        return `能讀圖片的 ${level} 級別模型`;
+      case "en-XA":
+        return `[${level} ɱöðéļ ţĥáţ ŕéáðš þîçţûŕéš ~~~~~~~~~]`;
+      case "ar-XB":
+        return `${level}‮ model that reads pictures‬`;
+    }
+    return `${level} model that reads pictures`;
   }
   function taskWaitLine(input) {
     const event = input.event;
@@ -369523,6 +369702,9 @@ var PhoneCardCatalog = (function(exports) {
     taskTimeUnderMinute,
     taskTimeWholeClosed,
     taskTimeWholeOpen,
+    taskWaitAllowanceLevel,
+    taskWaitAllowancePlan,
+    taskWaitAllowanceProvider,
     taskWaitBackgroundRunningSince,
     taskWaitBackgroundWork,
     taskWaitBacklog,
@@ -369537,6 +369719,8 @@ var PhoneCardCatalog = (function(exports) {
     taskWaitDueReset,
     taskWaitDueStart,
     taskWaitLabelRecorded,
+    taskWaitLevelModel,
+    taskWaitLevelModelPictures,
     taskWaitLine,
     taskWaitLineRecorded,
     taskWaitNextCheckBack,
@@ -378915,6 +379099,9 @@ var PhoneCardCatalog = (function(exports) {
     "taskTimeUnderMinute": [],
     "taskTimeWholeClosed": ["duration"],
     "taskTimeWholeOpen": ["duration"],
+    "taskWaitAllowanceLevel": ["level"],
+    "taskWaitAllowancePlan": [],
+    "taskWaitAllowanceProvider": ["provider"],
     "taskWaitBackgroundRunningSince": ["time"],
     "taskWaitBackgroundWork": [],
     "taskWaitBacklog": [],
@@ -378929,6 +379116,8 @@ var PhoneCardCatalog = (function(exports) {
     "taskWaitDueReset": ["time"],
     "taskWaitDueStart": ["time"],
     "taskWaitLabelRecorded": ["label", "time"],
+    "taskWaitLevelModel": ["level"],
+    "taskWaitLevelModelPictures": ["level"],
     "taskWaitLine": ["event", "label"],
     "taskWaitLineRecorded": ["event", "label", "time"],
     "taskWaitNextCheckBack": ["time"],
@@ -388312,6 +388501,9 @@ var PhoneCardCatalog = (function(exports) {
     taskTimeUnderMinute,
     taskTimeWholeClosed,
     taskTimeWholeOpen,
+    taskWaitAllowanceLevel,
+    taskWaitAllowancePlan,
+    taskWaitAllowanceProvider,
     taskWaitBackgroundRunningSince,
     taskWaitBackgroundWork,
     taskWaitBacklog,
@@ -388326,6 +388518,8 @@ var PhoneCardCatalog = (function(exports) {
     taskWaitDueReset,
     taskWaitDueStart,
     taskWaitLabelRecorded,
+    taskWaitLevelModel,
+    taskWaitLevelModelPictures,
     taskWaitLine,
     taskWaitLineRecorded,
     taskWaitNextCheckBack,

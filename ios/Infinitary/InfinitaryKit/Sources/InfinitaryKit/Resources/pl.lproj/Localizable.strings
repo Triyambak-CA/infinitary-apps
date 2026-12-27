@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "poniżej 1 min";
 "taskTimeWholeClosed" = "%1$@ od utworzenia do zamknięcia";
 "taskTimeWholeOpen" = "%1$@ od utworzenia do teraz, nadal otwarte";
+"taskWaitAllowanceLevel" = "Limit modelu poziomu %1$@";
+"taskWaitAllowancePlan" = "Limit planu";
+"taskWaitAllowanceProvider" = "Limit dostawcy %1$@";
 "taskWaitBackgroundRunningSince" = "Praca w tle · trwa od %1$@";
 "taskWaitBackgroundWork" = "Praca w tle";
 "taskWaitBacklog" = "Czeka na „Uruchom”";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "reset: termin minął %1$@";
 "taskWaitDueStart" = "czas uruchomienia minął %1$@";
 "taskWaitLabelRecorded" = "%1$@ · oczekiwanie zapisano %2$@";
+"taskWaitLevelModel" = "Model poziomu %1$@";
+"taskWaitLevelModelPictures" = "Model poziomu %1$@, który czyta obrazy";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · oczekiwanie zapisano %3$@";
 "taskWaitNextCheckBack" = "ponowne sprawdzenie %1$@";

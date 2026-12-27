@@ -10996,6 +10996,9 @@
     <string name="taskTimeUnderMinute">不到 1 分</string>
     <string name="taskTimeWholeClosed">从创建到关闭共 %1$s</string>
     <string name="taskTimeWholeOpen">从创建到现在共 %1$s，仍未关闭</string>
+    <string name="taskWaitAllowanceLevel">%1$s 级别模型的额度</string>
+    <string name="taskWaitAllowancePlan">套餐额度</string>
+    <string name="taskWaitAllowanceProvider">%1$s 额度</string>
     <string name="taskWaitBackgroundRunningSince">后台工作 · 自 %1$s 起运行</string>
     <string name="taskWaitBackgroundWork">后台工作</string>
     <string name="taskWaitBacklog">等待开始</string>
@@ -11010,6 +11013,8 @@
     <string name="taskWaitDueReset">重置原定于 %1$s</string>
     <string name="taskWaitDueStart">开始时间原定于 %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · 等待记录于 %2$s</string>
+    <string name="taskWaitLevelModel">%1$s 级别的模型</string>
+    <string name="taskWaitLevelModelPictures">能读图片的 %1$s 级别模型</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · 等待记录于 %3$s</string>
     <string name="taskWaitNextCheckBack">回头查看 %1$s</string>

@@ -12043,6 +12043,9 @@
     <string name="taskTimeUnderMinute">méně než 1 min</string>
     <string name="taskTimeWholeClosed">%1$s od vytvoření do uzavření</string>
     <string name="taskTimeWholeOpen">%1$s od vytvoření do této chvíle, stále otevřený</string>
+    <string name="taskWaitAllowanceLevel">Limit modelu úrovně %1$s</string>
+    <string name="taskWaitAllowancePlan">Limit tarifu</string>
+    <string name="taskWaitAllowanceProvider">Limit poskytovatele %1$s</string>
     <string name="taskWaitBackgroundRunningSince">Práce na pozadí · běží od %1$s</string>
     <string name="taskWaitBackgroundWork">Práce na pozadí</string>
     <string name="taskWaitBacklog">Čeká na „Spustit“</string>
@@ -12057,6 +12060,8 @@
     <string name="taskWaitDueReset">obnovení mělo proběhnout v %1$s</string>
     <string name="taskWaitDueStart">spuštění mělo proběhnout v %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · čekání zaznamenáno v %2$s</string>
+    <string name="taskWaitLevelModel">Model úrovně %1$s</string>
+    <string name="taskWaitLevelModelPictures">Model úrovně %1$s, který čte obrázky</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · čekání zaznamenáno v %3$s</string>
     <string name="taskWaitNextCheckBack">znovu se podívá v %1$s</string>

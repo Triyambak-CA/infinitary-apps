@@ -10996,6 +10996,9 @@
     <string name="taskTimeUnderMinute">1分未満</string>
     <string name="taskTimeWholeClosed">作成から終了まで %1$s</string>
     <string name="taskTimeWholeOpen">作成から現在まで %1$s（まだ終了していません）</string>
+    <string name="taskWaitAllowanceLevel">%1$s のモデルの利用枠</string>
+    <string name="taskWaitAllowancePlan">プランの利用枠</string>
+    <string name="taskWaitAllowanceProvider">%1$s の利用枠</string>
     <string name="taskWaitBackgroundRunningSince">バックグラウンド処理 · %1$s から実行中</string>
     <string name="taskWaitBackgroundWork">バックグラウンド処理</string>
     <string name="taskWaitBacklog">開始待ち</string>
@@ -11010,6 +11013,8 @@
     <string name="taskWaitDueReset">リセットは %1$s の予定でした</string>
     <string name="taskWaitDueStart">開始は %1$s の予定でした</string>
     <string name="taskWaitLabelRecorded">%1$s · %2$s に待機を記録</string>
+    <string name="taskWaitLevelModel">%1$s のモデル</string>
+    <string name="taskWaitLevelModelPictures">画像を読める %1$s のモデル</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · %3$s に待機を記録</string>
     <string name="taskWaitNextCheckBack">再確認 %1$s</string>

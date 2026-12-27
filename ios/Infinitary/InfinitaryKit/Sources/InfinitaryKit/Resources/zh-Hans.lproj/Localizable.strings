@@ -9946,6 +9946,9 @@
 "taskTimeUnderMinute" = "不到 1 分";
 "taskTimeWholeClosed" = "从创建到关闭共 %1$@";
 "taskTimeWholeOpen" = "从创建到现在共 %1$@，仍未关闭";
+"taskWaitAllowanceLevel" = "%1$@ 级别模型的额度";
+"taskWaitAllowancePlan" = "套餐额度";
+"taskWaitAllowanceProvider" = "%1$@ 额度";
 "taskWaitBackgroundRunningSince" = "后台工作 · 自 %1$@ 起运行";
 "taskWaitBackgroundWork" = "后台工作";
 "taskWaitBacklog" = "等待开始";
@@ -9960,6 +9963,8 @@
 "taskWaitDueReset" = "重置原定于 %1$@";
 "taskWaitDueStart" = "开始时间原定于 %1$@";
 "taskWaitLabelRecorded" = "%1$@ · 等待记录于 %2$@";
+"taskWaitLevelModel" = "%1$@ 级别的模型";
+"taskWaitLevelModelPictures" = "能读图片的 %1$@ 级别模型";
 "taskWaitLine" = "%2$@ · %1$@";
 "taskWaitLineRecorded" = "%2$@ · %1$@ · 等待记录于 %3$@";
 "taskWaitNextCheckBack" = "回头查看 %1$@";

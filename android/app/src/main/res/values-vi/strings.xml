@@ -10996,6 +10996,9 @@
     <string name="taskTimeUnderMinute">dưới 1 phút</string>
     <string name="taskTimeWholeClosed">%1$s từ lúc tạo đến lúc đóng</string>
     <string name="taskTimeWholeOpen">%1$s từ lúc tạo đến giờ, vẫn đang mở</string>
+    <string name="taskWaitAllowanceLevel">Hạn mức của mô hình mức %1$s</string>
+    <string name="taskWaitAllowancePlan">Hạn mức của gói</string>
+    <string name="taskWaitAllowanceProvider">Hạn mức của %1$s</string>
     <string name="taskWaitBackgroundRunningSince">Công việc chạy nền · đang chạy từ %1$s</string>
     <string name="taskWaitBackgroundWork">Công việc chạy nền</string>
     <string name="taskWaitBacklog">Đang chờ Bắt đầu</string>
@@ -11010,6 +11013,8 @@
     <string name="taskWaitDueReset">đến hạn đặt lại lúc %1$s</string>
     <string name="taskWaitDueStart">đến giờ bắt đầu lúc %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · ghi nhận chờ lúc %2$s</string>
+    <string name="taskWaitLevelModel">Mô hình mức %1$s</string>
+    <string name="taskWaitLevelModelPictures">Mô hình mức %1$s đọc được hình ảnh</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · ghi nhận chờ lúc %3$s</string>
     <string name="taskWaitNextCheckBack">kiểm tra lại %1$s</string>

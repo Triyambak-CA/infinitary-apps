@@ -10996,6 +10996,9 @@
     <string name="taskTimeUnderMinute">1분 미만</string>
     <string name="taskTimeWholeClosed">생성부터 종료까지 %1$s</string>
     <string name="taskTimeWholeOpen">생성부터 지금까지 %1$s, 아직 열려 있음</string>
+    <string name="taskWaitAllowanceLevel">%1$s 모델 사용 한도</string>
+    <string name="taskWaitAllowancePlan">요금제 사용 한도</string>
+    <string name="taskWaitAllowanceProvider">%1$s 사용 한도</string>
     <string name="taskWaitBackgroundRunningSince">백그라운드 작업 · %1$s부터 실행 중</string>
     <string name="taskWaitBackgroundWork">백그라운드 작업</string>
     <string name="taskWaitBacklog">시작 대기 중</string>
@@ -11010,6 +11013,8 @@
     <string name="taskWaitDueReset">한도 초기화 예정 시각 %1$s 지남</string>
     <string name="taskWaitDueStart">시작 예정 시각 %1$s 지남</string>
     <string name="taskWaitLabelRecorded">%1$s · %2$s에 기다림 기록됨</string>
+    <string name="taskWaitLevelModel">%1$s 모델</string>
+    <string name="taskWaitLevelModelPictures">이미지를 읽는 %1$s 모델</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · %3$s에 기다림 기록됨</string>
     <string name="taskWaitNextCheckBack">다시 살펴보기 %1$s</string>

@@ -12741,6 +12741,9 @@
     <string name="taskTimeUnderMinute">أقل من دقيقة</string>
     <string name="taskTimeWholeClosed">%1$s من الإنشاء إلى الإغلاق</string>
     <string name="taskTimeWholeOpen">%1$s من الإنشاء حتى الآن، وما زالت مفتوحة</string>
+    <string name="taskWaitAllowanceLevel">رصيد نموذج من مستوى %1$s</string>
+    <string name="taskWaitAllowancePlan">رصيد الباقة</string>
+    <string name="taskWaitAllowanceProvider">رصيد %1$s</string>
     <string name="taskWaitBackgroundRunningSince">العمل في الخلفية · قيد التشغيل منذ %1$s</string>
     <string name="taskWaitBackgroundWork">العمل في الخلفية</string>
     <string name="taskWaitBacklog">بانتظار «بدء»</string>
@@ -12755,6 +12758,8 @@
     <string name="taskWaitDueReset">كانت إعادة التعيين مستحقة %1$s</string>
     <string name="taskWaitDueStart">كان وقت البدء مستحقًا %1$s</string>
     <string name="taskWaitLabelRecorded">%1$s · سُجّل الانتظار %2$s</string>
+    <string name="taskWaitLevelModel">نموذج من مستوى %1$s</string>
+    <string name="taskWaitLevelModelPictures">نموذج من مستوى %1$s يقرأ الصور</string>
     <string name="taskWaitLine">%2$s · %1$s</string>
     <string name="taskWaitLineRecorded">%2$s · %1$s · سُجّل الانتظار %3$s</string>
     <string name="taskWaitNextCheckBack">العودة للتحقق %1$s</string>
