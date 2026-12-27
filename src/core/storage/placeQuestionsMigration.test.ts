@@ -222,14 +222,18 @@ describe("a reason a place gave before its words were marked", () => {
     if (!outcome || !("why" in outcome)) throw new Error("no reason was kept");
     return outcome.why;
   };
+  const labelOf = ({ label }: IntegrationAsk): string => {
+    if (!label) throw new Error("the call has no label");
+    return label;
+  };
   const line = (kept: IntegrationAsk) =>
     kept.outcome?.kind === "unknown"
       ? said("recordNoteMergeWriteUnknown", {
-          call: kept.label,
+          call: labelOf(kept),
           place: kept.place,
           why: whyOf(kept),
         })
-      : said("recordNoteMergeWriteRefused", { call: kept.label, why: whyOf(kept) });
+      : said("recordNoteMergeWriteRefused", { call: labelOf(kept), why: whyOf(kept) });
   const told = (tasks: TaskService, kept: IntegrationAsk) =>
     tasks.note("t-1", line(kept), { news: false, feed: true, actor: "host" });
 

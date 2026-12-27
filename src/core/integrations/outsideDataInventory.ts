@@ -49,7 +49,7 @@ export function legacyOutsideCalls(
       ];
     return connections.flatMap((connection) =>
       connection.fence && connection.kept
-        ? [calls(connection.fence, [connection.id], [connection.name])]
+        ? [calls(connection.fence, [connection.id], connection.name ? [connection.name] : [])]
         : [],
     );
   });
