@@ -28,6 +28,7 @@ import {
   resolveCommit,
   reviewDiffBase,
 } from "./changeReading";
+import { CLONE_SETTINGS_FOLDER } from "./cloneSettings";
 import { forgeAuthRequired } from "./forgeAuth";
 import {
   APP_GIT_EMAIL,
@@ -70,6 +71,7 @@ import {
 } from "./taskBranches";
 import {
   bindCloneRemote,
+  bringTaskBranch,
   forgetTaskClone,
   giveToClone,
   makeTaskClone,
@@ -1256,7 +1258,7 @@ export class WorkspaceService {
     beforeDispatch?: (head?: string) => string | undefined,
   ): Promise<{ mode: "fast-forward" | "merge"; into: string; landed?: LocalLanding }> {
     const { repoDir, branch, authored } = workspace;
-    await syncTaskClone(workspace.cwd);
+    await bringTaskBranch(workspace.cwd);
     const head = await git(repoDir, ["rev-parse", `${branch}^{commit}`]);
     const current = await git(repoDir, ["symbolic-ref", "--quiet", "--short", "HEAD"]).catch(
       () => "",
@@ -1480,7 +1482,7 @@ export class WorkspaceService {
   listWorktreeDirs(): string[] {
     try {
       return readdirSync(this.paths.worktreesDir, { withFileTypes: true })
-        .filter((entry) => entry.isDirectory())
+        .filter((entry) => entry.isDirectory() && entry.name !== CLONE_SETTINGS_FOLDER)
         .map((entry) => entry.name);
     } catch {
       return [];
