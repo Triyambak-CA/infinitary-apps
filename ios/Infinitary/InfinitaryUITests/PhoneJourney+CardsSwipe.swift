@@ -40,7 +40,7 @@ extension PhoneJourney {
         XCTAssertTrue(toggle.waitForPresence(timeout: 10), app.debugDescription)
         XCTAssertEqual(toggle.value as? String, "0", "Swipe to decide must start off by default")
         waitForSteadyTarget(phoneThemeTiles)
-        // Down past Language reaches Swipe to decide; Space turns it on, Return turns it off, and tapOnPhone turns it back on.
+        // Down past Language reaches Swipe to decide; Space turns it on, Return turns it off, and toggleOnPhone turns it back on.
         app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
         app.typeKey(XCUIKeyboardKey.downArrow.rawValue, modifierFlags: [])
         app.typeKey(" ", modifierFlags: [])
@@ -49,16 +49,16 @@ extension PhoneJourney {
         app.typeKey("\n", modifierFlags: [])
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: toggle, timeout: 10),
                        .completed, "Return must turn Swipe to decide off from keyboard focus")
-        tapOnPhone(toggle)
+        toggleOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn on")
         picture("swipe-settings-on")
         // Toggle off and back on while scrolled onto the row so swipe-settings-off captures the switch itself.
-        tapOnPhone(toggle)
+        toggleOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '0'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn off")
         picture("swipe-settings-off")
-        tapOnPhone(toggle)
+        toggleOnPhone(toggle)
         XCTAssertEqual(waitForPhonePredicate(NSPredicate(format: "value == '1'"), object: toggle, timeout: 10),
                        .completed, "Swipe to decide did not turn back on")
         closeComputerDetails()
