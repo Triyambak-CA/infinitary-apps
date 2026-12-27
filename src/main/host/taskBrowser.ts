@@ -49,6 +49,7 @@ import { readInstalledBrowserPolicy } from "./chrome/chromePolicy";
 import { findInstalledBrowser, hideAppArguments, ownBrowserArguments } from "./chrome/findChrome";
 import { installedEngineOrder, openInEngine } from "./engineChoice";
 import { inputThroughFrames } from "./offscreenInput";
+import { OpeningWindows } from "./openingWindows";
 import { systemClipboard } from "./pageClipboard";
 import { givePagePrompt } from "./pagePrompt";
 import {
@@ -660,6 +661,7 @@ async function drivePage(
   end?: () => void,
   joined?: (contents: WebContents) => void,
   grants: AskGrants = new AskGrants(),
+  opening: OpeningWindows = new OpeningWindows(),
 ): Promise<HostBrowserPage> {
   taskWindows.add(win);
   const contents = win.webContents;
@@ -772,7 +774,17 @@ async function drivePage(
     }
     // A page of a browser in the kept profile is that browser's too.
     joined?.(child.webContents);
-    void drivePage(child, popup.events, open, popup.viewport, undefined, joined, grants).then(
+    opening.opened(child);
+    void drivePage(
+      child,
+      popup.events,
+      open,
+      popup.viewport,
+      undefined,
+      joined,
+      grants,
+      opening,
+    ).then(
       (page) => popup.opened(page),
       () => {
         if (!child.isDestroyed()) child.destroy();
@@ -798,6 +810,7 @@ async function drivePage(
     alive: () => !contents.isDestroyed(),
     url: () => (contents.isDestroyed() ? "" : contents.getURL()),
     clipboard: systemClipboard,
+    windowsReady: () => opening.allReady(),
   };
   const send = pageSend(shared);
   // The size it lays out at now: its own, until the core resizes it.
@@ -811,7 +824,7 @@ async function drivePage(
     if (method === "Page.javascriptDialogOpening" && params.type !== "beforeunload") dialogHeard();
     protocolMessage(shared, state, method, params, sessionId || undefined);
   });
-  await prepareProtocolPage(shared, state);
+  await prepareProtocolPage(shared, state, () => opening.guarded(win));
   await givePagePrompt(shared.sendTo);
 
   let lastStatus: number | undefined;

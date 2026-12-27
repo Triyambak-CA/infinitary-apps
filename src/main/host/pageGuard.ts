@@ -1,6 +1,15 @@
 import { BROWSER_SCHEMES } from "@core/browser/destinations";
 
 /**
+ * The stop in `openWindow`, and the guard the host runs in the new window
+ * during it, use the stack the page's own script is on. A call with this many
+ * values needs 256 KB of it, about a quarter of what the engine gives a page,
+ * so a page with less left gets the RangeError any call gives it there, and
+ * no window.
+ */
+const NEEDS_STACK = "\n    apply(() => {}, undefined, List(32768));";
+
+/**
  * What a page may not open on the Mac (docs/task-browser.md, "A page that
  * asks for a file"): printing and the color picker each put a window of
  * the Mac's on the desktop, and printing holds the whole app until it is
@@ -27,8 +36,17 @@ import { BROWSER_SCHEMES } from "@core/browser/destinations";
  * This runs in every document, a frame's too, before the page's own script,
  * tells the host through a binding whose name it removes at once, and hears
  * the host through a function a page can find but not use without `hostKey`.
+ * With `waitsForWindows` the page also stops, before it has a window it
+ * opened, until the host resumes it (`Debugger.paused` in pageProtocol.ts):
+ * for an engine that does not hold a new window itself, and never for
+ * Chrome, where the stop hangs the page.
  */
-export function pickerGuard(binding: string, answerName: string, hostKey: string): string {
+export function pickerGuard(
+  binding: string,
+  answerName: string,
+  hostKey: string,
+  waitsForWindows = false,
+): string {
   return `(() => {
   const tell = globalThis[${JSON.stringify(binding)}];
   delete globalThis[${JSON.stringify(binding)}];
@@ -38,6 +56,7 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
   const apply = Reflect.apply;
   const define = Object.defineProperty;
   const inherit = Object.create;
+  const List = Array;
   const lower = String.prototype.toLowerCase;
   const reject = Promise.reject;
   const Pending = Promise;
@@ -204,9 +223,10 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
   guardReads(globalThis.Clipboard && Clipboard.prototype);
   guardWrites(globalThis.Clipboard && Clipboard.prototype, true);
   guardCommands(globalThis.Document && Document.prototype);
-  // A window the page opens has its own guard at once in Chrome's engine, and
-  // in the built-in engine only once the host reaches it: until then this
-  // page's guard covers its clipboard reads, writes and copy commands, its
+  // A window the page opens has its own guard before this page's script goes
+  // on: Chrome's engine holds the window, and in the built-in engine this
+  // page stops here until the host has put the guard in. This page's guard
+  // also covers the window's clipboard reads, writes and copy commands, its
   // passkey requests and the windows it opens, while it keeps the globals it
   // opened with. document.open given three arguments opens a window, as the
   // HTML standard makes it window.open.
@@ -223,13 +243,16 @@ export function pickerGuard(binding: string, answerName: string, hostKey: string
     }
     return opened;
   };
+  const openWindow = (own, self, args) => {${waitsForWindows ? NEEDS_STACK : ""}
+    const opened = apply(own, self, args);${waitsForWindows ? "\n    if (opened) debugger;" : ""}
+    return guardOpened(opened);
+  };
   const guardOpen = (owner) => {
     replace(owner, "open", (own) =>
-      function open() { return guardOpened(apply(own, this, arguments)); });
+      function open() { return openWindow(own, this, arguments); });
     replace(owner.Document && owner.Document.prototype, "open", (own) =>
       function open() {
-        const made = apply(own, this, arguments);
-        return arguments.length > 2 ? guardOpened(made) : made;
+        return arguments.length > 2 ? openWindow(own, this, arguments) : apply(own, this, arguments);
       });
   };
   guardOpen(globalThis);

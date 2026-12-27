@@ -239,6 +239,12 @@ export type ProtocolPage = {
   clipboard: PageClipboard;
   /** The clipboard the page's browser keeps to itself, where it cannot reach the computer's. */
   ownClipboard?: OwnClipboard;
+  /**
+   * Settles once every window the browser's pages are opening has its guard or
+   * is gone (`OpeningWindows`), which a page that opened one waits for
+   * (`pickerGuard`). Absent in an engine that holds each new window itself.
+   */
+  windowsReady?: () => Promise<unknown>;
 };
 
 /** What a clipboard holds, in the forms a page pastes and copies: the picture is a PNG in base64, and an absent form is empty. */
@@ -388,28 +394,63 @@ async function prepareDocument(
   state: ProtocolState,
   sessionId?: string,
 ): Promise<void> {
+  await guardDocument(page, state, sessionId);
+  await furnishDocument(page, sessionId);
+}
+
+/**
+ * The guard, and the hold on frames from other sites until theirs is in. The
+ * commands leave together, before this function first waits: a window the
+ * built-in engine is making takes them before anything runs in it, while one
+ * sent after an answer waits until that window's first address has loaded.
+ */
+async function guardDocument(
+  page: ProtocolPage,
+  state: ProtocolState,
+  sessionId?: string,
+): Promise<void> {
   const { sendTo } = page;
-  if (sessionId) {
-    await sendTo("Page.enable", {}, sessionId);
-    await sendTo("Runtime.enable", {}, sessionId);
-    await sendTo("DOM.enable", {}, sessionId);
-  }
+  await Promise.all([
+    sendTo("Page.enable", {}, sessionId),
+    sendTo("Runtime.enable", {}, sessionId),
+    sendTo("Runtime.addBinding", { name: state.pickerBinding }, sessionId),
+    // What the guard's wait for a window needs. Nothing here reads a script
+    // the page dropped, so the engine keeps none for it.
+    ...(page.windowsReady
+      ? [sendTo("Debugger.enable", { maxScriptsCacheSize: 0 }, sessionId)]
+      : []),
+    sendTo(
+      "Page.addScriptToEvaluateOnNewDocument",
+      {
+        source: pickerGuard(
+          state.pickerBinding,
+          state.answerName,
+          state.holding.key,
+          page.windowsReady !== undefined,
+        ),
+        runImmediately: true,
+      },
+      sessionId,
+    ),
+    sendTo(
+      "Target.setAutoAttach",
+      { autoAttach: true, waitForDebuggerOnStart: true, flatten: true },
+      sessionId,
+    ),
+    holdReady(page, state, sessionId),
+  ]);
+}
+
+/** The rest of what a document gets (`prepareDocument`), once its guard is in. */
+async function furnishDocument(page: ProtocolPage, sessionId?: string): Promise<void> {
+  const { sendTo } = page;
+  await sendTo("DOM.enable", {}, sessionId);
   // Chromium holds each pointer move for the page's next frame, and draws a
   // window that is never shown about once a second on Linux X11 and Windows.
   // With its overlay domain on it hands over each move as it comes; the
   // domain needs `DOM.enable` first and draws nothing by itself.
   await sendTo("Overlay.enable", {}, sessionId);
   await sendTo("Page.setInterceptFileChooserDialog", { enabled: true }, sessionId);
-  await sendTo("Runtime.addBinding", { name: state.pickerBinding }, sessionId);
-  await sendTo(
-    "Page.addScriptToEvaluateOnNewDocument",
-    {
-      source: pickerGuard(state.pickerBinding, state.answerName, state.holding.key),
-      runImmediately: true,
-    },
-    sessionId,
-  );
-  await holdReady(page, state, sessionId);
   await sendTo(
     "Page.addScriptToEvaluateOnNewDocument",
     { source: IN_PAGE_LISTS, runImmediately: true },
@@ -418,11 +459,6 @@ async function prepareDocument(
   // A page nobody looks at is never in front, so it would think it is in
   // the background: no clipboard, and a site that waits to be looked at.
   await sendTo("Emulation.setFocusEmulationEnabled", { enabled: true }, sessionId);
-  await sendTo(
-    "Target.setAutoAttach",
-    { autoAttach: true, waitForDebuggerOnStart: true, flatten: true },
-    sessionId,
-  );
 }
 
 /**
@@ -445,6 +481,14 @@ export function protocolMessage(
       target: state.frames.targetOf(Number(params.backendNodeId), sessionId),
       multiple: params.mode === "selectMultiple",
     });
+    return true;
+  }
+  if (method === "Debugger.paused") {
+    // The page opened a window (`openWindow` in pageGuard.ts), or its own
+    // script has a `debugger` statement, which waits for nothing else.
+    void Promise.resolve(page.windowsReady?.())
+      .then(() => sendTo("Debugger.resume", {}, sessionId))
+      .catch(() => undefined);
     return true;
   }
   if (method === "Runtime.bindingCalled" && params.name === state.pickerBinding) {
@@ -723,25 +767,29 @@ export function endAsks(state: ProtocolState): void {
 }
 
 /**
- * Ready a page's protocol: the domains its events come from, what every
- * document of it gets (`prepareDocument`), and its size.
+ * Ready a page's protocol: what every document of it gets
+ * (`prepareDocument`), the domains its events come from, and its size.
+ * `guarded` hears once its guard is in.
  */
-export async function prepareProtocolPage(page: ProtocolPage, state: ProtocolState): Promise<void> {
+export async function prepareProtocolPage(
+  page: ProtocolPage,
+  state: ProtocolState,
+  guarded: () => void = () => undefined,
+): Promise<void> {
   const send = pageSend(page);
-  await send("Page.enable");
-  await send("Runtime.enable");
+  await guardDocument(page, state);
+  guarded();
   await send("Log.enable");
   // Nothing here reads a request's body, and a large one would come whole in
   // the event that tells of its request. One byte is the least there is: zero
   // means no limit.
   await send("Network.enable", { maxPostDataSize: 1 });
-  await send("DOM.enable");
   // A page's request for a file comes here rather than to a picker of the
   // Mac's, which would attach to the page's window and put it on the
   // desktop with no way to close it (docs/task-browser.md, "A page that asks
   // for a file"); printing and the color picker never open at all. Each
   // frame from another site is prepared the same way as it starts.
-  await prepareDocument(page, state);
+  await furnishDocument(page);
   await layOut(send, state);
 }
 
