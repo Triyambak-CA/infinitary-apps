@@ -252,6 +252,7 @@ The check-refresh journey lost an alpha run to "database is locked" that way.
 Playwright's `electronApplication.evaluate` reaches the main process through the Node inspector, which runs the probe as an interrupt inside whatever JavaScript is on the stack when it arrives, not on an event-loop turn of its own.
 Arriving while better-sqlite3 builds a row, such as in the usage summary's fold or the feed's read, a probe that reads or writes the saved data throws "This database connection is busy executing a query".
 A journey launched with `launchSecrets` reads and writes the saved data through `secretsJourney.onTurn(work)` (`tests/e2e/secretsHarness.ts`), which runs `work` with the core on a turn of its own and gives back what it returns.
+The core is reachable only there: `secretsJourney` holds no `core` of its own, in its type or at run time, so a probe that reaches for it directly fails the typecheck.
 That holds because the app keeps no statement open across turns: every `iterate()` over the saved data ends within the call that started it.
 A probe that touches only Electron's own objects, such as a window's size, needs no turn.
 
