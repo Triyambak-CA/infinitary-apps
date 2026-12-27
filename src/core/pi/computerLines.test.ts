@@ -41,6 +41,7 @@ const view = {
                 cpuCores: 1.92,
                 taskId: "aaaa1111",
               },
+              { processCount: 11, residentBytes: 214_748_365, cpuCores: 0.02, taskId: "cccc3333" },
             ],
             other: { processCount: 654, residentBytes: 13_639_086_080, cpuCores: 3.32 },
             machines: [
@@ -89,6 +90,25 @@ const view = {
             reason: "line",
             ageMs: 104_061_430,
           },
+          {
+            id: "run-3",
+            taskId: "cccc3333",
+            demand: { cpu: 2, memoryBytes: 14_710_263_808 },
+            state: "waiting",
+            ahead: 87,
+            reason: "line",
+            ageMs: 120_000,
+          },
+          {
+            id: "run-4",
+            taskId: "cccc3333",
+            demand: { cpu: 4, memoryBytes: 7_301_444_403 },
+            state: "waiting",
+            ahead: 0,
+            reason: "capacity",
+            free: { cpu: 4.3, memoryBytes: 3_972_844_749 },
+            ageMs: 4_560_000,
+          },
         ],
       },
     },
@@ -110,10 +130,11 @@ describe("the first mate's computers read", () => {
       /^Computers: 2\. .*args \{"computer": "<name or id>"\} answers one whole/,
     );
     expect(lines).toEqual([
-      "Studio (the first mate's own): read 1 s ago; processors 75% busy of 14; memory 38.3 GB used of 64.0 GB, pressure normal, 4.7 GB swapped; disk Startup disk 89.3 GB free of 926.4 GB; nobody at it; outside tasks 3.3 processors, 12.7 GB, 654 programs; heavy-run line 1 let in, 1 waiting",
-      "- machine android-avd probe of aaaa1111: 3.3 GB, 2 programs",
-      "- task aaaa1111: 1.9 processors, 20.3 GB, 618 programs; heavy run running 1 min, asks 2 processors and 8.0 GB",
-      "- task bbbb2222: heavy run waiting 28 h 54 min with 45 ahead (line), asks 2 processors and 7.0 GB, priority 3",
+      "Studio (the first mate's own): read 1s ago; processors 75% busy of 14; memory 38.3 GB used of 64.0 GB, pressure normal, 4.7 GB swapped; disk Startup disk 89.3 GB free of 926.4 GB; nobody at it; outside tasks 3.3p 12.7 GB; heavy-run line 1 let in, 3 waiting",
+      "- machine android-avd probe of aaaa1111: 3.3 GB",
+      "- aaaa1111: 1.9p 20.3 GB; running 1m asks 2p 8.0 GB",
+      "- bbbb2222: waits 45 ahead 28h54m asks 2p 7.0 GB, priority 3",
+      "- cccc3333: 0.2 GB; 2 wait, first 0 ahead longest 1h16m asks up to 4p 13.7 GB, capacity, the line has 4.3p 3.7 GB",
       "Laptop (device-2): no reading now (out-of-reach)",
     ]);
   });

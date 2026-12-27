@@ -18,7 +18,7 @@ export type ActionReading = {
  * such as an automation rule's, before the read or change that needs it, so a list of names and ids
  * stays on its line; the lists that made an area 70,000 to 200,000 characters are past this.
  */
-export const LINE_VALUE_MAX = 3_000;
+export const LINE_VALUE_MAX = 4_000;
 
 /**
  * An area's actions, a line for each: its name, who may act, the first sentence of its words and its

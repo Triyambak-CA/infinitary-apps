@@ -2,9 +2,11 @@ import { type ComputerResourcesView, memoryHeld } from "@shared/resources";
 
 /**
  * The computers read as the first mate gets it: one line for each computer and one for each task on
- * it. The whole reading ran to about 40,000 characters with two computers, most of it spelled-out
- * field names and the identifiers of heavy runs. The first line names what only a computer's whole
- * reading holds and the args that answer it.
+ * it. The whole reading ran to about 21,000 characters with two computers, most of it spelled-out
+ * field names and the ids of heavy runs. The first line is the key to the short words, and names
+ * what only a computer's whole reading holds and the args that answer it. A line of many heavy runs
+ * is mostly runs far from the front, so a task's waiting runs share one phrase: how many, the place
+ * and reason of the first, the longest wait and the largest ask.
  */
 
 type Computer = ComputerResourcesView["computers"][number];
@@ -23,54 +25,54 @@ const percent = (fraction: number): string => `${Math.round(fraction * 100)}%`;
 
 function age(ms: number): string {
   const minutes = Math.round(ms / 60_000);
-  if (minutes < 1) return `${Math.round(ms / 1000)} s`;
-  // i18n-exempt: served to the first mate, a model, never shown
-  return minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h ${minutes % 60} min`;
+  if (minutes < 1) return `${Math.round(ms / 1000)}s`;
+  return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h${minutes % 60}m`;
 }
 
-function shareWords(share: Share): string {
+function shareWords({ cpuCores, graphicsFraction, ...share }: Share): string {
   // i18n-exempt: served to the first mate, a model, never shown
   return [
-    share.cpuCores === undefined
-      ? "processor use unknown"
-      : `${share.cpuCores.toFixed(1)} processors`,
+    ...(cpuCores !== undefined && cpuCores >= 0.05 ? [`${cpuCores.toFixed(1)}p`] : []),
     `${gb(memoryHeld(share))} GB`,
-    ...(share.graphicsFraction === undefined
-      ? []
-      : [`graphics ${percent(share.graphicsFraction)}`]),
-    `${share.processCount} programs`,
-  ].join(", ");
+    ...(graphicsFraction === undefined ? [] : [`graphics ${percent(graphicsFraction)}`]),
+  ].join(" ");
 }
 
-function runWords(run: Run): string {
+// i18n-exempt: units, served to the first mate, a model
+const askWords = (cpu: number, memoryBytes: number): string => `${cpu}p ${gb(memoryBytes)} GB`;
+
+function runningWords(run: Run): string {
   // i18n-exempt: served to the first mate, a model, never shown
-  const asks = `asks ${run.demand.cpu} processors and ${gb(run.demand.memoryBytes)} GB`;
-  // i18n-exempt: served to the first mate, a model, never shown
-  const signs = [
+  return [
+    `running${run.runningMs === undefined ? "" : ` ${age(run.runningMs)}`} asks ${askWords(run.demand.cpu, run.demand.memoryBytes)}`,
     ...(run.quietMs && run.quietMs >= 60_000 ? [`quiet ${age(run.quietMs)}`] : []),
     ...(run.processesLeft ? [`its program ended, ${run.processesLeft} processes left`] : []),
     ...(run.overAsk ? ["over its ask"] : []),
     ...(run.fillsGraphics ? ["fills the graphics chip"] : []),
-  ];
-  if (run.state !== "waiting")
-    // i18n-exempt: served to the first mate, a model, never shown
-    return [
-      `heavy run ${run.state}${run.runningMs === undefined ? "" : ` ${age(run.runningMs)}`}`,
-      asks,
-      ...signs,
-    ].join(", ");
+  ].join(", ");
+}
+
+function waitingWords(runs: readonly Run[]): string[] {
+  const [first, ...others] = runs.toSorted((a, b) => a.ahead - b.ahead);
+  if (!first) return [];
+  const longest = Math.max(...runs.map((run) => run.ageMs ?? 0));
+  const ask = askWords(
+    Math.max(...runs.map((run) => run.demand.cpu)),
+    Math.max(...runs.map((run) => run.demand.memoryBytes)),
+  );
+  const many = others.length > 0;
   // i18n-exempt: served to the first mate, a model, never shown
   return [
-    `heavy run waiting${run.ageMs === undefined ? "" : ` ${age(run.ageMs)}`} with ${run.ahead} ahead${run.reason ? ` (${run.reason})` : ""}`,
-    asks,
-    ...(run.priority === undefined ? [] : [`priority ${run.priority}`]),
-    ...(run.free
-      ? [`the line has ${run.free.cpu.toFixed(1)} processors and ${gb(run.free.memoryBytes)} GB`]
-      : []),
-    ...(run.diskFreeBytes === undefined
-      ? []
-      : [`held for disk space, ${gb(run.diskFreeBytes)} GB free`]),
-  ].join(", ");
+    [
+      `${many ? `${runs.length} wait, first ` : "waits "}${first.ahead} ahead ${many ? "longest " : ""}${age(longest)} asks ${many ? "up to " : ""}${ask}`,
+      ...(first.reason && first.reason !== "line" ? [first.reason] : []),
+      ...(first.priority === undefined ? [] : [`priority ${first.priority}`]),
+      ...(first.free ? [`the line has ${askWords(first.free.cpu, first.free.memoryBytes)}`] : []),
+      ...(first.diskFreeBytes === undefined
+        ? []
+        : [`held for disk space, ${gb(first.diskFreeBytes)} GB free`]),
+    ].join(", "),
+  ];
 }
 
 function readingWords({ observation, memoryUsedBytes, disks, ageMs }: Reading): string[] {
@@ -131,15 +133,17 @@ function computerLines({ computerId, label, reading, load }: Computer): string[]
     `${label} (${computerId ?? "the first mate's own"}): ${facts.join("; ")}`,
     ...(sampled?.machines ?? []).map(
       ({ kind, name, taskIds, ...share }) =>
-        `- machine ${kind}${name ? ` ${name}` : ""} of ${taskIds.join(", ")}: ${shareWords(share).replace("processor use unknown, ", "")}`,
+        `- machine ${kind}${name ? ` ${name}` : ""} of ${taskIds.join(", ")}: ${shareWords(share)}`,
     ),
     ...[...new Set([...shares.keys(), ...runs.keys()])].map((taskId) => {
       const share = shares.get(taskId);
+      const own = runs.get(taskId) ?? [];
       const words = [
         ...(share ? [shareWords(share)] : []),
-        ...(runs.get(taskId) ?? []).map(runWords),
+        ...own.filter((run) => run.state !== "waiting").map(runningWords),
+        ...waitingWords(own.filter((run) => run.state === "waiting")),
       ];
-      return `- task ${taskId}: ${words.join("; ")}`;
+      return `- ${taskId}: ${words.join("; ")}`;
     }),
   ];
 }
@@ -148,7 +152,7 @@ function computerLines({ computerId, label, reading, load }: Computer): string[]
 export function computersInLines(view: ComputerResourcesView, one: string): string {
   // i18n-exempt: served to the first mate, a model, never shown
   return [
-    `Computers: ${view.computers.length}. ${one} answers one whole, with what these lines leave out: memory by kind, each heavy run's id and state, each disk's growth and pauses, the macOS file change service.`,
+    `Computers: ${view.computers.length}. Under each, its tasks by id: processors in use (p, left out near 0), memory held, heavy runs with what they ask. ${one} answers one whole, with what these lines leave out: counts of programs, memory by kind, each heavy run by its id with its own wait and ask, each disk's growth and pauses, the macOS file change service.`,
     ...view.computers.flatMap(computerLines),
   ].join("\n");
 }

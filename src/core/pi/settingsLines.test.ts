@@ -49,7 +49,7 @@ describe("an area's lines", () => {
       ' Now: {"rules":[{"id":"rule-1","name":"Morning review","state":"on"}]}',
     );
     expect(second).toContain(" Now: as automation-state.");
-    expect(third).toContain(" Now: 3012 characters, on its page.");
+    expect(third).toContain(" Now: 4012 characters, on its page.");
     expect(fourth).not.toContain(" Now: ");
     expect(fifth).toContain(", captain only): ");
     expect(fifth).toContain(' Now: {"on":true}');
