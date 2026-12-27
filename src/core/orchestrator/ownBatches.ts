@@ -70,7 +70,7 @@ export function createOwnBatches(owners: {
   forgeFor: BatchesOptions["forgeFor"];
   ticker: Pick<Ticker, "now" | "register">;
   tasks: TaskService;
-  presentations: Pick<ChangePresentations, "batchRegion" | "batchSubject">;
+  presentations: Pick<ChangePresentations, "batchRegion" | "batchSubject" | "confirmedOnBranch">;
   inbox: Pick<InboxStore, "enqueue" | "enqueueWake">;
   /** Owners built after this one, read when a callback runs. */
   late: () => {
@@ -486,7 +486,13 @@ export function createOwnBatches(owners: {
           facts: { ...facts, fix: tasks.get(trial.task)?.key || trial.task },
         });
     },
-    trialNotStarted: ({ repo, open, taskId, head, reason }) => {
+    confirmedFix: (repo, taskId) => {
+      const record = tasks.get(taskId);
+      if (!record?.branch || record.repoId !== repo.id || TaskService.isClosed(record))
+        return undefined;
+      return owners.presentations.confirmedOnBranch(taskId, record.branch);
+    },
+    trialNotStarted: ({ repo, open, taskId, head, reason, retry }) => {
       const label =
         open.number === undefined
           ? undefined
@@ -501,6 +507,7 @@ export function createOwnBatches(owners: {
         head,
         held: open.head,
         reason,
+        ...(retry ? { retry } : {}),
         ...(label ? { change: label } : {}),
         ...(open.url ? { url: open.url } : {}),
       };
