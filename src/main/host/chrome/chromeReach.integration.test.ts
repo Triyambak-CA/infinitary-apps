@@ -6,7 +6,7 @@ import { decidePageRequest, opensAnotherApp } from "@core/browser/destinations";
 import type { HostBrowserOpen, HostBrowserPage } from "@core/host";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { chromiumTempEnv } from "../../../../tests/helpers/browserChromiumTemp";
-import { chrome, displaylessLinux, NO_CLIPBOARD } from "../../../../tests/helpers/chromeEngineSite";
+import { chrome, NO_CLIPBOARD } from "../../../../tests/helpers/chromeEngineSite";
 import { scratchDir } from "../../../../tests/helpers/scratchDirs";
 import { type ChromeEngine, createChromeEngine } from "./chromeEngine";
 
@@ -288,57 +288,53 @@ describe.skipIf(!chrome)("a program on this computer in Google Chrome", () => {
    * Allow once never reaches a frame from another site inside the page, nor
    * that frame's own moves and workers.
    */
-  // INF-19331: a page's first request can be judged as the page before it.
-  it.skipIf(displaylessLinux)(
-    "keeps a port Allow once let a page reach from a frame of another site inside that page, its moves and its workers",
-    async () => {
-      const listening = await program();
-      const allowedPage = `http://${PUBLIC_NAME}:${site.port}`;
-      const framed = `http://localhost:${site.port}`;
-      try {
-        const decided: string[] = [];
-        const { open } = await opening((request) => {
-          const at = URL.parse(request.url);
-          if (at?.port !== String(listening.port)) return true;
-          const { allowed } = decidePageRequest(
-            request,
-            new Set(),
-            new Set(),
-            () => false,
-            new Set(),
-            undefined,
-            new Set([`${allowedPage} http://127.0.0.1:${listening.port}`]),
-          );
-          decided.push(`${at.pathname} ${request.page ?? "no page"} ${allowed}`);
-          return allowed;
-        });
-        openedPorts.add(listening.port);
-        const page = await engine().open(open);
-        await page.load(`${allowedPage}/framed#${listening.port}`);
-        await until(() => decided.length >= 6 || undefined);
-        expect(decided.sort()).toEqual([
-          `/dedicated ${framed} false`,
-          `/frame-fetch ${framed} false`,
-          `/frame-move ${allowedPage}/framed#${listening.port} false`,
-          `/nested ${allowedPage}/framed#${listening.port} false`,
-          // Chrome can pause the page's own call before or after it tells of
-          // it: the core then hears the site Chrome sent with the call, or
-          // the page's whole address (docs/task-browser.md).
-          expect.toBeOneOf([
-            `/probe ${allowedPage} true`,
-            `/probe ${allowedPage}/framed#${listening.port} true`,
-          ]),
-          `/shared ${framed} false`,
-        ]);
-        // The core lets the call on before the program hears it.
-        await until(() => listening.heard.length > 0 || undefined);
-        expect(listening.heard).toEqual([`/probe ${allowedPage}`]);
-        page.close();
-      } finally {
-        listening.close();
-      }
-    },
-  );
+  it("keeps a port Allow once let a page reach from a frame of another site inside that page, its moves and its workers", async () => {
+    const listening = await program();
+    const allowedPage = `http://${PUBLIC_NAME}:${site.port}`;
+    const framed = `http://localhost:${site.port}`;
+    try {
+      const decided: string[] = [];
+      const { open } = await opening((request) => {
+        const at = URL.parse(request.url);
+        if (at?.port !== String(listening.port)) return true;
+        const { allowed } = decidePageRequest(
+          request,
+          new Set(),
+          new Set(),
+          () => false,
+          new Set(),
+          undefined,
+          new Set([`${allowedPage} http://127.0.0.1:${listening.port}`]),
+        );
+        decided.push(`${at.pathname} ${request.page ?? "no page"} ${allowed}`);
+        return allowed;
+      });
+      openedPorts.add(listening.port);
+      const page = await engine().open(open);
+      await page.load(`${allowedPage}/framed#${listening.port}`);
+      await until(() => decided.length >= 6 || undefined);
+      expect(decided.sort()).toEqual([
+        `/dedicated ${framed} false`,
+        `/frame-fetch ${framed} false`,
+        `/frame-move ${allowedPage}/framed#${listening.port} false`,
+        `/nested ${allowedPage}/framed#${listening.port} false`,
+        // Chrome can pause the page's own call before or after it tells of
+        // it: the core then hears the site Chrome sent with the call, or
+        // the page's whole address (docs/task-browser.md).
+        expect.toBeOneOf([
+          `/probe ${allowedPage} true`,
+          `/probe ${allowedPage}/framed#${listening.port} true`,
+        ]),
+        `/shared ${framed} false`,
+      ]);
+      // The core lets the call on before the program hears it.
+      await until(() => listening.heard.length > 0 || undefined);
+      expect(listening.heard).toEqual([`/probe ${allowedPage}`]);
+      page.close();
+    } finally {
+      listening.close();
+    }
+  });
 
   /**
    * Intent: pull request #2381's need, Allow once for a sign-in page's own
