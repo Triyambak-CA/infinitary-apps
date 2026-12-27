@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Type } from "typebox";
 import { afterEach, expect, it, vi } from "vitest";
@@ -10,6 +10,7 @@ import {
   startStubApi,
   writeAnthropicToolUse,
 } from "../../../tests/helpers/anthropicDialect";
+import { CLAUDE_SEAT_MODEL, claudeFlagship } from "../../../tests/helpers/claudeFlagship";
 import { setup } from "../../../tests/helpers/firstmateHarness";
 import { PI_CONTRACT_MODEL, piContractModels } from "../../../tests/helpers/piContractWorld";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
@@ -19,6 +20,7 @@ import {
   scriptedClaudeQuery,
   scriptedRecordsFlushed,
 } from "../../../tests/helpers/scriptedClaudeQuery";
+import { encodeClaudeProjectDir } from "../claude/claudeTranscript";
 import { catalogRefreshesSettled, createModelRuntime } from "../pi/modelRuntime";
 import { createPiSessionFactory } from "../pi/session";
 import { BoundsWatcher } from "../session/bounds";
@@ -146,19 +148,31 @@ it("ends a Claude client that ignores its stop before the same conversation open
   // Only the waits are the test's: the session's own files are real.
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   const handed: SDKUserMessage[] = [];
+  const configDir = scratchDir("interrupt-claude-");
   const script = scriptedClaudeQuery({
-    onInput: (input) => handed.push(input),
+    onInput: (input) => {
+      handed.push(input);
+      // The client's own transcript, without which no conversation can go on.
+      const { cwd, sessionId } = script.harness().options;
+      if (!cwd || !sessionId) return;
+      const dir = join(configDir, "projects", encodeClaudeProjectDir(cwd));
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(
+        join(dir, `${sessionId}.jsonl`),
+        `${JSON.stringify({ type: "user", uuid: input.uuid, sessionId, message: input.message })}\n`,
+      );
+    },
     ignoresEndOfInput: true,
   });
-  const claude = watcher().factory(
-    scriptedClaudeFactory({ configDir: scratchDir("interrupt-claude-"), query: script.factory }),
-  );
+  const claude = watcher().factory(scriptedClaudeFactory({ configDir, query: script.factory }));
   const alive: number[] = [];
   const f = setup({
     now: () => Date.now(),
-    piSeat: async (spec) => {
+    flagship: claudeFlagship(),
+    availableModels: () => [CLAUDE_SEAT_MODEL],
+    claudeSeat: (spec) => {
       alive.push(script.attachments.filter((client) => !client.closed()).length);
-      return claude.open({ ...spec, binding: { backend: "claude", accountId: "claude" } as never });
+      return claude.open(spec);
     },
   });
   await f.agent.converse(MESSAGE);
@@ -175,6 +189,8 @@ it("ends a Claude client that ignores its stop before the same conversation open
   await until(() => expect(handed).toHaveLength(2));
   expect(alive).toEqual([0, 0]);
   expect(script.attachments).toHaveLength(2);
+  expect(first.options.sessionId).toEqual(expect.any(String));
+  expect(script.harness().options.resume).toBe(first.options.sessionId);
   const next = JSON.stringify(handed[1]?.message.content);
   expect(next).toContain(NEXT);
   expect(next).toContain(BY_HAND);
