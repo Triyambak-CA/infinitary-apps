@@ -569,7 +569,14 @@ The order is the rule's own:
    Such a task gets no nudge, no wake and no timer however long it stays (FI3-81 "Leave as is").
    So does a wait its crewmate declared while any card of the task, a note included, is up (FI3-435), and work its crewmate declared finished while a card of its own is up (INF-731), or with none once the first mate acted on it (INF-1428): a nudge would ask a crewmate with nothing left to do.
    So does a task with a card put off until a task closes, a time, an Automation event or the captain's word, by the captain's Not until click or by its author's reply on the captain's words (`putOff`, INF-3846, INF-13176): an Automation rule raises the card again then, so the task is stopped by the captain and nothing nudges or wakes for it, unless the task a close put-off awaits is one nobody has started, which counts as a wait on unstarted work (`waitsOnUnstarted`).
-   The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`): a check-back its crewmate reports, a steer that carried no put-off card's choice or reply (the host's steer after a turn that ended with its job still running included), or another lane row reaching the task, such as a job's end or a batch's or pull request's news, which the put-off keeps (`PutOffs.noteRowsOut`, from `CrewTurns.deliverRows`); a standing or priority notice moves nothing.
+   The witness lasts only until the task moves on its own after the click or the reply (`PutOffs.witness`):
+   a check-back its crewmate reports,
+   a steer that carried no put-off card's choice or reply,
+   a turn that ended with its job still running and no `check_back`,
+   or another lane row reaching the task,
+   such as a job's end or a batch's or pull request's news;
+   the put-off keeps the last two (`PutOffs.noteOwnMove`);
+   a standing or priority notice moves nothing.
    From then the ladder, its job and check-back bounds and the report's sort read the task as if nothing were put off, a close put-off's awaited task no longer counting among its waits, while the card still comes back at its moment; the turn that only hears the choice moves nothing.
    So does a task whose waits end only in work the captain stopped (`waitsOnStopped`, INF-6853), unless the first mate owes the captain a card for it (`captainGateOwed`).
    So does a task whose own browser is in the captain's hands - paused for the captain's help, being taken, or the captain's (`browserWithCaptain`, counted in `decisionCardOpen`; `docs/task-browser.md`, "Taking control"): the captain's Return control is the crewmate's one wake, so the card behind it may already be answered.
@@ -732,7 +739,24 @@ whichever gate stands at its time and even across a restart (`checkBackOnce`,
 "Once per fact"),
 and one that cannot be delivered is tried once per launch.
 A job that ends first, or any other turn, clears it with the rest of the report's declaration.
-A turn that ends with a job running, no `check_back` and no wait on the captain or finished work gets one steer asking for a time, once per job (`check-back-ask`, `CrewTurns.askForCheckBack`).
+A turn that ends with a job running, no `check_back` and no wait on the captain or finished work leaves that moment on the record (`delivery.jobLeftAt`).
+Fifteen minutes after it (`JOB_ASK_MS`),
+the idle reconciler sends one steer asking for a time,
+once per job (`check-back-ask`, `TimedWaits.askAboutJob`),
+if the job still runs.
+It counts from the turn's end rather than the job's start,
+because the job's own end or other news starts a turn within that time most often,
+and any such turn clears the moment.
+A restart keeps it,
+so a job on a computer that kept running is still asked about.
+The question waits while something else will wake the crewmate or holds its lane:
+a hold,
+a put-off,
+guidance a turn will serve,
+a browser in the captain's hands,
+a withheld account,
+a computer out of reach,
+a settle or a stay in the backlog.
 It names a waiting run's wait in the same words, in place of how long the job has run.
 A check-back later than the bound never silences it: the job bound stays the backstop.
 `crew_status` and the first mate's crew line carry the oldest job's age and command (`job`), how long ago the crewmate last reported (`reported`) and the check-back (`check_back`).

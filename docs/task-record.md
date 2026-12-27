@@ -222,7 +222,9 @@ and what the current turn's report declared about whose turn follows it (`turn_j
 `finishedAt`,
 `mergeCompletion`,
 `needsFirstmate`,
-`checkBack`),
+`checkBack`,
+and `jobLeftAt`,
+when a turn left a job running and said nothing of when it looks again),
 with what the first mate has yet to hear of its turns (`reportCalls`,
 `endedHold`;
 `docs/report-sort.md`,
