@@ -179,9 +179,10 @@ describe("what the first mate and panels read of Settings, driven through the co
       "valueSchema",
     ]);
     expect(one.line).toBe(ACTIONS.notifications.line);
-    expect(lines.find((line) => line.startsWith("- notifications ("))).toContain(
-      ` Now: ${JSON.stringify(one.current)}`,
-    );
+    // Both switches are on, and the second line names the first instead of saying it again.
+    const lineOf = (name: string) => lines.find((line) => line.startsWith(`- ${name} (`));
+    expect(lineOf("notifications")).toMatch(/ Now: as show-in-dock\.$/);
+    expect(lineOf("show-in-dock")).toContain(` Now: ${JSON.stringify(one.current)}`);
     expect((await state.run({ action: "no-such-action" })).text).toBe(
       `No such app action "no-such-action". ${index.next}`,
     );
