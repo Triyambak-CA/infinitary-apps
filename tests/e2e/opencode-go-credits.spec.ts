@@ -174,8 +174,8 @@ test("a first mate on a spent OpenCode Go account is offered the balance, answer
 
   opencode.answer = "balance spent";
   await say(page, "sound the harbor");
-  await expect(shownCardFrame(page).getByText(/used up its allowance/)).toBeVisible({
-    timeout: 45_000,
-  });
+  await expect(
+    shownCardFrame(page).getByText(/No connected account has allowance left/),
+  ).toBeVisible({ timeout: 45_000 });
   await expect(keepGoing).toHaveCount(0);
 });
