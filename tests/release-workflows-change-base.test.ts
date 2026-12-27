@@ -625,6 +625,30 @@ describe("the change's base (ci.yml)", () => {
     });
   });
 
+  // A pipe holds 64 KiB, and a list longer than that leaves its writer still
+  // writing when a search that stops at its first match has ended, which a
+  // pipefail shell reads as no match.
+  const pipeHolds = 64 * 1024;
+
+  it("names a practice version first in a long list of practice versions as the branch's base", async () => {
+    const repo = scratch();
+    const { git, commit, changeBase, dir } = repo;
+    const left = commit("main.txt");
+    const practice = practiceOn(repo, left, ["change-ahead.txt"]);
+    const refs = Array.from(
+      { length: Math.ceil((3 * pipeHolds) / practice.length) },
+      (_, at) => `create refs/infinitary/practice/${String(at).padStart(8, "0")} ${practice}\n`,
+    ).join("");
+    execFileSync("git", ["update-ref", "--stdin"], { cwd: join(dir, "origin.git"), input: refs });
+    git("checkout", "-q", "-b", "inf/rebuilt-on-practice", practice);
+    commit("own.txt");
+    const result = await changeBase();
+    expect(result).toMatchObject({ env: `CHANGE_BASE=${practice}`, output: `batch=${practice}` });
+    expect(result.log).toContain(
+      `This branch is built on the practice version ${practice}, which carries the changes ahead of it in line`,
+    );
+  });
+
   it("starts a branch where it left main beside a practice version told to another change", async () => {
     const repo = scratch();
     const { git, commit, changeBase } = repo;
@@ -713,6 +737,28 @@ describe("the change's base (ci.yml)", () => {
       asked.map(({ path }) => new URL(path, api.url).searchParams.get("head_sha")).sort(),
     ).toEqual([first, second].sort());
     expect(asked[0]?.authorization).toBe("Bearer token-of-this-run");
+  });
+
+  it("names the first of many commits other branches pushed, however long their names", async () => {
+    const { git, commit, changeBase } = scratch();
+    commit("main.txt");
+    git("checkout", "-q", "-b", "infinitary-batch/7");
+    const held = commit("change-1.txt");
+    git("checkout", "-q", "-b", "inf/started-on-others");
+    const theirs = ["theirs-1.txt", "theirs-2.txt", "theirs-3.txt", "theirs-4.txt"].map((file) =>
+      commit(file),
+    );
+    // The answer lists every commit with the branch that pushed it, four pipes long.
+    const branch = (at: number) => `inf/${String(at).repeat(pipeHolds)}`;
+    const api = await standIn({
+      runs: [],
+      pushes: theirs.map((sha, at) => pushRun(sha, branch(at))),
+    });
+    const result = await changeBase(api);
+    expect(result).toMatchObject({ env: `CHANGE_BASE=${held}`, output: "" });
+    expect(result.log).toContain(
+      `::notice title=Checked on its own::This branch is built on the batch version ${held}, and carries commit ${theirs[3]}, which branch ${branch(3)} pushed`,
+    );
   });
 
   it("runs every step on a branch over a batch version when GitHub's runs cannot be read", async () => {
