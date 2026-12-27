@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "panels-draw-after-joining-again",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Panels draw on iPhone and iPad after you join the same computer again",
+      "body": "When you open a new link for a computer your iPhone or iPad has already joined, its panels now draw again under their titles. Before, each panel stayed blank until you opened the app again.",
+      "noPicture": "The pair comes from the phone check's pictures of this change, added once that check has run.",
+      "noDocsSite": "The iPhone and iPad page already says Panels shows your panels one under another; this fix makes that hold after a new link joins the same computer.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ]
+}
