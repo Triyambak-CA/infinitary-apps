@@ -15,6 +15,7 @@ import {
 } from "./answerDelivery";
 import type { AskEnding, AskThread } from "./askEnding";
 import { answerMissingWake } from "./captainWakes";
+import { setAsideAsks } from "./firstmateInterrupt";
 import { WaitingThreads } from "./waitingThreads";
 
 /**
@@ -177,14 +178,8 @@ export class AnswerDeliveryCheck {
         (ask.delivery === "covered" || JUDGEABLE_DELIVERY.includes(ask.delivery)),
     );
     if (waiting.length === 0) return waiting;
-    const setAside = new Set(
-      this.host.inbox
-        .allFor(FIRSTMATE_RECIPIENT)
-        .flatMap(({ facts }) =>
-          facts?.kind === "captain-turn" && facts.interrupted ? [facts.askId] : [],
-        ),
-    );
-    return waiting.filter((ask) => !setAside.has(ask.id));
+    const setAside = setAsideAsks(this.host.inbox.allFor(FIRSTMATE_RECIPIENT));
+    return waiting.filter((ask) => !setAside.includes(ask.id));
   }
 
   /** The saved messages a drained batch carried back to the running turn. */

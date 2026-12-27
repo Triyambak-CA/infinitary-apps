@@ -169,19 +169,21 @@ export class FirstmateSteers {
 
   /**
    * The captain interrupted the turn these steers went into, and its session
-   * is let go of. Answers the lane rows of those it had read, which wait with
-   * the message it was on; every other one is due again. A steer whose
+   * is let go of. Answers the lane rows of those it had `read`, which wait
+   * with the message it was on, and of the `unread`, due again. A steer whose
    * message a purge deleted goes nowhere. Runs inside the turn's closing
    * write, so it forgets nothing: `leftInterrupted` does once that is saved,
    * and a write that failed leaves them for `leaveFreed`.
    */
-  parkInterrupted(read: ReadonlySet<string>): number[] {
-    return this.accepted.flatMap((steer) => {
+  parkInterrupted(read: ReadonlySet<string>): { read: number[]; unread: number[] } {
+    const rows = { read: [] as number[], unread: [] as number[] };
+    for (const steer of this.accepted) {
       const { askId } = steer;
-      if (askId && !this.host.options.tasks.capture.getAsk(askId)) return [];
+      if (askId && !this.host.options.tasks.capture.getAsk(askId)) continue;
       const row = this.offered.get(steer) ?? this.park(steer);
-      return askId && read.has(askId) ? [row] : [];
-    });
+      (askId && read.has(askId) ? rows.read : rows.unread).push(row);
+    }
+    return rows;
   }
 
   /** What `parkInterrupted` wrote is saved: the lane alone holds these steers now. */

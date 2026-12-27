@@ -16,7 +16,7 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BoundsWatcher } from "../session/bounds";
 import type { ModelSession } from "../session/session";
 import { COMMAND_WAIT_MS } from "../session/stillRunning";
-import { FIRSTMATE_RECIPIENT, InboxStore } from "../storage/inboxStore";
+import { FIRSTMATE_RECIPIENT, INBOX_GRACE_MS, InboxStore } from "../storage/inboxStore";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
 import { OPENING_LIMIT_MS } from "./seatOpening";
 
@@ -615,7 +615,8 @@ describe("a fault in the record keeping at a turn's end", () => {
     f.agent.dispose();
   });
 
-  it("loses no message of an interrupted turn, and serves each again once", async () => {
+  // "It waits, marked Interrupted, with Try again beside it", whatever failed.
+  it("never holds the first mate after an interrupted turn, whose message still waits", async () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     const f = app();
     await f.agent.converse(MESSAGE);
@@ -624,14 +625,23 @@ describe("a fault in the record keeping at a turn's end", () => {
     const fault = vi.spyOn(f.settings, "setFirstmateInterrupted").mockImplementation(locked);
     await f.press();
     fault.mockRestore();
+    expect(f.agent.isBusy()).toBe(false);
     expect(warned.mock.calls.flat().map(String)).toContainEqual(
       expect.stringContaining("the record is locked"),
     );
+    expect(f.waiting()).toHaveLength(1);
+    expect(f.events).toContainEqual(
+      expect.objectContaining({ type: "firstmate_reply", interrupted: true }),
+    );
+
+    await vi.advanceTimersByTimeAsync(INBOX_GRACE_MS);
+    f.agent.pokeInbox();
+    await tick();
     await f.finish();
     const again = f.sessions.slice(1).flatMap((session) => session.prompts);
-    expect(again.filter((input) => delivers(input, MESSAGE))).toHaveLength(1);
     expect(again.filter((input) => delivers(input, "mind the anchor"))).toHaveLength(1);
-    expect(f.agent.isBusy()).toBe(false);
+    expect(again.filter((input) => delivers(input, MESSAGE))).toEqual([]);
+    expect(f.waiting()).toHaveLength(1);
     f.agent.dispose();
   });
 });

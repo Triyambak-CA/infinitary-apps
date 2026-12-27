@@ -4,7 +4,7 @@ import { SOURCE_LANGUAGE } from "@shared/i18n/languages";
 import * as m from "@shared/i18n/messages.generated";
 import { said, saidLine } from "@shared/i18n/said";
 import type { ModelSession, SessionEvent } from "../session/session";
-import { FIRSTMATE_RECIPIENT } from "../storage/inboxStore";
+import { FIRSTMATE_RECIPIENT, type InboxRow } from "../storage/inboxStore";
 import type { AnswerDeliveryCheck } from "./answerDeliveryCheck";
 import type { AskCapture } from "./askCapture";
 import type { CommandWaits } from "./commandWaits";
@@ -15,6 +15,7 @@ import {
   type Interruptible,
   type InterruptResult,
   openingRun,
+  setAsideAsks,
   TurnActivity,
 } from "./firstmateInterrupt";
 import type { FirstmateLane } from "./firstmateLane";
@@ -98,28 +99,53 @@ export class FirstmateStop {
   /**
    * The turn's end always frees the first mate, whatever failed in the
    * record keeping around it: what the fault left in flight is due again one
-   * grace later, so a lasting fault is never served in a loop.
+   * grace later, so a lasting fault is never served in a loop. The messages
+   * of a turn the captain interrupted still wait for Try again.
    */
   freeTurn(unanswered: boolean, inboxRows: ServedRows): void {
     const { inbox } = this.host.options;
+    const run = this.host.turn.interrupted;
+    const inFlight = () => this.served(inboxRows).filter((row) => row.deliveredAt !== null);
+    const interrupted = run
+      ? [
+          () => {
+            inbox.transaction(() => {
+              const { on, unread, rest } = this.takeWords(inFlight());
+              inbox.release([...unread, ...rest.map((row) => row.id)]);
+              this.holdForTryAgain(on, run);
+            });
+            this.host.steers.leftInterrupted(this.host.turn.read);
+          },
+          () => this.host.options.settings.setFirstmateInterrupted(run),
+          // Read from the lane: the fault may have come after the close had set them aside.
+          () => this.markInterrupted(this.setAside()),
+          () => {
+            const unread = [...this.host.steers.unreadAsks];
+            this.host.steers.unreadAsks.clear();
+            this.host.delivery.endTurn({ asks: this.setAside(), held: true, unread });
+          },
+          () => this.host.seat.leaveInterrupted(),
+        ]
+      : [];
     const live = this.host.turn.liveCaptain;
-    this.host.turn.liveCaptain = undefined;
-    const parked = [...(live && unanswered ? [live] : []), ...this.host.steers.leaveFreed()];
-    const interrupted = this.host.turn.interrupted !== undefined;
+    const again = run
+      ? []
+      : [
+          ...(live && unanswered ? [live] : []),
+          ...this.host.steers
+            .leaveFreed()
+            .filter(({ askId }) => unanswered || !askId || !this.host.turn.read.has(askId)),
+        ];
     this.host.ended();
     const steps: (() => void)[] = [
-      () =>
-        inbox.release(
-          (inboxRows ?? []).map((row) => row.id).filter((id) => inbox.get(id)?.deliveredAt),
-        ),
-      ...parked.map((steer) => () => {
-        if (unanswered || !steer.askId || !this.host.turn.read.has(steer.askId))
-          this.host.steers.park(steer);
-      }),
-      () => this.host.lane.turnEnded(),
+      ...interrupted,
+      () => inbox.release(inFlight().map((row) => row.id)),
+      ...again.map((steer) => () => inbox.release([this.host.steers.park(steer)])),
       () => {
-        if (interrupted) this.host.seat.leaveInterrupted();
+        this.host.turn.liveCaptain = undefined;
+        this.host.steers.leaveFreed();
       },
+      () => this.host.lane.turnEnded(),
       () => this.host.steers.releaseHeld(),
       () => this.host.quiet.clear(),
       () => this.host.delivery.clear(),
@@ -250,6 +276,40 @@ export class FirstmateStop {
     });
   }
 
+  private setAside(): string[] {
+    return setAsideAsks(this.host.options.inbox.allFor(FIRSTMATE_RECIPIENT));
+  }
+
+  private served(inboxRows: ServedRows): InboxRow[] {
+    return (inboxRows ?? []).flatMap(({ id }) => this.host.options.inbox.get(id) ?? []);
+  }
+
+  /**
+   * The lane rows of an interrupted turn: the messages it was `on`, those
+   * sent into it `unread`, and the `rest` it was served. Runs inside the
+   * write that settles them.
+   */
+  private takeWords(served: readonly InboxRow[]): {
+    on: number[];
+    unread: number[];
+    rest: InboxRow[];
+  } {
+    const live = this.host.turn.liveCaptain;
+    const { capture } = this.host.options.tasks;
+    // A purge meanwhile deleted the message, so it goes nowhere.
+    const words = live && (!live.askId || capture.getAsk(live.askId)) ? [live] : [];
+    // Parked first, as they were said before what was sent into their turn.
+    const spoken = words.map((steer) => this.host.steers.park(steer));
+    const isMessage = (row: InboxRow) =>
+      row.facts?.kind === "captain-turn" && row.facts.askId !== undefined;
+    const steers = this.host.steers.parkInterrupted(this.host.turn.read);
+    return {
+      on: [...spoken, ...served.filter(isMessage).map((row) => row.id), ...steers.read],
+      unread: steers.unread,
+      rest: served.filter((row) => !isMessage(row)),
+    };
+  }
+
   private markInterrupted(askIds: readonly string[]): void {
     // Saved English beside the fact (docs/i18n.md, "Saved facts"); the window words it when shown.
     const text = inLanguage(SOURCE_LANGUAGE, () => m.shellLastTurnInterrupted());
@@ -277,23 +337,13 @@ export class FirstmateStop {
    */
   close(session: ModelSession, run: InterruptedRun, inboxRows: ServedRows): void {
     const { inbox, tasks, settings } = this.host.options;
-    const served = (inboxRows ?? []).flatMap(({ id }) => inbox.get(id) ?? []);
+    const served = this.served(inboxRows);
     const live = this.host.turn.liveCaptain;
     const readAsks = [...this.host.turn.read];
     const trigger = live || this.host.heldWords().length > 0 ? "captain" : "operation";
     this.host.recordDigest();
     const held = inbox.transaction(() => {
-      // A purge meanwhile deleted the message, so it goes nowhere.
-      const words = live && (!live.askId || tasks.capture.getAsk(live.askId)) ? [live] : [];
-      const messages = served.filter(
-        (row) => row.facts?.kind === "captain-turn" && row.facts.askId !== undefined,
-      );
-      const on = [
-        ...words.map((steer) => this.host.steers.park(steer)),
-        ...messages.map((row) => row.id),
-        ...this.host.steers.parkInterrupted(this.host.turn.read),
-      ];
-      const rest = served.filter((row) => !messages.includes(row));
+      const { on, rest } = this.takeWords(served);
       // This interrupt's own line replaces an earlier one's the turn was opened with.
       const told = rest.filter(
         (row) => row.facts?.kind === "turn-resumed" && row.facts.stopped === "interrupted",

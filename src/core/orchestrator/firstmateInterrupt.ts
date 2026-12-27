@@ -1,6 +1,7 @@
 import { PROGRESS_TOOL_NAMES } from "@shared/events";
 import { z } from "zod";
 import type { SessionEvent } from "../session/session";
+import type { InboxRow } from "../storage/inboxStore";
 
 /**
  * What the first mate was doing when the person interrupted it
@@ -19,6 +20,13 @@ export const interruptedRunSchema = z.object({
   turnSeconds: z.number(),
 });
 export type InterruptedRun = z.infer<typeof interruptedRunSchema>;
+
+/** The messages an interrupt set aside, waiting on these lane rows for their Try again. */
+export function setAsideAsks(rows: readonly Pick<InboxRow, "facts">[]): string[] {
+  return rows.flatMap(({ facts }) =>
+    facts?.kind === "captain-turn" && facts.interrupted && facts.askId ? [facts.askId] : [],
+  );
+}
 
 /** What an interrupt did: `over` when the turn it named had already ended, which changes nothing. */
 export type InterruptResult = "interrupted" | "over";

@@ -135,7 +135,8 @@ A purge waits for the last write of what a press or that limit let go of,
 for at most about 10 seconds,
 before it removes the conversation's folders (`SeatOpening.quiet`).
 
-A turn's end always frees the first mate: a fault in the record keeping around it is written to the log, and what it left in flight is served again (`FirstmateStop.freeTurn`).
+A turn's end always frees the first mate: a fault in the record keeping around it is written to the log, and what it left in flight is served again 90 seconds later (`FirstmateStop.freeTurn`).
+The messages of an interrupted turn still wait for Try again then.
 
 ## Close protocol
 
