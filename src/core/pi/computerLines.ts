@@ -2,8 +2,8 @@ import { type ComputerResourcesView, memoryHeld } from "@shared/resources";
 
 /**
  * The computers read as the first mate gets it: one line for each computer and one for each task on
- * it. The whole reading ran to about 21,000 characters with two computers, most of it spelled-out
- * field names and the ids of heavy runs. The first line is the key to the short words, and names
+ * it. Whole, two busy computers take about 21,000 characters, most of it spelled-out field names
+ * and the ids of heavy runs. The first line is the key to the short words, and names
  * what only a computer's whole reading holds and the args that answer it. A line of many heavy runs
  * is mostly runs far from the front, so a task's waiting runs share one phrase: how many, the place
  * and reason of the first, the longest wait and the largest ask.

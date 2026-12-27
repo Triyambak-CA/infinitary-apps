@@ -1520,8 +1520,7 @@ const OPTION_POINTERS = new Set(["field", "flag", "option"]);
  * A verb's help for the options a help call names, by flag or by field name, a field inside a JSON
  * flag included: each one's type and every word of its description and of its own fields'. It names
  * the verb's other options and the whole help, and answers nothing when no word names an option, so
- * the call gets the whole help. Before, a call for one option got every option's words, up to about
- * 12,000 characters.
+ * the call gets the whole help.
  */
 function verbOptionHelp(
   commandName: string,
