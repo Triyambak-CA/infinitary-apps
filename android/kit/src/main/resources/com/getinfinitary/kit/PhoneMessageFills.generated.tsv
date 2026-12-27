@@ -2643,6 +2643,7 @@ feedFileSettingsApplied	commit,name
 feedFileSettingsCleared	commit,name	
 feedFileSettingsWaiting	commit,name	
 feedFinished		
+feedFirstMateConversationUnsendable		
 feedFirstMateMovedKeptConversation	model,provider	
 feedFirstMateMovedNewConversation	model,provider	
 feedFirstMateProblem	problem	
