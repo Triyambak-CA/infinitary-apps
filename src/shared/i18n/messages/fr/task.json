@@ -202,6 +202,8 @@
   "taskPinPin": "Épingler",
   "taskPinUnpin": "Désépingler",
   "taskPostureAccess": "En pause pour un accès",
+  "taskPostureAdvice": "Conseil en cours sur {model}",
+  "taskPostureAdviceStarting": "Conseil au démarrage",
   "taskPostureBatchCheck": "En attente de la vérification groupée",
   "taskPostureCaptain": "Le travail est en pause",
   "taskPostureChangesRequested": "Modifications demandées par {who}",

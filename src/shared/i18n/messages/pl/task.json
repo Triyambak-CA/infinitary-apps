@@ -219,6 +219,8 @@
   "taskPinPin": "Przypnij",
   "taskPinUnpin": "Odepnij",
   "taskPostureAccess": "Pauza do uzyskania dostępu",
+  "taskPostureAdvice": "Porada trwa, model {model}",
+  "taskPostureAdviceStarting": "Porada się uruchamia",
   "taskPostureBatchCheck": "Czeka na kontrolę pakietu",
   "taskPostureCaptain": "Praca jest na pauzie",
   "taskPostureChangesRequested": "O zmiany prosi: {who}",

@@ -168,6 +168,8 @@
   "taskPinPin": "固定",
   "taskPinUnpin": "取消固定",
   "taskPostureAccess": "因权限暂停",
+  "taskPostureAdvice": "正在 {model} 上征求意见",
+  "taskPostureAdviceStarting": "正在开始征求意见",
   "taskPostureBatchCheck": "正在等待批量检查",
   "taskPostureCaptain": "工作已暂停",
   "taskPostureChangesRequested": "{who} 要求修改",

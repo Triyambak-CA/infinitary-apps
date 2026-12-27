@@ -71,6 +71,7 @@ import {
 } from "./mergeAuthorization";
 import { fixFindings, fixOnce } from "./repeatedFixes";
 import type { ReportFacts, ReviewReturn, ReviewVerdictFacts, WakeFiled } from "./reportWakes";
+import { reviewAvoids } from "./reviewAvoids";
 import { readingBasesOf, reviewCoversHead, sameFilesOf } from "./reviewCarry";
 import { earlierHistory, isCaptainAnswer, reviewHistory } from "./reviewHistory";
 import { type ReviewPick, reviewPick, reviewPickSaid } from "./reviewPick";
@@ -481,7 +482,7 @@ export class Reviews {
           basis: builder.id,
         });
         // Independent: the ladder prefers a provider other than the builder's.
-        const avoidProvider = this.options.router?.servedProvider(builder.id);
+        const avoids = reviewAvoids(this.options.router, { shape: asked });
         // The builder's pictures ride its brief (its basis): a model that takes text only is skipped.
         const images = briefCarriesPictures(this.options.tasks, assessorId, asked);
         // A model a standing direction calls for reviews it (INF-5021). It
@@ -500,7 +501,7 @@ export class Reviews {
             reviewId: assessorId,
             brief: renderKeptAppToolMentions(brief, "tools"),
             shape: asked,
-            route: { ...(avoidProvider ? { avoidProvider } : {}), images },
+            route: { ...avoids, images },
             started: "repair",
           },
         );
@@ -511,7 +512,7 @@ export class Reviews {
         const create = async () => {
           const router = this.options.router;
           const prepared = await router?.prepare({
-            ...(avoidProvider ? { avoidProvider } : {}),
+            ...avoids,
             images,
           });
           const current = this.options.tasks.get(builder.id);

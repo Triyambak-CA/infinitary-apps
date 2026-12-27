@@ -219,6 +219,8 @@
   "taskPinPin": "Закрепить",
   "taskPinUnpin": "Открепить",
   "taskPostureAccess": "На паузе: нужен доступ",
+  "taskPostureAdvice": "Совет идёт на {model}",
+  "taskPostureAdviceStarting": "Совет запускается",
   "taskPostureBatchCheck": "Ждёт проверки пакета",
   "taskPostureCaptain": "Работа на паузе",
   "taskPostureChangesRequested": "Изменения запросил {who}",

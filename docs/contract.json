@@ -4092,7 +4092,8 @@
                             "type": "string",
                             "enum": [
                               "planned",
-                              "built"
+                              "built",
+                              "reviewed"
                             ]
                           }
                         },
@@ -43098,6 +43099,10 @@
                     "type": "boolean",
                     "const": true
                   },
+                  "advise": {
+                    "type": "boolean",
+                    "const": true
+                  },
                   "sendDraft": {
                     "type": "string"
                   },
@@ -45231,6 +45236,10 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "advise": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "sendDraft": {
                       "type": "string"
                     },
@@ -46228,6 +46237,10 @@
                       "const": "checks"
                     },
                     "critique": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "advise": {
                       "type": "boolean",
                       "const": true
                     },
@@ -49509,7 +49522,8 @@
                             "type": "string",
                             "enum": [
                               "planned",
-                              "built"
+                              "built",
+                              "reviewed"
                             ]
                           }
                         },
@@ -52490,6 +52504,10 @@
                         "type": "boolean",
                         "const": true
                       },
+                      "advise": {
+                        "type": "boolean",
+                        "const": true
+                      },
                       "sendDraft": {
                         "type": "string"
                       },
@@ -53511,6 +53529,10 @@
                       "const": "checks"
                     },
                     "critique": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "advise": {
                       "type": "boolean",
                       "const": true
                     },
@@ -55782,6 +55804,10 @@
                   "const": "checks"
                 },
                 "critique": {
+                  "type": "boolean",
+                  "const": true
+                },
+                "advise": {
                   "type": "boolean",
                   "const": true
                 },
@@ -102830,6 +102856,15 @@
                         }
                       }
                     },
+                    "advice": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -105573,6 +105608,15 @@
                   }
                 }
               },
+              "advice": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
               "batch": {
                 "type": "string",
                 "enum": [
@@ -108223,6 +108267,15 @@
                         }
                       }
                     },
+                    "advice": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -110838,6 +110891,15 @@
                       "const": true
                     },
                     "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "advice": {
                       "type": "object",
                       "properties": {
                         "model": {
@@ -114623,6 +114685,10 @@
               "reviewOf": {
                 "type": "string"
               },
+              "advice": {
+                "type": "boolean",
+                "const": true
+              },
               "elsewhere": {
                 "type": "boolean"
               },
@@ -114805,6 +114871,10 @@
                   "kept",
                   "away"
                 ]
+              },
+              "advice": {
+                "type": "boolean",
+                "const": true
               },
               "dropped": {
                 "type": "array",
@@ -119526,6 +119596,15 @@
                     }
                   }
                 },
+                "advice": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
                 "batch": {
                   "type": "string",
                   "enum": [
@@ -122190,6 +122269,15 @@
                   "const": true
                 },
                 "critique": {
+                  "type": "object",
+                  "properties": {
+                    "model": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "advice": {
                   "type": "object",
                   "properties": {
                     "model": {
@@ -124864,6 +124952,15 @@
                       "const": true
                     },
                     "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "advice": {
                       "type": "object",
                       "properties": {
                         "model": {
@@ -193335,6 +193432,15 @@
                                         }
                                       }
                                     },
+                                    "advice": {
+                                      "type": "object",
+                                      "properties": {
+                                        "model": {
+                                          "type": "string",
+                                          "minLength": 1
+                                        }
+                                      }
+                                    },
                                     "batch": {
                                       "type": "string",
                                       "enum": [
@@ -201049,6 +201155,15 @@
                       }
                     }
                   },
+                  "advice": {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
                   "batch": {
                     "type": "string",
                     "enum": [
@@ -202334,6 +202449,10 @@
                     "const": "checks"
                   },
                   "critique": {
+                    "type": "boolean",
+                    "const": true
+                  },
+                  "advise": {
                     "type": "boolean",
                     "const": true
                   },
@@ -205798,6 +205917,15 @@
                         }
                       }
                     },
+                    "advice": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
                     "batch": {
                       "type": "string",
                       "enum": [
@@ -208484,6 +208612,15 @@
                       "const": true
                     },
                     "critique": {
+                      "type": "object",
+                      "properties": {
+                        "model": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      }
+                    },
+                    "advice": {
                       "type": "object",
                       "properties": {
                         "model": {

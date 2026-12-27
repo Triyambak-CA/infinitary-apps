@@ -253,6 +253,8 @@
   "taskPinPin": "تثبيت",
   "taskPinUnpin": "إلغاء التثبيت",
   "taskPostureAccess": "متوقفة مؤقتًا بانتظار الوصول",
+  "taskPostureAdvice": "المشورة تجري على {model}",
+  "taskPostureAdviceStarting": "المشورة تبدأ",
   "taskPostureBatchCheck": "في انتظار فحص الدفعة",
   "taskPostureCaptain": "العمل متوقف مؤقتًا",
   "taskPostureChangesRequested": "طلب {who} تغييرات",

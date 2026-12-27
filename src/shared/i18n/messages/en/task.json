@@ -185,6 +185,8 @@
   "taskPinPin": "Pin",
   "taskPinUnpin": "Unpin",
   "taskPostureAccess": "Paused for access",
+  "taskPostureAdvice": "Advice running on {model}",
+  "taskPostureAdviceStarting": "Advice starting",
   "taskPostureBatchCheck": "Waiting for the batch check",
   "taskPostureCaptain": "Work is paused",
   "taskPostureChangesRequested": "Changes requested by {who}",

@@ -1,9 +1,11 @@
 import { isRepairAssessment } from "@shared/checkRepair";
 import { isPlanCritique } from "@shared/planCritique";
+import { isReviewAdvice } from "@shared/reviewAdvice";
 import type { CrewCore } from "./crewCore";
 import type { TaskRuntime } from "./crewRuntime";
 import { PlanCritiques } from "./planCritiques";
 import { filedOnWake, type ReportSorting, type TurnActs } from "./reportSorting";
+import { ReviewAdvices } from "./reviewAdvices";
 
 /**
  * Hands a report the app acts on itself to its owner, and says whether it
@@ -22,6 +24,11 @@ export function takeAppReport(
   if (isPlanCritique(shape)) {
     // A plan critique's one typed verdict goes to its planner once (#426).
     void new PlanCritiques(core).settle(task, turn.result).then(wakeForFilings);
+    return true;
+  }
+  if (isReviewAdvice(shape)) {
+    // The advice's one typed verdict goes to its reviewer once, or onto the card.
+    void new ReviewAdvices(core).settle(task, turn.result).then(wakeForFilings);
     return true;
   }
   if (isRepairAssessment(shape)) {

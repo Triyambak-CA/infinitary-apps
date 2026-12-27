@@ -202,6 +202,8 @@
   "taskPinPin": "Fixar",
   "taskPinUnpin": "Desafixar",
   "taskPostureAccess": "Pausada por acesso",
+  "taskPostureAdvice": "Conselho em andamento no {model}",
+  "taskPostureAdviceStarting": "Conselho iniciando",
   "taskPostureBatchCheck": "Aguardando a verificação em lote",
   "taskPostureCaptain": "O trabalho está pausado",
   "taskPostureChangesRequested": "Mudanças pedidas por {who}",

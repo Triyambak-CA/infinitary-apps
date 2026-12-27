@@ -974,6 +974,8 @@ try {
       // INF-16580: a plan away for its critique - the critique on its pill, and Show the card on its bar to bring it forward early.
       ["its plan away for its critique", { workPosture: { state: "active", reason: "job", critique: { model: "Claude Opus 5.5" } },
         awayCardId: "card-plan" }, null],
+      ["its review's finding away for its advice", { workPosture: { state: "active", reason: "job", advice: { model: "GPT-6.2 Sol" } },
+        awayCardId: "card-finding" }, null],
       ["backlog, never started", { ...unstarted, startPolicy: "on-request", dropEffects: effects([], ["INF-3002"], ["INF-3003", "INF-3004"]) }, null],
       ["backlog, its card still asking", { ...unstarted, startPolicy: "on-request", openQuestions: [{ id: "card-3000", title: "Make the charts public?" }],
         dropEffects: effects([], ["INF-3002"], []) }, null],

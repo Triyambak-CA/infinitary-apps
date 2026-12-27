@@ -219,6 +219,8 @@
   "taskPinPin": "Připnout",
   "taskPinUnpin": "Odepnout",
   "taskPostureAccess": "Pozastaveno kvůli přístupu",
+  "taskPostureAdvice": "Rada běží na modelu {model}",
+  "taskPostureAdviceStarting": "Rada se spouští",
   "taskPostureBatchCheck": "Čeká na kontrolu dávky",
   "taskPostureCaptain": "Práce je pozastavena",
   "taskPostureChangesRequested": "Změny požaduje {who}",

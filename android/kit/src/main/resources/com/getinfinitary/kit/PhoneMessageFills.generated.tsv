@@ -1226,6 +1226,26 @@ cardRequiredActionTerminalVersion	version
 cardRequiredActionTerminalWhere	computers	
 cardRequiredActionWaits	task	
 cardRequiredActionsLead		
+cardReviewAdvice		
+cardReviewAdviceAgain		
+cardReviewAdviceBlock	model	
+cardReviewAdviceBlocked	reason	
+cardReviewAdviceDone	correct,findings,model,options,picks	
+cardReviewAdviceEarlier	model	
+cardReviewAdviceFailed		
+cardReviewAdviceFindingNo		
+cardReviewAdviceFindingPartly		
+cardReviewAdviceFindingYes		
+cardReviewAdviceNewOption	option	
+cardReviewAdviceNoModel		
+cardReviewAdvicePick	option	
+cardReviewAdvicePickedMiss	model,reason	
+cardReviewAdviceRunning	model	
+cardReviewAdviceStarted		
+cardReviewAdviceStartedWords	words	
+cardReviewAdviceStarting		
+cardReviewAdviceStopped		
+cardReviewAdviceWriteIn		
 cardReviewFinding		
 cardReviewModelAt	button,level	
 cardReviewModelAutoDetail		
@@ -1238,6 +1258,7 @@ cardReviewModelNoMenu
 cardReviewModelNoRouting		
 cardReviewModelNone		
 cardReviewModelPlanned		
+cardReviewModelReviewed		
 cardReviewModelStarted	model,review	
 cardReviewModelWith	button,model	
 cardRevisedPartsNew	count	count
@@ -3673,11 +3694,17 @@ mergedWithBatchOn	change,place
 mergedWithBatchWhereItLives	change	
 mergesNext		
 mergesOnItsOwn		
+modelChoiceAdviceAway	model	
+modelChoiceAdviceKept	floor,model	
+modelChoiceAdviceKeptCredits	model	
 modelChoiceReviewAway	model	
 modelChoiceReviewKept	floor,model	
 modelChoiceReviewKeptCredits	model	
+modelReasonAdviceAway	task	
+modelReasonAdviceKept	task	
 modelReasonReviewKept	task	
 modelReasonReviewKeptUnnamed		
+modelWhyKindAdviceOf	task	
 modelWhyKindBuild		
 modelWhyKindFix		
 modelWhyKindFromPlan		
@@ -3718,6 +3745,7 @@ modelWhyModelUsual
 modelWhyNamedSkips		
 modelWhyNoReading		
 modelWhyNotUsed		
+modelWhyOutcomeAdvice		
 modelWhyOutcomeAllowance	floor	
 modelWhyOutcomeCannotServe		
 modelWhyOutcomeReviewer		
@@ -5359,6 +5387,10 @@ recordClosedProgramDropped
 recordClosedProgramEnded		
 recordClosedProgramRead		
 recordClosedReleased		
+recordClosedReviewAdvice	verdict	
+recordClosedReviewAdviceAdvised		
+recordClosedReviewAdviceAnswered		
+recordClosedReviewAdviceBlocked		
 recordClosedReviewPassed	title	
 recordClosedReviewPlanBlocked		
 recordClosedReviewPlanClear		
@@ -5789,6 +5821,11 @@ recordNoteMergeWriteRan	call,place
 recordNoteMergeWriteRefused	call,why	
 recordNoteMergeWriteUnknown	call,place,why	
 recordNoteQuestionLost	title	
+recordNoteReviewAdviceCloseFailed	error	
+recordNoteReviewAdviceDidNotStart		
+recordNoteReviewAdviceFinished	correct,findings,options,picks	
+recordNoteReviewAdviceNotRun	why	
+recordNoteReviewAdviceStarted	title	
 recordNoteReviewAssessmentCloseFailed	error	
 recordNoteReviewBuildersComputer		
 recordNoteReviewCloseFailed	error	
@@ -9858,6 +9895,7 @@ shellCardNotesFirst
 shellCardResize		
 shellCardSearchAside		
 shellCardSearchAway		
+shellCardSearchAwayAdvice		
 shellCardSearchGroup		
 shellCardSearchHeld		
 shellCardSearchLabel		
@@ -10164,6 +10202,8 @@ taskOverrideDirectionVersion	direction,holds,words
 taskPinPin		
 taskPinUnpin		
 taskPostureAccess		
+taskPostureAdvice	model	
+taskPostureAdviceStarting		
 taskPostureBatchCheck		
 taskPostureCaptain		
 taskPostureChangesRequested	who	

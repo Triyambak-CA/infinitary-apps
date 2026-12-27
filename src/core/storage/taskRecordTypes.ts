@@ -499,7 +499,7 @@ export type PlanCritiqueRun = {
   cardId: string;
   version: string;
   state: "running" | "done" | "not-run";
-  /** The critique task, a review child of the planner; absent when none started. */
+  /** The task that reads, a review child of the card's author; absent when none started. */
   reviewId?: string;
   /** The model the critique runs on, by its label. */
   model?: string;
@@ -526,6 +526,28 @@ export type PlanCritiqueRun = {
   at: number;
   /** When the findings went to the planner, so they go once. */
   toldAt?: number;
+};
+
+/** What a second read's run keeps, a critique's or an advice's (`secondReads.ts`). */
+export type SecondReadRun = Omit<PlanCritiqueRun, "cardId" | "counts">;
+
+/**
+ * One Review finding card's advice (docs/delivery-rigor.md, "Advising on
+ * review findings"), kept on the builder its question is about, since the
+ * card outlives its review's passing close. `version` is the digest of what
+ * the reviewer wrote on the card up now; `run` is the newest advice on it.
+ */
+export type ReviewAdvice = { cardId: string; version: string; run?: ReviewAdviceRun };
+
+/** `reviewId` is the advice task, a review child of the reviewer. */
+export type ReviewAdviceRun = SecondReadRun & {
+  /** The reviewer whose card this is, which answers the advice. */
+  reviewerId: string;
+  counts?: import("@shared/reviewAdvice").ReviewAdviceCounts;
+  /** The option each question recommended when the advice was asked for, by control name. */
+  recommended: Record<string, string>;
+  /** What it said, whole, so the card can show it once no reviewer is left to answer it. */
+  questions?: import("@shared/reviewAdvice").AdvisedQuestion[];
 };
 
 /** Delivery facts, as they become known (check_pr_ci, land, merge-pr, review). */
@@ -644,6 +666,8 @@ export type TaskDelivery = {
    * no migration adds it.
    */
   planCritique?: PlanCritique;
+  /** The advice on each open Review finding card about this change; saved with the change evidence, as `planCritique` is. */
+  reviewAdvice?: ReviewAdvice[];
   /** This row is a first-mate step a merge filed; saved with the change evidence, so no migration adds it. */
   firstmateStep?: import("@shared/afterMerge").FirstmateStepRow;
   /** Policies frozen with the closed outcome, never a routing/dispatch stamp. */

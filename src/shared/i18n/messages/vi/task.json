@@ -168,6 +168,8 @@
   "taskPinPin": "Ghim",
   "taskPinUnpin": "Bỏ ghim",
   "taskPostureAccess": "Tạm dừng để chờ quyền truy cập",
+  "taskPostureAdvice": "Tư vấn đang chạy trên {model}",
+  "taskPostureAdviceStarting": "Tư vấn đang bắt đầu",
   "taskPostureBatchCheck": "Đang chờ kiểm tra lô",
   "taskPostureCaptain": "Công việc đang tạm dừng",
   "taskPostureChangesRequested": "{who} đã yêu cầu chỉnh sửa",

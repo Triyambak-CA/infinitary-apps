@@ -168,6 +168,8 @@
   "taskPinPin": "고정",
   "taskPinUnpin": "고정 해제",
   "taskPostureAccess": "접근 권한 때문에 일시 정지됨",
+  "taskPostureAdvice": "{model}에서 조언 진행 중",
+  "taskPostureAdviceStarting": "조언 시작하는 중",
   "taskPostureBatchCheck": "일괄 검사 기다리는 중",
   "taskPostureCaptain": "작업이 일시 정지됐어요",
   "taskPostureChangesRequested": "{who}님이 변경 요청",

@@ -46,6 +46,7 @@ import { TaskService } from "../tasks/taskService";
 import type { CardService } from "./cardService";
 import type { InterruptSource, TaskRuntime } from "./crewRuntime";
 import type { CrewSupervisorOptions } from "./crewSupervisorOptions";
+import { IntakeAdvice } from "./intakeAdvice";
 import { IntakeReviews } from "./intakeReviews";
 import {
   assertDeliverableConstraints,
@@ -237,6 +238,12 @@ export class TaskIntake {
     input: Parameters<IntakeReviews["commissionCritique"]>[1],
   ): ReturnType<IntakeReviews["commissionCritique"]> {
     return this.reviews.commissionCritique(plannerRef, input);
+  }
+
+  commissionAdvice(
+    ...args: Parameters<IntakeAdvice["commissionAdvice"]>
+  ): ReturnType<IntakeAdvice["commissionAdvice"]> {
+    return new IntakeAdvice(this.options, this.host).commissionAdvice(...args);
   }
 
   /**

@@ -41100,6 +41100,720 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `After merging, you need to…`;
   }
+  function cardReviewAdvice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشورة`;
+      case "cs":
+        return `Poradit`;
+      case "de":
+        return `Beraten`;
+      case "es":
+        return `Aconsejar`;
+      case "fr":
+        return `Conseiller`;
+      case "ja":
+        return `助言`;
+      case "ko":
+        return `조언`;
+      case "pl":
+        return `Doradź`;
+      case "pt-BR":
+        return `Aconselhar`;
+      case "ru":
+        return `Посоветовать`;
+      case "vi":
+        return `Tư vấn`;
+      case "zh-Hans":
+        return `征求意见`;
+      case "zh-Hant":
+        return `徵求意見`;
+      case "en-XA":
+        return `[Åðṽîšé ~~]`;
+      case "ar-XB":
+        return `‮Advise‬`;
+    }
+    return `Advise`;
+  }
+  function cardReviewAdviceAgain() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشورة مرة أخرى`;
+      case "cs":
+        return `Poradit znovu`;
+      case "de":
+        return `Erneut beraten`;
+      case "es":
+        return `Aconsejar de nuevo`;
+      case "fr":
+        return `Conseiller à nouveau`;
+      case "ja":
+        return `もう一度助言`;
+      case "ko":
+        return `다시 조언`;
+      case "pl":
+        return `Doradź ponownie`;
+      case "pt-BR":
+        return `Aconselhar de novo`;
+      case "ru":
+        return `Посоветовать ещё раз`;
+      case "vi":
+        return `Tư vấn lại`;
+      case "zh-Hans":
+        return `再次征求意见`;
+      case "zh-Hant":
+        return `再次徵求意見`;
+      case "en-XA":
+        return `[Åðṽîšé áĝáîñ ~~~~]`;
+      case "ar-XB":
+        return `‮Advise again‬`;
+    }
+    return `Advise again`;
+  }
+  function cardReviewAdviceBlock(input) {
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشورة من ${model}. أُغلقت المراجعة قبل أن تتمكن من الرد عليها.`;
+      case "cs":
+        return `Rada od modelu ${model}. Posouzení se uzavřelo dřív, než na ni mohlo odpovědět.`;
+      case "de":
+        return `Rat von ${model}. Das Review wurde geschlossen, bevor es antworten konnte.`;
+      case "es":
+        return `Consejo de ${model}. La revisión se cerró antes de poder responderlo.`;
+      case "fr":
+        return `Conseil de ${model}. La revue s’est fermée avant de pouvoir y répondre.`;
+      case "ja":
+        return `${model}からの助言。レビューは答える前に終了しました。`;
+      case "ko":
+        return `${model}의 조언. 검토가 답하기 전에 닫혔습니다.`;
+      case "pl":
+        return `Porada od modelu ${model}. Recenzja zamknęła się, zanim mogła na nią odpowiedzieć.`;
+      case "pt-BR":
+        return `Conselho do ${model}. A revisão foi fechada antes de poder responder.`;
+      case "ru":
+        return `Совет от ${model}. Ревью закрылось раньше, чем смогло на него ответить.`;
+      case "vi":
+        return `Tư vấn từ ${model}. Phần rà soát đã đóng trước khi kịp trả lời.`;
+      case "zh-Hans":
+        return `来自 ${model} 的意见。审查在答复之前已关闭。`;
+      case "zh-Hant":
+        return `來自 ${model} 的意見。審查在答覆之前已關閉。`;
+      case "en-XA":
+        return `[Åðṽîçé ƒŕöɱ ${model}. Ţĥé ŕéṽîéŵ çļöšéð ƀéƒöŕé îţ çöûļð áñšŵéŕ. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice from ‬${model}‮. The review closed before it could answer.‬`;
+    }
+    return `Advice from ${model}. The review closed before it could answer.`;
+  }
+  function cardReviewAdviceBlocked(input) {
+    const reason = input.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: لم تجرِ، لأن المستشار لم يستطع قراءة البطاقة أو التغيير: ${reason}`;
+      case "cs":
+        return `Rada: neproběhla, protože poradce nemohl přečíst kartu nebo změnu: ${reason}`;
+      case "de":
+        return `Rat: nicht gelaufen, weil der Berater die Karte oder die Änderung nicht lesen konnte: ${reason}`;
+      case "es":
+        return `Consejo: no se hizo, porque el asesor no pudo leer la tarjeta o el cambio: ${reason}`;
+      case "fr":
+        return `Conseil : pas fait, car le conseiller n’a pas pu lire la carte ou le changement : ${reason}`;
+      case "ja":
+        return `助言：未実行。助言役がカードまたは変更を読めませんでした：${reason}`;
+      case "ko":
+        return `조언: 실행 안 됨. 조언자가 카드나 변경을 읽지 못했습니다: ${reason}`;
+      case "pl":
+        return `Porada: nie uruchomiono, bo doradca nie mógł odczytać karty lub zmiany: ${reason}`;
+      case "pt-BR":
+        return `Conselho: não feito, porque o conselheiro não conseguiu ler o cartão ou a mudança: ${reason}`;
+      case "ru":
+        return `Совет: не получен, потому что советник не смог прочитать карточку или изменение: ${reason}`;
+      case "vi":
+        return `Tư vấn: chưa chạy, vì người tư vấn không đọc được thẻ hoặc thay đổi: ${reason}`;
+      case "zh-Hans":
+        return `意见：未进行，因为顾问无法读取卡片或更改：${reason}`;
+      case "zh-Hant":
+        return `意見：未進行，因為顧問無法讀取卡片或變更：${reason}`;
+      case "en-XA":
+        return `[Åðṽîçé: ñöţ ŕûñ, ƀéçáûšé ţĥé áðṽîšöŕ çöûļð ñöţ ŕéáð ţĥé çáŕð öŕ ţĥé çĥáñĝé: ${reason} ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: not run, because the advisor could not read the card or the change: ‬${reason}`;
+    }
+    return `Advice: not run, because the advisor could not read the card or the change: ${reason}`;
+  }
+  function cardReviewAdviceDone(input) {
+    const correct = input.correct;
+    const findings = input.findings;
+    const model = input.model;
+    const options = input.options;
+    const picks = input.picks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: انتهت على ${model}. النتائج: ${findings}. الصحيحة: ${correct}. اختيارات مختلفة: ${picks}. خيارات جديدة: ${options}.`;
+      case "cs":
+        return `Rada: hotová na modelu ${model}. Nálezy: ${findings}. Správné: ${correct}. Jiné volby: ${picks}. Nové možnosti: ${options}.`;
+      case "de":
+        return `Rat: fertig auf ${model}. Befunde: ${findings}. Richtig: ${correct}. Andere Wahl: ${picks}. Neue Optionen: ${options}.`;
+      case "es":
+        return `Consejo: hecho con ${model}. Hallazgos: ${findings}. Correctos: ${correct}. Elecciones distintas: ${picks}. Opciones nuevas: ${options}.`;
+      case "fr":
+        return `Conseil : fait sur ${model}. Constats : ${findings}. Exacts : ${correct}. Choix différents : ${picks}. Nouvelles options : ${options}.`;
+      case "ja":
+        return `助言：${model}で完了。指摘：${findings}。正しい：${correct}。別の選択：${picks}。新しい選択肢：${options}。`;
+      case "ko":
+        return `조언: ${model}에서 완료. 발견한 점: ${findings}. 맞음: ${correct}. 다른 선택: ${picks}. 새 선택지: ${options}.`;
+      case "pl":
+        return `Porada: gotowa, model ${model}. Ustalenia: ${findings}. Trafne: ${correct}. Inne wybory: ${picks}. Nowe opcje: ${options}.`;
+      case "pt-BR":
+        return `Conselho: feito no ${model}. Constatações: ${findings}. Corretas: ${correct}. Escolhas diferentes: ${picks}. Opções novas: ${options}.`;
+      case "ru":
+        return `Совет: готов на ${model}. Замечаний: ${findings}. Верных: ${correct}. Другой выбор: ${picks}. Новых вариантов: ${options}.`;
+      case "vi":
+        return `Tư vấn: xong trên ${model}. Phát hiện: ${findings}. Đúng: ${correct}. Lựa chọn khác: ${picks}. Phương án mới: ${options}.`;
+      case "zh-Hans":
+        return `意见：已在 ${model} 上完成。发现：${findings}。正确：${correct}。不同选择：${picks}。新选项：${options}。`;
+      case "zh-Hant":
+        return `意見：已在 ${model} 上完成。發現：${findings}。正確：${correct}。不同選擇：${picks}。新選項：${options}。`;
+      case "en-XA":
+        return `[Åðṽîçé: ðöñé öñ ${model}. Ƒîñðîñĝš: ${findings}. Çöŕŕéçţ: ${correct}. Ðîƒƒéŕéñţ þîçķš: ${picks}. Ñéŵ öþţîöñš: ${options}. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: done on ‬${model}‮. Findings: ‬${findings}‮. Correct: ‬${correct}‮. Different picks: ‬${picks}‮. New options: ‬${options}‮.‬`;
+    }
+    return `Advice: done on ${model}. Findings: ${findings}. Correct: ${correct}. Different picks: ${picks}. New options: ${options}.`;
+  }
+  function cardReviewAdviceEarlier(input) {
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: انتهت على ${model}، على إصدار سابق من هذه البطاقة.`;
+      case "cs":
+        return `Rada: hotová na modelu ${model}, pro dřívější verzi této karty.`;
+      case "de":
+        return `Rat: fertig auf ${model}, für eine frühere Fassung dieser Karte.`;
+      case "es":
+        return `Consejo: hecho con ${model}, sobre una versión anterior de esta tarjeta.`;
+      case "fr":
+        return `Conseil : fait sur ${model}, sur une version antérieure de cette carte.`;
+      case "ja":
+        return `助言：${model}で完了（このカードの以前の版に対して）。`;
+      case "ko":
+        return `조언: ${model}에서 완료, 이 카드의 이전 버전에 대해.`;
+      case "pl":
+        return `Porada: gotowa, model ${model}, dla wcześniejszej wersji tej karty.`;
+      case "pt-BR":
+        return `Conselho: feito no ${model}, sobre uma versão anterior deste cartão.`;
+      case "ru":
+        return `Совет: готов на ${model}, для более ранней версии этой карточки.`;
+      case "vi":
+        return `Tư vấn: xong trên ${model}, cho một phiên bản trước của thẻ này.`;
+      case "zh-Hans":
+        return `意见：已在 ${model} 上完成，针对此卡片的较早版本。`;
+      case "zh-Hant":
+        return `意見：已在 ${model} 上完成，針對此卡片的較早版本。`;
+      case "en-XA":
+        return `[Åðṽîçé: ðöñé öñ ${model}, öñ áñ éáŕļîéŕ ṽéŕšîöñ öƒ ţĥîš çáŕð. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: done on ‬${model}‮, on an earlier version of this card.‬`;
+    }
+    return `Advice: done on ${model}, on an earlier version of this card.`;
+  }
+  function cardReviewAdviceFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: لم تجرِ، لأن التطبيق لم يستطع بدءها.`;
+      case "cs":
+        return `Rada: neproběhla, protože ji aplikace nemohla spustit.`;
+      case "de":
+        return `Rat: nicht gelaufen, weil die App ihn nicht starten konnte.`;
+      case "es":
+        return `Consejo: no se hizo, porque la app no pudo iniciarlo.`;
+      case "fr":
+        return `Conseil : pas fait, car l’app n’a pas pu le démarrer.`;
+      case "ja":
+        return `助言：未実行。アプリが開始できませんでした。`;
+      case "ko":
+        return `조언: 실행 안 됨. 앱이 시작하지 못했습니다.`;
+      case "pl":
+        return `Porada: nie uruchomiono, bo aplikacja nie mogła jej rozpocząć.`;
+      case "pt-BR":
+        return `Conselho: não feito, porque o app não conseguiu iniciá-lo.`;
+      case "ru":
+        return `Совет: не получен, потому что приложение не смогло его запустить.`;
+      case "vi":
+        return `Tư vấn: chưa chạy, vì ứng dụng không khởi động được.`;
+      case "zh-Hans":
+        return `意见：未进行，因为应用无法启动它。`;
+      case "zh-Hant":
+        return `意見：未進行，因為應用程式無法啟動它。`;
+      case "en-XA":
+        return `[Åðṽîçé: ñöţ ŕûñ, ƀéçáûšé ţĥé áþþ çöûļð ñöţ šţáŕţ îţ. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: not run, because the app could not start it.‬`;
+    }
+    return `Advice: not run, because the app could not start it.`;
+  }
+  function cardReviewAdviceFindingNo() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النتيجة غير صحيحة.`;
+      case "cs":
+        return `Nález není správný.`;
+      case "de":
+        return `Der Befund stimmt nicht.`;
+      case "es":
+        return `El hallazgo no es correcto.`;
+      case "fr":
+        return `Le constat n’est pas exact.`;
+      case "ja":
+        return `この指摘は正しくありません。`;
+      case "ko":
+        return `발견한 점이 맞지 않습니다.`;
+      case "pl":
+        return `Ustalenie nie jest trafne.`;
+      case "pt-BR":
+        return `A constatação não está correta.`;
+      case "ru":
+        return `Замечание неверно.`;
+      case "vi":
+        return `Phát hiện này không đúng.`;
+      case "zh-Hans":
+        return `这项发现不正确。`;
+      case "zh-Hant":
+        return `這項發現不正確。`;
+      case "en-XA":
+        return `[Ţĥé ƒîñðîñĝ îš ñöţ çöŕŕéçţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The finding is not correct.‬`;
+    }
+    return `The finding is not correct.`;
+  }
+  function cardReviewAdviceFindingPartly() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النتيجة صحيحة جزئيًا.`;
+      case "cs":
+        return `Nález je správný jen zčásti.`;
+      case "de":
+        return `Der Befund stimmt teilweise.`;
+      case "es":
+        return `El hallazgo es correcto en parte.`;
+      case "fr":
+        return `Le constat est exact en partie.`;
+      case "ja":
+        return `この指摘は一部だけ正しいです。`;
+      case "ko":
+        return `발견한 점이 일부만 맞습니다.`;
+      case "pl":
+        return `Ustalenie jest częściowo trafne.`;
+      case "pt-BR":
+        return `A constatação está correta em parte.`;
+      case "ru":
+        return `Замечание верно частично.`;
+      case "vi":
+        return `Phát hiện này đúng một phần.`;
+      case "zh-Hans":
+        return `这项发现部分正确。`;
+      case "zh-Hant":
+        return `這項發現部分正確。`;
+      case "en-XA":
+        return `[Ţĥé ƒîñðîñĝ îš þáŕţļý çöŕŕéçţ. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The finding is partly correct.‬`;
+    }
+    return `The finding is partly correct.`;
+  }
+  function cardReviewAdviceFindingYes() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `النتيجة صحيحة.`;
+      case "cs":
+        return `Nález je správný.`;
+      case "de":
+        return `Der Befund stimmt.`;
+      case "es":
+        return `El hallazgo es correcto.`;
+      case "fr":
+        return `Le constat est exact.`;
+      case "ja":
+        return `この指摘は正しいです。`;
+      case "ko":
+        return `발견한 점이 맞습니다.`;
+      case "pl":
+        return `Ustalenie jest trafne.`;
+      case "pt-BR":
+        return `A constatação está correta.`;
+      case "ru":
+        return `Замечание верно.`;
+      case "vi":
+        return `Phát hiện này đúng.`;
+      case "zh-Hans":
+        return `这项发现正确。`;
+      case "zh-Hant":
+        return `這項發現正確。`;
+      case "en-XA":
+        return `[Ţĥé ƒîñðîñĝ îš çöŕŕéçţ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The finding is correct.‬`;
+    }
+    return `The finding is correct.`;
+  }
+  function cardReviewAdviceNewOption(input) {
+    const option = input.option;
+    switch (currentLanguage()) {
+      case "ar":
+        return `خيار جديد: ${option}.`;
+      case "cs":
+        return `Nová možnost: ${option}.`;
+      case "de":
+        return `Neue Option: ${option}.`;
+      case "es":
+        return `Opción nueva: ${option}.`;
+      case "fr":
+        return `Nouvelle option : ${option}.`;
+      case "ja":
+        return `新しい選択肢：${option}。`;
+      case "ko":
+        return `새 선택지: ${option}.`;
+      case "pl":
+        return `Nowa opcja: ${option}.`;
+      case "pt-BR":
+        return `Opção nova: ${option}.`;
+      case "ru":
+        return `Новый вариант: ${option}.`;
+      case "vi":
+        return `Phương án mới: ${option}.`;
+      case "zh-Hans":
+        return `新选项：${option}。`;
+      case "zh-Hant":
+        return `新選項：${option}。`;
+      case "en-XA":
+        return `[Ñéŵ öþţîöñ: ${option}. ~~~~~]`;
+      case "ar-XB":
+        return `‮New option: ‬${option}‮.‬`;
+    }
+    return `New option: ${option}.`;
+  }
+  function cardReviewAdviceNoModel() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: لم تجرِ، لأنه لا يوجد نموذج يمكنه تولّيها الآن.`;
+      case "cs":
+        return `Rada: neproběhla, protože ji teď nemůže převzít žádný model.`;
+      case "de":
+        return `Rat: nicht gelaufen, weil gerade kein Modell ihn übernehmen kann.`;
+      case "es":
+        return `Consejo: no se hizo, porque ningún modelo puede encargarse ahora.`;
+      case "fr":
+        return `Conseil : pas fait, car aucun modèle ne peut le prendre maintenant.`;
+      case "ja":
+        return `助言：未実行。今は引き受けられるモデルがありません。`;
+      case "ko":
+        return `조언: 실행 안 됨. 지금 맡을 수 있는 모델이 없습니다.`;
+      case "pl":
+        return `Porada: nie uruchomiono, bo żaden model nie może jej teraz przyjąć.`;
+      case "pt-BR":
+        return `Conselho: não feito, porque nenhum modelo pode assumi-lo agora.`;
+      case "ru":
+        return `Совет: не получен, потому что сейчас ни одна модель не может его взять.`;
+      case "vi":
+        return `Tư vấn: chưa chạy, vì hiện không mô hình nào nhận được.`;
+      case "zh-Hans":
+        return `意见：未进行，因为现在没有模型能接手。`;
+      case "zh-Hant":
+        return `意見：未進行，因為現在沒有模型能接手。`;
+      case "en-XA":
+        return `[Åðṽîçé: ñöţ ŕûñ, ƀéçáûšé ñö ɱöðéļ çáñ ţáķé îţ ñöŵ. ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: not run, because no model can take it now.‬`;
+    }
+    return `Advice: not run, because no model can take it now.`;
+  }
+  function cardReviewAdvicePick(input) {
+    const option = input.option;
+    switch (currentLanguage()) {
+      case "ar":
+        return `كان سيختار: ${option}.`;
+      case "cs":
+        return `Zvolil by: ${option}.`;
+      case "de":
+        return `Die Wahl wäre: ${option}.`;
+      case "es":
+        return `Elegiría: ${option}.`;
+      case "fr":
+        return `Son choix serait : ${option}.`;
+      case "ja":
+        return `選ぶなら：${option}。`;
+      case "ko":
+        return `고른다면: ${option}.`;
+      case "pl":
+        return `Wybór doradcy: ${option}.`;
+      case "pt-BR":
+        return `A escolha seria: ${option}.`;
+      case "ru":
+        return `Выбор советника: ${option}.`;
+      case "vi":
+        return `Sẽ chọn: ${option}.`;
+      case "zh-Hans":
+        return `它会选择：${option}。`;
+      case "zh-Hant":
+        return `它會選擇：${option}。`;
+      case "en-XA":
+        return `[Îţ ŵöûļð þîçķ: ${option}. ~~~~~~]`;
+      case "ar-XB":
+        return `‮It would pick: ‬${option}‮.‬`;
+    }
+    return `It would pick: ${option}.`;
+  }
+  function cardReviewAdvicePickedMiss(input) {
+    const model = input.model;
+    const reason = input.reason;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: لم تجرِ على ${model}. ${reason}.`;
+      case "cs":
+        return `Rada: neproběhla na modelu ${model}. ${reason}.`;
+      case "de":
+        return `Rat: nicht auf ${model} gelaufen. ${reason}.`;
+      case "es":
+        return `Consejo: no se hizo con ${model}. ${reason}.`;
+      case "fr":
+        return `Conseil : non lancé sur ${model}. ${reason}.`;
+      case "ja":
+        return `助言：${model}では実行していません。${reason}。`;
+      case "ko":
+        return `조언: ${model}에서 진행하지 않았습니다. ${reason}.`;
+      case "pl":
+        return `Porada: nie uruchomiono na modelu ${model}. ${reason}.`;
+      case "pt-BR":
+        return `Conselho: não rodou no ${model}. ${reason}.`;
+      case "ru":
+        return `Совет: не запускался на ${model}. ${reason}.`;
+      case "vi":
+        return `Tư vấn: chưa chạy trên ${model}. ${reason}.`;
+      case "zh-Hans":
+        return `意见：未在 ${model} 上进行。${reason}。`;
+      case "zh-Hant":
+        return `意見：未在 ${model} 上進行。${reason}。`;
+      case "en-XA":
+        return `[Åðṽîçé: ñöţ ŕûñ öñ ${model}. ${reason}. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: not run on ‬${model}‮. ‬${reason}‮.‬`;
+    }
+    return `Advice: not run on ${model}. ${reason}.`;
+  }
+  function cardReviewAdviceRunning(input) {
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: تجري على ${model}.`;
+      case "cs":
+        return `Rada: běží na modelu ${model}.`;
+      case "de":
+        return `Rat: läuft auf ${model}.`;
+      case "es":
+        return `Consejo: en curso con ${model}.`;
+      case "fr":
+        return `Conseil : en cours sur ${model}.`;
+      case "ja":
+        return `助言：${model}で実行中。`;
+      case "ko":
+        return `조언: ${model}에서 진행 중.`;
+      case "pl":
+        return `Porada: trwa, model ${model}.`;
+      case "pt-BR":
+        return `Conselho: em andamento no ${model}.`;
+      case "ru":
+        return `Совет: идёт на ${model}.`;
+      case "vi":
+        return `Tư vấn: đang chạy trên ${model}.`;
+      case "zh-Hans":
+        return `意见：正在 ${model} 上进行。`;
+      case "zh-Hant":
+        return `意見：正在 ${model} 上進行。`;
+      case "en-XA":
+        return `[Åðṽîçé: ŕûññîñĝ öñ ${model}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: running on ‬${model}‮.‬`;
+    }
+    return `Advice: running on ${model}.`;
+  }
+  function cardReviewAdviceStarted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت المشورة. تعود هذه البطاقة حين تصل المشورة.`;
+      case "cs":
+        return `Rada spuštěna. Tato karta se vrátí, až bude rada hotová.`;
+      case "de":
+        return `Beratung gestartet. Diese Karte kommt zurück, sobald der Rat da ist.`;
+      case "es":
+        return `Consejo iniciado. Esta tarjeta vuelve cuando llegue el consejo.`;
+      case "fr":
+        return `Conseil lancé. Cette carte revient quand le conseil est là.`;
+      case "ja":
+        return `助言を開始しました。助言が届くとこのカードが戻ります。`;
+      case "ko":
+        return `조언을 시작했습니다. 조언이 도착하면 이 카드가 돌아옵니다.`;
+      case "pl":
+        return `Porada uruchomiona. Ta karta wróci, gdy porada będzie gotowa.`;
+      case "pt-BR":
+        return `Conselho iniciado. Este cartão volta quando o conselho chegar.`;
+      case "ru":
+        return `Совет запрошен. Эта карточка вернётся, когда совет будет готов.`;
+      case "vi":
+        return `Đã bắt đầu tư vấn. Thẻ này quay lại khi có kết quả tư vấn.`;
+      case "zh-Hans":
+        return `已开始征求意见。意见出来后，这张卡片会回来。`;
+      case "zh-Hant":
+        return `已開始徵求意見。意見出來後，這張卡片會回來。`;
+      case "en-XA":
+        return `[Åðṽîçé šţáŕţéð. Ţĥîš çáŕð çöɱéš ƀáçķ ŵĥéñ ţĥé áðṽîçé îš îñ. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice started. This card comes back when the advice is in.‬`;
+    }
+    return `Advice started. This card comes back when the advice is in.`;
+  }
+  function cardReviewAdviceStartedWords(input) {
+    const words = input.words;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت المشورة، مع كلماتك: ${words}. تعود هذه البطاقة حين تصل المشورة.`;
+      case "cs":
+        return `Rada spuštěna s vašimi slovy: ${words}. Tato karta se vrátí, až bude rada hotová.`;
+      case "de":
+        return `Beratung gestartet, mit deinen Worten: ${words}. Diese Karte kommt zurück, sobald der Rat da ist.`;
+      case "es":
+        return `Consejo iniciado, con tus palabras: ${words}. Esta tarjeta vuelve cuando llegue el consejo.`;
+      case "fr":
+        return `Conseil lancé, avec vos mots : ${words}. Cette carte revient quand le conseil est là.`;
+      case "ja":
+        return `助言を開始しました（あなたの言葉：${words}）。助言が届くとこのカードが戻ります。`;
+      case "ko":
+        return `조언을 시작했습니다. 함께 보낸 말: ${words}. 조언이 도착하면 이 카드가 돌아옵니다.`;
+      case "pl":
+        return `Porada uruchomiona, z twoimi słowami: ${words}. Ta karta wróci, gdy porada będzie gotowa.`;
+      case "pt-BR":
+        return `Conselho iniciado, com suas palavras: ${words}. Este cartão volta quando o conselho chegar.`;
+      case "ru":
+        return `Совет запрошен, с вашими словами: ${words}. Эта карточка вернётся, когда совет будет готов.`;
+      case "vi":
+        return `Đã bắt đầu tư vấn, kèm lời của bạn: ${words}. Thẻ này quay lại khi có kết quả tư vấn.`;
+      case "zh-Hans":
+        return `已开始征求意见，附上你的话：${words}。意见出来后，这张卡片会回来。`;
+      case "zh-Hant":
+        return `已開始徵求意見，附上你的話：${words}。意見出來後，這張卡片會回來。`;
+      case "en-XA":
+        return `[Åðṽîçé šţáŕţéð, ŵîţĥ ýöûŕ ŵöŕðš: ${words}. Ţĥîš çáŕð çöɱéš ƀáçķ ŵĥéñ ţĥé áðṽîçé îš îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice started, with your words: ‬${words}‮. This card comes back when the advice is in.‬`;
+    }
+    return `Advice started, with your words: ${words}. This card comes back when the advice is in.`;
+  }
+  function cardReviewAdviceStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: تبدأ.`;
+      case "cs":
+        return `Rada: spouští se.`;
+      case "de":
+        return `Rat: startet.`;
+      case "es":
+        return `Consejo: iniciando.`;
+      case "fr":
+        return `Conseil : démarrage.`;
+      case "ja":
+        return `助言：開始しています。`;
+      case "ko":
+        return `조언: 시작하는 중.`;
+      case "pl":
+        return `Porada: uruchamianie.`;
+      case "pt-BR":
+        return `Conselho: iniciando.`;
+      case "ru":
+        return `Совет: запускается.`;
+      case "vi":
+        return `Tư vấn: đang bắt đầu.`;
+      case "zh-Hans":
+        return `意见：正在开始。`;
+      case "zh-Hant":
+        return `意見：正在開始。`;
+      case "en-XA":
+        return `[Åðṽîçé: šţáŕţîñĝ. ~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: starting.‬`;
+    }
+    return `Advice: starting.`;
+  }
+  function cardReviewAdviceStopped() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة: لم تجرِ، لأنها توقفت قبل أن تقدّم تقريرها.`;
+      case "cs":
+        return `Rada: neproběhla, protože se zastavila dřív, než podala hlášení.`;
+      case "de":
+        return `Rat: nicht gelaufen, weil die Beratung vor ihrem Bericht anhielt.`;
+      case "es":
+        return `Consejo: no se hizo, porque se detuvo antes de informar.`;
+      case "fr":
+        return `Conseil : pas fait, car il s’est arrêté avant son rapport.`;
+      case "ja":
+        return `助言：未実行。報告の前に止まりました。`;
+      case "ko":
+        return `조언: 실행 안 됨. 보고 전에 멈췄습니다.`;
+      case "pl":
+        return `Porada: nie uruchomiono, bo zatrzymała się przed złożeniem raportu.`;
+      case "pt-BR":
+        return `Conselho: não feito, porque parou antes de relatar.`;
+      case "ru":
+        return `Совет: не получен, потому что работа остановилась до отчёта.`;
+      case "vi":
+        return `Tư vấn: chưa chạy, vì nó đã dừng trước khi báo cáo.`;
+      case "zh-Hans":
+        return `意见：未进行，因为它在报告前停止了。`;
+      case "zh-Hant":
+        return `意見：未進行，因為它在報告前停止了。`;
+      case "en-XA":
+        return `[Åðṽîçé: ñöţ ŕûñ, ƀéçáûšé îţ šţöþþéð ƀéƒöŕé îţ ŕéþöŕţéð. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice: not run, because it stopped before it reported.‬`;
+    }
+    return `Advice: not run, because it stopped before it reported.`;
+  }
+  function cardReviewAdviceWriteIn() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لاختيار خيار جديد، اكتبه كإجابتك أو رُدّ على هذه البطاقة.`;
+      case "cs":
+        return `Chcete-li zvolit novou možnost, napište ji jako svou odpověď nebo odpovězte na této kartě.`;
+      case "de":
+        return `Um eine neue Option zu wählen, schreib sie als deine Antwort oder antworte auf dieser Karte.`;
+      case "es":
+        return `Para elegir una opción nueva, escríbela como tu respuesta o responde en esta tarjeta.`;
+      case "fr":
+        return `Pour choisir une nouvelle option, écrivez-la comme réponse ou répondez sur cette carte.`;
+      case "ja":
+        return `新しい選択肢を選ぶには、回答として書き込むか、このカードに返信してください。`;
+      case "ko":
+        return `새 선택지를 고르려면 답으로 직접 적거나 이 카드에 답장하세요.`;
+      case "pl":
+        return `Aby wybrać nową opcję, wpisz ją jako odpowiedź lub odpowiedz na tej karcie.`;
+      case "pt-BR":
+        return `Para escolher uma opção nova, escreva-a como sua resposta ou responda neste cartão.`;
+      case "ru":
+        return `Чтобы выбрать новый вариант, впишите его как свой ответ или ответьте на этой карточке.`;
+      case "vi":
+        return `Để chọn một phương án mới, hãy viết nó làm câu trả lời hoặc trả lời trên thẻ này.`;
+      case "zh-Hans":
+        return `要选择新选项，请把它写成你的回答，或在这张卡片上回复。`;
+      case "zh-Hant":
+        return `要選擇新選項，請把它寫成你的回答，或在這張卡片上回覆。`;
+      case "en-XA":
+        return `[Ţö çĥööšé á ñéŵ öþţîöñ, ŵŕîţé îţ îñ áš ýöûŕ áñšŵéŕ öŕ ŕéþļý öñ ţĥîš çáŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮To choose a new option, write it in as your answer or reply on this card.‬`;
+    }
+    return `To choose a new option, write it in as your answer or reply on this card.`;
+  }
   function cardReviewFinding() {
     switch (currentLanguage()) {
       case "ar":
@@ -41526,6 +42240,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Planned this‬`;
     }
     return `Planned this`;
+  }
+  function cardReviewModelReviewed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `راجع هذا`;
+      case "cs":
+        return `Posoudil toto`;
+      case "de":
+        return `Hat das geprüft`;
+      case "es":
+        return `Revisó esto`;
+      case "fr":
+        return `A relu ceci`;
+      case "ja":
+        return `これをレビュー`;
+      case "ko":
+        return `이것을 검토함`;
+      case "pl":
+        return `Zrecenzował to`;
+      case "pt-BR":
+        return `Revisou isto`;
+      case "ru":
+        return `Проверила это`;
+      case "vi":
+        return `Đã rà soát việc này`;
+      case "zh-Hans":
+        return `审查了这个`;
+      case "zh-Hant":
+        return `審查了這個`;
+      case "en-XA":
+        return `[Ŕéṽîéŵéð ţĥîš ~~~~~]`;
+      case "ar-XB":
+        return `‮Reviewed this‬`;
+    }
+    return `Reviewed this`;
   }
   function cardReviewModelStarted(input) {
     const model = input.model;
@@ -53801,37 +54550,37 @@ var PhoneCardCatalog = (function(exports) {
   function commandCardsReviewModelWords() {
     switch (currentLanguage()) {
       case "ar":
-        return `نموذج، انتقاد، مراجعة، بعناية، اختيار، مستوى، قائمة`;
+        return `نموذج، انتقاد، مشورة، مراجعة، بعناية، اختيار، مستوى، قائمة`;
       case "cs":
-        return `model, kritika, kontrola, pečlivě, vybrat, úroveň, nabídka`;
+        return `model, kritika, poradit, kontrola, pečlivě, vybrat, úroveň, nabídka`;
       case "de":
-        return `Modell, Kritik, Prüfung, sorgfältig, wählen, Stufe, Menü`;
+        return `Modell, Kritik, beraten, Prüfung, sorgfältig, wählen, Stufe, Menü`;
       case "es":
-        return `modelo, criticar, revisar, con cuidado, elegir, nivel, menú`;
+        return `modelo, criticar, aconsejar, revisar, con cuidado, elegir, nivel, menú`;
       case "fr":
-        return `modèle, critiquer, relire, attentivement, choisir, niveau, menu`;
+        return `modèle, critiquer, conseiller, relire, attentivement, choisir, niveau, menu`;
       case "ja":
-        return `モデル, 批評, レビュー, 慎重, 選ぶ, レベル, メニュー`;
+        return `モデル, 批評, 助言, レビュー, 慎重, 選ぶ, レベル, メニュー`;
       case "ko":
-        return `모델, 비평, 검토, 신중히, 선택, 수준, 메뉴`;
+        return `모델, 비평, 조언, 검토, 신중히, 선택, 수준, 메뉴`;
       case "pl":
-        return `model, krytyka, przegląd, starannie, wybierz, poziom, menu`;
+        return `model, krytyka, doradź, przegląd, starannie, wybierz, poziom, menu`;
       case "pt-BR":
-        return `modelo, criticar, revisar, com cuidado, escolher, nível, menu`;
+        return `modelo, criticar, aconselhar, revisar, com cuidado, escolher, nível, menu`;
       case "ru":
-        return `модель, критика, проверка, тщательно, выбрать, уровень, меню`;
+        return `модель, критика, совет, проверка, тщательно, выбрать, уровень, меню`;
       case "vi":
-        return `mô hình, phản biện, xem xét, kỹ, chọn, mức, menu`;
+        return `mô hình, phản biện, tư vấn, xem xét, kỹ, chọn, mức, menu`;
       case "zh-Hans":
-        return `模型, 评审, 审查, 仔细, 选择, 级别, 菜单`;
+        return `模型, 评审, 意见, 审查, 仔细, 选择, 级别, 菜单`;
       case "zh-Hant":
-        return `模型, 評審, 審查, 仔細, 選擇, 級別, 選單`;
+        return `模型, 評審, 意見, 審查, 仔細, 選擇, 級別, 選單`;
       case "en-XA":
-        return `[ɱöðéļ, çŕîţîǫûé, ŕéṽîéŵ, çáŕéƒûļļý, çĥööšé, þîçķ, ļéṽéļ, ðŕöþðöŵñ ~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[ɱöðéļ, çŕîţîǫûé, áðṽîšé, ŕéṽîéŵ, çáŕéƒûļļý, çĥööšé, þîçķ, ļéṽéļ, ðŕöþðöŵñ ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮model, critique, review, carefully, choose, pick, level, dropdown‬`;
+        return `‮model, critique, advise, review, carefully, choose, pick, level, dropdown‬`;
     }
-    return `model, critique, review, carefully, choose, pick, level, dropdown`;
+    return `model, critique, advise, review, carefully, choose, pick, level, dropdown`;
   }
   function commandCardsSelectWords() {
     switch (currentLanguage()) {
@@ -124227,6 +124976,115 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Merges on its own`;
   }
+  function modelChoiceAdviceAway(input) {
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجاوزت المشورة ${model} مع أن رصيده المتبقي كان أكبر، لأن مزوّده أجرى المراجعة أو بنى التغيير.`;
+      case "cs":
+        return `Rada přeskočila model ${model}, kterému zbývalo víc limitu, protože posouzení nebo změna běžely u jeho poskytovatele.`;
+      case "de":
+        return `Der Rat überging ${model}, obwohl es mehr Kontingent übrig hatte, weil das Review oder die Änderung bei seinem Anbieter lief.`;
+      case "es":
+        return `El consejo dejó de lado ${model}, que tenía más asignación de sobra, porque su proveedor hizo la revisión o el cambio.`;
+      case "fr":
+        return `Le conseil a écarté ${model}, qui avait plus d’allocation disponible, car son fournisseur a servi à la revue ou au changement.`;
+      case "ja":
+        return `利用枠に余裕のある ${model} は、そのプロバイダーがレビューか変更を担当したため、助言には選んでいません。`;
+      case "ko":
+        return `사용 한도가 더 남은 ${model}은(는) 그 제공자가 검토나 변경을 맡았기 때문에 조언에 고르지 않았어요.`;
+      case "pl":
+        return `Porada pominęła model ${model}, który miał większy zapas limitu, bo recenzja lub zmiana powstała u jego dostawcy.`;
+      case "pt-BR":
+        return `O conselho deixou de lado ${model}, que tinha mais franquia sobrando, porque o provedor dele fez a revisão ou a mudança.`;
+      case "ru":
+        return `Для совета не выбрана модель ${model}, у которой оставалось больше лимита: её провайдер выполнял ревью или изменение.`;
+      case "vi":
+        return `Lượt tư vấn bỏ qua ${model} dù mô hình đó còn nhiều hạn mức hơn, vì nhà cung cấp của nó đã chạy lượt rà soát hoặc thay đổi.`;
+      case "zh-Hans":
+        return `征求意见时没有选 ${model}，尽管它的剩余额度更多，因为审查或更改用的就是它的服务商。`;
+      case "zh-Hant":
+        return `徵求意見時沒有選 ${model}，儘管它剩餘的額度更多，因為審查或變更用的就是它的供應商。`;
+      case "en-XA":
+        return `[Ţĥé áðṽîçé þáššéð öṽéŕ ${model}, ŵĥîçĥ ĥáð ɱöŕé áļļöŵáñçé ţö šþáŕé, ƀéçáûšé îţš þŕöṽîðéŕ ŕáñ ţĥé ŕéṽîéŵ öŕ ţĥé çĥáñĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮The advice passed over ‬${model}‮, which had more allowance to spare, because its provider ran the review or the change.‬`;
+    }
+    return `The advice passed over ${model}, which had more allowance to spare, because its provider ran the review or the change.`;
+  }
+  function modelChoiceAdviceKept(input) {
+    const floor = input.floor;
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم يبقَ لـ ${model}، نموذج المزوّد الآخر في هذا المستوى، إلا ${floor}% أو أقل، لذا بقيت المشورة لدى مزوّد المراجِع.`;
+      case "cs":
+        return `Model ${model}, model druhého poskytovatele na této úrovni, měl už jen ${floor} % limitu nebo méně, takže rada zůstala u poskytovatele posuzovatele.`;
+      case "de":
+        return `${model}, das Modell des anderen Anbieters auf dieser Stufe, hatte noch ${floor} % oder weniger, deshalb blieb der Rat beim Anbieter des Reviewers.`;
+      case "es":
+        return `A ${model}, el modelo del otro proveedor en este nivel, le quedaba un ${floor}% o menos, así que el consejo se quedó en el proveedor del revisor.`;
+      case "fr":
+        return `Il restait ${floor} % ou moins à ${model}, le modèle de l’autre fournisseur à ce niveau, donc le conseil est resté chez le fournisseur du relecteur.`;
+      case "ja":
+        return `このレベルにあるもう一方のプロバイダーのモデル ${model} は残りが ${floor}% 以下だったため、助言はレビュー担当のプロバイダーのままにしました。`;
+      case "ko":
+        return `이 수준에 있는 다른 제공자의 모델 ${model}은(는) 남은 한도가 ${floor}% 이하라서, 조언은 검토자의 제공자에 남았어요.`;
+      case "pl":
+        return `Modelowi ${model}, czyli modelowi drugiego dostawcy na tym poziomie, zostało ${floor}% lub mniej, więc porada została u dostawcy recenzenta.`;
+      case "pt-BR":
+        return `${model}, o modelo do outro provedor neste nível, tinha ${floor}% ou menos restante, então o conselho ficou no provedor do revisor.`;
+      case "ru":
+        return `У модели ${model} — модели другого провайдера на этом уровне — оставалось ${floor} % лимита или меньше, поэтому совет остался у провайдера ревьюера.`;
+      case "vi":
+        return `${model}, mô hình ở mức này của nhà cung cấp kia, chỉ còn ${floor}% hoặc ít hơn, nên lượt tư vấn vẫn ở lại nhà cung cấp của người rà soát.`;
+      case "zh-Hans":
+        return `${model} 是这个级别上另一家服务商的模型，剩余额度只有 ${floor}% 或更少，所以意见留在了审查者的服务商。`;
+      case "zh-Hant":
+        return `${model} 是這個等級上另一家供應商的模型，剩餘額度只有 ${floor}% 或更少，所以意見留在審查者的供應商。`;
+      case "en-XA":
+        return `[${model}, ţĥé öţĥéŕ þŕöṽîðéŕ'š ɱöðéļ áţ ţĥîš ļéṽéļ, ĥáð ${floor}% öŕ ļéšš ļéƒţ, šö ţĥé áðṽîçé šţáýéð öñ ţĥé ŕéṽîéŵéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮, the other provider's model at this level, had ‬${floor}‮% or less left, so the advice stayed on the reviewer's provider.‬`;
+    }
+    return `${model}, the other provider's model at this level, had ${floor}% or less left, so the advice stayed on the reviewer's provider.`;
+  }
+  function modelChoiceAdviceKeptCredits(input) {
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `استنفد ${model}، نموذج المزوّد الآخر في هذا المستوى، رصيده وكان سيستهلك الاعتمادات، لذا بقيت المشورة لدى مزوّد المراجِع.`;
+      case "cs":
+        return `Model ${model}, model druhého poskytovatele na této úrovni, už vyčerpal svůj limit a čerpal by kredity, takže rada zůstala u poskytovatele posuzovatele.`;
+      case "de":
+        return `${model}, das Modell des anderen Anbieters auf dieser Stufe, hatte sein Kontingent aufgebraucht und hätte Guthaben verbraucht, deshalb blieb der Rat beim Anbieter des Reviewers.`;
+      case "es":
+        return `${model}, el modelo del otro proveedor en este nivel, había agotado su asignación y habría gastado créditos, así que el consejo se quedó en el proveedor del revisor.`;
+      case "fr":
+        return `${model}, le modèle de l’autre fournisseur à ce niveau, avait épuisé son allocation et aurait consommé des crédits, donc le conseil est resté chez le fournisseur du relecteur.`;
+      case "ja":
+        return `このレベルにあるもう一方のプロバイダーのモデル ${model} は利用枠を使い切っていてクレジットを消費するため、助言はレビュー担当のプロバイダーのままにしました。`;
+      case "ko":
+        return `이 수준에 있는 다른 제공자의 모델 ${model}은(는) 한도를 다 써서 크레딧을 쓰게 되므로, 조언은 검토자의 제공자에 남았어요.`;
+      case "pl":
+        return `Model ${model}, czyli model drugiego dostawcy na tym poziomie, wyczerpał swój limit i zużywałby kredyty, więc porada została u dostawcy recenzenta.`;
+      case "pt-BR":
+        return `${model}, o modelo do outro provedor neste nível, tinha esgotado a franquia e gastaria créditos, então o conselho ficou no provedor do revisor.`;
+      case "ru":
+        return `Модель ${model} — модель другого провайдера на этом уровне — исчерпала лимит и потратила бы кредиты, поэтому совет остался у провайдера ревьюера.`;
+      case "vi":
+        return `${model}, mô hình ở mức này của nhà cung cấp kia, đã dùng hết hạn mức và sẽ phải dùng đến tín dụng, nên lượt tư vấn vẫn ở lại nhà cung cấp của người rà soát.`;
+      case "zh-Hans":
+        return `${model} 是这个级别上另一家服务商的模型，额度已用完，会消耗点数，所以意见留在了审查者的服务商。`;
+      case "zh-Hant":
+        return `${model} 是這個等級上另一家供應商的模型，額度已用完，會使用點數，所以意見留在審查者的供應商。`;
+      case "en-XA":
+        return `[${model}, ţĥé öţĥéŕ þŕöṽîðéŕ'š ɱöðéļ áţ ţĥîš ļéṽéļ, ĥáð ûšéð ûþ îţš áļļöŵáñçé áñð ŵöûļð ĥáṽé šþéñţ çŕéðîţš, šö ţĥé áðṽîçé šţáýéð öñ ţĥé ŕéṽîéŵéŕ'š þŕöṽîðéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `${model}‮, the other provider's model at this level, had used up its allowance and would have spent credits, so the advice stayed on the reviewer's provider.‬`;
+    }
+    return `${model}, the other provider's model at this level, had used up its allowance and would have spent credits, so the advice stayed on the reviewer's provider.`;
+  }
   function modelChoiceReviewAway(input) {
     const model = input.model;
     switch (currentLanguage()) {
@@ -124336,6 +125194,78 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `${model}, the other provider's model at this level, had used up its allowance and would have spent credits, so the review stayed on the builder's provider.`;
   }
+  function modelReasonAdviceAway(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشورة في نتائج ${task}، بعيدًا عن مزوّد المراجِع`;
+      case "cs":
+        return `Rada k nálezům úkolu ${task} mimo poskytovatele posuzovatele`;
+      case "de":
+        return `Rat zu den Befunden von ${task}, nicht beim Anbieter des Reviewers`;
+      case "es":
+        return `Aconsejando sobre los hallazgos de ${task}, fuera del proveedor del revisor`;
+      case "fr":
+        return `Conseil sur les constats de ${task}, hors du fournisseur du relecteur`;
+      case "ja":
+        return `レビュー担当とは別のプロバイダーで ${task} の指摘に助言`;
+      case "ko":
+        return `검토자와 다른 제공자에서 ${task}에서 발견한 점에 조언`;
+      case "pl":
+        return `Porada do ustaleń zadania ${task} poza dostawcą recenzenta`;
+      case "pt-BR":
+        return `Aconselhando sobre as constatações de ${task}, fora do provedor do revisor`;
+      case "ru":
+        return `Совет по замечаниям ${task} не у провайдера ревьюера`;
+      case "vi":
+        return `Đang tư vấn về các phát hiện của ${task}, ngoài nhà cung cấp của người rà soát`;
+      case "zh-Hans":
+        return `在审查者以外的服务商上就 ${task} 的发现提供意见`;
+      case "zh-Hant":
+        return `在審查者以外的供應商上就 ${task} 的發現提供意見`;
+      case "en-XA":
+        return `[Åðṽîšîñĝ öñ ${task}'š ƒîñðîñĝš, áŵáý ƒŕöɱ ţĥé ŕéṽîéŵéŕ'š þŕöṽîðéŕ ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advising on ‬${task}‮'s findings, away from the reviewer's provider‬`;
+    }
+    return `Advising on ${task}'s findings, away from the reviewer's provider`;
+  }
+  function modelReasonAdviceKept(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشورة في نتائج ${task} لدى مزوّد المراجِع`;
+      case "cs":
+        return `Rada k nálezům úkolu ${task} u poskytovatele posuzovatele`;
+      case "de":
+        return `Rat zu den Befunden von ${task} beim Anbieter des Reviewers`;
+      case "es":
+        return `Aconsejando sobre los hallazgos de ${task} en el proveedor del revisor`;
+      case "fr":
+        return `Conseil sur les constats de ${task} chez le fournisseur du relecteur`;
+      case "ja":
+        return `レビュー担当のプロバイダーで ${task} の指摘に助言`;
+      case "ko":
+        return `검토자의 제공자에서 ${task}에서 발견한 점에 조언`;
+      case "pl":
+        return `Porada do ustaleń zadania ${task} u dostawcy recenzenta`;
+      case "pt-BR":
+        return `Aconselhando sobre as constatações de ${task} no provedor do revisor`;
+      case "ru":
+        return `Совет по замечаниям ${task} у провайдера ревьюера`;
+      case "vi":
+        return `Đang tư vấn về các phát hiện của ${task} trên nhà cung cấp của người rà soát`;
+      case "zh-Hans":
+        return `在审查者的服务商上就 ${task} 的发现提供意见`;
+      case "zh-Hant":
+        return `在審查者的供應商上就 ${task} 的發現提供意見`;
+      case "en-XA":
+        return `[Åðṽîšîñĝ öñ ${task}'š ƒîñðîñĝš öñ ţĥé ŕéṽîéŵéŕ'š þŕöṽîðéŕ ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advising on ‬${task}‮'s findings on the reviewer's provider‬`;
+    }
+    return `Advising on ${task}'s findings on the reviewer's provider`;
+  }
   function modelReasonReviewKept(input) {
     const task = input.task;
     switch (currentLanguage()) {
@@ -124406,6 +125336,42 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Reviewing on the builder's provider‬`;
     }
     return `Reviewing on the builder's provider`;
+  }
+  function modelWhyKindAdviceOf(input) {
+    const task = input.task;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشورة في نتائج ${task}`;
+      case "cs":
+        return `Radí k nálezům úkolu ${task}`;
+      case "de":
+        return `Rat zu den Befunden von ${task}`;
+      case "es":
+        return `Aconseja sobre los hallazgos de ${task}`;
+      case "fr":
+        return `Conseil sur les constats de ${task}`;
+      case "ja":
+        return `${task} の指摘に助言`;
+      case "ko":
+        return `${task}에서 발견한 점에 조언`;
+      case "pl":
+        return `Porada do ustaleń zadania ${task}`;
+      case "pt-BR":
+        return `Aconselha sobre as constatações de ${task}`;
+      case "ru":
+        return `Совет по замечаниям ${task}`;
+      case "vi":
+        return `Tư vấn về các phát hiện của ${task}`;
+      case "zh-Hans":
+        return `就 ${task} 的发现提供意见`;
+      case "zh-Hant":
+        return `就 ${task} 的發現提供意見`;
+      case "en-XA":
+        return `[Åðṽîšéš öñ ${task}'š ƒîñðîñĝš ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Advises on ‬${task}‮'s findings‬`;
+    }
+    return `Advises on ${task}'s findings`;
   }
   function modelWhyKindBuild() {
     switch (currentLanguage()) {
@@ -125817,6 +126783,41 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Not used‬`;
     }
     return `Not used`;
+  }
+  function modelWhyOutcomeAdvice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مستبعد: مزوّده أجرى المراجعة أو بنى التغيير`;
+      case "cs":
+        return `Vynechán: u jeho poskytovatele běželo posouzení nebo změna`;
+      case "de":
+        return `Ausgelassen: Review oder Änderung lief bei seinem Anbieter`;
+      case "es":
+        return `Dejado de lado: su proveedor hizo la revisión o el cambio`;
+      case "fr":
+        return `Écarté : son fournisseur a servi à la revue ou au changement`;
+      case "ja":
+        return `除外：レビューか変更を担当したプロバイダー`;
+      case "ko":
+        return `제외: 검토나 변경을 맡은 제공자`;
+      case "pl":
+        return `Pominięto: recenzja lub zmiana powstała u jego dostawcy`;
+      case "pt-BR":
+        return `Deixado de lado: o provedor dele fez a revisão ou a mudança`;
+      case "ru":
+        return `Исключена: её провайдер выполнял ревью или изменение`;
+      case "vi":
+        return `Bỏ qua: nhà cung cấp của nó đã chạy lượt rà soát hoặc thay đổi`;
+      case "zh-Hans":
+        return `未选：审查或更改用的是它的服务商`;
+      case "zh-Hant":
+        return `未選：審查或變更用的是它的供應商`;
+      case "en-XA":
+        return `[Ļéƒţ öûţ: îţš þŕöṽîðéŕ ŕáñ ţĥé ŕéṽîéŵ öŕ ţĥé çĥáñĝé ~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Left out: its provider ran the review or the change‬`;
+    }
+    return `Left out: its provider ran the review or the change`;
   }
   function modelWhyOutcomeAllowance(input) {
     const floor = input.floor;
@@ -152027,6 +153028,147 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `released through an external process`;
   }
+  function recordClosedReviewAdvice(input) {
+    const verdict = input.verdict;
+    switch (currentLanguage()) {
+      case "ar":
+        return `قدّمت مشورة بشأن نتائج المراجعة: ${verdict}`;
+      case "cs":
+        return `rada k nálezům z posouzení: ${verdict}`;
+      case "de":
+        return `zu den Befunden im Review beraten: ${verdict}`;
+      case "es":
+        return `aconsejó sobre los hallazgos de la revisión: ${verdict}`;
+      case "fr":
+        return `conseil sur les constats de la revue : ${verdict}`;
+      case "ja":
+        return `レビューの指摘に助言しました：${verdict}`;
+      case "ko":
+        return `검토에서 발견한 점에 조언함: ${verdict}`;
+      case "pl":
+        return `porada do ustaleń z recenzji: ${verdict}`;
+      case "pt-BR":
+        return `conselho sobre as constatações da revisão: ${verdict}`;
+      case "ru":
+        return `совет по замечаниям ревью: ${verdict}`;
+      case "vi":
+        return `đã tư vấn về các phát hiện khi rà soát: ${verdict}`;
+      case "zh-Hans":
+        return `已就审查发现给出意见：${verdict}`;
+      case "zh-Hant":
+        return `已就審查發現給出意見：${verdict}`;
+      case "en-XA":
+        return `[áðṽîšéð öñ ţĥé ŕéṽîéŵ ƒîñðîñĝš: ${verdict} ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮advised on the review findings: ‬${verdict}`;
+    }
+    return `advised on the review findings: ${verdict}`;
+  }
+  function recordClosedReviewAdviceAdvised() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `قُدّمت المشورة`;
+      case "cs":
+        return `rada podána`;
+      case "de":
+        return `beraten`;
+      case "es":
+        return `aconsejado`;
+      case "fr":
+        return `conseil donné`;
+      case "ja":
+        return `助言済み`;
+      case "ko":
+        return `조언함`;
+      case "pl":
+        return `doradzono`;
+      case "pt-BR":
+        return `aconselhado`;
+      case "ru":
+        return `совет дан`;
+      case "vi":
+        return `đã tư vấn`;
+      case "zh-Hans":
+        return `已给出意见`;
+      case "zh-Hant":
+        return `已給出意見`;
+      case "en-XA":
+        return `[áðṽîšéð ~~~]`;
+      case "ar-XB":
+        return `‮advised‬`;
+    }
+    return `advised`;
+  }
+  function recordClosedReviewAdviceAnswered() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `أُجيب عن بطاقة نتيجة المراجعة قبل وصول المشورة`;
+      case "cs":
+        return `karta s nálezem z posouzení byla zodpovězena dřív, než byla rada hotová`;
+      case "de":
+        return `die Karte mit dem Befund im Review wurde beantwortet, bevor der Rat da war`;
+      case "es":
+        return `la tarjeta del hallazgo se respondió antes de que llegara el consejo`;
+      case "fr":
+        return `la carte du constat a reçu sa réponse avant l’arrivée du conseil`;
+      case "ja":
+        return `助言が届く前に、レビューの指摘のカードに回答がありました`;
+      case "ko":
+        return `조언이 도착하기 전에 검토에서 발견한 점 카드에 답이 왔습니다`;
+      case "pl":
+        return `na kartę z ustaleniem z recenzji odpowiedziano, zanim porada była gotowa`;
+      case "pt-BR":
+        return `o cartão da constatação foi respondido antes de o conselho chegar`;
+      case "ru":
+        return `на карточку с замечанием ревью ответили раньше, чем был готов совет`;
+      case "vi":
+        return `thẻ phát hiện khi rà soát đã được trả lời trước khi có tư vấn`;
+      case "zh-Hans":
+        return `审查发现卡片在意见出来之前已得到回答`;
+      case "zh-Hant":
+        return `審查發現卡片在意見出來之前已得到回答`;
+      case "en-XA":
+        return `[ţĥé Ŕéṽîéŵ ƒîñðîñĝ çáŕð ŵáš áñšŵéŕéð ƀéƒöŕé ţĥé áðṽîçé ŵáš îñ ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the Review finding card was answered before the advice was in‬`;
+    }
+    return `the Review finding card was answered before the advice was in`;
+  }
+  function recordClosedReviewAdviceBlocked() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `متعذّر`;
+      case "cs":
+        return `nešlo to`;
+      case "de":
+        return `blockiert`;
+      case "es":
+        return `bloqueado`;
+      case "fr":
+        return `bloqué`;
+      case "ja":
+        return `実行できず`;
+      case "ko":
+        return `막힘`;
+      case "pl":
+        return `zablokowane`;
+      case "pt-BR":
+        return `bloqueado`;
+      case "ru":
+        return `заблокировано`;
+      case "vi":
+        return `bị chặn`;
+      case "zh-Hans":
+        return `受阻`;
+      case "zh-Hant":
+        return `受阻`;
+      case "en-XA":
+        return `[ƀļöçķéð ~~~]`;
+      case "ar-XB":
+        return `‮blocked‬`;
+    }
+    return `blocked`;
+  }
   function recordClosedReviewPassed(input) {
     const title = input.title;
     switch (currentLanguage()) {
@@ -169129,6 +170271,188 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Its question "${title}" went unanswered when the task closed`;
   }
+  function recordNoteReviewAdviceCloseFailed(input) {
+    const error = input.error;
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر إغلاق المشورة: ${error}`;
+      case "cs":
+        return `radu se nepodařilo uzavřít: ${error}`;
+      case "de":
+        return `die Beratung ließ sich nicht schließen: ${error}`;
+      case "es":
+        return `no se pudo cerrar el consejo: ${error}`;
+      case "fr":
+        return `impossible de fermer le conseil : ${error}`;
+      case "ja":
+        return `助言を終了できませんでした：${error}`;
+      case "ko":
+        return `조언을 닫지 못했습니다: ${error}`;
+      case "pl":
+        return `nie udało się zamknąć porady: ${error}`;
+      case "pt-BR":
+        return `não foi possível fechar o conselho: ${error}`;
+      case "ru":
+        return `не удалось закрыть совет: ${error}`;
+      case "vi":
+        return `không đóng được phần tư vấn: ${error}`;
+      case "zh-Hans":
+        return `无法关闭这次意见：${error}`;
+      case "zh-Hant":
+        return `無法關閉這次意見：${error}`;
+      case "en-XA":
+        return `[çöûļð ñöţ çļöšé ţĥé áðṽîçé: ${error} ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮could not close the advice: ‬${error}`;
+    }
+    return `could not close the advice: ${error}`;
+  }
+  function recordNoteReviewAdviceDidNotStart() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تبدأ المشورة`;
+      case "cs":
+        return `rada se nespustila`;
+      case "de":
+        return `die Beratung ist nicht gestartet`;
+      case "es":
+        return `el consejo no se inició`;
+      case "fr":
+        return `le conseil n’a pas démarré`;
+      case "ja":
+        return `助言は開始しませんでした`;
+      case "ko":
+        return `조언이 시작되지 않았습니다`;
+      case "pl":
+        return `porada nie wystartowała`;
+      case "pt-BR":
+        return `o conselho não começou`;
+      case "ru":
+        return `совет не запустился`;
+      case "vi":
+        return `phần tư vấn không bắt đầu`;
+      case "zh-Hans":
+        return `意见未能开始`;
+      case "zh-Hant":
+        return `意見未能開始`;
+      case "en-XA":
+        return `[ţĥé áðṽîçé ðîð ñöţ šţáŕţ ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the advice did not start‬`;
+    }
+    return `the advice did not start`;
+  }
+  function recordNoteReviewAdviceFinished(input) {
+    const correct = input.correct;
+    const findings = input.findings;
+    const options = input.options;
+    const picks = input.picks;
+    switch (currentLanguage()) {
+      case "ar":
+        return `انتهت المشورة بشأن نتائج المراجعة: النتائج ${findings}، الصحيحة ${correct}، اختيارات مختلفة ${picks}، خيارات جديدة ${options}`;
+      case "cs":
+        return `rada k nálezům z posouzení skončila: nálezy ${findings}, správné ${correct}, jiné volby ${picks}, nové možnosti ${options}`;
+      case "de":
+        return `Beratung zu den Befunden im Review fertig: Befunde ${findings}, richtig ${correct}, andere Wahl ${picks}, neue Optionen ${options}`;
+      case "es":
+        return `el consejo sobre los hallazgos de la revisión terminó: hallazgos ${findings}, correctos ${correct}, elecciones distintas ${picks}, opciones nuevas ${options}`;
+      case "fr":
+        return `le conseil sur les constats de la revue est terminé : constats ${findings}, exacts ${correct}, choix différents ${picks}, nouvelles options ${options}`;
+      case "ja":
+        return `レビューの指摘への助言が終わりました：指摘${findings}、正しい${correct}、別の選択${picks}、新しい選択肢${options}`;
+      case "ko":
+        return `검토에서 발견한 점에 대한 조언이 끝났습니다: 발견한 점 ${findings}, 맞음 ${correct}, 다른 선택 ${picks}, 새 선택지 ${options}`;
+      case "pl":
+        return `porada do ustaleń z recenzji zakończona: ustalenia ${findings}, trafne ${correct}, inne wybory ${picks}, nowe opcje ${options}`;
+      case "pt-BR":
+        return `o conselho sobre as constatações da revisão terminou: constatações ${findings}, corretas ${correct}, escolhas diferentes ${picks}, opções novas ${options}`;
+      case "ru":
+        return `совет по замечаниям ревью готов: замечаний ${findings}, верных ${correct}, другой выбор ${picks}, новых вариантов ${options}`;
+      case "vi":
+        return `tư vấn về các phát hiện khi rà soát đã xong: ${findings} phát hiện, ${correct} đúng, ${picks} lựa chọn khác, ${options} phương án mới`;
+      case "zh-Hans":
+        return `对审查发现的意见已完成：${findings} 项发现，${correct} 项正确，${picks} 个不同选择，${options} 个新选项`;
+      case "zh-Hant":
+        return `對審查發現的意見已完成：${findings} 項發現，${correct} 項正確，${picks} 個不同選擇，${options} 個新選項`;
+      case "en-XA":
+        return `[ţĥé áðṽîçé öñ ţĥé ŕéṽîéŵ ƒîñðîñĝš ƒîñîšĥéð: ${findings} ƒîñðîñĝš, ${correct} çöŕŕéçţ, ${picks} ðîƒƒéŕéñţ þîçķš, ${options} ñéŵ öþţîöñš ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the advice on the review findings finished: ‬${findings}‮ findings, ‬${correct}‮ correct, ‬${picks}‮ different picks, ‬${options}‮ new options‬`;
+    }
+    return `the advice on the review findings finished: ${findings} findings, ${correct} correct, ${picks} different picks, ${options} new options`;
+  }
+  function recordNoteReviewAdviceNotRun(input) {
+    const why = input.why;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تجرِ المشورة بشأن نتائج المراجعة: ${why}`;
+      case "cs":
+        return `rada k nálezům z posouzení neproběhla: ${why}`;
+      case "de":
+        return `Beratung zu den Befunden im Review nicht gelaufen: ${why}`;
+      case "es":
+        return `el consejo sobre los hallazgos de la revisión no se hizo: ${why}`;
+      case "fr":
+        return `le conseil sur les constats de la revue n’a pas été fait : ${why}`;
+      case "ja":
+        return `レビューの指摘への助言は実行されませんでした：${why}`;
+      case "ko":
+        return `검토에서 발견한 점에 대한 조언이 실행되지 않았습니다: ${why}`;
+      case "pl":
+        return `porada do ustaleń z recenzji nie została uruchomiona: ${why}`;
+      case "pt-BR":
+        return `o conselho sobre as constatações da revisão não foi feito: ${why}`;
+      case "ru":
+        return `совет по замечаниям ревью не получен: ${why}`;
+      case "vi":
+        return `tư vấn về các phát hiện khi rà soát chưa chạy: ${why}`;
+      case "zh-Hans":
+        return `对审查发现的意见未进行：${why}`;
+      case "zh-Hant":
+        return `對審查發現的意見未進行：${why}`;
+      case "en-XA":
+        return `[ţĥé áðṽîçé öñ ţĥé ŕéṽîéŵ ƒîñðîñĝš ðîð ñöţ ŕûñ: ${why} ~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the advice on the review findings did not run: ‬${why}`;
+    }
+    return `the advice on the review findings did not run: ${why}`;
+  }
+  function recordNoteReviewAdviceStarted(input) {
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بدأت المشورة بشأن نتائج المراجعة: ${title}`;
+      case "cs":
+        return `rada k nálezům z posouzení začala: ${title}`;
+      case "de":
+        return `Beratung zu den Befunden im Review gestartet: ${title}`;
+      case "es":
+        return `el consejo sobre los hallazgos de la revisión se inició: ${title}`;
+      case "fr":
+        return `le conseil sur les constats de la revue a démarré : ${title}`;
+      case "ja":
+        return `レビューの指摘への助言を開始しました：${title}`;
+      case "ko":
+        return `검토에서 발견한 점에 대한 조언을 시작했습니다: ${title}`;
+      case "pl":
+        return `porada do ustaleń z recenzji rozpoczęta: ${title}`;
+      case "pt-BR":
+        return `o conselho sobre as constatações da revisão começou: ${title}`;
+      case "ru":
+        return `совет по замечаниям ревью запущен: ${title}`;
+      case "vi":
+        return `tư vấn về các phát hiện khi rà soát đã bắt đầu: ${title}`;
+      case "zh-Hans":
+        return `已开始就审查发现征求意见：${title}`;
+      case "zh-Hant":
+        return `已開始就審查發現徵求意見：${title}`;
+      case "en-XA":
+        return `[ţĥé áðṽîçé öñ ţĥé ŕéṽîéŵ ƒîñðîñĝš šţáŕţéð: ${title} ~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮the advice on the review findings started: ‬${title}`;
+    }
+    return `the advice on the review findings started: ${title}`;
+  }
   function recordNoteReviewAssessmentCloseFailed(input) {
     const error = input.error;
     switch (currentLanguage()) {
@@ -178986,37 +180310,37 @@ var PhoneCardCatalog = (function(exports) {
   function refuseShowACardWithAModelMenu() {
     switch (currentLanguage()) {
       case "ar":
-        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر المراجعة بعناية في بطاقة دمج`;
+        return `اعرض أولًا زر انتقاد في بطاقة خطة أو زر مشورة في بطاقة نتيجة المراجعة أو زر المراجعة بعناية في بطاقة دمج`;
       case "cs":
-        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu nebo Pečlivě zkontrolovat na kartě sloučení`;
+        return `Nejdřív zobrazte tlačítko Kritizovat na kartě plánu, Poradit na kartě s nálezem z posouzení nebo Pečlivě zkontrolovat na kartě sloučení`;
       case "de":
-        return `Zeigen Sie zuerst Kritik auf einer Plankarte oder Sorgfältig prüfen auf einer Merge-Karte`;
+        return `Zeigen Sie zuerst Kritik auf einer Plankarte, Beraten auf einer Karte mit einem Befund im Review oder Sorgfältig prüfen auf einer Merge-Karte`;
       case "es":
-        return `Primero muestra Criticar en una tarjeta de plan o Revisar con cuidado en una tarjeta de fusión`;
+        return `Primero muestra Criticar en una tarjeta de plan, Aconsejar en una tarjeta de hallazgo de la revisión o Revisar con cuidado en una tarjeta de fusión`;
       case "fr":
-        return `Affichez d’abord Critiquer sur une carte de plan ou Relire attentivement sur une carte de fusion`;
+        return `Affichez d’abord Critiquer sur une carte de plan, Conseiller sur une carte de constat de la revue ou Relire attentivement sur une carte de fusion`;
       case "ja":
-        return `先に計画カードの批評か、マージカードの慎重にレビューを表示してください`;
+        return `先に計画カードの批評、レビューの指摘カードの助言、またはマージカードの慎重にレビューを表示してください`;
       case "ko":
-        return `먼저 계획 카드의 비평이나 병합 카드의 신중히 검토를 표시하세요`;
+        return `먼저 계획 카드의 비평, 검토에서 발견한 점 카드의 조언 또는 병합 카드의 신중히 검토를 표시하세요`;
       case "pl":
-        return `Najpierw pokaż Krytykę na karcie planu lub Przejrzyj starannie na karcie scalenia`;
+        return `Najpierw pokaż Krytykę na karcie planu, Doradź na karcie z ustaleniem z recenzji lub Przejrzyj starannie na karcie scalenia`;
       case "pt-BR":
-        return `Mostre primeiro Criticar em um cartão de plano ou Revisar com cuidado em um cartão de merge`;
+        return `Mostre primeiro Criticar em um cartão de plano, Aconselhar em um cartão de constatação da revisão ou Revisar com cuidado em um cartão de merge`;
       case "ru":
-        return `Сначала покажите «Критика» на карточке плана или «Проверить тщательно» на карточке слияния`;
+        return `Сначала покажите «Критика» на карточке плана, «Посоветовать» на карточке с замечанием ревью или «Проверить тщательно» на карточке слияния`;
       case "vi":
-        return `Hãy hiện nút Phản biện trên thẻ kế hoạch hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
+        return `Hãy hiện nút Phản biện trên thẻ kế hoạch, Tư vấn trên thẻ phát hiện khi rà soát hoặc Xem xét kỹ trên thẻ hợp nhất trước`;
       case "zh-Hans":
-        return `请先显示计划卡片的评审或合并卡片的仔细审查`;
+        return `请先显示计划卡片的评审、审查发现卡片的征求意见或合并卡片的仔细审查`;
       case "zh-Hant":
-        return `請先顯示計畫卡片的評審或合併卡片的仔細審查`;
+        return `請先顯示計畫卡片的評審、審查發現卡片的徵求意見或合併卡片的仔細審查`;
       case "en-XA":
-        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~]`;
+        return `[Šĥöŵ á þļáñ çáŕð'š Çŕîţîǫûé, á Ŕéṽîéŵ ƒîñðîñĝ çáŕð'š Åðṽîšé öŕ á ɱéŕĝé çáŕð'š Ŕéṽîéŵ çáŕéƒûļļý ƒîŕšţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]`;
       case "ar-XB":
-        return `‮Show a plan card's Critique or a merge card's Review carefully first‬`;
+        return `‮Show a plan card's Critique, a Review finding card's Advise or a merge card's Review carefully first‬`;
     }
-    return `Show a plan card's Critique or a merge card's Review carefully first`;
+    return `Show a plan card's Critique, a Review finding card's Advise or a merge card's Review carefully first`;
   }
   function refuseShowAStartedTaskThatCanMove() {
     switch (currentLanguage()) {
@@ -324021,6 +325345,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Away for its critique`;
   }
+  function shellCardSearchAwayAdvice() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بعيدة ريثما تصل المشورة`;
+      case "cs":
+        return `Pryč kvůli radě`;
+      case "de":
+        return `Weg für die Beratung`;
+      case "es":
+        return `Fuera por el consejo`;
+      case "fr":
+        return `Partie pour le conseil`;
+      case "ja":
+        return `助言待ちで離れています`;
+      case "ko":
+        return `조언을 기다리느라 빠져 있음`;
+      case "pl":
+        return `Odesłana na czas porady`;
+      case "pt-BR":
+        return `Fora durante o conselho`;
+      case "ru":
+        return `Убрана на время совета`;
+      case "vi":
+        return `Đang vắng chờ tư vấn`;
+      case "zh-Hans":
+        return `征求意见中，暂时移开`;
+      case "zh-Hant":
+        return `徵求意見中，暫時移開`;
+      case "en-XA":
+        return `[Åŵáý ƒöŕ îţš áðṽîçé ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Away for its advice‬`;
+    }
+    return `Away for its advice`;
+  }
   function shellCardSearchGroup() {
     switch (currentLanguage()) {
       case "ar":
@@ -336751,6 +338110,77 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Paused for access‬`;
     }
     return `Paused for access`;
+  }
+  function taskPostureAdvice(input) {
+    const model = input.model;
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة تجري على ${model}`;
+      case "cs":
+        return `Rada běží na modelu ${model}`;
+      case "de":
+        return `Beratung läuft auf ${model}`;
+      case "es":
+        return `Consejo en curso con ${model}`;
+      case "fr":
+        return `Conseil en cours sur ${model}`;
+      case "ja":
+        return `${model}で助言を実行中`;
+      case "ko":
+        return `${model}에서 조언 진행 중`;
+      case "pl":
+        return `Porada trwa, model ${model}`;
+      case "pt-BR":
+        return `Conselho em andamento no ${model}`;
+      case "ru":
+        return `Совет идёт на ${model}`;
+      case "vi":
+        return `Tư vấn đang chạy trên ${model}`;
+      case "zh-Hans":
+        return `正在 ${model} 上征求意见`;
+      case "zh-Hant":
+        return `正在 ${model} 上徵求意見`;
+      case "en-XA":
+        return `[Åðṽîçé ŕûññîñĝ öñ ${model} ~~~~~~]`;
+      case "ar-XB":
+        return `‮Advice running on ‬${model}`;
+    }
+    return `Advice running on ${model}`;
+  }
+  function taskPostureAdviceStarting() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `المشورة تبدأ`;
+      case "cs":
+        return `Rada se spouští`;
+      case "de":
+        return `Beratung startet`;
+      case "es":
+        return `Consejo iniciando`;
+      case "fr":
+        return `Conseil au démarrage`;
+      case "ja":
+        return `助言を開始中`;
+      case "ko":
+        return `조언 시작하는 중`;
+      case "pl":
+        return `Porada się uruchamia`;
+      case "pt-BR":
+        return `Conselho iniciando`;
+      case "ru":
+        return `Совет запускается`;
+      case "vi":
+        return `Tư vấn đang bắt đầu`;
+      case "zh-Hans":
+        return `正在开始征求意见`;
+      case "zh-Hant":
+        return `正在開始徵求意見`;
+      case "en-XA":
+        return `[Åðṽîçé šţáŕţîñĝ ~~~~~]`;
+      case "ar-XB":
+        return `‮Advice starting‬`;
+    }
+    return `Advice starting`;
   }
   function taskPostureBatchCheck() {
     switch (currentLanguage()) {
@@ -362302,6 +363732,26 @@ var PhoneCardCatalog = (function(exports) {
     cardRequiredActionTerminalWhere,
     cardRequiredActionWaits,
     cardRequiredActionsLead,
+    cardReviewAdvice,
+    cardReviewAdviceAgain,
+    cardReviewAdviceBlock,
+    cardReviewAdviceBlocked,
+    cardReviewAdviceDone,
+    cardReviewAdviceEarlier,
+    cardReviewAdviceFailed,
+    cardReviewAdviceFindingNo,
+    cardReviewAdviceFindingPartly,
+    cardReviewAdviceFindingYes,
+    cardReviewAdviceNewOption,
+    cardReviewAdviceNoModel,
+    cardReviewAdvicePick,
+    cardReviewAdvicePickedMiss,
+    cardReviewAdviceRunning,
+    cardReviewAdviceStarted,
+    cardReviewAdviceStartedWords,
+    cardReviewAdviceStarting,
+    cardReviewAdviceStopped,
+    cardReviewAdviceWriteIn,
     cardReviewFinding,
     cardReviewModelAt,
     cardReviewModelAutoDetail,
@@ -362314,6 +363764,7 @@ var PhoneCardCatalog = (function(exports) {
     cardReviewModelNoRouting,
     cardReviewModelNone,
     cardReviewModelPlanned,
+    cardReviewModelReviewed,
     cardReviewModelStarted,
     cardReviewModelWith,
     cardRevisedPartsNew,
@@ -364515,11 +365966,17 @@ var PhoneCardCatalog = (function(exports) {
     mergedWithBatchWhereItLives,
     mergesNext,
     mergesOnItsOwn,
+    modelChoiceAdviceAway,
+    modelChoiceAdviceKept,
+    modelChoiceAdviceKeptCredits,
     modelChoiceReviewAway,
     modelChoiceReviewKept,
     modelChoiceReviewKeptCredits,
+    modelReasonAdviceAway,
+    modelReasonAdviceKept,
     modelReasonReviewKept,
     modelReasonReviewKeptUnnamed,
+    modelWhyKindAdviceOf,
     modelWhyKindBuild,
     modelWhyKindFix,
     modelWhyKindFromPlan,
@@ -364560,6 +366017,7 @@ var PhoneCardCatalog = (function(exports) {
     modelWhyNamedSkips,
     modelWhyNoReading,
     modelWhyNotUsed,
+    modelWhyOutcomeAdvice,
     modelWhyOutcomeAllowance,
     modelWhyOutcomeCannotServe,
     modelWhyOutcomeReviewer,
@@ -365223,6 +366681,10 @@ var PhoneCardCatalog = (function(exports) {
     recordClosedProgramEnded,
     recordClosedProgramRead,
     recordClosedReleased,
+    recordClosedReviewAdvice,
+    recordClosedReviewAdviceAdvised,
+    recordClosedReviewAdviceAnswered,
+    recordClosedReviewAdviceBlocked,
     recordClosedReviewPassed,
     recordClosedReviewPlanBlocked,
     recordClosedReviewPlanClear,
@@ -365653,6 +367115,11 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteMergeWriteRefused,
     recordNoteMergeWriteUnknown,
     recordNoteQuestionLost,
+    recordNoteReviewAdviceCloseFailed,
+    recordNoteReviewAdviceDidNotStart,
+    recordNoteReviewAdviceFinished,
+    recordNoteReviewAdviceNotRun,
+    recordNoteReviewAdviceStarted,
     recordNoteReviewAssessmentCloseFailed,
     recordNoteReviewBuildersComputer,
     recordNoteReviewCloseFailed,
@@ -369722,6 +371189,7 @@ var PhoneCardCatalog = (function(exports) {
     shellCardResize,
     shellCardSearchAside,
     shellCardSearchAway,
+    shellCardSearchAwayAdvice,
     shellCardSearchGroup,
     shellCardSearchHeld,
     shellCardSearchLabel,
@@ -370028,6 +371496,8 @@ var PhoneCardCatalog = (function(exports) {
     taskPinPin,
     taskPinUnpin,
     taskPostureAccess,
+    taskPostureAdvice,
+    taskPostureAdviceStarting,
     taskPostureBatchCheck,
     taskPostureCaptain,
     taskPostureChangesRequested,
@@ -371712,6 +373182,26 @@ var PhoneCardCatalog = (function(exports) {
     "cardRequiredActionTerminalWhere": ["computers"],
     "cardRequiredActionWaits": ["task"],
     "cardRequiredActionsLead": [],
+    "cardReviewAdvice": [],
+    "cardReviewAdviceAgain": [],
+    "cardReviewAdviceBlock": ["model"],
+    "cardReviewAdviceBlocked": ["reason"],
+    "cardReviewAdviceDone": ["correct", "findings", "model", "options", "picks"],
+    "cardReviewAdviceEarlier": ["model"],
+    "cardReviewAdviceFailed": [],
+    "cardReviewAdviceFindingNo": [],
+    "cardReviewAdviceFindingPartly": [],
+    "cardReviewAdviceFindingYes": [],
+    "cardReviewAdviceNewOption": ["option"],
+    "cardReviewAdviceNoModel": [],
+    "cardReviewAdvicePick": ["option"],
+    "cardReviewAdvicePickedMiss": ["model", "reason"],
+    "cardReviewAdviceRunning": ["model"],
+    "cardReviewAdviceStarted": [],
+    "cardReviewAdviceStartedWords": ["words"],
+    "cardReviewAdviceStarting": [],
+    "cardReviewAdviceStopped": [],
+    "cardReviewAdviceWriteIn": [],
     "cardReviewFinding": [],
     "cardReviewModelAt": ["button", "level"],
     "cardReviewModelAutoDetail": [],
@@ -371724,6 +373214,7 @@ var PhoneCardCatalog = (function(exports) {
     "cardReviewModelNoRouting": [],
     "cardReviewModelNone": [],
     "cardReviewModelPlanned": [],
+    "cardReviewModelReviewed": [],
     "cardReviewModelStarted": ["model", "review"],
     "cardReviewModelWith": ["button", "model"],
     "cardRevisedPartsNew": ["count"],
@@ -373925,11 +375416,17 @@ var PhoneCardCatalog = (function(exports) {
     "mergedWithBatchWhereItLives": ["change"],
     "mergesNext": [],
     "mergesOnItsOwn": [],
+    "modelChoiceAdviceAway": ["model"],
+    "modelChoiceAdviceKept": ["floor", "model"],
+    "modelChoiceAdviceKeptCredits": ["model"],
     "modelChoiceReviewAway": ["model"],
     "modelChoiceReviewKept": ["floor", "model"],
     "modelChoiceReviewKeptCredits": ["model"],
+    "modelReasonAdviceAway": ["task"],
+    "modelReasonAdviceKept": ["task"],
     "modelReasonReviewKept": ["task"],
     "modelReasonReviewKeptUnnamed": [],
+    "modelWhyKindAdviceOf": ["task"],
     "modelWhyKindBuild": [],
     "modelWhyKindFix": [],
     "modelWhyKindFromPlan": [],
@@ -373970,6 +375467,7 @@ var PhoneCardCatalog = (function(exports) {
     "modelWhyNamedSkips": [],
     "modelWhyNoReading": [],
     "modelWhyNotUsed": [],
+    "modelWhyOutcomeAdvice": [],
     "modelWhyOutcomeAllowance": ["floor"],
     "modelWhyOutcomeCannotServe": [],
     "modelWhyOutcomeReviewer": [],
@@ -374633,6 +376131,10 @@ var PhoneCardCatalog = (function(exports) {
     "recordClosedProgramEnded": [],
     "recordClosedProgramRead": [],
     "recordClosedReleased": [],
+    "recordClosedReviewAdvice": ["verdict"],
+    "recordClosedReviewAdviceAdvised": [],
+    "recordClosedReviewAdviceAnswered": [],
+    "recordClosedReviewAdviceBlocked": [],
     "recordClosedReviewPassed": ["title"],
     "recordClosedReviewPlanBlocked": [],
     "recordClosedReviewPlanClear": [],
@@ -375063,6 +376565,11 @@ var PhoneCardCatalog = (function(exports) {
     "recordNoteMergeWriteRefused": ["call", "why"],
     "recordNoteMergeWriteUnknown": ["call", "place", "why"],
     "recordNoteQuestionLost": ["title"],
+    "recordNoteReviewAdviceCloseFailed": ["error"],
+    "recordNoteReviewAdviceDidNotStart": [],
+    "recordNoteReviewAdviceFinished": ["correct", "findings", "options", "picks"],
+    "recordNoteReviewAdviceNotRun": ["why"],
+    "recordNoteReviewAdviceStarted": ["title"],
     "recordNoteReviewAssessmentCloseFailed": ["error"],
     "recordNoteReviewBuildersComputer": [],
     "recordNoteReviewCloseFailed": ["error"],
@@ -379132,6 +380639,7 @@ var PhoneCardCatalog = (function(exports) {
     "shellCardResize": [],
     "shellCardSearchAside": [],
     "shellCardSearchAway": [],
+    "shellCardSearchAwayAdvice": [],
     "shellCardSearchGroup": [],
     "shellCardSearchHeld": [],
     "shellCardSearchLabel": [],
@@ -379438,6 +380946,8 @@ var PhoneCardCatalog = (function(exports) {
     "taskPinPin": [],
     "taskPinUnpin": [],
     "taskPostureAccess": [],
+    "taskPostureAdvice": ["model"],
+    "taskPostureAdviceStarting": [],
     "taskPostureBatchCheck": [],
     "taskPostureCaptain": [],
     "taskPostureChangesRequested": ["who"],
@@ -381127,6 +382637,26 @@ var PhoneCardCatalog = (function(exports) {
     cardRequiredActionTerminalWhere,
     cardRequiredActionWaits,
     cardRequiredActionsLead,
+    cardReviewAdvice,
+    cardReviewAdviceAgain,
+    cardReviewAdviceBlock,
+    cardReviewAdviceBlocked,
+    cardReviewAdviceDone,
+    cardReviewAdviceEarlier,
+    cardReviewAdviceFailed,
+    cardReviewAdviceFindingNo,
+    cardReviewAdviceFindingPartly,
+    cardReviewAdviceFindingYes,
+    cardReviewAdviceNewOption,
+    cardReviewAdviceNoModel,
+    cardReviewAdvicePick,
+    cardReviewAdvicePickedMiss,
+    cardReviewAdviceRunning,
+    cardReviewAdviceStarted,
+    cardReviewAdviceStartedWords,
+    cardReviewAdviceStarting,
+    cardReviewAdviceStopped,
+    cardReviewAdviceWriteIn,
     cardReviewFinding,
     cardReviewModelAt,
     cardReviewModelAutoDetail,
@@ -381139,6 +382669,7 @@ var PhoneCardCatalog = (function(exports) {
     cardReviewModelNoRouting,
     cardReviewModelNone,
     cardReviewModelPlanned,
+    cardReviewModelReviewed,
     cardReviewModelStarted,
     cardReviewModelWith,
     cardRevisedPartsNew,
@@ -383340,11 +384871,17 @@ var PhoneCardCatalog = (function(exports) {
     mergedWithBatchWhereItLives,
     mergesNext,
     mergesOnItsOwn,
+    modelChoiceAdviceAway,
+    modelChoiceAdviceKept,
+    modelChoiceAdviceKeptCredits,
     modelChoiceReviewAway,
     modelChoiceReviewKept,
     modelChoiceReviewKeptCredits,
+    modelReasonAdviceAway,
+    modelReasonAdviceKept,
     modelReasonReviewKept,
     modelReasonReviewKeptUnnamed,
+    modelWhyKindAdviceOf,
     modelWhyKindBuild,
     modelWhyKindFix,
     modelWhyKindFromPlan,
@@ -383385,6 +384922,7 @@ var PhoneCardCatalog = (function(exports) {
     modelWhyNamedSkips,
     modelWhyNoReading,
     modelWhyNotUsed,
+    modelWhyOutcomeAdvice,
     modelWhyOutcomeAllowance,
     modelWhyOutcomeCannotServe,
     modelWhyOutcomeReviewer,
@@ -384048,6 +385586,10 @@ var PhoneCardCatalog = (function(exports) {
     recordClosedProgramEnded,
     recordClosedProgramRead,
     recordClosedReleased,
+    recordClosedReviewAdvice,
+    recordClosedReviewAdviceAdvised,
+    recordClosedReviewAdviceAnswered,
+    recordClosedReviewAdviceBlocked,
     recordClosedReviewPassed,
     recordClosedReviewPlanBlocked,
     recordClosedReviewPlanClear,
@@ -384478,6 +386020,11 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteMergeWriteRefused,
     recordNoteMergeWriteUnknown,
     recordNoteQuestionLost,
+    recordNoteReviewAdviceCloseFailed,
+    recordNoteReviewAdviceDidNotStart,
+    recordNoteReviewAdviceFinished,
+    recordNoteReviewAdviceNotRun,
+    recordNoteReviewAdviceStarted,
     recordNoteReviewAssessmentCloseFailed,
     recordNoteReviewBuildersComputer,
     recordNoteReviewCloseFailed,
@@ -388547,6 +390094,7 @@ var PhoneCardCatalog = (function(exports) {
     shellCardResize,
     shellCardSearchAside,
     shellCardSearchAway,
+    shellCardSearchAwayAdvice,
     shellCardSearchGroup,
     shellCardSearchHeld,
     shellCardSearchLabel,
@@ -388853,6 +390401,8 @@ var PhoneCardCatalog = (function(exports) {
     taskPinPin,
     taskPinUnpin,
     taskPostureAccess,
+    taskPostureAdvice,
+    taskPostureAdviceStarting,
     taskPostureBatchCheck,
     taskPostureCaptain,
     taskPostureChangesRequested,

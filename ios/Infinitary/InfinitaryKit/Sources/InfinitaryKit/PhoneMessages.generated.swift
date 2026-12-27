@@ -1232,6 +1232,26 @@ public enum PhoneMessages {
     public static func `cardRequiredActionTerminalWhere`(`computers`: String) -> String { PhoneWords.format("cardRequiredActionTerminalWhere", [`computers`]) }
     public static func `cardRequiredActionWaits`(`task`: String) -> String { PhoneWords.format("cardRequiredActionWaits", [`task`]) }
     public static func `cardRequiredActionsLead`() -> String { PhoneWords.format("cardRequiredActionsLead", []) }
+    public static func `cardReviewAdvice`() -> String { PhoneWords.format("cardReviewAdvice", []) }
+    public static func `cardReviewAdviceAgain`() -> String { PhoneWords.format("cardReviewAdviceAgain", []) }
+    public static func `cardReviewAdviceBlock`(`model`: String) -> String { PhoneWords.format("cardReviewAdviceBlock", [`model`]) }
+    public static func `cardReviewAdviceBlocked`(`reason`: String) -> String { PhoneWords.format("cardReviewAdviceBlocked", [`reason`]) }
+    public static func `cardReviewAdviceDone`(`correct`: String, `findings`: String, `model`: String, `options`: String, `picks`: String) -> String { PhoneWords.format("cardReviewAdviceDone", [`correct`, `findings`, `model`, `options`, `picks`]) }
+    public static func `cardReviewAdviceEarlier`(`model`: String) -> String { PhoneWords.format("cardReviewAdviceEarlier", [`model`]) }
+    public static func `cardReviewAdviceFailed`() -> String { PhoneWords.format("cardReviewAdviceFailed", []) }
+    public static func `cardReviewAdviceFindingNo`() -> String { PhoneWords.format("cardReviewAdviceFindingNo", []) }
+    public static func `cardReviewAdviceFindingPartly`() -> String { PhoneWords.format("cardReviewAdviceFindingPartly", []) }
+    public static func `cardReviewAdviceFindingYes`() -> String { PhoneWords.format("cardReviewAdviceFindingYes", []) }
+    public static func `cardReviewAdviceNewOption`(`option`: String) -> String { PhoneWords.format("cardReviewAdviceNewOption", [`option`]) }
+    public static func `cardReviewAdviceNoModel`() -> String { PhoneWords.format("cardReviewAdviceNoModel", []) }
+    public static func `cardReviewAdvicePick`(`option`: String) -> String { PhoneWords.format("cardReviewAdvicePick", [`option`]) }
+    public static func `cardReviewAdvicePickedMiss`(`model`: String, `reason`: String) -> String { PhoneWords.format("cardReviewAdvicePickedMiss", [`model`, `reason`]) }
+    public static func `cardReviewAdviceRunning`(`model`: String) -> String { PhoneWords.format("cardReviewAdviceRunning", [`model`]) }
+    public static func `cardReviewAdviceStarted`() -> String { PhoneWords.format("cardReviewAdviceStarted", []) }
+    public static func `cardReviewAdviceStartedWords`(`words`: String) -> String { PhoneWords.format("cardReviewAdviceStartedWords", [`words`]) }
+    public static func `cardReviewAdviceStarting`() -> String { PhoneWords.format("cardReviewAdviceStarting", []) }
+    public static func `cardReviewAdviceStopped`() -> String { PhoneWords.format("cardReviewAdviceStopped", []) }
+    public static func `cardReviewAdviceWriteIn`() -> String { PhoneWords.format("cardReviewAdviceWriteIn", []) }
     public static func `cardReviewFinding`() -> String { PhoneWords.format("cardReviewFinding", []) }
     public static func `cardReviewModelAt`(`button`: String, `level`: String) -> String { PhoneWords.format("cardReviewModelAt", [`button`, `level`]) }
     public static func `cardReviewModelAutoDetail`() -> String { PhoneWords.format("cardReviewModelAutoDetail", []) }
@@ -1244,6 +1264,7 @@ public enum PhoneMessages {
     public static func `cardReviewModelNoRouting`() -> String { PhoneWords.format("cardReviewModelNoRouting", []) }
     public static func `cardReviewModelNone`() -> String { PhoneWords.format("cardReviewModelNone", []) }
     public static func `cardReviewModelPlanned`() -> String { PhoneWords.format("cardReviewModelPlanned", []) }
+    public static func `cardReviewModelReviewed`() -> String { PhoneWords.format("cardReviewModelReviewed", []) }
     public static func `cardReviewModelStarted`(`model`: String, `review`: String) -> String { PhoneWords.format("cardReviewModelStarted", [`model`, `review`]) }
     public static func `cardReviewModelWith`(`button`: String, `model`: String) -> String { PhoneWords.format("cardReviewModelWith", [`button`, `model`]) }
     public static func `cardRevisedPartsNew`(`count`: Int) -> String { PhoneWords.format("cardRevisedPartsNew", [`count`]) }
@@ -3679,11 +3700,17 @@ public enum PhoneMessages {
     public static func `mergedWithBatchWhereItLives`(`change`: String) -> String { PhoneWords.format("mergedWithBatchWhereItLives", [`change`]) }
     public static func `mergesNext`() -> String { PhoneWords.format("mergesNext", []) }
     public static func `mergesOnItsOwn`() -> String { PhoneWords.format("mergesOnItsOwn", []) }
+    public static func `modelChoiceAdviceAway`(`model`: String) -> String { PhoneWords.format("modelChoiceAdviceAway", [`model`]) }
+    public static func `modelChoiceAdviceKept`(`floor`: String, `model`: String) -> String { PhoneWords.format("modelChoiceAdviceKept", [`floor`, `model`]) }
+    public static func `modelChoiceAdviceKeptCredits`(`model`: String) -> String { PhoneWords.format("modelChoiceAdviceKeptCredits", [`model`]) }
     public static func `modelChoiceReviewAway`(`model`: String) -> String { PhoneWords.format("modelChoiceReviewAway", [`model`]) }
     public static func `modelChoiceReviewKept`(`floor`: String, `model`: String) -> String { PhoneWords.format("modelChoiceReviewKept", [`floor`, `model`]) }
     public static func `modelChoiceReviewKeptCredits`(`model`: String) -> String { PhoneWords.format("modelChoiceReviewKeptCredits", [`model`]) }
+    public static func `modelReasonAdviceAway`(`task`: String) -> String { PhoneWords.format("modelReasonAdviceAway", [`task`]) }
+    public static func `modelReasonAdviceKept`(`task`: String) -> String { PhoneWords.format("modelReasonAdviceKept", [`task`]) }
     public static func `modelReasonReviewKept`(`task`: String) -> String { PhoneWords.format("modelReasonReviewKept", [`task`]) }
     public static func `modelReasonReviewKeptUnnamed`() -> String { PhoneWords.format("modelReasonReviewKeptUnnamed", []) }
+    public static func `modelWhyKindAdviceOf`(`task`: String) -> String { PhoneWords.format("modelWhyKindAdviceOf", [`task`]) }
     public static func `modelWhyKindBuild`() -> String { PhoneWords.format("modelWhyKindBuild", []) }
     public static func `modelWhyKindFix`() -> String { PhoneWords.format("modelWhyKindFix", []) }
     public static func `modelWhyKindFromPlan`() -> String { PhoneWords.format("modelWhyKindFromPlan", []) }
@@ -3724,6 +3751,7 @@ public enum PhoneMessages {
     public static func `modelWhyNamedSkips`() -> String { PhoneWords.format("modelWhyNamedSkips", []) }
     public static func `modelWhyNoReading`() -> String { PhoneWords.format("modelWhyNoReading", []) }
     public static func `modelWhyNotUsed`() -> String { PhoneWords.format("modelWhyNotUsed", []) }
+    public static func `modelWhyOutcomeAdvice`() -> String { PhoneWords.format("modelWhyOutcomeAdvice", []) }
     public static func `modelWhyOutcomeAllowance`(`floor`: String) -> String { PhoneWords.format("modelWhyOutcomeAllowance", [`floor`]) }
     public static func `modelWhyOutcomeCannotServe`() -> String { PhoneWords.format("modelWhyOutcomeCannotServe", []) }
     public static func `modelWhyOutcomeReviewer`() -> String { PhoneWords.format("modelWhyOutcomeReviewer", []) }
@@ -5365,6 +5393,10 @@ public enum PhoneMessages {
     public static func `recordClosedProgramEnded`() -> String { PhoneWords.format("recordClosedProgramEnded", []) }
     public static func `recordClosedProgramRead`() -> String { PhoneWords.format("recordClosedProgramRead", []) }
     public static func `recordClosedReleased`() -> String { PhoneWords.format("recordClosedReleased", []) }
+    public static func `recordClosedReviewAdvice`(`verdict`: String) -> String { PhoneWords.format("recordClosedReviewAdvice", [`verdict`]) }
+    public static func `recordClosedReviewAdviceAdvised`() -> String { PhoneWords.format("recordClosedReviewAdviceAdvised", []) }
+    public static func `recordClosedReviewAdviceAnswered`() -> String { PhoneWords.format("recordClosedReviewAdviceAnswered", []) }
+    public static func `recordClosedReviewAdviceBlocked`() -> String { PhoneWords.format("recordClosedReviewAdviceBlocked", []) }
     public static func `recordClosedReviewPassed`(`title`: String) -> String { PhoneWords.format("recordClosedReviewPassed", [`title`]) }
     public static func `recordClosedReviewPlanBlocked`() -> String { PhoneWords.format("recordClosedReviewPlanBlocked", []) }
     public static func `recordClosedReviewPlanClear`() -> String { PhoneWords.format("recordClosedReviewPlanClear", []) }
@@ -5795,6 +5827,11 @@ public enum PhoneMessages {
     public static func `recordNoteMergeWriteRefused`(`call`: String, `why`: String) -> String { PhoneWords.format("recordNoteMergeWriteRefused", [`call`, `why`]) }
     public static func `recordNoteMergeWriteUnknown`(`call`: String, `place`: String, `why`: String) -> String { PhoneWords.format("recordNoteMergeWriteUnknown", [`call`, `place`, `why`]) }
     public static func `recordNoteQuestionLost`(`title`: String) -> String { PhoneWords.format("recordNoteQuestionLost", [`title`]) }
+    public static func `recordNoteReviewAdviceCloseFailed`(`error`: String) -> String { PhoneWords.format("recordNoteReviewAdviceCloseFailed", [`error`]) }
+    public static func `recordNoteReviewAdviceDidNotStart`() -> String { PhoneWords.format("recordNoteReviewAdviceDidNotStart", []) }
+    public static func `recordNoteReviewAdviceFinished`(`correct`: String, `findings`: String, `options`: String, `picks`: String) -> String { PhoneWords.format("recordNoteReviewAdviceFinished", [`correct`, `findings`, `options`, `picks`]) }
+    public static func `recordNoteReviewAdviceNotRun`(`why`: String) -> String { PhoneWords.format("recordNoteReviewAdviceNotRun", [`why`]) }
+    public static func `recordNoteReviewAdviceStarted`(`title`: String) -> String { PhoneWords.format("recordNoteReviewAdviceStarted", [`title`]) }
     public static func `recordNoteReviewAssessmentCloseFailed`(`error`: String) -> String { PhoneWords.format("recordNoteReviewAssessmentCloseFailed", [`error`]) }
     public static func `recordNoteReviewBuildersComputer`() -> String { PhoneWords.format("recordNoteReviewBuildersComputer", []) }
     public static func `recordNoteReviewCloseFailed`(`error`: String) -> String { PhoneWords.format("recordNoteReviewCloseFailed", [`error`]) }
@@ -9864,6 +9901,7 @@ public enum PhoneMessages {
     public static func `shellCardResize`() -> String { PhoneWords.format("shellCardResize", []) }
     public static func `shellCardSearchAside`() -> String { PhoneWords.format("shellCardSearchAside", []) }
     public static func `shellCardSearchAway`() -> String { PhoneWords.format("shellCardSearchAway", []) }
+    public static func `shellCardSearchAwayAdvice`() -> String { PhoneWords.format("shellCardSearchAwayAdvice", []) }
     public static func `shellCardSearchGroup`() -> String { PhoneWords.format("shellCardSearchGroup", []) }
     public static func `shellCardSearchHeld`() -> String { PhoneWords.format("shellCardSearchHeld", []) }
     public static func `shellCardSearchLabel`() -> String { PhoneWords.format("shellCardSearchLabel", []) }
@@ -10170,6 +10208,8 @@ public enum PhoneMessages {
     public static func `taskPinPin`() -> String { PhoneWords.format("taskPinPin", []) }
     public static func `taskPinUnpin`() -> String { PhoneWords.format("taskPinUnpin", []) }
     public static func `taskPostureAccess`() -> String { PhoneWords.format("taskPostureAccess", []) }
+    public static func `taskPostureAdvice`(`model`: String) -> String { PhoneWords.format("taskPostureAdvice", [`model`]) }
+    public static func `taskPostureAdviceStarting`() -> String { PhoneWords.format("taskPostureAdviceStarting", []) }
     public static func `taskPostureBatchCheck`() -> String { PhoneWords.format("taskPostureBatchCheck", []) }
     public static func `taskPostureCaptain`() -> String { PhoneWords.format("taskPostureCaptain", []) }
     public static func `taskPostureChangesRequested`(`who`: String) -> String { PhoneWords.format("taskPostureChangesRequested", [`who`]) }
@@ -12043,6 +12083,26 @@ extension PhoneWords {
         "cardRequiredActionTerminalWhere": ["computers"],
         "cardRequiredActionWaits": ["task"],
         "cardRequiredActionsLead": [],
+        "cardReviewAdvice": [],
+        "cardReviewAdviceAgain": [],
+        "cardReviewAdviceBlock": ["model"],
+        "cardReviewAdviceBlocked": ["reason"],
+        "cardReviewAdviceDone": ["correct", "findings", "model", "options", "picks"],
+        "cardReviewAdviceEarlier": ["model"],
+        "cardReviewAdviceFailed": [],
+        "cardReviewAdviceFindingNo": [],
+        "cardReviewAdviceFindingPartly": [],
+        "cardReviewAdviceFindingYes": [],
+        "cardReviewAdviceNewOption": ["option"],
+        "cardReviewAdviceNoModel": [],
+        "cardReviewAdvicePick": ["option"],
+        "cardReviewAdvicePickedMiss": ["model", "reason"],
+        "cardReviewAdviceRunning": ["model"],
+        "cardReviewAdviceStarted": [],
+        "cardReviewAdviceStartedWords": ["words"],
+        "cardReviewAdviceStarting": [],
+        "cardReviewAdviceStopped": [],
+        "cardReviewAdviceWriteIn": [],
         "cardReviewFinding": [],
         "cardReviewModelAt": ["button", "level"],
         "cardReviewModelAutoDetail": [],
@@ -12055,6 +12115,7 @@ extension PhoneWords {
         "cardReviewModelNoRouting": [],
         "cardReviewModelNone": [],
         "cardReviewModelPlanned": [],
+        "cardReviewModelReviewed": [],
         "cardReviewModelStarted": ["model", "review"],
         "cardReviewModelWith": ["button", "model"],
         "cardRevisedPartsNew": ["count"],
@@ -14490,11 +14551,17 @@ extension PhoneWords {
         "mergedWithBatchWhereItLives": ["change"],
         "mergesNext": [],
         "mergesOnItsOwn": [],
+        "modelChoiceAdviceAway": ["model"],
+        "modelChoiceAdviceKept": ["floor", "model"],
+        "modelChoiceAdviceKeptCredits": ["model"],
         "modelChoiceReviewAway": ["model"],
         "modelChoiceReviewKept": ["floor", "model"],
         "modelChoiceReviewKeptCredits": ["model"],
+        "modelReasonAdviceAway": ["task"],
+        "modelReasonAdviceKept": ["task"],
         "modelReasonReviewKept": ["task"],
         "modelReasonReviewKeptUnnamed": [],
+        "modelWhyKindAdviceOf": ["task"],
         "modelWhyKindBuild": [],
         "modelWhyKindFix": [],
         "modelWhyKindFromPlan": [],
@@ -14535,6 +14602,7 @@ extension PhoneWords {
         "modelWhyNamedSkips": [],
         "modelWhyNoReading": [],
         "modelWhyNotUsed": [],
+        "modelWhyOutcomeAdvice": [],
         "modelWhyOutcomeAllowance": ["floor"],
         "modelWhyOutcomeCannotServe": [],
         "modelWhyOutcomeReviewer": [],
@@ -16176,6 +16244,10 @@ extension PhoneWords {
         "recordClosedProgramEnded": [],
         "recordClosedProgramRead": [],
         "recordClosedReleased": [],
+        "recordClosedReviewAdvice": ["verdict"],
+        "recordClosedReviewAdviceAdvised": [],
+        "recordClosedReviewAdviceAnswered": [],
+        "recordClosedReviewAdviceBlocked": [],
         "recordClosedReviewPassed": ["title"],
         "recordClosedReviewPlanBlocked": [],
         "recordClosedReviewPlanClear": [],
@@ -16606,6 +16678,11 @@ extension PhoneWords {
         "recordNoteMergeWriteRefused": ["call", "why"],
         "recordNoteMergeWriteUnknown": ["call", "place", "why"],
         "recordNoteQuestionLost": ["title"],
+        "recordNoteReviewAdviceCloseFailed": ["error"],
+        "recordNoteReviewAdviceDidNotStart": [],
+        "recordNoteReviewAdviceFinished": ["correct", "findings", "options", "picks"],
+        "recordNoteReviewAdviceNotRun": ["why"],
+        "recordNoteReviewAdviceStarted": ["title"],
         "recordNoteReviewAssessmentCloseFailed": ["error"],
         "recordNoteReviewBuildersComputer": [],
         "recordNoteReviewCloseFailed": ["error"],
@@ -20675,6 +20752,7 @@ extension PhoneWords {
         "shellCardResize": [],
         "shellCardSearchAside": [],
         "shellCardSearchAway": [],
+        "shellCardSearchAwayAdvice": [],
         "shellCardSearchGroup": [],
         "shellCardSearchHeld": [],
         "shellCardSearchLabel": [],
@@ -20981,6 +21059,8 @@ extension PhoneWords {
         "taskPinPin": [],
         "taskPinUnpin": [],
         "taskPostureAccess": [],
+        "taskPostureAdvice": ["model"],
+        "taskPostureAdviceStarting": [],
         "taskPostureBatchCheck": [],
         "taskPostureCaptain": [],
         "taskPostureChangesRequested": ["who"],

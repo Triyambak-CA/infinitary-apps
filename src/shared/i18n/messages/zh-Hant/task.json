@@ -168,6 +168,8 @@
   "taskPinPin": "釘選",
   "taskPinUnpin": "取消釘選",
   "taskPostureAccess": "因存取權限而暫停",
+  "taskPostureAdvice": "正在 {model} 上徵求意見",
+  "taskPostureAdviceStarting": "正在開始徵求意見",
   "taskPostureBatchCheck": "正在等待批次檢查",
   "taskPostureCaptain": "工作已暫停",
   "taskPostureChangesRequested": "{who} 要求修改",

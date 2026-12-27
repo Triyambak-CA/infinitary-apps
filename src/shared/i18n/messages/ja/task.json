@@ -168,6 +168,8 @@
   "taskPinPin": "固定",
   "taskPinUnpin": "固定を解除",
   "taskPostureAccess": "アクセス待ちで一時停止中",
+  "taskPostureAdvice": "{model}で助言を実行中",
+  "taskPostureAdviceStarting": "助言を開始中",
   "taskPostureBatchCheck": "一括チェックを待っています",
   "taskPostureCaptain": "作業は一時停止中です",
   "taskPostureChangesRequested": "{who} が変更を要求",

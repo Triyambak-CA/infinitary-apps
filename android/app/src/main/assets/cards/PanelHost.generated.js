@@ -10434,6 +10434,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
      * it, and a body's script cannot press it.
      */
     critique: literal(true).optional(),
+    /**
+     * Advise on a reviewer's own Review finding card (docs/delivery-rigor.md
+     * "Advising on review findings"): the press starts another model's advice
+     * on the findings shown and resolves nothing, on the same terms as
+     * `critique`.
+     */
+    advise: literal(true).optional(),
     /** Only the host binds this send to a draft observation; it carries no merge effect. */
     sendDraft: string().optional(),
     /** The choice says no to every other one (INF-3108); a decision with none gets `withAppDecline`'s. */
@@ -24517,6 +24524,12 @@ ${FRAME_KEYBOARD_SCRIPT}
      * on once known. Beside the job posture, so older views read background work.
      */
     critique: object({ model: string().min(1).optional() }).optional(),
+    /**
+     * Another model advises on its reviewer's findings while their card waits
+     * off the stack (docs/delivery-rigor.md, "Advising on review findings"),
+     * on the same terms as `critique`.
+     */
+    advice: object({ model: string().min(1).optional() }).optional(),
     /** Pending batch status on the offered version; older views keep their checks look. */
     batch: _enum(["waiting", "in-batch", "paused"]).optional(),
     /**
@@ -24549,6 +24562,8 @@ ${FRAME_KEYBOARD_SCRIPT}
   function workPostureLabel(posture) {
     if (posture.critique)
       return posture.critique.model ? m.taskPostureCritique({ model: posture.critique.model }) : m.taskPostureCritiqueStarting();
+    if (posture.advice)
+      return posture.advice.model ? m.taskPostureAdvice({ model: posture.advice.model }) : m.taskPostureAdviceStarting();
     if (posture.maintainers) return m.taskPostureMaintainers();
     if (posture.putOff === "event" && posture.outside)
       return m.taskPosturePutOffEvent({ source: posture.outside });
@@ -26367,6 +26382,8 @@ ${FRAME_KEYBOARD_SCRIPT}
      * (INF-9161); the candidate it passed over carries `passedOver`.
      */
     reviewer: reviewerOutcomeSchema.optional(),
+    /** The work is advice on a review's findings, which avoids the reviewer's provider first and the builder's after it. */
+    advice: literal(true).optional(),
     /**
      * The models weighed at a level the ladder tried that could not take the
      * work - used up, or unable to serve this turn - each with its outcome
@@ -26464,7 +26481,7 @@ ${FRAME_KEYBOARD_SCRIPT}
     name: string(),
     provider: string(),
     miss: switchMissSchema.optional(),
-    tag: _enum(["planned", "built"]).optional()
+    tag: _enum(["planned", "built", "reviewed"]).optional()
   });
   const switchLevelSchema = object({
     level: slotSchema,
@@ -27039,6 +27056,11 @@ ${FRAME_KEYBOARD_SCRIPT}
     escalatedFrom: string().optional(),
     /** A review: the key of the builder whose change it reads. */
     reviewOf: string().optional(),
+    /**
+     * The work is advice on a review's findings: `reviewOf` is that review, and
+     * `elsewhere` and `kept` speak of its reviewer's provider, not a builder's.
+     */
+    advice: literal(true).optional(),
     /** R9: another provider than the builder's serves the review. */
     elsewhere: boolean().optional(),
     /**
@@ -28843,8 +28865,9 @@ ${FRAME_KEYBOARD_SCRIPT}
     /** Reachable shown ready decision on a live task; not durable attention/holds. */
     waitingCardId: string().nullable(),
     /**
-     * Its plan card away for its critique (docs/delivery-rigor.md, "Critiquing
-     * a plan"): off the stack and not the captain's turn, though opening it
+     * Its plan card away for its critique, or its reviewer's Review finding
+     * card away for advice (docs/delivery-rigor.md, "Critiquing a plan" and
+     * "Advising on review findings"): off the stack and not the captain's turn, though opening it
      * brings it forward now (`inf:cards:show`). Absent otherwise.
      */
     awayCardId: string().optional(),
@@ -32331,7 +32354,7 @@ ${autoHeight ? PANEL_AUTO_HEIGHT_STYLE : PANEL_FILL_STYLE}`;
     const blocked = !backlog && (task.blockedBy.length > 0 || task.flags.blocked);
     const startable = backlog || task.status === "open" && !parent && task.firstmate !== "handed" && (task.startPolicy === "on-request" || blocked);
     const next = mark === "waiting" ? task.waitingCardId || task.requiredAction && task.requiredAction.state !== "blocked" ? "show-card" : null : (
-      // A plan card away for its critique comes forward early from its record
+      // A card away for its critique or advice comes forward early from its record
       // (docs/delivery-rigor.md, "Critiquing a plan").
       task.awayCardId ? "show-card" : mark === "starting" ? "starting" : !work ? null : startable ? task.startNotice ? "try-again" : "start" : (
         // A held turn crashed the app twice: Continue would replay it, and the

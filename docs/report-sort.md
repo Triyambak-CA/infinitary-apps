@@ -884,7 +884,7 @@ those rows say whose turn this task is,
 not the one it filed.
 The result names the row it woke past (`outranked`), and a program's part held there stays open.
 A report the app takes itself never reaches the sort - a review's,
-a plan critique's or a repair assessment's - so the filing wakes them once the app is done with it (`ReportSorting.wakeForFilings`),
+a plan critique's, a repair assessment's or a finding's advice - so the filing wakes them once the app is done with it (`ReportSorting.wakeForFilings`),
 in a wake that names the task the report was for and says only what it filed needs them (`filedOnly`);
 a review's report that already wakes them lists its filings in that wake instead.
 Ongoing work in the personal workspace, whose reports are quiet, is sorted when its turn filed one.

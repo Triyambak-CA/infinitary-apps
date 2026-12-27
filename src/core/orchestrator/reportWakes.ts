@@ -93,7 +93,7 @@ export type ReportFacts =
       filed: WakeFiled[];
       /**
        * The app took the report itself - a review's verdict, a plan
-       * critique's or a repair assessment's - so only its filings wake.
+       * critique's, a repair assessment's or advice on a finding - so only its filings wake.
        */
       filedOnly?: true;
       /** The work its task waits on that nobody has started (FI3-671). */

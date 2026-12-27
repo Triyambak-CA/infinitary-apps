@@ -185,6 +185,8 @@
   "taskPinPin": "Anheften",
   "taskPinUnpin": "Nicht mehr anheften",
   "taskPostureAccess": "Pausiert für Zugriff",
+  "taskPostureAdvice": "Beratung läuft auf {model}",
+  "taskPostureAdviceStarting": "Beratung startet",
   "taskPostureBatchCheck": "Wartet auf die Sammelprüfung",
   "taskPostureCaptain": "Die Arbeit ist pausiert",
   "taskPostureChangesRequested": "Änderungen angefordert von {who}",
