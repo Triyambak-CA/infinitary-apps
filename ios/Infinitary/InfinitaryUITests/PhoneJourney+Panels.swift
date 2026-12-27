@@ -88,16 +88,19 @@ extension PhoneJourney {
         waitForPanelDrawing(true, in: body, "Open, the panel's body stands in the column")
         tapOnPhone(header, repeatDiscarded: false)
         waitForPanelDrawing(false, in: body, "Folded, the panel's body leaves the column")
-        // Where Add one stood: a folded body that still took touches would count to 43, and no later 42 would show.
-        tapOnPhone(app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: press.midX, dy: press.midY)), steady: header)
         XCTAssertEqual(header.value as? String, "folded")
         app.terminate(); try await launchPhoneApp(app)
         reach("Live", timeout: 20)
         try await pressPhoneKey("4", modifiers: .command, in: app)
         XCTAssertTrue(header.waitForPresence(timeout: 20), app.debugDescription)
         XCTAssertEqual(header.value as? String, "folded", "The fold survives a relaunch")
+        // XCTest lists the words of a hidden view, so this waits for the folded panel's page to draw: until then a body
+        // left standing in the column would show nothing either.
+        XCTAssertTrue(tally(42).waitForPresence(timeout: 60), app.debugDescription)
         waitForPanelDrawing(false, in: body, "Folded after the relaunch, the body stays out")
         picture("panels-folded")
+        // A touch where Add one stood, counted below once the page's later presses have reached the computer.
+        tapOnPhone(app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: press.midX, dy: press.midY)), steady: header)
         tapOnPhone(header, repeatDiscarded: false)
         XCTAssertTrue(tally(42).waitForPresence(timeout: 60), app.debugDescription)
         waitForPanelDrawing(true, in: body, "Opened again, the panel's body stands in the column")
@@ -106,6 +109,8 @@ extension PhoneJourney {
         // The panel's buttons are pressed while its body is drawn on the Panels tab, before an iPad turns: a press
         // before the body draws reaches no page.
         try await verifyPanelCards(header: header)
+        let counted = try await home("panel-state", method: "GET")
+        XCTAssertEqual(counted["tally"] as? Int, 42, "Folded, the panel's body takes no touch")
         // Before an iPad turns or the page's background work ends: either starts the panel's page again, and an iPad's
         // accessibility can go on naming the ended page's process, so the test reads none of the new page's words.
         try await verifyPanelDraftAndSettings()

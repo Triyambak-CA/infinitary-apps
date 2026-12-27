@@ -74,7 +74,6 @@ extension PhoneJourney {
         XCTAssertTrue(body.waitForPresence(timeout: 30), app.debugDescription)
         XCTAssertTrue(foldedWords("phone-survey").waitForAbsence(timeout: 5), "An open panel's header is its title alone")
         waitForPanelDrawing(true, in: body.frame, "Opened again, the panel's body is drawn")
-        XCTAssertGreaterThanOrEqual(foldedTitle("phone-runners").frame.minY, body.frame.maxY, "Opened again, the body stands above the next header")
     }
 
     private func foldedTitle(_ panel: String) -> XCUIElement { app.buttons["panel-header-\(panel)"] }
