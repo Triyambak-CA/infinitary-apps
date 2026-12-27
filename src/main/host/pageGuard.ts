@@ -7,7 +7,10 @@ import { BROWSER_SCHEMES } from "@core/browser/destinations";
  * so a page with less left gets the RangeError any call gives it there, and
  * no window.
  */
+// i18n-exempt: code the page runs, never shown
 const NEEDS_STACK = "\n    apply(() => {}, undefined, List(32768));";
+// i18n-exempt: code the page runs, never shown
+const STOPS_ONCE_OPENED = "\n    if (opened) debugger;";
 
 /**
  * What a page may not open on the Mac (docs/task-browser.md, "A page that
@@ -244,7 +247,7 @@ export function pickerGuard(
     return opened;
   };
   const openWindow = (own, self, args) => {${waitsForWindows ? NEEDS_STACK : ""}
-    const opened = apply(own, self, args);${waitsForWindows ? "\n    if (opened) debugger;" : ""}
+    const opened = apply(own, self, args);${waitsForWindows ? STOPS_ONCE_OPENED : ""}
     return guardOpened(opened);
   };
   const guardOpen = (owner) => {
