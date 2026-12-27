@@ -168,7 +168,7 @@ export function startHomeFirstmate({
   localSeat: FirstmateAgentOptions["localOrchestrator"];
   routing: Pick<HomeRouting, "availableModels" | "capabilityFor">;
   slots: Pick<ModelSlots, "listedOf" | "slotsOf" | "nameOf" | "view" | "routable">;
-  homeQuota: Pick<HomeQuota, "contextLine" | "contextState">;
+  homeQuota: Pick<HomeQuota, "contextLine" | "contextState" | "recheckCredits">;
   repos: RepoRegistry;
   supervisor: CrewSupervisor;
   tasks: TaskService;
@@ -243,7 +243,10 @@ export function startHomeFirstmate({
       ),
     modelRuntime: auth.modelRuntime,
     flagship,
-    recheckAllowance: () => antigravity.press().then(() => quota.refresh("demand")),
+    recheckAllowance: () => {
+      homeQuota.recheckCredits();
+      return antigravity.press().then(() => quota.refresh("demand"));
+    },
     // A run-out card's button names a computer's account by its key (`accountKey`).
     keepGoingOnCredits: (arg) => {
       const there = vault.get(arg) ? undefined : parseAccountKey(arg);

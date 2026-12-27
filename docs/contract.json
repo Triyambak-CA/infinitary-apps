@@ -36448,6 +36448,9 @@
             "keepGoing": {
               "type": "boolean"
             },
+            "learnedCredits": {
+              "type": "boolean"
+            },
             "allowanceReader": {
               "type": "boolean"
             },
@@ -189653,6 +189656,13 @@
                                     "limit": {
                                       "type": "string",
                                       "minLength": 1
+                                    },
+                                    "creditsState": {
+                                      "type": "string",
+                                      "enum": [
+                                        "off",
+                                        "spent"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -192107,6 +192117,13 @@
                                     "limit": {
                                       "type": "string",
                                       "minLength": 1
+                                    },
+                                    "creditsState": {
+                                      "type": "string",
+                                      "enum": [
+                                        "off",
+                                        "spent"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -192280,6 +192297,13 @@
                                         "limit": {
                                           "type": "string",
                                           "minLength": 1
+                                        },
+                                        "creditsState": {
+                                          "type": "string",
+                                          "enum": [
+                                            "off",
+                                            "spent"
+                                          ]
                                         }
                                       },
                                       "required": [
@@ -197323,6 +197347,13 @@
                   "limit": {
                     "type": "string",
                     "minLength": 1
+                  },
+                  "creditsState": {
+                    "type": "string",
+                    "enum": [
+                      "off",
+                      "spent"
+                    ]
                   }
                 },
                 "required": [
@@ -219751,6 +219782,9 @@
             "keepGoing": {
               "type": "boolean"
             },
+            "learnedCredits": {
+              "type": "boolean"
+            },
             "allowanceReader": {
               "type": "boolean"
             },
@@ -234524,9 +234558,33 @@
       "inf:sign-ins:read-allowance": {
         "effect": "change",
         "request": {
-          "type": "array",
-          "items": false,
-          "maxItems": 0
+          "anyOf": [
+            {
+              "type": "array",
+              "items": false,
+              "maxItems": 0
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "recheck": {
+                      "type": "boolean",
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "recheck"
+                  ]
+                }
+              ],
+              "items": false,
+              "minItems": 1,
+              "maxItems": 1
+            }
+          ]
         },
         "response": {
           "type": "object",

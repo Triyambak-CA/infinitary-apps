@@ -41,6 +41,7 @@ export function startHomeSessionFactories({
   recordClaudeRateLimit,
   onLimitRefused,
   noteCutOff,
+  noteServedPaid,
   addBypassCard,
   resolveWorkSettings,
 }: {
@@ -58,6 +59,8 @@ export function startHomeSessionFactories({
   onLimitRefused: NonNullable<Parameters<typeof createClaudeSessionFactory>[0]["onLimitRefused"]>;
   /** The home's one rule for a typed cut-off a session met (`HomeQuota.noteCutOff`). */
   noteCutOff: (accountId: string, cutOff: CutOff) => void;
+  /** A paid request a provider served (`HomeQuota.noteServedPaid`). */
+  noteServedPaid: (accountId: string, startedAt: number) => void;
   /** Late-bound: the crew whose stack holds the card is built after the factories. */
   addBypassCard: () => void;
   /** The Claude settings reader each session's admission and mode read; a journey's stand-in. */
@@ -72,6 +75,7 @@ export function startHomeSessionFactories({
         speedCapabilities: (accountId, id) =>
           accountId ? served.speeds(accountId, id) : undefined,
         onServedSpeed: (accountId, id, speed) => served.noteServedSpeed(accountId, id, speed),
+        onServedPaid: noteServedPaid,
         persistentOffered: (accountId, id) =>
           accountId ? served.persistent(accountId, id) : false,
       }),
