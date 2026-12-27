@@ -163,7 +163,7 @@ Moved verbatim from `AGENTS.md` on 2026-09-24; `docs/README.md` lists this page.
   `INFINITARY_CLAUDE_CLI` overrides the path (a missing override path is "no client", never a fallback); `tests/e2e/launch.ts` gives EVERY e2e run `tests/e2e/mockClaudeClient.ts` unless the spec names its own, so a developer's real client is never spawned by a test.
   A spec that asks for `claudeTurns` gets the stub's turn mode: a session that runs turns goes to the SDK's own co-released client from `node_modules`, boxed into the run's throwaway HOME with a dummy key and the mock provider's address (`docs/e2e-contracts.md` "Claude turns").
   That copy is the test harness's, never the app's.
-  `verify.yml` installs today's native client and runs `claudeToolSurface.test.ts` against it; on a runner with no client that test lets the SDK spawn its own copy.
+  `verify.yml` installs today's native client and runs `claudeToolSurface.test.ts` and `claudeTurnFreed.integration.test.ts` against it; with no client the first lets the SDK spawn its own copy and the second skips.
   **The client TRUNCATES a tool description at 2,048 characters**.
   It also transliterates non-ASCII in one.
   A tool's schema reaches the model whole, nested descriptions and limits included, because the app serves its tools from its own copy of the MCP server (`claudeToolServer`, `src/core/claude/claudeTaskTools.ts`), never from the SDK's `createSdkMcpServer`.

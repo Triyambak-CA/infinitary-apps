@@ -127,7 +127,8 @@ export const CLAUDE_TURN_FREED_ENV = {
 
 /**
  * The first client whose move keeps the rest of a command's own time limit.
- * Measured on published clients: 2.1.353 and, back to 2.1.285, every one
+ * Measured on published clients: from it on, every one tried keeps an ask of
+ * 40 minutes, 2 hours or 3 days. 2.1.353 and, back to 2.1.285, every one
  * tried leaves a moved command 30 minutes whatever it asked for, which
  * would stop a heavy run that asked for 3 days, and older ones never move a
  * loop (before 2.1.260) or a command that starts with `sleep` (before
