@@ -198,7 +198,6 @@ class CardsCaptureJourney : CardBodyJourney() {
         requireAbsent(ALLOW, "A past card drew the row")
         look()
         shot("past")
-        back()
 
         step("A panel that asks as it draws")
         home("panel-seed")
