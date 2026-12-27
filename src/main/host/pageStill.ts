@@ -18,6 +18,24 @@ import type { ProtocolSend } from "./wheelScroll";
 export const WATCH_QUALITY = 80;
 /** A still's pixels per point. */
 const STILL_SCALE = 2;
+/** The part of the browser's layout reading that tells its pixel scale. */
+export type LayoutMetrics = {
+  layoutViewport?: { clientWidth: number };
+  cssLayoutViewport?: { clientWidth: number };
+};
+
+/**
+ * The pixels the browser draws for one point of the page: 1 where the page
+ * is pinned to that, the screen's scale where it keeps that (`layOut`). It is
+ * read when a picture is taken, since a page being prepared has no answer yet.
+ */
+export function pixelsPerPoint(metrics: LayoutMetrics): number {
+  // The deprecated viewport is in device pixels, the css one in points.
+  const device = metrics.layoutViewport?.clientWidth;
+  const points = metrics.cssLayoutViewport?.clientWidth;
+  return device && points ? device / points : 1;
+}
+
 /** How long a resize, an input or a crewmate's picture waits for a still, and a still for the stream after it: each takes well under this unless the page is stopped. */
 const STILL_WAIT_MS = 1_000;
 /** How long after a still the browser may yet send the pointer by the page as the still drew it: 25 ms at most where it was measured, on busy Macs too. */
@@ -189,9 +207,11 @@ export async function takeStill(
   const giveUp = setTimeout(lose, STILL_LOST_MS);
   const shoot = async (): Promise<string | undefined> => {
     if (state.watcher) await send("Page.stopScreencast").catch(() => undefined);
-    const { cssVisualViewport: view } = await send<{
-      cssVisualViewport: { pageX: number; pageY: number };
-    }>("Page.getLayoutMetrics");
+    const metrics = await send<
+      LayoutMetrics & { cssVisualViewport: { pageX: number; pageY: number } }
+    >("Page.getLayoutMetrics");
+    const view = metrics.cssVisualViewport;
+    const ratio = state.screenScale ? pixelsPerPoint(metrics) : 1;
     // One asked for now would draw the new document at the still's scale, with nothing waiting for it.
     if (lost) return undefined;
     const { data } = await send<{ data: string }>("Page.captureScreenshot", {
@@ -202,7 +222,7 @@ export async function takeStill(
         y: view.pageY,
         width: size.width,
         height: size.height,
-        scale: STILL_SCALE,
+        scale: STILL_SCALE / ratio,
       },
     });
     return data;
