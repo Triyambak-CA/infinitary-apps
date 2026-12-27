@@ -14885,13 +14885,18 @@ ${FRAME_TAG_SCRIPT}
     return (element.textContent || "").replace(/\\s+/g, " ").trim();
   }
   // What the card calls a picture's place, so the viewer can say which of two
-  // near-identical pictures is After: the header cell above its table column,
-  // counting spanned columns, else the nearest heading before it.
+  // near-identical pictures is After: its option's number and words, else the
+  // header cell above its table column, counting spanned columns, else the
+  // nearest heading before it.
   function whereOf(picture) {
     // A Before and After pair the bridge drew keeps its side's header words (FRAME_COMPARE_SCRIPT).
     var compared = picture.closest("[data-inf-compare-where]");
     var side = compared ? compared.getAttribute("data-inf-compare-where") : "";
     if (side) return side.slice(0, WHERE_MAX);
+    var option = picture.closest(".inf-option");
+    var heading = option ? option.querySelector("figcaption") : null;
+    var offered = heading ? wordsOf(heading) : "";
+    if (offered) return offered.slice(0, WHERE_MAX);
     var cell = picture.closest("td, th");
     var table = cell ? cell.closest("table") : null;
     var head = table ? table.querySelector("thead tr") || table.rows[0] : null;
@@ -17459,7 +17464,7 @@ ${FRAME_KEYBOARD_SCRIPT}
   window.addEventListener("keydown", framePressed, true);
   post({ type: "ready", reuseReads: true });
 })();`;
-  const FRAME_BRIDGE_SHA256 = "sha256-/2k+QzCnb2k08iTTQJBa0n+jdJH1bcOPgMeppWDE7p8=";
+  const FRAME_BRIDGE_SHA256 = "sha256-w0yVnWH0JVM1mxPp0hKCSHG8JH2M0I8oRvYSdorX/nQ=";
   const VOTE_QUESTIONS_MAX = 200;
   const VOTE_OPTIONS_MAX = 64;
   const VOTE_WORD_MAX = 200;
