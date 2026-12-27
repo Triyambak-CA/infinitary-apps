@@ -128,9 +128,11 @@ const use = (name: string, action: string, input: Record<string, unknown>): Scri
   }) as ScriptedCall;
 const sh = (command: string, background = false): ScriptedCall =>
   ({ name: "bash", args: { command, ...(background ? { background } : {}) } }) as ScriptedCall;
+// With no shell limit to answer within, a late answer stays with its own command: the next one
+// would otherwise print it and not run, and no stand-in runs a command again.
 const call = (name: string, action: string, input: Record<string, unknown>) =>
-  `infinitary-integrations-axi call ${name} ${action} '${JSON.stringify(input)}' --reason 'the person asked'`;
-const PADDING = `i=0; while [ $i -lt 4000 ]; do echo "padding line $i of a long command output"; i=$((i+1)); done`;
+  `INFINITARY_SHELL_CAP_MS= infinitary-integrations-axi call ${name} ${action} '${JSON.stringify(input)}' --reason 'the person asked'`;
+const PADDING = `yes "a padding line of a long command output" | head -n 4000`;
 
 /** A picture of one pixel, which takes any bytes after its end. */
 const ONE_PIXEL = Buffer.from(
@@ -271,7 +273,11 @@ describe("the live places that keep Google and X content", () => {
           resume: true,
           keepsStore: true,
           turns: ROUNDS.map((round) => [
-            { run: call("google", "search_mail", { query: about("gemini", round), max: 5 }) },
+            // Once: a crewmate idle past the days is nudged into another turn, whose mail would be
+            // read that day and rightly kept.
+            {
+              run: `mkdir '${join(home, `gemini-read-${round}`)}' && ${call("google", "search_mail", { query: about("gemini", round), max: 5 })}`,
+            },
             { say: "All of it is done." },
           ]),
         },
