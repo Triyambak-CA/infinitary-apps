@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "クレジットが必要";
 "settingsSubscriptionsCreditsRefusedHoldText" = "このサインインのクレジット残高が足りません。";
 "settingsSubscriptionsCreditsWhere" = "%1$@ で変更";
+"settingsSubscriptionsCreditsWhereRefresh" = "%2$@ で変更してから %1$@ を押す";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "乗組員の作業はこのアカウントを優先します";
 "settingsSubscriptionsDotNoReading" = "%1$@ · 利用枠の読み取りなし";
 "settingsSubscriptionsDotNotSignedInYet" = "まだサインインしていません";

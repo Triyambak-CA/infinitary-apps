@@ -10260,6 +10260,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">precisa de créditos</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">O saldo de créditos deste login está baixo demais.</string>
     <string name="settingsSubscriptionsCreditsWhere">altere em %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">altere em %2$s e pressione %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">O trabalho da tripulação prefere esta conta</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · sem leitura da franquia</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">login ainda não feito</string>

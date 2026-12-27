@@ -9648,6 +9648,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">クレジットが必要</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">このサインインのクレジット残高が足りません。</string>
     <string name="settingsSubscriptionsCreditsWhere">%1$s で変更</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">%2$s で変更してから %1$s を押す</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">乗組員の作業はこのアカウントを優先します</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · 利用枠の読み取りなし</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">まだサインインしていません</string>

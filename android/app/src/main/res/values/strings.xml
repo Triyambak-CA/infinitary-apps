@@ -9954,6 +9954,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">needs credits</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">This sign-in\'s credit balance is too low.</string>
     <string name="settingsSubscriptionsCreditsWhere">change it on %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">change it on %2$s, then press %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Crew work prefers this account</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · no allowance reading</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">not signed in yet</string>

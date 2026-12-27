@@ -9648,6 +9648,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">需要点数</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">这个登录的点数余额不足。</string>
     <string name="settingsSubscriptionsCreditsWhere">在 %1$s 更改</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">在 %2$s 更改，然后按 %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">船员工作优先使用这个账户</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · 没有额度读数</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">尚未登录</string>

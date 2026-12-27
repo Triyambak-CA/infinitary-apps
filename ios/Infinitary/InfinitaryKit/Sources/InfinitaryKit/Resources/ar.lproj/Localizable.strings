@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "يحتاج إلى اعتمادات";
 "settingsSubscriptionsCreditsRefusedHoldText" = "رصيد الاعتمادات لتسجيل الدخول هذا غير كافٍ.";
 "settingsSubscriptionsCreditsWhere" = "غيّره على %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "غيّره على %2$@، ثم اضغط %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "يفضّل عمل الطاقم هذا الحساب";
 "settingsSubscriptionsDotNoReading" = "%1$@ · لا قراءة للرصيد";
 "settingsSubscriptionsDotNotSignedInYet" = "لم يُسجَّل الدخول بعد";

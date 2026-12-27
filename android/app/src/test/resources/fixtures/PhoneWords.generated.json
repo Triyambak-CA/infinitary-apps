@@ -8305,6 +8305,7 @@
   {"said":{"m":"settingsSubscriptionsCreditsRefusedHoldLabel"},"words":"needs credits"},
   {"said":{"m":"settingsSubscriptionsCreditsRefusedHoldText"},"words":"This sign-in's credit balance is too low."},
   {"said":{"m":"settingsSubscriptionsCreditsWhere","a":{"site":"‹site›"}},"words":"change it on ‹site›"},
+  {"said":{"m":"settingsSubscriptionsCreditsWhereRefresh","a":{"refresh":"‹refresh›","site":"‹site›"}},"words":"change it on ‹site›, then press ‹refresh›"},
   {"said":{"m":"settingsSubscriptionsCrewPreferredMarkTitle"},"words":"Crew work prefers this account"},
   {"said":{"m":"settingsSubscriptionsDotNoReading","a":{"signedIn":"‹signedIn›"}},"words":"‹signedIn› · no allowance reading"},
   {"said":{"m":"settingsSubscriptionsDotNotSignedInYet"},"words":"not signed in yet"},

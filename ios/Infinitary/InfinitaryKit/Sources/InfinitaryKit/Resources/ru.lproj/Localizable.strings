@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "нужны кредиты";
 "settingsSubscriptionsCreditsRefusedHoldText" = "На балансе кредитов этого входа слишком мало.";
 "settingsSubscriptionsCreditsWhere" = "изменить можно на сайте %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "измените это на сайте %2$@, затем нажмите %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Экипаж предпочитает этот аккаунт";
 "settingsSubscriptionsDotNoReading" = "%1$@ · лимит не прочитан";
 "settingsSubscriptionsDotNotSignedInYet" = "вход ещё не выполнен";

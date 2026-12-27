@@ -9648,6 +9648,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">cần tín dụng</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Số dư tín dụng của tài khoản đăng nhập này quá thấp.</string>
     <string name="settingsSubscriptionsCreditsWhere">thay đổi trên %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">thay đổi trên %2$s, rồi nhấn %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Công việc của thủy thủ đoàn ưu tiên tài khoản này</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · chưa có lần đọc hạn mức</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">chưa đăng nhập</string>

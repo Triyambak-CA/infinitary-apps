@@ -2860,6 +2860,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "braucht Guthaben",
   "settingsSubscriptionsCreditsRefusedHoldText": "Das Guthaben dieser Anmeldung reicht nicht aus.",
   "settingsSubscriptionsCreditsWhere": "ändern auf {site}",
+  "settingsSubscriptionsCreditsWhereRefresh": "auf {site} ändern, dann {refresh} drücken",
   "settingsSubscriptionsCrewPreferredMarkTitle": "Crew-Arbeit bevorzugt dieses Konto",
   "settingsSubscriptionsDotNoReading": "{signedIn} · kein Kontingent gelesen",
   "settingsSubscriptionsDotNotSignedInYet": "noch nicht angemeldet",

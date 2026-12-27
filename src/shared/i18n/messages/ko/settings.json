@@ -2794,6 +2794,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "크레딧 필요",
   "settingsSubscriptionsCreditsRefusedHoldText": "이 로그인의 크레딧 잔액이 부족해요.",
   "settingsSubscriptionsCreditsWhere": "{site}에서 변경",
+  "settingsSubscriptionsCreditsWhereRefresh": "{site}에서 변경한 뒤 {refresh} 누르기",
   "settingsSubscriptionsCrewPreferredMarkTitle": "선원들의 작업은 이 계정을 우선해요",
   "settingsSubscriptionsDotNoReading": "{signedIn} · 읽은 사용 한도 없음",
   "settingsSubscriptionsDotNotSignedInYet": "아직 로그인 안 함",

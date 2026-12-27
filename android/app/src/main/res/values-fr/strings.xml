@@ -10260,6 +10260,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">crédits requis</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Le solde de crédits de cette connexion est insuffisant.</string>
     <string name="settingsSubscriptionsCreditsWhere">modifiable sur %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">modifiable sur %2$s, puis appuyez sur %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Le travail de l’équipage privilégie ce compte</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · aucune lecture de l’allocation</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">pas encore connecté</string>

@@ -10566,6 +10566,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">potrzebuje kredytów</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Saldo kredytów tego logowania jest zbyt niskie.</string>
     <string name="settingsSubscriptionsCreditsWhere">zmień to na stronie %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">zmień to na stronie %2$s, potem naciśnij %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Praca załogi preferuje to konto</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · limit nieodczytany</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">jeszcze bez logowania</string>

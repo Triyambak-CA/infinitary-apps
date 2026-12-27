@@ -829,13 +829,17 @@ describe("Subscriptions rowView: credits past the allowance (INF-4104 piece 1)",
       );
     });
 
-    it("says what a refusal said and where to change it, switch on or off", () => {
-      for (const view of [go, on]) {
-        expect(line(view, { state: "off" })).toBe("Use balance off · change it on opencode.ai");
-        expect(line(view, { state: "spent" })).toBe(
-          "OpenCode balance or budget used up · change it on opencode.ai",
-        );
-      }
+    it("says what a refusal said and where to change it, and to press Refresh while the switch is on", () => {
+      expect(line(go, { state: "off" })).toBe("Use balance off · change it on opencode.ai");
+      expect(line(go, { state: "spent" })).toBe(
+        "OpenCode balance or budget used up · change it on opencode.ai",
+      );
+      expect(line(on, { state: "off" })).toBe(
+        "Use balance off · change it on opencode.ai, then press Refresh",
+      );
+      expect(line(on, { state: "spent" })).toBe(
+        "OpenCode balance or budget used up · change it on opencode.ai, then press Refresh",
+      );
     });
 
     it("offers the switch, never dim after a refusal", () => {

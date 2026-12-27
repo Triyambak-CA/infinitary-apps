@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { quotaBudgetSchema } from "./budget";
+import { servedDateTime } from "./i18n/format";
 import { panelSignInNameSchema } from "./panelSignIns";
 import type {
   PanelQuotaProvider,
@@ -41,7 +42,7 @@ export function clockTime(at: number): string {
 export function clockDay(at: number, now: number): string {
   const date = new Date(at);
   if (date.toDateString() === new Date(now).toDateString()) return clockTime(at);
-  const day = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const day = servedDateTime(at, { month: "short", day: "numeric" });
   return `${day}, ${clockTime(at)}`;
 }
 
@@ -61,7 +62,7 @@ function resetText(resetsAtMs: number, now: number, dated: boolean): string | un
   const nowDate = new Date(now);
   if (reset.toDateString() === nowDate.toDateString()) return `resets ${clockTime(resetsAtMs)}`;
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
-  const date = reset.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const date = servedDateTime(resetsAtMs, { month: "short", day: "numeric" });
   return `resets ${dated ? date : days[reset.getDay()]}`;
 }
 

@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "需要点数";
 "settingsSubscriptionsCreditsRefusedHoldText" = "这个登录的点数余额不足。";
 "settingsSubscriptionsCreditsWhere" = "在 %1$@ 更改";
+"settingsSubscriptionsCreditsWhereRefresh" = "在 %2$@ 更改，然后按 %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "船员工作优先使用这个账户";
 "settingsSubscriptionsDotNoReading" = "%1$@ · 没有额度读数";
 "settingsSubscriptionsDotNotSignedInYet" = "尚未登录";

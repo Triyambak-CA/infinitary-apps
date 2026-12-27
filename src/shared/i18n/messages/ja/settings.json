@@ -2800,6 +2800,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "クレジットが必要",
   "settingsSubscriptionsCreditsRefusedHoldText": "このサインインのクレジット残高が足りません。",
   "settingsSubscriptionsCreditsWhere": "{site} で変更",
+  "settingsSubscriptionsCreditsWhereRefresh": "{site} で変更してから {refresh} を押す",
   "settingsSubscriptionsCrewPreferredMarkTitle": "乗組員の作業はこのアカウントを優先します",
   "settingsSubscriptionsDotNoReading": "{signedIn} · 利用枠の読み取りなし",
   "settingsSubscriptionsDotNotSignedInYet": "まだサインインしていません",

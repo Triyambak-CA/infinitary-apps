@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "braucht Guthaben";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Das Guthaben dieser Anmeldung reicht nicht aus.";
 "settingsSubscriptionsCreditsWhere" = "ändern auf %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "auf %2$@ ändern, dann %1$@ drücken";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Crew-Arbeit bevorzugt dieses Konto";
 "settingsSubscriptionsDotNoReading" = "%1$@ · kein Kontingent gelesen";
 "settingsSubscriptionsDotNotSignedInYet" = "noch nicht angemeldet";

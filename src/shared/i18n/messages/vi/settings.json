@@ -2800,6 +2800,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "cần tín dụng",
   "settingsSubscriptionsCreditsRefusedHoldText": "Số dư tín dụng của tài khoản đăng nhập này quá thấp.",
   "settingsSubscriptionsCreditsWhere": "thay đổi trên {site}",
+  "settingsSubscriptionsCreditsWhereRefresh": "thay đổi trên {site}, rồi nhấn {refresh}",
   "settingsSubscriptionsCrewPreferredMarkTitle": "Công việc của thủy thủ đoàn ưu tiên tài khoản này",
   "settingsSubscriptionsDotNoReading": "{signedIn} · chưa có lần đọc hạn mức",
   "settingsSubscriptionsDotNotSignedInYet": "chưa đăng nhập",

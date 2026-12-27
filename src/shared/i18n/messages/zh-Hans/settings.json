@@ -2800,6 +2800,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "需要点数",
   "settingsSubscriptionsCreditsRefusedHoldText": "这个登录的点数余额不足。",
   "settingsSubscriptionsCreditsWhere": "在 {site} 更改",
+  "settingsSubscriptionsCreditsWhereRefresh": "在 {site} 更改，然后按 {refresh}",
   "settingsSubscriptionsCrewPreferredMarkTitle": "船员工作优先使用这个账户",
   "settingsSubscriptionsDotNoReading": "{signedIn} · 没有额度读数",
   "settingsSubscriptionsDotNotSignedInYet": "尚未登录",

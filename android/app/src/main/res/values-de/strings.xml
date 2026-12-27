@@ -9954,6 +9954,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">braucht Guthaben</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Das Guthaben dieser Anmeldung reicht nicht aus.</string>
     <string name="settingsSubscriptionsCreditsWhere">ändern auf %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">auf %2$s ändern, dann %1$s drücken</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Crew-Arbeit bevorzugt dieses Konto</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · kein Kontingent gelesen</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">noch nicht angemeldet</string>

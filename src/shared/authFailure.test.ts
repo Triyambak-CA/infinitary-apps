@@ -373,7 +373,7 @@ describe("classifyClaudeSignal", () => {
   });
 });
 
-// INF-443 piece 1: only xAI's 402 is the typed fact "credits are spent".
+// INF-443 piece 1: xAI's 402 is the typed fact "credits are spent".
 describe("spentRefusalOf", () => {
   it("reads xAI's 402 from where Pi's error puts the status", () => {
     // pi-ai's formatProviderError "<prefix> (<status>): <body>".

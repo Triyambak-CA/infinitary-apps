@@ -112,7 +112,8 @@ export const CREDITS_SITE: Record<string, string> = {
  * that it keeps going on them. Unknown says nothing, and a provider this
  * build reads no credits for has no line. OpenCode Go differs where only its
  * answers say what its credits are: with the switch on, not knowing is said,
- * and a refusal says where to change it, since work waits until then.
+ * and a refusal says where to change it and to press Refresh, since only
+ * that press tries the account again.
  */
 export function creditsLine(
   provider: string,
@@ -129,10 +130,14 @@ export function creditsLine(
     : m.settingsSubscriptionsCreditsOpenCodeUnknown();
   if (!fact) return undefined;
   const refused = learned && (credits?.state === "off" || credits?.state === "spent");
-  const after =
-    keepsGoing && !refused
-      ? m.settingsSubscriptionsCreditsKeepsGoing()
-      : m.settingsSubscriptionsCreditsWhere({ site });
+  const after = !keepsGoing
+    ? m.settingsSubscriptionsCreditsWhere({ site })
+    : refused
+      ? m.settingsSubscriptionsCreditsWhereRefresh({
+          site,
+          refresh: m.settingsSubscriptionsRefresh(),
+        })
+      : m.settingsSubscriptionsCreditsKeepsGoing();
   return `${fact} · ${after}`;
 }
 

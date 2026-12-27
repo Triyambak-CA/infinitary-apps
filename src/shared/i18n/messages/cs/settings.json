@@ -2980,6 +2980,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "potřebuje kredity",
   "settingsSubscriptionsCreditsRefusedHoldText": "Zůstatek kreditů tohoto přihlášení je příliš nízký.",
   "settingsSubscriptionsCreditsWhere": "změňte to na webu {site}",
+  "settingsSubscriptionsCreditsWhereRefresh": "změňte to na webu {site}, pak stiskněte {refresh}",
   "settingsSubscriptionsCrewPreferredMarkTitle": "Práce posádky dává přednost tomuto účtu",
   "settingsSubscriptionsDotNoReading": "{signedIn} · limit nenačten",
   "settingsSubscriptionsDotNotSignedInYet": "zatím nepřihlášeno",

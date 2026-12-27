@@ -518,7 +518,8 @@ so the account's credits are learned from OpenCode's answers alone (`learnsCredi
   Each is a `no_headroom` cut-off that carries it as `creditsState`; another type, or one OpenCode renames, stays an ordinary failed turn.
   A Google-style request gets the type as the `reason` of an `opencode.ai` ErrorInfo.
   A `BudgetLimitError` can cover only some models, and still holds the whole account.
-  Pi would send a request again after a 429, so the session cancels that retry (`PiRollingSession`): OpenCode's first refusal stops the work.
+  Pi would send a turn's request again after a 429,
+  so `endSpentRetries` (`src/core/pi/spentRetry.ts`) ends that retry in every kind of session: OpenCode's first refusal stops the work.
 - **The hold.**
   It runs to the latest reset among the meters the latest reading shows spent (`latestSpentOf`),
   or the limiting window's while no meter reads spent yet;

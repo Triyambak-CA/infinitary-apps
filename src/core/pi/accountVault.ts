@@ -1467,8 +1467,9 @@ export class AccountVault {
   /**
    * Whether the switch lets the account serve past its allowance now: it is
    * on, and no refusal the provider gave is held as a spent allowance - a
-   * refusal with the switch on is credits not answering, until a top-up
-   * (`noteCreditsAvailable`) or the reset ends the hold.
+   * refusal with the switch on is credits not answering, until a top-up,
+   * the reset or, where only another try tells, the captain's press ends the
+   * hold (`noteCreditsAvailable`).
    */
   servesOnCredits(accountId: string): boolean {
     return this.keepsGoingOnCredits(accountId) && this.cutOff(accountId)?.class !== "no_headroom";

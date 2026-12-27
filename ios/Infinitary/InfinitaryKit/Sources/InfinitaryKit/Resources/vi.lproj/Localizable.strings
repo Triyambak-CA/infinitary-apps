@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "cần tín dụng";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Số dư tín dụng của tài khoản đăng nhập này quá thấp.";
 "settingsSubscriptionsCreditsWhere" = "thay đổi trên %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "thay đổi trên %2$@, rồi nhấn %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Công việc của thủy thủ đoàn ưu tiên tài khoản này";
 "settingsSubscriptionsDotNoReading" = "%1$@ · chưa có lần đọc hạn mức";
 "settingsSubscriptionsDotNotSignedInYet" = "chưa đăng nhập";

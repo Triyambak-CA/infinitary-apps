@@ -2980,6 +2980,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "potrzebuje kredytów",
   "settingsSubscriptionsCreditsRefusedHoldText": "Saldo kredytów tego logowania jest zbyt niskie.",
   "settingsSubscriptionsCreditsWhere": "zmień to na stronie {site}",
+  "settingsSubscriptionsCreditsWhereRefresh": "zmień to na stronie {site}, potem naciśnij {refresh}",
   "settingsSubscriptionsCrewPreferredMarkTitle": "Praca załogi preferuje to konto",
   "settingsSubscriptionsDotNoReading": "{signedIn} · limit nieodczytany",
   "settingsSubscriptionsDotNotSignedInYet": "jeszcze bez logowania",

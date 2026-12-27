@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "necesita créditos";
 "settingsSubscriptionsCreditsRefusedHoldText" = "El saldo de créditos de este inicio de sesión es insuficiente.";
 "settingsSubscriptionsCreditsWhere" = "cámbialo en %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "cámbialo en %2$@ y pulsa %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "El trabajo de la tripulación prefiere esta cuenta";
 "settingsSubscriptionsDotNoReading" = "%1$@ · sin lectura de la asignación";
 "settingsSubscriptionsDotNotSignedInYet" = "todavía sin iniciar sesión";

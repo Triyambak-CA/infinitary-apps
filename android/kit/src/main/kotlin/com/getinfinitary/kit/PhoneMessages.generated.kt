@@ -9038,6 +9038,7 @@ object PhoneMessages {
     fun `settingsSubscriptionsCreditsRefusedHoldLabel`(): String = PhoneWords.format("settingsSubscriptionsCreditsRefusedHoldLabel", listOf())
     fun `settingsSubscriptionsCreditsRefusedHoldText`(): String = PhoneWords.format("settingsSubscriptionsCreditsRefusedHoldText", listOf())
     fun `settingsSubscriptionsCreditsWhere`(`site`: String): String = PhoneWords.format("settingsSubscriptionsCreditsWhere", listOf(`site`))
+    fun `settingsSubscriptionsCreditsWhereRefresh`(`refresh`: String, `site`: String): String = PhoneWords.format("settingsSubscriptionsCreditsWhereRefresh", listOf(`refresh`, `site`))
     fun `settingsSubscriptionsCrewPreferredMarkTitle`(): String = PhoneWords.format("settingsSubscriptionsCrewPreferredMarkTitle", listOf())
     fun `settingsSubscriptionsDotNoReading`(`signedIn`: String): String = PhoneWords.format("settingsSubscriptionsDotNoReading", listOf(`signedIn`))
     fun `settingsSubscriptionsDotNotSignedInYet`(): String = PhoneWords.format("settingsSubscriptionsDotNotSignedInYet", listOf())

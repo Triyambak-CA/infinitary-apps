@@ -2860,6 +2860,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "needs credits",
   "settingsSubscriptionsCreditsRefusedHoldText": "This sign-in's credit balance is too low.",
   "settingsSubscriptionsCreditsWhere": "change it on {site}",
+  "settingsSubscriptionsCreditsWhereRefresh": "change it on {site}, then press {refresh}",
   "settingsSubscriptionsCrewPreferredMarkTitle": "Crew work prefers this account",
   "settingsSubscriptionsDotNoReading": "{signedIn} · no allowance reading",
   "settingsSubscriptionsDotNotSignedInYet": "not signed in yet",

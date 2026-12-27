@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "potřebuje kredity";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Zůstatek kreditů tohoto přihlášení je příliš nízký.";
 "settingsSubscriptionsCreditsWhere" = "změňte to na webu %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "změňte to na webu %2$@, pak stiskněte %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Práce posádky dává přednost tomuto účtu";
 "settingsSubscriptionsDotNoReading" = "%1$@ · limit nenačten";
 "settingsSubscriptionsDotNotSignedInYet" = "zatím nepřihlášeno";

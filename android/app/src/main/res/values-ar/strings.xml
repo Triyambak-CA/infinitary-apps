@@ -11178,6 +11178,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">يحتاج إلى اعتمادات</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">رصيد الاعتمادات لتسجيل الدخول هذا غير كافٍ.</string>
     <string name="settingsSubscriptionsCreditsWhere">غيّره على %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">غيّره على %2$s، ثم اضغط %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">يفضّل عمل الطاقم هذا الحساب</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · لا قراءة للرصيد</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">لم يُسجَّل الدخول بعد</string>

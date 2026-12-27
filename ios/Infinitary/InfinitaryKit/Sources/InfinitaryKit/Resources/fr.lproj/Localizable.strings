@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "crédits requis";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Le solde de crédits de cette connexion est insuffisant.";
 "settingsSubscriptionsCreditsWhere" = "modifiable sur %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "modifiable sur %2$@, puis appuyez sur %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Le travail de l’équipage privilégie ce compte";
 "settingsSubscriptionsDotNoReading" = "%1$@ · aucune lecture de l’allocation";
 "settingsSubscriptionsDotNotSignedInYet" = "pas encore connecté";

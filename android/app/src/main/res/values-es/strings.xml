@@ -10260,6 +10260,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">necesita créditos</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">El saldo de créditos de este inicio de sesión es insuficiente.</string>
     <string name="settingsSubscriptionsCreditsWhere">cámbialo en %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">cámbialo en %2$s y pulsa %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">El trabajo de la tripulación prefiere esta cuenta</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · sin lectura de la asignación</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">todavía sin iniciar sesión</string>

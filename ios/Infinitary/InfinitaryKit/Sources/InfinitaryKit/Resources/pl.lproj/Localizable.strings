@@ -8727,6 +8727,7 @@
 "settingsSubscriptionsCreditsRefusedHoldLabel" = "potrzebuje kredytów";
 "settingsSubscriptionsCreditsRefusedHoldText" = "Saldo kredytów tego logowania jest zbyt niskie.";
 "settingsSubscriptionsCreditsWhere" = "zmień to na stronie %1$@";
+"settingsSubscriptionsCreditsWhereRefresh" = "zmień to na stronie %2$@, potem naciśnij %1$@";
 "settingsSubscriptionsCrewPreferredMarkTitle" = "Praca załogi preferuje to konto";
 "settingsSubscriptionsDotNoReading" = "%1$@ · limit nieodczytany";
 "settingsSubscriptionsDotNotSignedInYet" = "jeszcze bez logowania";

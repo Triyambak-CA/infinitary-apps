@@ -3100,6 +3100,7 @@
   "settingsSubscriptionsCreditsRefusedHoldLabel": "يحتاج إلى اعتمادات",
   "settingsSubscriptionsCreditsRefusedHoldText": "رصيد الاعتمادات لتسجيل الدخول هذا غير كافٍ.",
   "settingsSubscriptionsCreditsWhere": "غيّره على {site}",
+  "settingsSubscriptionsCreditsWhereRefresh": "غيّره على {site}، ثم اضغط {refresh}",
   "settingsSubscriptionsCrewPreferredMarkTitle": "يفضّل عمل الطاقم هذا الحساب",
   "settingsSubscriptionsDotNoReading": "{signedIn} · لا قراءة للرصيد",
   "settingsSubscriptionsDotNotSignedInYet": "لم يُسجَّل الدخول بعد",

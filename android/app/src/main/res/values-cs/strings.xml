@@ -10566,6 +10566,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">potřebuje kredity</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">Zůstatek kreditů tohoto přihlášení je příliš nízký.</string>
     <string name="settingsSubscriptionsCreditsWhere">změňte to na webu %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">změňte to na webu %2$s, pak stiskněte %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Práce posádky dává přednost tomuto účtu</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · limit nenačten</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">zatím nepřihlášeno</string>

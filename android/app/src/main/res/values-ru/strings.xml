@@ -10566,6 +10566,7 @@
     <string name="settingsSubscriptionsCreditsRefusedHoldLabel">нужны кредиты</string>
     <string name="settingsSubscriptionsCreditsRefusedHoldText">На балансе кредитов этого входа слишком мало.</string>
     <string name="settingsSubscriptionsCreditsWhere">изменить можно на сайте %1$s</string>
+    <string name="settingsSubscriptionsCreditsWhereRefresh">измените это на сайте %2$s, затем нажмите %1$s</string>
     <string name="settingsSubscriptionsCrewPreferredMarkTitle">Экипаж предпочитает этот аккаунт</string>
     <string name="settingsSubscriptionsDotNoReading">%1$s · лимит не прочитан</string>
     <string name="settingsSubscriptionsDotNotSignedInYet">вход ещё не выполнен</string>
