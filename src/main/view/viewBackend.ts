@@ -122,6 +122,7 @@ const HOME_RESET = contractChange("home-reset");
 const HOME_SETTINGS = contractChange("home-settings");
 const SHARE_LISTINGS = contractChange("share-listings");
 const COMMUNITY_LISTS = contractChange("community-lists");
+const COMMUNITY_TABS = contractChange("community-tabs");
 const ADMIN_STEPS = contractChange("admin-steps");
 /** The first mate takes a whole set of pictures in one message (docs/composer.md, "Paste and limits"). */
 const PICTURE_SETS = contractChange("message-picture-sets");
@@ -899,6 +900,9 @@ export class ViewBackend {
         : {}),
       ...(state.homeChanges !== null && !listsChange(state.homeChanges, COMMUNITY_LISTS)
         ? { communityNeedsUpdateThere: true as const }
+        : {}),
+      ...(state.homeChanges !== null && !listsChange(state.homeChanges, COMMUNITY_TABS)
+        ? { communityTabsNeedUpdateThere: true as const }
         : {}),
       ...(this.homeLacks(SIGN_IN_RETURN) ? { returnsNeedUpdateThere: true as const } : {}),
       ...(() => {

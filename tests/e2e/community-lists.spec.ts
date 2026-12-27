@@ -81,6 +81,8 @@ const open = (page: Page, id: string) => row(page, id).locator("button[aria-expa
 const details = (page: Page, id: string) => row(page, id).locator("[data-shared-details]");
 const add = (page: Page, name: string) =>
   page.getByRole("button", { name: m.communityAddNamed({ name }), exact: true });
+const tab = (page: Page, id: "find" | "added" | "mine" | "links") =>
+  page.locator(`[data-community-tab="${id}"]`);
 const list = (page: Page, kind: "runbooks" | "panels") =>
   page.locator(`[data-setting="community-${kind}"]`);
 
@@ -176,6 +178,35 @@ test("a listed runbook and a listed panel are found, read and added from Communi
       await expect(row(page, CLOCK_ID)).toContainText(m.communityAdded());
     });
 
+    await test.step("Added holds both, with each address a link, and Mine says nothing is made yet", async () => {
+      await page.keyboard.press("Shift+Tab");
+      await expect(tab(page, "find")).toBeFocused();
+      await page.keyboard.press("ArrowRight");
+      await expect(tab(page, "added")).toBeFocused();
+      const was = (await opened()).length;
+      for (const id of [NOTES_ID, CLOCK_ID]) {
+        const added = page.locator(`[data-setting="community-added-${id}"]`);
+        await expect(added.locator("[data-added-from]")).toContainText(
+          `github.com/${AUTHOR}/desk/${id}`,
+        );
+        await pressKey(added.locator("[data-shared-repository]"), "Enter");
+      }
+      await expect
+        .poll(async () => (await opened()).slice(was))
+        .toEqual(
+          [NOTES_ID, CLOCK_ID].map(
+            (id) => `https://github.com/${AUTHOR}/desk/tree/${repo.listed}/${id}`,
+          ),
+        );
+      // What the person added is not what they made.
+      await pressKey(tab(page, "added"), "ArrowRight");
+      const mine = page.locator('[data-community-panel="mine"]');
+      await expect(mine).toContainText(m.communityMineNoRunbooks());
+      await expect(mine).toContainText(m.communityMineNoPanels());
+      await pressKey(tab(page, "mine"), "Home");
+      await expect(tab(page, "find")).toBeFocused();
+    });
+
     await test.step("a listing whose files are gone says so and adds nothing", async () => {
       await pressKey(open(page, "lost-clock"), "Enter");
       await expect(details(page, "lost-clock")).toContainText(m.communityWhyUnfetched(), {
@@ -201,7 +232,10 @@ test("Community says when the list is slow, empty or out of reach, and Runbooks,
   const at = await launch();
   const { app, page } = at;
   try {
-    const notice = page.locator('[data-community-notice="out-of-reach"]');
+    // Mine, which reads the same list, says it too.
+    const notice = page.locator(
+      '[data-community-panel="find"] [data-community-notice="out-of-reach"]',
+    );
     await test.step("never read: it says so, and Try again reads it", async () => {
       await openCommunity(app, page);
       await expect(notice).toContainText(m.communityOutOfReachNever());
@@ -223,6 +257,7 @@ test("Community says when the list is slow, empty or out of reach, and Runbooks,
       await runFromSearch(app, page, "settings.runbooks");
       await pressKey(page.locator('[data-setting="runbooks-community"] button'), "Enter");
       await expect(list(page, "runbooks")).toBeInViewport();
+      await pressKey(tab(page, "links"), "Enter");
       await expect(page.locator('[data-setting="community-github"]')).toBeVisible();
       index.serve(listings);
       await runFromSearch(app, page, "settings.runbooks");
@@ -238,6 +273,9 @@ test("Community says when the list is slow, empty or out of reach, and Runbooks,
         [m.communityRunbooksPlace(), "runbooks"],
         [m.communityPanelsPlace(), "panels"],
       ] as const) {
+        // A list's place shows Find, whichever tab was used last.
+        await pressKey(tab(page, "mine"), "Enter");
+        await expect(list(page, kind)).toBeHidden();
         await runFromSearch(app, page, "settings.usage");
         const search = commandSearch(page);
         await pressWindowKey(app, "k", ["meta"]);

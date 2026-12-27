@@ -180,6 +180,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | message box | cuadro de mensaje | |
 | microphone | micrófono | Masculine. |
 | middle half (Usage, Cost per task) | mitad central | The band between the quarter and three-quarter marks of a week's tasks. |
+| Mine (Community's tab, and the mark on the person's own item) | Míos | What the person made, whether or not it is shared; the mark on one item in Find is "Mío". |
 | model | modelo | |
 | mount (a FUSE file system's, on Linux) | montaje | "límite de montajes" for FUSE's limit. |
 | Move to a computer (the button on a task's record) | Mover a una computadora | Opens the picker beside Mover a; its confirm button is Mover. |
@@ -282,6 +283,7 @@ A count in a message without a plural form sits after a colon ("nuevos: 3", "eli
 | tablet | tableta | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | tag | Kept as Git says it, masculine ("un tag"), so it never reads as a task's "etiqueta". |
 | tag (a project's name for a kind of task) | etiqueta | The app's own word ("Etiquetas", "Por etiqueta"), the usual Spanish for a label that sorts things; feminine, plural "etiquetas"; the verb is "etiquetar" and a task "lleva" a tag ("las tareas que la llevan"). |
+| Take back (a listing the person shared) | Retirar | Ends the listing only; copies people added stay, so it never reads as deleting. |
 | task | tarea | Feminine, so feed lines agree: "Iniciada", "Terminada", "Fusionada". |
 | task board / its lanes | tablero de tareas / Esperándote, Pendientes, En cola, Trabajando, Terminadas · 7 d | |
 | task status (Backlog / Queued / Starting / Working / Idle / Interrupted / Waiting on you / Done / Dropped) | Pendientes / En cola / Iniciándose / Trabajando / En reposo / Interrumpida / Esperándote / Hecha / Abandonada | The word beside a task's status mark, on the desktop and the phone alike. |

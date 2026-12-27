@@ -1771,6 +1771,8 @@ commandWhatsNewShowWords
 communityAdd		
 communityAddNamed	name	
 communityAdded		
+communityAddedNoPanels		
+communityAddedNoRunbooks		
 communityBy	author,version	
 communityDoorPanels		
 communityDoorPanelsLine		
@@ -1779,6 +1781,18 @@ communityDoorRunbooksLine
 communityFiles		
 communityFind		
 communityLicense		
+communityMine		
+communityMineFailed		
+communityMineGone		
+communityMineHarmful		
+communityMineNoPanels		
+communityMineNoRunbooks		
+communityMineNotShared		
+communityMineShared	version	
+communityMineSharing		
+communityMineSignedOut		
+communityMineTakenBack		
+communityMineTakingBack		
 communityNoMatch	words	
 communityNoPanels		
 communityNoRunbooks		
@@ -1796,7 +1810,15 @@ communityReportNamed	name
 communityRepository		
 communityRunbooks		
 communityRunbooksPlace		
+communityShareNewVersion		
+communityShareNewVersionNamed	name	
 communityShowMore		
+communityTabFind		
+communityTabMine		
+communityTabsUpdateThere	computer	
+communityTakeBack		
+communityTakeBackFailed		
+communityTakeBackNamed	name	
 communityTryAgain		
 communityUnreadable		
 communityUpdateThere	computer	
@@ -3454,6 +3476,7 @@ listingStripRepositoryHeld	name
 listingStripRepositoryNew	name	
 listingStripWhere		
 listingTakeBackButton		
+listingTakeBackTitle	name	
 listingTaskTitle	name	
 localYesAllow		
 localYesAllowHelp		
