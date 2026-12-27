@@ -8,7 +8,6 @@ import {
   type BatchControl,
   type BatchMember,
   type BatchPushing,
-  type BatchRebuild,
   type BatchRecord,
   type BatchSendBack,
   type BatchStatus,
@@ -118,7 +117,7 @@ import { BatchMerges, memberName } from "./merge";
 import { BATCH_NO_CHECKS_WAKE_MS, batchRunsNoChecks, noneStartedOn } from "./noChecks";
 import { BatchPractice, type BatchPracticeSnapshot } from "./practice";
 import { type PushOwner, pushingOf, resumePush, sendPush } from "./pushing";
-import { BatchRebuilds, untoldStack } from "./rebuild";
+import { BatchRebuilds, type RebuildFacts, untoldStack } from "./rebuild";
 import { type StackDisposition, stackReady } from "./stackPractice";
 import { BatchStories, batchTitle, trialMark } from "./stories";
 import {
@@ -309,24 +308,7 @@ export type BatchesOptions = {
    * changes the version to rebuild on carries, with where to fetch that
    * version and those changes. Absent, nobody hears it.
    */
-  rebuild?: (facts: {
-    change: Pick<BatchChange, "taskId" | "head">;
-    reason: string;
-    told: BatchRebuild;
-    /** The open batch, where one is open. */
-    open?: OpenBatch;
-    /** The changes the version to rebuild on carries, in order, with their titles. */
-    carries: { taskId: string; title: string }[];
-    /**
-     * The batch it was told to rebuild on merged while it still sat at the
-     * version told (`BatchRebuilds.wakeStanding`): its crewmate hears it even
-     * with no approval covering that version, and then needs a new merge card.
-     */
-    merged?: true;
-    cancelled?: true;
-    /** Its own checks still run, so it is not in line yet (`Batches.tryEarly`). */
-    early?: true;
-  }) => void;
+  rebuild?: (facts: RebuildFacts) => void;
   /**
    * Whether passes practice the next batch's combine while changes wait in
    * line, and tell each clashing change's crewmate to rebuild it now
