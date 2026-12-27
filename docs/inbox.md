@@ -336,6 +336,22 @@ It stays due one grace after its cut attempt began, so the next launch's sweep d
   A cut never spends a try, so a quit can come as often as it likes; the three tries still bound every refusal.
   A turn that itself takes the app down, such as one that runs it out of memory, is replayed once, then held ("A turn the app stops under twice", below).
 
+## A turn the captain interrupted
+
+A first mate's turn the captain interrupted (`docs/firstmate-runaway-hardening.md`, "The person's stop") settles its rows in one transaction (`FirstmateStop.close`):
+
+- Each captain's message the turn was on,
+  or had read as a steer,
+  is set aside with what ran marked on its row (`InboxStore.holdBack`,
+  `interrupted` on `captain-turn`),
+  so no drain serves it,
+  before or after a restart.
+  Its reply line is the typed `interrupted` one, and its message stays open.
+- `FirstmateStop.tryAgain` puts it back in its own place (`InboxStore.putBack`) and tells the turn that serves it about the interrupt; a second press finds nothing to put back.
+- A message sent into the turn that it never read, and every other row it was serving, is due at once with its attempt given back.
+
+A message set aside this way does not keep another message's answer waiting (`AnswerDeliveryCheck.laneEmpty`), and one the captain takes back leaves the lane as any other does.
+
 ## A turn the app stops under twice
 
 A crewmate turn can be what takes the app down, such as one that runs the computer out of memory, and since a cut never spends a try, every launch would run that turn again (INF-9988, part 6).

@@ -113,6 +113,7 @@ import { usageWrappedSavedSchema } from "@shared/wrappedPicture";
 import { z } from "zod";
 import { runbookStateSchema } from "../../shared/runbooks";
 import { type LeftCommand, leftCommandSchema } from "../orchestrator/commandWakes";
+import { type InterruptedRun, interruptedRunSchema } from "../orchestrator/firstmateInterrupt";
 import { type SeatDigestEntry, seatDigestEntrySchema } from "../orchestrator/seatDigest";
 import { ComputerDictation } from "./computerDictation";
 import type { AppDatabase } from "./db";
@@ -1627,6 +1628,16 @@ export class SettingsStore {
 
   setFirstmateLeftCommands(commands: readonly LeftCommand[]): void {
     this.set("firstmate-left-commands", commands);
+  }
+
+  /** What the person interrupted, until the next turn is served its line (`firstmateInterrupt.ts`). */
+  getFirstmateInterrupted(): InterruptedRun | null {
+    const parsed = interruptedRunSchema.safeParse(this.get("firstmate-interrupted"));
+    return parsed.success ? parsed.data : null;
+  }
+
+  setFirstmateInterrupted(run: InterruptedRun | null): void {
+    this.set("firstmate-interrupted", run);
   }
 
   /** The supervision session's rolling session file (design B). */

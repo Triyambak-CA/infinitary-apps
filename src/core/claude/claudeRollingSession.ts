@@ -775,6 +775,13 @@ export class ClaudeRollingSession extends ClaudeQueryCore<SessionEvent> implemen
     }
   }
 
+  /** `dispose` without its wait: the client is stopped now, and what it still says reaches no turn. */
+  letGoNow(): void {
+    this.dispose();
+    if (this.isStreaming()) this.abandon();
+    if (this.connection) this.close(this.connection, true);
+  }
+
   /**
    * End the client at an idle boundary - after the open prompt or
    * continuation settles, never mid-turn - and hand the account's store

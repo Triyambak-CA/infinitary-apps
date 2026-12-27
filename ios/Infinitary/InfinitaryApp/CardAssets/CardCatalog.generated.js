@@ -94943,6 +94943,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `First mate · ${text}`;
   }
+  function feedFirstmateInterrupted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لقد قاطعت نائب القبطان.`;
+      case "cs":
+        return `Přerušili jste svého prvního důstojníka.`;
+      case "de":
+        return `Du hast deinen ersten Offizier unterbrochen.`;
+      case "es":
+        return `Interrumpiste a tu primer oficial.`;
+      case "fr":
+        return `Vous avez interrompu votre second.`;
+      case "ja":
+        return `一等航海士を中断しました。`;
+      case "ko":
+        return `일등항해사를 중간에 멈췄어요.`;
+      case "pl":
+        return `Przerwano pracę twojego pierwszego oficera.`;
+      case "pt-BR":
+        return `Você interrompeu seu imediato.`;
+      case "ru":
+        return `Вы прервали старпома.`;
+      case "vi":
+        return `Bạn đã ngắt thuyền phó của mình.`;
+      case "zh-Hans":
+        return `你中断了大副。`;
+      case "zh-Hant":
+        return `你中斷了大副。`;
+      case "en-XA":
+        return `[Ýöû îñţéŕŕûþţéð ýöûŕ ƒîŕšţ ɱáţé. ~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You interrupted your first mate.‬`;
+    }
+    return `You interrupted your first mate.`;
+  }
   function feedFirstmateStepFiled(input) {
     const change = input.change;
     switch (currentLanguage()) {
@@ -323507,6 +323542,41 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `From ${command}`;
   }
+  function shellLastTurnInterrupted() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تمت المقاطعة`;
+      case "cs":
+        return `Přerušeno`;
+      case "de":
+        return `Unterbrochen`;
+      case "es":
+        return `Interrumpido`;
+      case "fr":
+        return `Interrompu`;
+      case "ja":
+        return `中断しました`;
+      case "ko":
+        return `중간에 멈춤`;
+      case "pl":
+        return `Przerwano`;
+      case "pt-BR":
+        return `Interrompida`;
+      case "ru":
+        return `Прервано`;
+      case "vi":
+        return `Đã ngắt`;
+      case "zh-Hans":
+        return `已中断`;
+      case "zh-Hant":
+        return `已中斷`;
+      case "en-XA":
+        return `[Îñţéŕŕûþţéð ~~~~]`;
+      case "ar-XB":
+        return `‮Interrupted‬`;
+    }
+    return `Interrupted`;
+  }
   function shellLastTurnPictureOnly() {
     switch (currentLanguage()) {
       case "ar":
@@ -359104,6 +359174,7 @@ var PhoneCardCatalog = (function(exports) {
     feedFirstMateRenewedInstructions,
     feedFirstMateSaid,
     feedFirstMateSet,
+    feedFirstmateInterrupted,
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
     feedFirstmateWaitedOnCommand,
@@ -365086,6 +365157,7 @@ var PhoneCardCatalog = (function(exports) {
     shellKeyReminderHint,
     shellKeyReminderNotTyping,
     shellLastTurnFromCommand,
+    shellLastTurnInterrupted,
     shellLastTurnPictureOnly,
     shellLastTurnRevert,
     shellLastTurnReverted,
@@ -368383,6 +368455,7 @@ var PhoneCardCatalog = (function(exports) {
     "feedFirstMateRenewedInstructions": ["model", "provider"],
     "feedFirstMateSaid": ["text"],
     "feedFirstMateSet": ["text"],
+    "feedFirstmateInterrupted": [],
     "feedFirstmateStepFiled": ["change"],
     "feedFirstmateStepFiledWhy": ["change", "why"],
     "feedFirstmateWaitedOnCommand": ["command"],
@@ -374365,6 +374438,7 @@ var PhoneCardCatalog = (function(exports) {
     "shellKeyReminderHint": [],
     "shellKeyReminderNotTyping": [],
     "shellLastTurnFromCommand": ["command"],
+    "shellLastTurnInterrupted": [],
     "shellLastTurnPictureOnly": [],
     "shellLastTurnRevert": [],
     "shellLastTurnReverted": [],
@@ -377667,6 +377741,7 @@ var PhoneCardCatalog = (function(exports) {
     feedFirstMateRenewedInstructions,
     feedFirstMateSaid,
     feedFirstMateSet,
+    feedFirstmateInterrupted,
     feedFirstmateStepFiled,
     feedFirstmateStepFiledWhy,
     feedFirstmateWaitedOnCommand,
@@ -383649,6 +383724,7 @@ var PhoneCardCatalog = (function(exports) {
     shellKeyReminderHint,
     shellKeyReminderNotTyping,
     shellLastTurnFromCommand,
+    shellLastTurnInterrupted,
     shellLastTurnPictureOnly,
     shellLastTurnRevert,
     shellLastTurnReverted,

@@ -47,6 +47,8 @@ export class FirstmateSteers {
   accepted: AcceptedSteer[] = [];
   /** What each accepted steer went to the session as, whose text it hands back unread. */
   private readonly steerInputs = new WeakMap<AcceptedSteer, ServedInput>();
+  /** The lane rows of steers the session has not answered for yet: each still waits there as its message. */
+  private readonly offered = new Map<AcceptedSteer, number>();
   private heldSteers: HeldSteer[] = [];
   /** The app's own steers into a running turn (a fold's recovery, a take back): never a captain's words to redeliver. */
   private readonly recoverySteers = new Set<string>();
@@ -100,11 +102,15 @@ export class FirstmateSteers {
     // back, and one it does not know as accepted would be lost.
     this.accepted.push(steer);
     this.steerInputs.set(steer, input);
+    this.offered.set(steer, id);
     try {
       await session.steer(input.framed.text, images);
+      // An interrupt closed its turn first: the row is the message, whatever the old session says now.
+      if (!this.offered.delete(steer)) return;
       this.host.options.inbox.ack([id]);
       this.host.decisions.noteSteer(input);
     } catch {
+      if (!this.offered.delete(steer)) return;
       this.accepted = this.accepted.filter((entry) => entry !== steer);
       // The row stays pending; the next drain delivers it as a turn, and that
       // turn reads the message, so this one does not judge it.
@@ -159,6 +165,34 @@ export class FirstmateSteers {
     this.heldSteers = this.heldSteers.filter((entry) => entry !== held);
     this.host.options.inbox.reparkUndelivered([held.row]);
     this.host.handedBack(held);
+  }
+
+  /**
+   * The captain interrupted the turn these steers went into, and its session
+   * is let go of. Answers the lane rows of those it had read, which wait with
+   * the message it was on; every other one is due again. A steer whose
+   * message a purge deleted goes nowhere.
+   */
+  leaveInterrupted(read: ReadonlySet<string>): number[] {
+    const accepted = this.accepted;
+    this.accepted = [];
+    this.recoverySteers.clear();
+    const taken: number[] = [];
+    for (const steer of accepted) {
+      const { askId } = steer;
+      const offered = this.offered.get(steer);
+      this.offered.delete(steer);
+      if (askId && !this.host.options.tasks.capture.getAsk(askId)) continue;
+      const row = offered ?? this.park(steer);
+      if (askId && read.has(askId)) taken.push(row);
+      else if (askId) this.unreadAsks.add(askId);
+    }
+    return taken;
+  }
+
+  /** The session holding these was let go of by an interrupt: each is due again without its answer. */
+  releaseHeld(): void {
+    for (const held of [...this.heldSteers]) this.giveBack(held);
   }
 
   private textOf(steer: AcceptedSteer): string | undefined {

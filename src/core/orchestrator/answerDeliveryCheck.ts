@@ -440,9 +440,13 @@ export class AnswerDeliveryCheck {
     }
   }
 
-  /** Whether the first mate has nothing queued: a choice waiting on it may still start work. */
+  /**
+   * Whether the first mate has nothing queued: a choice waiting on it may
+   * still start work. A message set aside by an interrupt starts none unless
+   * the captain presses Try again, so it holds back no other message's end.
+   */
   private laneEmpty(): boolean {
-    return this.host.inbox.allFor(FIRSTMATE_RECIPIENT).length === 0;
+    return this.host.inbox.allFor(FIRSTMATE_RECIPIENT).every((row) => row.escalatedAt !== null);
   }
 
   private finalize(thread: AskThread, cardId: string | null): void {

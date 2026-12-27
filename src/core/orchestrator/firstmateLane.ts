@@ -74,6 +74,8 @@ export type FirstmateLaneHost = {
   takeBacks: TakeBacks;
   pictures: FirstmatePictures;
   announceLimitCut(): void;
+  /** The captain stopped the conversation opening for these rows: its messages wait for Try again. */
+  openingStopped(rows: readonly number[]): void;
   runTurn(
     session: ModelSession,
     input: ServedInput,
@@ -228,6 +230,11 @@ export class FirstmateLane {
     if (this.host.disposed() || this.host.running()) return;
     // A quit that lands while the drain waits ends it before it reads the
     // lane again: the rows stay undelivered for the next boot.
+    const stops = this.host.seat.openingStops;
+    const stopped = () => {
+      if (this.host.disposed() || this.host.seat.openingStops === stops) return;
+      this.host.openingStopped(rows.map((row) => row.id));
+    };
     let session = await this.host.seat.ensureSession();
     // After the attach and before another, as a captain's message reads them (`converseInWords`).
     if (session && this.host.options.mainThreadTurn) {
@@ -235,9 +242,11 @@ export class FirstmateLane {
       if (this.host.disposed() || this.host.running()) return;
       session = await this.host.seat.ensureSession();
     }
+    if (!session) stopped();
     if (this.host.disposed() || !session || session.isStreaming() || this.host.running()) return;
     // Paused (no account can serve): rows stay queued for a later drain.
     const admitted = await this.host.seat.admitTurn(session);
+    if (!admitted) stopped();
     if (this.host.disposed() || !admitted || admitted.isStreaming() || this.host.running()) return;
     this.host.seat.serveInstructionsAt(admitted);
     this.host.announceLimitCut();
