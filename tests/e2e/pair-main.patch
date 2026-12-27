@@ -1,0 +1,389 @@
+diff --git a/src/core/storage/storageThreads.integration.test.ts b/src/core/storage/storageThreads.integration.test.ts
+index 414e3ebce30..764c4f6ef0c 100644
+--- a/src/core/storage/storageThreads.integration.test.ts
++++ b/src/core/storage/storageThreads.integration.test.ts
+@@ -1,7 +1,7 @@
+ import { readFileSync, writeFileSync } from "node:fs";
+ import { join } from "node:path";
+ import { describe, expect, it, vi } from "vitest";
+-import { builtToRunAlone } from "../../../tests/helpers/runAlone";
++import { runAlone } from "../../../tests/helpers/runAlone";
+ import { scratchDir } from "../../../tests/helpers/scratchDirs";
+ 
+ // INF-15295: the phone check's parts that ran a crewmate passed their tests
+@@ -10,11 +10,6 @@ import { scratchDir } from "../../../tests/helpers/scratchDirs";
+ // process alive. A process that used either thread ends on its own once its
+ // last ask is answered, and not before: its answer is printed first.
+ 
+-const runAlone = await builtToRunAlone(
+-  "src/core/storage/sqliteThread.ts",
+-  "src/core/storage/sessionCopyThread.ts",
+-);
+-
+ /** The completion journal's outbox, as `src/core/storage/sqliteThread.test.ts` opens it. */
+ const OUTBOX =
+   "PRAGMA journal_mode = WAL; CREATE TABLE outbox (stream TEXT, sequence INTEGER, fact TEXT, PRIMARY KEY (stream, sequence));";
+diff --git a/src/core/threadsEndIdle.integration.test.ts b/src/core/threadsEndIdle.integration.test.ts
+index f053dd7e4e6..9903c077cb6 100644
+--- a/src/core/threadsEndIdle.integration.test.ts
++++ b/src/core/threadsEndIdle.integration.test.ts
+@@ -1,7 +1,7 @@
+ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+ import { join } from "node:path";
+ import { describe, expect, it, vi } from "vitest";
+-import { builtToRunAlone } from "../../tests/helpers/runAlone";
++import { runAlone } from "../../tests/helpers/runAlone";
+ import { scratchDir } from "../../tests/helpers/scratchDirs";
+ 
+ // INF-16213 read that four more threads call unref() before adding their
+@@ -11,14 +11,6 @@ import { scratchDir } from "../../tests/helpers/scratchDirs";
+ // that used one ends on its own once its last answer arrives, and not
+ // before: its answer is printed first.
+ 
+-const runAlone = await builtToRunAlone(
+-  "src/core/standby/lookThread.ts",
+-  "src/core/helper/outboxWriter.ts",
+-  "src/core/freeze/freezeTally.ts",
+-  "src/core/placed/diskVolumes.ts",
+-  "src/core/programThread.ts",
+-);
+-
+ async function endedOnItsOwn(ran: ReturnType<typeof runAlone>) {
+   await vi.waitFor(() => expect(ran.ended, "the process never ended on its own").toBeDefined());
+   expect({ ended: ran.ended, errors: ran.errors }).toEqual({
+@@ -35,18 +27,10 @@ async function endedOnItsOwn(ran: ReturnType<typeof runAlone>) {
+  * order asked, so B is never answered before A. The programs' thread answers
+  * each program as it ends, and B's step there waits for B alone. Node lists a
+  * worker's hold as one more "MessagePort" among the process's active
+- * resources. The script's interval holds the process between steps, so a
+- * thread that lets go early shows as a wrong step, not as a process that
+- * ended mid-check.
+- *
+- * Each case has a fresh thread, and an order's cases run side by side: one
+- * after another, the 22 threads took most of a 5 s budget on a busy runner
+- * (INF-20218). The ports are the whole process's, so a case's own hold is what
+- * is left past those the order began with and one for each other case still
+- * waiting. Each answer arrives as its own message, and its step is read before
+- * the next one, so a wrong hold shows at the first step after it. An order's
+- * threads close only once all its steps are read, since a closing worker holds
+- * the process until it exits.
++ * resources. Each case awaits its closed thread's exit before the next
++ * starts, so the count it starts from is its own. The script's interval holds
++ * the process between steps, so a thread that lets go early shows as a wrong
++ * step, not as a process that ended mid-check.
+  */
+ function everyOrderOfTwoAsks(kinds: string[], start: string, ask: string, close: string) {
+   return `const { subscribe } = await import("node:diagnostics_channel");
+@@ -61,50 +45,40 @@ const kinds = ${JSON.stringify(kinds)};
+ const orders = [[], ["A", "a"], ["A", "a", "B", "b"], ["A", "B", "a", "b"]];
+ const wrong = [];
+ let cases = 0;
+-for (const order of orders) {
+-  const base = ports();
+-  const beside = [];
+-  const waits = ({ asked, answered }) => [...asked].some((name) => !answered.has(name));
+-  const runCase = async (kindA, kindB) => {
+-    cases += 1;
+-    const own = { asked: new Set(), answered: new Set() };
+-    beside.push(own);
+-    const observe = (step) => {
+-      const others = beside.filter((other) => other !== own && waits(other)).length;
+-      const held = ports() - base - others;
+-      if (held !== Number(waits(own))) wrong.push({ order: order.join(""), kindA, kindB, step, held });
+-    };
+-    const subject = ${start};
+-    const worker = latest;
+-    observe("started");
+-    const answers = {};
+-    for (const event of order) {
+-      const name = event.toUpperCase();
+-      if (event !== name) {
+-        await answers[name];
+-        continue;
++for (const order of orders)
++  for (const kindA of order.length ? kinds : [null])
++    for (const kindB of order.length > 2 ? kinds : [null]) {
++      cases += 1;
++      const base = ports();
++      const asked = new Set();
++      const answered = new Set();
++      const steps = [];
++      const observe = (step) =>
++        steps.push({ step, waiting: [...asked].some((name) => !answered.has(name)), held: ports() > base });
++      const subject = ${start};
++      const worker = latest;
++      observe("started");
++      const answers = {};
++      for (const event of order) {
++        const name = event.toUpperCase();
++        if (event !== name) {
++          await answers[name];
++          continue;
++        }
++        const kind = name === "A" ? kindA : kindB;
++        asked.add(name);
++        answers[name] = ${ask}.then(() => {
++          answered.add(name);
++          observe(name + " answered");
++        });
++        observe(name + " asked");
+       }
+-      const kind = name === "A" ? kindA : kindB;
+-      own.asked.add(name);
+-      answers[name] = ${ask}.then(() => {
+-        own.answered.add(name);
+-        observe(name + " answered");
+-      });
+-      observe(name + " asked");
+-    }
+-    return () => {
+       const exited = once(worker, "exit");
+       ${close};
+-      return exited;
+-    };
+-  };
+-  const closes = await Promise.all(
+-    (order.length ? kinds : [null]).flatMap((kindA) =>
+-      (order.length > 2 ? kinds : [null]).map((kindB) => runCase(kindA, kindB)),
+-    ),
+-  );
+-  await Promise.all(closes.map((close) => close()));
+-}
++      await exited;
++      for (const { step, waiting, held } of steps)
++        if (waiting !== held) wrong.push({ order: order.join(""), kindA, kindB, step, held });
++    }
+ clearInterval(hold);
+ console.log(JSON.stringify({ cases, wrong }));`;
+ }
+diff --git a/src/core/workspace/git.ts b/src/core/workspace/git.ts
+index 5f1c8f2ed5b..f6c7464a502 100644
+--- a/src/core/workspace/git.ts
++++ b/src/core/workspace/git.ts
+@@ -92,7 +92,7 @@ export async function git(
+     ownSigning?: boolean;
+   } = {},
+ ): Promise<string> {
+-  if (args[0] === "worktree" || deletesBranch(args))
++  if (args[0] === "worktree")
+     return withWorktreeFiles(repoDir, () => runGit(repoDir, args, options), options);
+   if (commandOf(args) !== "fetch") return runGit(repoDir, args, options);
+   const fetch = () => runGit(repoDir, args, { ...options, noCleanup: true });
+@@ -126,11 +126,6 @@ function commandOf(args: readonly string[]): string | undefined {
+   return args[at];
+ }
+ 
+-/** Git takes a deleted branch's settings out of `.git/config`, so this writes that file too. */
+-function deletesBranch(args: readonly string[]): boolean {
+-  return commandOf(args) === "branch" && args.includes("-D");
+-}
+-
+ const cleanups = new GitCleanups({
+   clean: async (gitFolder) => {
+     const wanted = await runGit(
+@@ -211,10 +206,9 @@ export async function gitFolderOf(
+ 
+ /**
+  * Canonical-common-directory queue for worktree operations, task remote
+- * writes, task branch marks and branch deletions: git locks `.git/config` for
+- * each write and fails a second writer at once instead of waiting. Never call
+- * it, or `git` for a command it queues, from inside a queued `run`, which
+- * would wait on itself.
++ * writes and task branch marks: git locks `.git/config` for each write and
++ * fails a second writer at once instead of waiting. Never call it from inside
++ * a queued `run`, which would wait on itself.
+  */
+ export async function withWorktreeFiles<T>(
+   repoDir: string,
+diff --git a/src/core/workspace/gitWorktreeCommands.test.ts b/src/core/workspace/gitWorktreeCommands.test.ts
+index 1afef96f5dc..f81c28005c6 100644
+--- a/src/core/workspace/gitWorktreeCommands.test.ts
++++ b/src/core/workspace/gitWorktreeCommands.test.ts
+@@ -5,7 +5,6 @@ import { afterEach, expect, it, vi } from "vitest";
+ import { deferred } from "../../../tests/helpers/deferred";
+ import { scratchDir } from "../../../tests/helpers/scratchDirs";
+ import { git } from "./git";
+-import { markTaskBranch } from "./taskBranches";
+ 
+ // Integration fence: imports the Git runner and resolves actual filesystem
+ // aliases. The ordering cases measured 5 ms together; no Git child is launched.
+@@ -97,52 +96,6 @@ it("orders worktree commands across checkout aliases until the first process exi
+   expect(calls).toEqual([["worktree", "add", "first"], ...commands]);
+ });
+ 
+-// Git writes `.git/config` for both and fails the second writer at once. A
+-// refused mark fails its task's start, which nothing tries again by itself.
+-it.each([
+-  {
+-    first: "a deletion",
+-    commands: [
+-      ["branch", "-D", "inf/finished"],
+-      ["config", "branch.inf/starting.infinitaryTask", "starting"],
+-    ],
+-  },
+-  {
+-    first: "a mark",
+-    commands: [
+-      ["config", "branch.inf/starting.infinitaryTask", "starting"],
+-      ["branch", "-D", "inf/finished"],
+-    ],
+-  },
+-])("deletes one task's branch and marks another's in turn, $first first", async ({ commands }) => {
+-  const repo = repository();
+-  const entered = deferred<void>();
+-  const release = deferred<string>();
+-  const calls: string[][] = [];
+-  runner(new Map([[repo.root, repo.common]]), async (args) => {
+-    calls.push(args);
+-    if (calls.length > 1) return "";
+-    entered.resolve();
+-    return release.promise;
+-  });
+-  const run = (args: string[]) =>
+-    args[0] === "branch"
+-      ? git(repo.root, args)
+-      : markTaskBranch(repo.root, "inf/starting", "starting");
+-  const [begun, queued] = commands as [string[], string[]];
+-  const first = run(begun);
+-  await entered.promise;
+-  const second = run(queued);
+-  try {
+-    await setImmediate();
+-    expect(calls).toEqual([begun]);
+-  } finally {
+-    release.resolve("");
+-    await Promise.all([first, second]);
+-  }
+-  expect(calls).toEqual(commands);
+-});
+-
+ it("does not hold another repository or ordinary git reads behind a worktree command", async () => {
+   const one = repository();
+   const two = repository();
+diff --git a/tests/helpers/runAlone.ts b/tests/helpers/runAlone.ts
+index 919a847cbbc..4f99464ab9e 100644
+--- a/tests/helpers/runAlone.ts
++++ b/tests/helpers/runAlone.ts
+@@ -1,83 +1,51 @@
+ import { spawn } from "node:child_process";
+-import { symlinkSync, writeFileSync } from "node:fs";
+-import { basename, join, resolve } from "node:path";
+-import { fileURLToPath, pathToFileURL } from "node:url";
+-import { build } from "vite";
++import { writeFileSync } from "node:fs";
++import { join } from "node:path";
++import { pathToFileURL } from "node:url";
+ import { onTestFinished } from "vitest";
++import { REPO_ROOT } from "../../scripts/moduleRunner.ts";
+ import { hostEnv } from "../../src/core/hostEnv";
+ import { scratchDir } from "./scratchDirs";
+ 
+ /**
+- * Builds `modules` for plain Node and answers `runAlone`, which runs work on
+- * one of them in a process of its own. A file calls it at its top level, so
+- * its modules are built once, before its first test and outside every test's
+- * limit: a process that loaded the TypeScript source itself transformed the
+- * whole word catalog each time a module's imports reached it, 5 s of a 5 s
+- * budget on a busy runner (INF-20218).
++ * Runs `work` in a Node process of its own, after loading `module` through
++ * the module runner, once nothing else keeps the process alive (Node's
++ * `beforeExit`, after the runner's own last handles ended), so only the
++ * thread it starts can keep the process alive while it answers. `work`
++ * names the module's exports `thread`, and what it prints is the process's
++ * output. The script is a file, as the phone check's are:
++ * `--input-type=module` would reach the threads' evaluated source too, where
++ * it has no `require`.
+  */
+-export async function builtToRunAlone<const Module extends string>(...modules: Module[]) {
+-  const root = fileURLToPath(new URL("../..", import.meta.url));
+-  const built = scratchDir("infinitary-thread-built-");
+-  await build({
+-    configFile: false,
+-    logLevel: "silent",
+-    root,
+-    resolve: {
+-      alias: { "@core": resolve(root, "src/core"), "@shared": resolve(root, "src/shared") },
+-    },
+-    ssr: { noExternal: true, target: "node" },
+-    build: {
+-      ssr: true,
+-      outDir: built,
+-      emptyOutDir: false,
+-      minify: false,
+-      target: "node24",
+-      rollupOptions: {
+-        input: modules.map((module) => resolve(root, module)),
+-        // No language is loaded here, and parsing them all takes the build about 1 GB (axiProcessBuild.ts).
+-        external: [/\/i18n\/translations\/[^/]+\.generated\.ts$/],
+-        output: { format: "es", entryFileNames: "[name].mjs", chunkFileNames: "[name]-[hash].mjs" },
+-      },
+-    },
+-  });
+-  // The database thread finds SQLite's native module from its own file's address.
+-  symlinkSync(join(root, "node_modules"), join(built, "node_modules"), "junction");
+-
+-  /**
+-   * Runs `work` in a Node process of its own once nothing else keeps the
+-   * process alive (Node's `beforeExit`), so only the thread it starts can
+-   * keep the process alive while it answers. `work` names the module's
+-   * exports `thread`, and what it prints is the process's output. The script
+-   * is a file, as the phone check's are: `--input-type=module` would reach
+-   * the threads' evaluated source too, where it has no `require`.
+-   */
+-  return function runAlone(module: Module, work: string) {
+-    const script = join(scratchDir("infinitary-thread-run-"), "run.mjs");
+-    writeFileSync(
+-      script,
+-      `const thread = await import(${JSON.stringify(pathToFileURL(join(built, `${basename(module, ".ts")}.mjs`)).href)});
++export function runAlone(module: string, work: string) {
++  const script = join(scratchDir("infinitary-thread-run-"), "run.mjs");
++  writeFileSync(
++    script,
++    `const { openModuleRunner } = await import(${JSON.stringify(pathToFileURL(join(REPO_ROOT, "scripts/moduleRunner.ts")).href)});
++const runner = await openModuleRunner();
++const thread = await runner.import(${JSON.stringify(join(REPO_ROOT, module))});
++await runner.close();
+ process.once("beforeExit", async () => {
+ ${work}
+ });
+ `,
+-    );
+-    const child = spawn(process.execPath, [script], {
+-      env: hostEnv(),
+-      stdio: ["ignore", "pipe", "pipe"],
+-    });
+-    onTestFinished(() => {
+-      child.kill("SIGKILL");
+-    });
+-    const ran = { output: "", errors: "", ended: undefined as unknown };
+-    child.stdout.on("data", (part) => {
+-      ran.output += part;
+-    });
+-    child.stderr.on("data", (part) => {
+-      ran.errors += part;
+-    });
+-    child.once("exit", (code, signal) => {
+-      ran.ended = { code, signal };
+-    });
+-    return ran;
+-  };
++  );
++  const child = spawn(process.execPath, [script], {
++    env: hostEnv(),
++    stdio: ["ignore", "pipe", "pipe"],
++  });
++  onTestFinished(() => {
++    child.kill("SIGKILL");
++  });
++  const ran = { output: "", errors: "", ended: undefined as unknown };
++  child.stdout.on("data", (part) => {
++    ran.output += part;
++  });
++  child.stderr.on("data", (part) => {
++    ran.errors += part;
++  });
++  child.once("exit", (code, signal) => {
++    ran.ended = { code, signal };
++  });
++  return ran;
+ }
