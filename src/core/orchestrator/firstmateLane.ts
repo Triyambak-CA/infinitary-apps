@@ -27,7 +27,7 @@ import {
 } from "./seat";
 import type { TakeBacks } from "./takeBack";
 import { turnOriginOf } from "./turnOrigins";
-import { type HeldRead, heldReadOf } from "./turnSources";
+import { type HeldRead, heldReadOf, tellsLastStop } from "./turnSources";
 import { aboutCardIdFromRef, drainWakes, leadingFirst } from "./wakes";
 
 /**
@@ -158,13 +158,19 @@ export class FirstmateLane {
     return !taken && row.createdAt >= this.startedAt && mayWait(row.facts) ? "waits" : "at-once";
   }
 
-  /** The due rows one turn takes; a captain's live message carries the same ones. */
+  /**
+   * The due rows one turn takes; a captain's live message carries the same
+   * ones. Why the last turn stopped is the newest row and goes first, so the
+   * turn's limit never leaves it for a later turn, when "your last turn" is
+   * another one.
+   */
   rowsForTurn(): InboxRow[] {
     // SQLite reads a negative limit as none: a row behind any number of waiting ones is found.
     const rows = this.host.options.inbox.pending(FIRSTMATE_RECIPIENT, this.host.now(), {
       limit: -1,
     });
-    return turnRows(rows, (row) => this.standing(row) === "waits", this.reportHold?.count);
+    const first = [...rows.filter(tellsLastStop), ...rows.filter((row) => !tellsLastStop(row))];
+    return turnRows(first, (row) => this.standing(row) === "waits", this.reportHold?.count);
   }
 
   /**
@@ -254,9 +260,8 @@ export class FirstmateLane {
     // wake of their own: the batch is read after it.
     const served = this.host.pictures.serve(this.rowsForTurn(), admitted);
     const pending = served.rows;
-    // Why the last turn stopped opens the very next one, those served alone
-    // included: said later, "your last turn" is another one.
-    const told = pending.filter((row) => row.facts?.kind === "turn-resumed");
+    // Why the last turn stopped opens the very next one, those served alone included.
+    const told = pending.filter(tellsLastStop);
     // A card click has its own turn: no operational report can borrow its
     // authority. Ordinary parked captain words retain their prior co-batching.
     const choice = pending.find(
@@ -285,7 +290,8 @@ export class FirstmateLane {
     // wakes run at the low default. Only the budget reads the batch as one:
     // each action's authority is its own source's (`./turnSources`).
     const thinkingLevel =
-      classifyInboxBatch(batch).origin === "captain-turn" || retry
+      classifyInboxBatch(batch.filter((row) => !tellsLastStop(row))).origin === "captain-turn" ||
+      retry
         ? (this.host.options.captainThinking ?? FIRSTMATE_CAPTAIN_THINKING_LEVEL)
         : FIRSTMATE_OPERATIONAL_THINKING_LEVEL;
     admitted.setThinkingLevel(thinkingLevel);

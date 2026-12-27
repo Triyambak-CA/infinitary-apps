@@ -451,11 +451,13 @@ The rule is `src/core/orchestrator/routineWakes.ts`; `FirstmateLane` reads it fo
   A closing choice on a card is its own captain turn, so no report borrows its authority; the reports it left go by their own times.
   So is an answer a captain's message still waits on (`docs/task-capture.md`, "Waiting for an answer"): it goes at once and alone.
   Only the line saying why the first mate's last turn stopped (`turn-resumed`) goes with one served alone, since it is about the turn just before.
+  That line leaves the turn as it found it: the effort is the one its other rows give, and the line is no source an action could name (`tellsLastStop`).
 - **A close takes its waiting report with it.**
   Closing a task deletes the rows still waiting for it (`InboxStore.purgeTask`), as it always has, so a report whose task closes before its turn is never read.
 - **At once means at once.**
   Each row is due on its own and the earliest wins (`laneDue`), so a waiting report never moves another row's time.
   The lane reads every pending row, and a turn takes at most twenty: when more wait, both sorts have a share (`turnRows`), so neither keeps the other out.
+  The line saying why the last turn stopped is taken first, however many wait.
 - **Restarts and retries.**
   The wait is kept nowhere but in the row's age and this process's own last turn.
   A row recorded before the app opened, or one a turn took and gave back, has had its wait and goes at once.

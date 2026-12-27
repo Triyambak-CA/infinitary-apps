@@ -11,6 +11,7 @@ import {
   resumeOf,
   setup,
   tick,
+  toolsOf,
 } from "../../../tests/helpers/firstmateHarness";
 import { scratchDir } from "../../../tests/helpers/scratchDirs";
 import { BoundsWatcher } from "../session/bounds";
@@ -18,6 +19,7 @@ import type { ModelSession } from "../session/session";
 import { COMMAND_WAIT_MS } from "../session/stillRunning";
 import { FIRSTMATE_RECIPIENT, INBOX_GRACE_MS, InboxStore } from "../storage/inboxStore";
 import { FIRSTMATE_FAILURE_CARD_ID } from "./hostCards";
+import { TURN_ROWS } from "./routineWakes";
 import { OPENING_LIMIT_MS } from "./seatOpening";
 
 fakeClockEachTest();
@@ -325,6 +327,8 @@ describe("the message an interrupted turn was on", () => {
     expect(again.indexOf(BY_HAND)).toBeGreaterThan(-1);
     expect(again.indexOf(BY_HAND)).toBeLessThan(again.lastIndexOf(MESSAGE));
     expect(f.reply()).toBeNull();
+    expect(f.at(0).thinkingLevels).toEqual(["medium"]);
+    expect(f.at(1).thinkingLevels).toEqual(["medium"]);
     await f.finish();
     expect(f.served()).toHaveLength(2);
     expect(f.lane.allFor(FIRSTMATE_RECIPIENT)).toEqual([]);
@@ -407,6 +411,36 @@ describe("the very next turn, when it is one served alone", () => {
     f.agent.dispose();
   });
 
+  // docs/inbox.md, "A card click keeps its turn alone".
+  it("leaves a card's choice the captain's effort and the turn's only source", async () => {
+    const wakes: unknown[] = [];
+    const f = app();
+    f.agent.bindAppDispatch(async (channel, _args, actor) => {
+      if (channel === "inf:settings:notifications:set")
+        wakes.push((actor as { wake?: string }).wake);
+      return true as never;
+    });
+    const card = f.supervisor.addFirstmateCard({
+      title: "Quiet hours",
+      body: "<p>Turn notifications off?</p>",
+      actions: [{ id: "off", label: "Turn notifications off", default: true }],
+    });
+    f.supervisor.cardActions.act(card, "off");
+    await tick();
+    await f.press();
+    expect(f.at(1).prompts[0]).toContain(BY_HAND);
+    expect(f.at(1).thinkingLevels).toEqual(["medium"]);
+    await toolsOf(f.specs.slice(-1))
+      .get("app_change")
+      ?.execute("n", {
+        action: "notifications",
+        value: { enabled: false },
+        evidence: "Turn notifications off",
+      });
+    expect(wakes).toEqual(["captain-choice"]);
+    f.agent.dispose();
+  });
+
   it("is told on the one retry of a missing answer", async () => {
     const f = app({ setup: { silent: true } });
     await f.agent.converse(MESSAGE);
@@ -439,13 +473,58 @@ describe("the very next turn, when it is one served alone", () => {
   });
 });
 
+describe("the very next turn, when more updates wait than one turn takes", () => {
+  /** A turn on the captain's message, with one more update waiting than a turn holds. */
+  async function crowded(answers = false) {
+    const f = app({ answers });
+    await f.agent.converse(MESSAGE);
+    for (let update = 0; update <= TURN_ROWS; update += 1)
+      f.lane.enqueueWake(FIRSTMATE_RECIPIENT, `[fm-op] update ${update} is in`, "agent");
+    return f;
+  }
+
+  it("is told in the turn the updates start", async () => {
+    const f = await crowded();
+    await f.press();
+    expect(f.at(1).prompts).toHaveLength(1);
+    const next = f.at(1).prompts[0] ?? "";
+    expect(delivers(next, BY_HAND)).toBe(true);
+    expect(delivers(next, "update 0 is in")).toBe(true);
+    expect(delivers(next, `update ${TURN_ROWS} is in`)).toBe(false);
+    f.agent.dispose();
+  });
+
+  it("is told in the turn a live message starts", async () => {
+    // The session answers its stop at once, so the updates still wait out their first moments.
+    const f = await crowded(true);
+    await f.agent.stop.interrupt(f.agent.stop.interruptible()?.id ?? "nothing runs");
+    expect(f.sessions).toHaveLength(1);
+    await f.agent.converse("are you there?");
+    await tick();
+    expect(f.at(1).prompts).toHaveLength(1);
+    const next = f.at(1).prompts[0] ?? "";
+    expect(delivers(next, "are you there?")).toBe(true);
+    expect(delivers(next, BY_HAND)).toBe(true);
+    f.agent.dispose();
+  });
+});
+
 describe("a purge of the conversation right after an interrupt", () => {
   /** Starts the purge, and has what the interrupt let go of write its last copy during it. */
-  async function purgeWhile(f: ReturnType<typeof app>, stops: () => void) {
+  async function purgeWhile(
+    f: ReturnType<typeof app>,
+    stops: () => void,
+    during: () => void = () => {},
+  ) {
     const purge = f.agent.reset();
     // As long as many removals take, since `tick` would wait for the purge itself.
-    for (let turn = 0; turn < 20; turn += 1)
-      await rm(scratchDir("interrupt-purge-"), { recursive: true });
+    const removals = async () => {
+      for (let turn = 0; turn < 20; turn += 1)
+        await rm(scratchDir("interrupt-purge-"), { recursive: true });
+    };
+    await removals();
+    during();
+    await removals();
     mkdirSync(f.paths.firstmateClaudeDir, { recursive: true });
     const copy = join(f.paths.firstmateClaudeDir, "last-copy.jsonl");
     writeFileSync(copy, "the last write");
@@ -470,6 +549,19 @@ describe("a purge of the conversation right after an interrupt", () => {
     await vi.waitFor(() => expect(f.lateOpenings).toHaveLength(1));
     await f.press();
     expect(await purgeWhile(f, () => f.lateOpenings[0]?.())).toBe(false);
+    f.agent.dispose();
+  });
+
+  it("waits for the last write of an opening the captain stops during the purge", async () => {
+    const f = app({ hungOpenings: 1 });
+    void f.agent.converse(MESSAGE);
+    await vi.waitFor(() => expect(f.lateOpenings).toHaveLength(1));
+    const left = await purgeWhile(
+      f,
+      () => f.lateOpenings[0]?.(),
+      () => void f.agent.stop.interrupt(f.agent.stop.interruptible()?.id ?? "nothing opens"),
+    );
+    expect(left).toBe(false);
     f.agent.dispose();
   });
 

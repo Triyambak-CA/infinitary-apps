@@ -361,8 +361,9 @@ export class FirstmateSeat {
       session?.closed().catch(() => {}),
       this.creating?.catch(() => {}),
       this.cutting,
-      this.opening.quiet(),
     ]);
+    // After the others: a press during the purge lets go of the opening only then.
+    await this.opening.quiet();
     const refusals = await Promise.all([
       removePastRefusals(this.options.paths.firstmateSessionsDir),
       removePastRefusals(this.options.paths.firstmateClaudeDir),
