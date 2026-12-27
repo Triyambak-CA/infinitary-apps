@@ -58,17 +58,12 @@ test("Start now opens a batch from the changes that already fit while two clashi
     );
     if (evidence) await regionShot(panel, join(evidence, "batches-panel-fit-after.png"));
 
-    // Neither waits for the other: both are told to rebuild on the same three changes. The panel
-    // counts a change once it clashes, and its crewmate is told once the version to build on is up.
-    await expect
-      .poll(
-        () => record()?.rebuilds?.map((told) => [told.taskId, told.members.map((m) => m.taskId)]),
-        { timeout: 30_000 },
-      )
-      .toEqual([
-        ["t-colors", ["t-parser", "t-export", "t-legend"]],
-        ["t-order", ["t-parser", "t-export", "t-legend"]],
-      ]);
+    // Neither waits for the other: both were told to rebuild on the same three changes.
+    const rebuilds = record()?.rebuilds ?? [];
+    expect(rebuilds.map(({ taskId, members }) => [taskId, members.map((m) => m.taskId)])).toEqual([
+      ["t-colors", ["t-parser", "t-export", "t-legend"]],
+      ["t-order", ["t-parser", "t-export", "t-legend"]],
+    ]);
 
     const waiting = git("rev-parse", "refs/infinitary/practice/head");
     github.setChecks(RUNNING.map((check) => ({ ...check })));
