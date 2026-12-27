@@ -1,5 +1,6 @@
 import { join } from "node:path";
 import type { Batches } from "../../src/core/batches/batches";
+import type { ConfirmedFix } from "../../src/core/batches/trial";
 import { batchesViewOf } from "../../src/core/batches/viewSources";
 import { KeptApproval } from "../../src/core/orchestrator/keptApproval";
 import { createOwnBatches } from "../../src/core/orchestrator/ownBatches";
@@ -96,6 +97,8 @@ export function home(
     clock += 1;
     return clock;
   };
+  /** The story each task last confirmed on its own branch, as the story ledger keeps it. */
+  const confirmedStories = new Map<string, ConfirmedFix>();
   // The real kept approval's end: only a former address's change has its approval ended.
   const approvals = new KeptApproval(
     { tasks, now: () => clock } as unknown as SettleServiceHost,
@@ -136,6 +139,10 @@ export function home(
           };
         },
         batchSubject: (taskId, branch, head) => `${taskId} on ${branch} at ${head}`,
+        confirmedOnBranch: (taskId, branch) => {
+          const story = confirmedStories.get(taskId);
+          return story?.branch === branch ? story : undefined;
+        },
       },
       inbox: {
         enqueue: (taskId, wake) => {
@@ -197,6 +204,7 @@ export function home(
     repos,
     forge,
     heard,
+    confirmedStories,
     board,
     approvals,
     approve,

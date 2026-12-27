@@ -53,6 +53,15 @@ const FIX: BatchChange = {
   body: "- The export reads dates as the parser now writes them.",
   at: 7_000,
 };
+/** Another task's fix for the same held batch. */
+const OTHER_FIX: BatchChange = {
+  taskId: "t-quotes",
+  branch: "fm/task-quotes",
+  head: "7e8f9a0b1c2d3e4f5061728394a5b6c7d8e9f0a1",
+  title: "fix(export): quote dates that hold a comma",
+  body: "- A date with a comma stays in its column.",
+  at: 7_500,
+};
 const FIX_AGAIN: BatchChange = { ...FIX, head: "b8e1f04a7c2d9e5b3f6a0c8d1e4b7a2f5c9d0e3b" };
 const HOURS_3 = 3 * 60 * 60 * 1000;
 
@@ -80,8 +89,7 @@ async function heldWithFix() {
 
 /** The fix's crewmate confirms its story at its version on its own branch. */
 async function confirm(home: ReturnType<typeof setup>, change: BatchChange) {
-  const { taskId, branch, head, title, body } = change;
-  await home.batches.revise(REPO, { taskId, branch, head, title, body });
+  await home.confirm(change);
   await home.pass();
 }
 
@@ -555,43 +563,210 @@ describe("a held batch's early run with its declared fix", () => {
 
   // Intent: a bug being fixed: a send-back beside the fix during its early run dropped the run
   // and pushed the held version back on the branch, so the batch ran checks it had already
-  // failed until the fix's combine replaced it.
-  it("keeps the run's commit on the branch when a send-back beside the fix drops the run, and combines over it once the fix is approved", async () => {
+  // failed. The fix's story stays confirmed, so the batch owes it a run without the change sent
+  // back (docs/forge.md, "A held batch").
+  it.each([
+    ["once that run passed", true],
+    ["before that run starts", false],
+  ])(
+    "never puts the held version back when a send-back beside the fix drops the run, and carries the rest with the fix approved %s",
+    async (_when, runs) => {
+      const { home, held } = await heldWithFix();
+      await confirm(home, FIX);
+      const trial = repairTrialOf(home.record()) as NonNullable<ReturnType<typeof repairTrialOf>>;
+      home.host.report([passed("build"), running("unit-tests")]);
+      const pushes = home.heard.pushes.length;
+
+      const answered = home.batches.answer(
+        REPO,
+        {
+          action: "send-back",
+          head: held.head,
+          changes: [
+            { taskId: EXPORT.taskId, reason: "its export test fails on the batch's version" },
+          ],
+        },
+        FIX.taskId,
+      );
+      if (!runs) home.approve(FIX);
+      expect(await answered).toBeUndefined();
+      await home.pass();
+      await home.pass();
+
+      const pushed = home.heard.pushes.slice(pushes);
+      expect(pushed).toEqual([
+        { branch: held.branch, head: expect.any(String), expected: trial.head },
+      ]);
+      expect(pushed[0]?.head).not.toBe(held.head);
+      if (runs) {
+        const next = repairTrialOf(home.record());
+        expect(next?.head).toBe(pushed[0]?.head);
+        expect(next?.members.map((member) => member.taskId)).toEqual(["t-parser", "t-fix"]);
+        expect(home.open()).toMatchObject({ head: held.head, hold: { head: held.head } });
+        home.host.report([passed("build"), passed("unit-tests")]);
+        home.host.ready("clean");
+        await home.approve(FIX);
+        await home.pass();
+        expect(home.host.merges).toEqual([
+          expect.objectContaining({ number: 31, head: pushed[0]?.head }),
+        ]);
+        return;
+      }
+      expect(repairTrialOf(home.record())).toBeUndefined();
+      expect(home.members()).toEqual(["t-parser", "t-fix"]);
+      expect(home.open().head).toBe(pushed[0]?.head);
+    },
+  );
+
+  // Intent: a bug being fixed, read in a review: while an approved fix waited for its own run,
+  // confirming a second task's fix started a run over it, and the next pass dropped that one and
+  // combined the approved fix, so its checks started over (docs/forge.md, "A held batch").
+  it("leaves the run an approved fix waits for in place when another task's fix is confirmed, and says why", async () => {
     const { home, held } = await heldWithFix();
     await confirm(home, FIX);
-    const trial = repairTrialOf(home.record()) as NonNullable<ReturnType<typeof repairTrialOf>>;
     home.host.report([passed("build"), running("unit-tests")]);
+    await home.approve(FIX);
+    await home.pass();
+    const waited = repairTrialOf(home.record());
     const pushes = home.heard.pushes.length;
+    home.builtOn.set(OTHER_FIX.head, held.head);
+    expect(await home.batches.declareFix(REPO, OTHER_FIX.taskId, OTHER_FIX.head)).toBeUndefined();
 
-    const refused = await home.batches.answer(
-      REPO,
-      {
-        action: "send-back",
-        head: held.head,
-        changes: [
-          { taskId: EXPORT.taskId, reason: "its export test fails on the batch's version" },
-        ],
-      },
-      FIX.taskId,
-    );
+    const answer = await home.confirm(OTHER_FIX);
     await home.pass();
     await home.pass();
 
-    expect(refused).toBeUndefined();
-    expect(repairTrialOf(home.record())).toBeUndefined();
-    expect(home.heard.pushes.slice(pushes)).toEqual([]);
-    expect(home.host.branches.get(held.branch)).toBe(trial.head);
+    expect(answer).toEqual({ noRun: BATCH_WORDS.trialBlocked["another-approved"] });
+    expect(home.batches.earlyRun(REPO, OTHER_FIX.taskId)).toEqual({
+      version: OTHER_FIX.head,
+      noRun: BATCH_WORDS.trialBlocked["another-approved"],
+    });
+    expect(repairTrialOf(home.record())).toEqual(waited);
+    expect(home.heard.pushes).toHaveLength(pushes);
+
+    home.host.report([passed("build"), passed("unit-tests")]);
+    home.host.ready("clean");
+    await home.pass();
+    expect(home.host.merges).toEqual([expect.objectContaining({ number: 31, head: waited?.head })]);
+  });
+
+  // Intent: a held batch that waits for one fix after a send-back combines nothing until that fix is
+  // approved, then once with the remaining changes and the approved fixes (docs/forge.md, "A held
+  // batch"). Another task's approved fix used to end the awaited fix's run and join before it.
+  it("keeps the run of the fix a send-back waits for while another approved fix waits in line, then combines both", async () => {
+    const { home, held } = await heldWithFix();
+    home.builtOn.set(OTHER_FIX.head, held.head);
+    expect(await home.batches.declareFix(REPO, OTHER_FIX.taskId, OTHER_FIX.head)).toBeUndefined();
+    await confirm(home, OTHER_FIX);
+    home.host.report([passed("build"), running("unit-tests")]);
+    await home.approve(OTHER_FIX);
+    expect(
+      await home.batches.answer(
+        REPO,
+        {
+          action: "send-back",
+          head: held.head,
+          changes: [
+            { taskId: EXPORT.taskId, reason: "its export test fails on the batch's version" },
+          ],
+        },
+        FIX.taskId,
+      ),
+    ).toBeUndefined();
+
+    expect(await home.confirm(FIX)).toEqual({});
+    const run = repairTrialOf(home.record());
+    expect(run).toMatchObject({ task: FIX.taskId, version: FIX.head });
+    const pushes = home.heard.pushes.length;
+    await home.pass();
+    await home.pass();
+
+    expect(repairTrialOf(home.record())?.head).toBe(run?.head);
+    expect(home.heard.pushes).toHaveLength(pushes);
     expect(home.open()).toMatchObject({ head: held.head, hold: { head: held.head } });
-    // What its pull request carries is still read, so "a check still runs" ends with its run.
-    expect(home.batches.checksReading(REPO)).toMatchObject({ head: trial.head, running: 1 });
+    expect(home.record().line.map((change) => change.taskId)).toContain(OTHER_FIX.taskId);
 
     await home.approve(FIX);
     await home.pass();
 
-    expect(home.members()).toEqual(["t-parser", "t-fix"]);
-    expect(home.heard.pushes.slice(pushes)).toEqual([
-      { branch: held.branch, head: home.open().head, expected: trial.head },
-    ]);
+    expect(repairTrialOf(home.record())).toBeUndefined();
+    expect([...home.members()].sort()).toEqual(["t-parser", FIX.taskId, OTHER_FIX.taskId].sort());
+    expect(home.heard.pushes).toHaveLength(pushes + 1);
+  });
+
+  // Intent: the same review finding's other side: a fix the batch refused joins no combine, so
+  // it neither ends nor stops the run of the fix that answers for it (`otherFixWaits`).
+  it("runs a fix while another approved one stands refused in line, with one push for one run", async () => {
+    const { home, held } = await heldWithFix();
+    home.conflicting.add(OTHER_FIX.taskId);
+    home.builtOn.set(OTHER_FIX.head, held.head);
+    expect(await home.batches.declareFix(REPO, OTHER_FIX.taskId, OTHER_FIX.head)).toBeUndefined();
+    await home.approve(OTHER_FIX);
+    await home.pass();
+    expect(home.heard.repairRefused).toContainEqual(
+      expect.objectContaining({ kind: "fix", taskId: OTHER_FIX.taskId }),
+    );
+    const pushes = home.heard.pushes.length;
+
+    await confirm(home, FIX);
+    await home.pass();
+    await home.pass();
+
+    expect(repairTrialOf(home.record())).toMatchObject({ task: FIX.taskId, version: FIX.head });
+    expect(home.heard.pushes).toHaveLength(pushes + 1);
+
+    // Approved while its run still goes, the fix waits in line for it beside the refused one.
+    home.host.report([passed("build"), running("unit-tests")]);
+    await home.approve(FIX);
+    await home.pass();
+    expect(repairTrialOf(home.record())).toMatchObject({ task: FIX.taskId, version: FIX.head });
+    expect(home.heard.pushes).toHaveLength(pushes + 1);
+  });
+
+  // Intent: the ask that a late declaration starts the run: a fix declared last takes the place
+  // of another fix's run that nobody approved, as one confirmed last does.
+  it("runs the fix declared last in place of another fix's run", async () => {
+    const { home, held } = await heldWithFix();
+    await confirm(home, FIX);
+    home.builtOn.set(OTHER_FIX.head, held.head);
+    await confirm(home, OTHER_FIX);
+    expect(repairTrialOf(home.record())).toMatchObject({ task: FIX.taskId });
+
+    expect(await home.batches.declareFix(REPO, OTHER_FIX.taskId, OTHER_FIX.head)).toBeUndefined();
+    await home.pass();
+    await home.pass();
+
+    expect(repairTrialOf(home.record())).toMatchObject({
+      task: OTHER_FIX.taskId,
+      version: OTHER_FIX.head,
+    });
+  });
+
+  // Intent: the ask's limit: the run answers for a fix of this hold. A held change's own task may
+  // declare a repair while its confirmed story still names the version that failed, and a fix may
+  // be committed again after its story was confirmed (docs/forge.md, "A held batch").
+  it("starts no run by itself with the version that failed, nor with an earlier story than the commit declared, unless that story is built on the held version", async () => {
+    const own = await heldWithFix();
+    await own.home.confirm(EXPORT);
+    const ownPushes = own.home.heard.pushes.length;
+    const repaired = { ...EXPORT, head: "6d5c4b3a29180f7e6d5c4b3a29180f7e6d5c4b3a" };
+    await own.home.batches.declareFix(REPO, EXPORT.taskId, repaired.head);
+    await own.home.pass();
+    expect(repairTrialOf(own.home.record())).toBeUndefined();
+    expect(own.home.heard.pushes).toHaveLength(ownPushes);
+    expect(own.home.batches.earlyRun(REPO, EXPORT.taskId)).toBeUndefined();
+
+    for (const onHeld of [false, true]) {
+      const { home, held } = await heldWithFix();
+      home.builtOn.set(OTHER_FIX.head, onHeld ? held.head : id("an earlier version"));
+      await home.confirm(OTHER_FIX);
+      const later = id("committed after the story was confirmed");
+      expect(await home.batches.declareFix(REPO, OTHER_FIX.taskId, later)).toBeUndefined();
+      await home.pass();
+      await home.pass();
+      expect(repairTrialOf(home.record())?.version).toBe(onHeld ? OTHER_FIX.head : undefined);
+      expect(home.heard.trialNotStarted).toEqual([]);
+    }
   });
 
   it("merges the held version as it is when a rerun is declared passed during the run, with the fix left for the next batch", async () => {

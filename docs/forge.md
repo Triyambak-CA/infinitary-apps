@@ -2992,8 +2992,23 @@ Every combine of an open batch, the one that takes the awaited fix, Try again an
 When the awaited repair's task closes first, the batch stays held with no repair to wait for, and the feed says so once (`BATCH_WORDS.fixClosed`): another repair's approved fix, or Try again, ends the hold.
 For a flake, the repair runs the failed checks again where the project lives, and checks that run again end the hold by the host's own reading; the flaky test still gets an owner.
 A declared fix's checks run with the batch before it is approved (the captain's plan for a held batch's fix).
-Once the fix's story is confirmed on its own branch at a version that builds on the newest held version, the app combines the held members, less any sent back, with the fix's own difference from that version and pushes it to the batch's branch and pull request, which run the batch's checks there (`startTrial`, `src/core/batches/trial.ts`).
+Once the declared fix's story is confirmed on its own branch at a version that builds on the newest held version,
+the app combines the held members,
+less any sent back,
+with the fix's own difference from that version and pushes it to the batch's branch and pull request,
+which run the batch's checks there (`startTrial`,
+`src/core/batches/trial.ts`).
 It is kept as the batch's early run (`repairSet.fixes[].trial`): the batch's version, its members and its hold stay as they were, the fix is no member, and nothing waiting in line joins.
+It starts whichever comes last, the confirmed story or the declaration.
+A confirmation starts it at once, and a declaration starts it with the story already confirmed (`Batches.revise`, `Batches.declareFix`).
+Each pass then starts the run a held batch still owes,
+from the story the app keeps (`startDeclaredTrial`,
+`BatchesOptions.confirmedFix`),
+so a batch that holds again,
+a start that failed and an app that closed in between need no second confirmation.
+A pass starts one only while none stands: the awaited fix's, or else the newest declared first.
+It never tries again a version the last try found cannot be the run on that held version, until its story is confirmed again.
+A fix declared at another commit than its confirmed story's runs only where the confirmed version builds on the held one, since any other is earlier work whose fix is still to confirm.
 A crewmate may build a change on the run's version,
 as on any version the branch shows,
 so once the run is dropped or promoted,
@@ -3022,8 +3037,34 @@ even for a change marked as built on it (`onBatch`) or a held batch's fix built 
 unless the change merged at the version carried there:
 its files are then on the default branch,
 so that version hides none of them.
-It starts only while the batch is held for its checks at its version, with no rerun declared passed and nothing queued or unconfirmed, the fix declared and its task open, the awaited fix after a send-back, and that version not approved yet; otherwise nothing is pushed.
-When its combine leaves nothing out yet cannot be the run, because the fix does not build on the newest held version or a held member would wait for the change it was built on, nothing is pushed and no refusal is recorded, so the fix's approval still combines it with the held changes; its task gets one line saying why (`BATCH_WORDS.trialNotStartedTask`), and the fix's crewmate and the batch's repair, where another task, each hear it in the `batch-trial-not-started` wake, once for each version and reason (`Batches.trialsNotStarted`, kept in memory, so after the app restarts a confirmation tells it once more).
+It starts only while the batch is held for its checks at its version,
+with no rerun declared passed and nothing queued or unconfirmed,
+the fix declared and its task open,
+the awaited fix after a send-back,
+no other approved declared fix joining the next combine (`otherFixWaits`,
+the rule that also ends a run;
+while the batch waits for one fix after a send-back,
+other approved fixes wait in line for it and leave its run be),
+and that version not approved yet and neither carried by the batch nor sent back from it;
+otherwise nothing is pushed.
+Its crewmate hears which of these stops it in the answer to its own call,
+from the one rule the start reads (`trialStartTarget`,
+`BATCH_WORDS.trialBlocked`):
+`open_change` and a merge card that confirms the story say it for a declared fix and for the batch's recorded repair (`BATCH_OPEN_WORDS.noRun`),
+and `check_change` answers a declaration whose story is already confirmed with the run that starts or why none does (`Batches.earlyRun`,
+`BATCH_DECLARATION_WORDS.fixConfirmed`).
+When its combine leaves nothing out yet cannot be the run,
+because the fix does not build on the newest held version or a held member would wait for the change it was built on,
+nothing is pushed and no refusal is recorded,
+so the fix's approval still combines it with the held changes;
+its task gets one line saying why (`BATCH_WORDS.trialNotStartedTask`),
+and the fix's crewmate and the batch's repair,
+where another task,
+each hear it in the `batch-trial-not-started` wake,
+once for each version and reason (`Batches.trialsNotStarted`,
+kept in memory,
+so after the app restarts the next pass tells it once more).
+A start that fails, such as a push the host did not take, reaches the same two crewmates in the same wake, once for each version and held version, and each pass tries it again.
 A new version, a different request title or a different squash message starts a new early run; changes to the description alone do not.
 When confirming the fix's story would replace a passed early run with the same files, `open_change`'s answer names that passed run and says the earlier request title and squash message keep it (`Batches.revise`, `BATCH_OPEN_WORDS.replacesPassedTrial`).
 The batch route reads a story's live validation only once the story carries an accepted verdict (`confirmBranch`, `src/core/orchestrator/changePresentations.ts`), so a Careful fix confirms its story, and starts the run, before its proof is accepted; the Batched pull requests runbook's Careful section has it do so once its code review passes and count the run as its delivery check, never a proof scenario, and its story prepared again once the proof is accepted, with the same request title and squash message, starts no second run (`docs/runbooks.md`, "Built-ins").
@@ -3042,9 +3083,21 @@ and changes waiting in line stay there for the next batch (`promoted`,
 `src/core/batches/heldBatch.ts`).
 Approved at the run's version and words while it still runs, the batch waits for the run: passed, it merges as above, and failed, the batch stays held as for any failed run.
 Approved at another version or in other words, or with the pull request behind or conflicting with the default branch, the run is dropped and the held changes combine with the approved fixes alone, as above.
-A member that left or was reworded, a hold that ended, a declared rerun that passed at the held version, another fix approved, or a batch branch moved by someone else drops the run (`trialStands`); another fix approved combines the held changes with both fixes.
+A member that left or was reworded,
+a hold that ended,
+a declared rerun that passed at the held version,
+another fix approved that the batch has not refused,
+or a batch branch moved by someone else drops the run (`trialStands`,
+`otherFixWaits`);
+another fix approved combines the held changes with both fixes,
+after a send-back only once the awaited fix is approved.
 A dropped run whose commit is still on the batch's branch puts the held version back there only when the batch goes on held as it was, as after a declared rerun passed at the held version (`restoresHeldVersion`).
-When a member left or was reworded, or a send-back left the batch waiting for its fix, the run's commit stays until the next combine, or the fix's, pushes over it, so the held version never runs the checks it failed again first.
+When a member left or was reworded,
+or a send-back left the batch waiting for its fix,
+the run's commit stays until the next combine,
+the fix's,
+or the fix's run without the changes sent back pushes over it,
+so the held version never runs the checks it failed again first.
 When the fix's task closes, the run is left as it is and the batch stays held.
 A pull request merged by hand at the run's commit settles the fix with the members.
 A batch held for its checks reads them before an approved fix joins: a version whose checks pass on a rerun merges as it is, and the fix waits in line for the next batch, still declared, with the version it was built on.

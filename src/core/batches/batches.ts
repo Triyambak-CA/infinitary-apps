@@ -108,7 +108,6 @@ import {
   type Standing,
   sentBackOf,
   standing,
-  trialStands,
   unfixed,
   withBases,
   withdraw,
@@ -126,11 +125,16 @@ import { membersOf, tipHead } from "./tip";
 import {
   approvedFixInLine,
   type ConfirmedFix,
+  type ConfirmedRun,
+  confirmedRun,
+  type DeclaredRun,
+  declaredRun,
   followTrial,
   mergedAtTrial,
+  startDeclaredTrial,
   startTrial,
+  type TrialNotStarted,
   type TrialOwner,
-  trialStartTarget,
 } from "./trial";
 import { BatchTurns, passPhases, type TurnKind, type TurnRequest } from "./turns";
 import { type BatchUnmerged, unmergedWait } from "./unmerged";
@@ -332,11 +336,12 @@ export type BatchesOptions = {
    */
   trialFailed?: (failed: { repo: RepoView; open: OpenBatch; trial: BatchTrial }) => void;
   /**
-   * A held batch's early run did not start once its declared fix's story was confirmed: the
+   * A held batch's early run did not start though its declared fix's story is confirmed: the
    * combine left nothing out, yet could not carry every held member with the fix last as its
-   * own difference from the version that held (`startTrial`). Nothing was pushed, and the fix's
-   * crewmate and the batch's repair hear why once for each version and reason. Absent, nobody
-   * hears it.
+   * own difference from the version that held (`startTrial`), and nothing was pushed; or, with
+   * `retry`, the start itself failed and each pass tries it again. The fix's crewmate and the
+   * batch's repair hear why once for each version and reason, a failed start once for each
+   * version and held version. Absent, nobody hears it.
    */
   trialNotStarted?: (notStarted: {
     repo: RepoView;
@@ -344,7 +349,14 @@ export type BatchesOptions = {
     taskId: string;
     head: string;
     reason: string;
+    retry?: true;
   }) => void;
+  /**
+   * The story `taskId` last confirmed on its own branch, at the version confirmed, for its
+   * batch's early run: the app keeps it, so a pass reads it whenever the declaration comes.
+   * Undefined while none is confirmed. Absent, only a confirmation itself starts a run.
+   */
+  confirmedFix?: (repo: RepoView, taskId: string) => ConfirmedFix | undefined;
   /**
    * A held batch's declared fix or member could not be carried by a combine or early run
    * (INF-5323): nothing was pushed, the batch stays held, and the change's crewmate and the
@@ -422,10 +434,10 @@ export class Batches {
   private readonly readings = new Map<string, BatchChecksReading>();
   /**
    * Each declared fix whose confirmed story started no early run, by project and task, with
-   * the version and why it heard (`TrialOwner.notStarted`), kept in memory alone: after a
-   * restart a confirmation tells it again once.
+   * the version, the held version and why it heard (`TrialOwner.notStarted`), kept in memory
+   * alone: after a restart the next pass tries it again and tells it once more.
    */
-  private readonly trialsNotStarted = new Map<string, string>();
+  private readonly trialsNotStarted = new Map<string, TrialNotStarted>();
 
   private readonly rebuilds: BatchRebuilds;
   private readonly practice: BatchPractice;
@@ -709,14 +721,13 @@ export class Batches {
    * now; any other version of the task leaves the line and the batch. A change
    * the record names nowhere has nothing there to revise, so it takes no turn
    * and answers while a pass runs, unless a write asked first may still add it.
+   * Answers what the confirmed version does to a held batch's early run (`confirmedRun`).
    */
   async revise(
     repoId: string,
     change: Omit<ConfirmedFix, "branch"> & Partial<Pick<ConfirmedFix, "branch">>,
     sameFiles?: (first: string, second: string) => boolean,
-  ): Promise<{
-    replacedPassedTrial?: { head: string; cause: "words" | "version"; version: string };
-  }> {
+  ): Promise<ConfirmedRun> {
     let member = false;
     this.stories.revised(change);
     const nothingToRevise =
@@ -748,33 +759,25 @@ export class Batches {
       return JSON.stringify(next) === JSON.stringify(record) ? record : next;
     };
     const changed = !nothingToRevise && (await this.write(repoId, "crew", change.taskId, revised));
-    // Check before kicking off `startTrial` whether this confirm will restart an already-passed
-    // early run with the same files, sharing `trialStartTarget` so eligibility cannot drift.
     const { branch } = change;
-    const target = branch
-      ? trialStartTarget(this.trials, repoId, { ...change, branch })
-      : undefined;
-    const trial = target?.currentTrial;
-    const replacedPassedTrial =
-      target &&
-      trial?.passed &&
-      !trial.failed &&
-      trial.task === change.taskId &&
-      trialStands(target.record) &&
-      (trial.version === change.head || Boolean(sameFiles?.(trial.version, change.head)))
-        ? {
-            head: trial.head,
-            cause: (trial.version !== change.head ? "version" : "words") as "words" | "version",
-            version: trial.version,
-          }
-        : undefined;
+    const fix = branch ? { ...change, branch } : undefined;
+    // Read before `startTrial` goes in line, which replaces what this answers from.
+    const told = fix ? confirmedRun(this.trials, repoId, fix, sameFiles) : {};
     // A held batch's declared fix starts the batch's own checks with it (`startTrial`).
-    if (branch)
-      void this.serial(repoId, "job", () =>
-        startTrial(this.trials, repoId, { ...change, branch }),
-      ).catch((caught: unknown) => console.warn(`[batches] ${repoId}: ${gitFailure(caught)}`));
+    if (fix) this.startRun(repoId, () => startTrial(this.trials, repoId, fix));
     if (changed || member) void this.pass(repoId);
-    return replacedPassedTrial ? { replacedPassedTrial } : {};
+    return told;
+  }
+
+  private startRun(repoId: string, start: () => Promise<void>): void {
+    void this.serial(repoId, "job", start).catch((caught: unknown) =>
+      console.warn(`[batches] ${repoId}: ${gitFailure(caught)}`),
+    );
+  }
+
+  /** What the held batch does with `taskId`'s declared fix as it stands (`declaredRun`). */
+  earlyRun(repoId: string, taskId: string): DeclaredRun | undefined {
+    return declaredRun(this.trials, repoId, taskId);
   }
 
   /** What an early run with a held batch's fix reaches of this owner (`TrialOwner`). */
@@ -857,7 +860,10 @@ export class Batches {
     at?: string,
     held?: string,
   ): Promise<string | undefined> {
-    return declareFixAnswer(this.heldAnswers, repoId, taskId, at, held);
+    const refused = await declareFixAnswer(this.heldAnswers, repoId, taskId, at, held);
+    // A pass starts a run only while none stands; one declared last takes another fix's place.
+    if (!refused) this.startRun(repoId, () => startDeclaredTrial(this.trials, repoId, taskId));
+    return refused;
   }
 
   /**
@@ -1088,6 +1094,9 @@ export class Batches {
       record = await this.unnamedBases.mark(repo, record, "pass");
     lap("rebuilt");
     if (record.open) record = await this.follow(repo, record);
+    // Before the line's own work below, which a long line keeps busy for minutes.
+    await startDeclaredTrial(this.trials, repoId);
+    record = this.record(repoId);
     lap("follow");
     if (record.rebuilds?.some((told) => told.merged))
       record = await this.rebuilds.wakeStanding(repo, this.options.forgeFor(repo));

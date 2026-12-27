@@ -1082,6 +1082,19 @@ export class ChangePresentations {
   }
 
   /**
+   * The change as `confirmBranch` last confirmed it on `branch`, with the words its batch's
+   * commit takes. Undefined while its newest story is not confirmed there, or went to a pull
+   * request of its own.
+   */
+  confirmedOnBranch(taskId: string, branch: string) {
+    const record = this.options.tasks.delivery.changePresentation(taskId, branch);
+    const head = record?.completion?.head;
+    if (!record || !head || record.published || record.publication) return undefined;
+    if (readyPresentation(record)?.head !== head) return undefined;
+    return { taskId, branch, head, ...this.batchCommit(taskId, branch, head) };
+  }
+
+  /**
    * The subject a batch gives, or gave, the commit of the change at `head`.
    * Undefined when that version has no story of its own to read it from.
    */

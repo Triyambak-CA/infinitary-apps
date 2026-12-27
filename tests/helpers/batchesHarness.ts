@@ -6,6 +6,7 @@ import {
   LEFT_OUT_WORDS,
   type MergedBase,
 } from "../../src/core/batches/combine";
+import type { ConfirmedFix } from "../../src/core/batches/trial";
 import type { BatchUnmerged } from "../../src/core/batches/unmerged";
 import type {
   Forge,
@@ -521,6 +522,8 @@ export function setup(
       land?.();
     }
   };
+  /** The story each task last confirmed on its own branch, which the app keeps across a restart. */
+  const confirmedStories = new Map<string, ConfirmedFix>();
   /** Each task's standing merge approval: the version the captain approved. */
   const approvals = new Map<string, string>();
   const approvedOrigins = new Map<string, string | null>();
@@ -582,7 +585,7 @@ export function setup(
     /** Each failure of a held batch's early run with its fix: the fix's task and the checks that failed. */
     trialFailed: [] as { task: string; failed: string[] | undefined }[],
     /** Each early run with a confirmed fix that did not start, though nothing was left out. */
-    trialNotStarted: [] as { taskId: string; head: string; reason: string }[],
+    trialNotStarted: [] as { taskId: string; head: string; reason: string; retry?: true }[],
     /** Each stop-rule refusal on a held batch's fix or member (INF-5323). */
     repairRefused: [] as {
       kind: "fix" | "member";
@@ -688,8 +691,10 @@ export function setup(
       unmerged: (facts) => heard.unmerged.push(facts),
       trialFailed: ({ trial }) =>
         heard.trialFailed.push({ task: trial.task, failed: trial.failed }),
-      trialNotStarted: ({ taskId, head, reason }) =>
-        heard.trialNotStarted.push({ taskId, head, reason }),
+      trialNotStarted: ({ taskId, head, reason, retry }) =>
+        heard.trialNotStarted.push({ taskId, head, reason, ...(retry ? { retry } : {}) }),
+      confirmedFix: (_repo, taskId) =>
+        closedTasks.has(taskId) ? undefined : confirmedStories.get(taskId),
       repairRefused: ({ open, kind, taskId, head, reason, base, trial, repairOnly }) =>
         heard.repairRefused.push({
           kind,
@@ -966,6 +971,20 @@ export function setup(
       approvals.set(change.taskId, change.head);
       approvedOrigins.set(change.taskId, repos.get(REPO)?.origin ?? null);
       return app.batches.enqueue(REPO, change);
+    },
+    /** A crewmate confirms its change's story on its own branch, as `open_change` does: kept, then told to the batch. */
+    confirm(change: BatchChange, sameFiles?: (first: string, second: string) => boolean) {
+      const { taskId, branch, head, title, squashSubject, body } = change;
+      const story = {
+        taskId,
+        branch,
+        head,
+        title,
+        body,
+        ...(squashSubject ? { squashSubject } : {}),
+      };
+      confirmedStories.set(taskId, story);
+      return app.batches.revise(REPO, story, sameFiles);
     },
     /** The next `times` reads of a merged batch's landed commits cannot fetch the default branch. */
     landedUnreadFor(times: number) {
