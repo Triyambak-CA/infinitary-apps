@@ -50,7 +50,7 @@ const SECOND = "and count the lanterns";
 const REPORT = "[fm-op] the rigging report is in";
 const NEXT = "are you there?";
 const BATCH = {
-  action: "project-batch-control",
+  action: "project-batch-control" as const,
   value: { repoId: "infinitary", control: "start-now" },
   // A part of the message, so the command's own answer never quotes the whole of it.
   evidence: "start the next batch",

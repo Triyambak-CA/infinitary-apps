@@ -448,9 +448,12 @@ describe("a fault in the record keeping at a turn's end", () => {
     const warned = vi.spyOn(console, "warn").mockImplementation(() => {});
     const f = app();
     await f.agent.converse(MESSAGE);
-    const fault = vi.spyOn(f.settings, "setFirstmateSeatDigest").mockImplementation(() => {
+    const locked = () => {
       throw new Error("the record is locked");
-    });
+    };
+    const fault = interrupted
+      ? vi.spyOn(f.settings, "setFirstmateInterrupted").mockImplementation(locked)
+      : vi.spyOn(InboxStore.prototype, "endOutage").mockImplementation(locked);
     if (interrupted) await f.press();
     else await f.finish();
     fault.mockRestore();
