@@ -74,3 +74,9 @@ import Foundation
         return value
     }
 }
+
+extension ReadOnlySession {
+    public func follow(poll: Duration? = nil, read: @escaping @MainActor () async -> Void) async {
+        await followers.follow(poll: poll, read: read)
+    }
+}
