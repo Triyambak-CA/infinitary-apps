@@ -109,6 +109,15 @@ concurrency:
   group: ci-${{ github.ref }}${{ inputs.edited_rounds && format('-rounds-{0}', inputs.edited_rounds) }}
   cancel-in-progress: true
 
+# A git fetch that stops receiving data never fails on its own, so the
+# checkout's tries never start and the job ends at its time limit. git gives
+# up when its downloads average under 1000 bytes a second for 60 seconds; a
+# healthy fetch from GitHub starts its pack within a second and moves
+# megabytes a second.
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: 1000
+  GIT_HTTP_LOW_SPEED_TIME: 60
+
 # The branch check's four jobs run on every pushed task branch and pull
 # request, including release notes, and on a branch built on a batch's or a
 # practice version each stops after its base step, except that the code
