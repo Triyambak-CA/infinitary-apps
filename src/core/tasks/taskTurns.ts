@@ -320,6 +320,17 @@ export class TaskTurns {
     run();
   }
 
+  /** A turn ended with a job running and no word of when its crewmate looks again (`jobLeftAt`). */
+  leaveJobRunning(id: string): void {
+    const run = this.writer.write(() => {
+      const record = this.writer.mustGet(id);
+      this.writer.patch(id, {
+        delivery: this.writer.mergeDelivery(record, { jobLeftAt: this.writer.now() }),
+      });
+    });
+    run();
+  }
+
   /** A turn began that the ladder did not start: the idle episode ends with its rungs. */
   endIdle(id: string): void {
     const run = this.writer.write(() => {
@@ -547,7 +558,8 @@ export class TaskTurns {
       // which never call here (`CrewTurns.beginTurn`): the task is moving again, so the
       // wait no longer stands and the idle reminders count from this turn (INF-5145).
       const { continuation, declared } = waitsOf(record);
-      if (!declared && continuation === null) return false;
+      const jobLeft = record.delivery?.jobLeftAt !== undefined;
+      if (!declared && continuation === null && !jobLeft) return false;
       const endedHold =
         continuation?.until !== undefined && this.holdSetAt(record) !== undefined
           ? {
@@ -557,13 +569,14 @@ export class TaskTurns {
             }
           : undefined;
       this.writer.patch(id, {
-        ...(declared || endedHold
+        ...(declared || endedHold || jobLeft
           ? {
               delivery: this.writer.mergeDelivery(record, {
                 captainWait: undefined,
                 finishedAt: undefined,
                 needsFirstmate: undefined,
                 checkBack: undefined,
+                jobLeftAt: undefined,
                 ...(endedHold ? { endedHold } : {}),
               }),
             }

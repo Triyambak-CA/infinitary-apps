@@ -997,7 +997,7 @@ A running hold also carries `runningMs`, the milliseconds since admission, when 
 The age, the quiet stretch, the free room of the run first in line and a held run's free disk move with every reading, so neither the feed's push on a task change nor the home's presentation counts a difference in them alone as runs that moved (`loadRunsKey`); the feed's two-second push still carries both to the task record.
 The first mate's crew line names a task's run waiting in its computer's line from a fresh reading: which computer and when it joined (`line_wait`), so the row changes when the wait starts, moves to another computer or ends, never when only its place in line moves; `crew_status` adds how many runs wait ahead and the owner's latest time waited (`line`).
 There the task's oldest job, the shell or client job that runs the waiting wrapper, reads `waiting in line` rather than `running` (`job`) while its run waits.
-The crewmate's own reminders about that job are the steer at its check-back's time and the ask for a check-back when a turn ends with it running.
+The crewmate's own reminders about that job are the steer at its check-back's time and the ask for a check-back 15 minutes after a turn ended with it running.
 Both are in `docs/report-sort.md`, "A check-back on a running job".
 They say its heavy run has not started, how long it has waited in which computer's line, how many runs wait ahead and what it starts once.
 The join time is placed on the first mate's own clock from the owner's age and holds still while later estimates land within a minute of it, and a farther estimate replaces it; an age no date can place leaves `line_wait` out.

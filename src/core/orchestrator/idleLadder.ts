@@ -884,6 +884,7 @@ export class IdleLadder {
     if (runtime ? runtime.turn.busy : !TaskService.isResumable(record)) return;
     const witnesses = this.witnesses(taskId, now);
     this.checkFinishedOpen(record, witnesses, now);
+    if (this.timedWaits.askAboutJob(record, witnesses, now)) return;
     const turn = idleTurn(witnesses);
     if (turn !== "asked" && this.endAnsweredAsk(record, now)) {
       record = this.host.tasks.get(taskId) ?? record;

@@ -969,6 +969,13 @@ export type TaskDelivery = {
    */
   checkBack?: CheckBack;
   /**
+   * When a turn ended with a background job running and nothing said of when
+   * its crewmate looks again (INF-1244): the question about it counts from
+   * here (`TimedWaits.askAboutJob`). Kept until the next turn starts, so a
+   * restart in between loses no question.
+   */
+  jobLeftAt?: number;
+  /**
    * The task's report calls and how many of them the first mate has heard
    * (#2004, docs/report-sort.md "Reports that woke nobody"). Unlike the
    * declarations above it outlives the next turn: only a report wake the

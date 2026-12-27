@@ -827,6 +827,7 @@ The inbox row is the envelope `{v, origin, ref, facts, ways?, text?}`: `origin` 
   the card that still waits on the captain;
   a check-back's goes once per check-back),
   the one ask for a check-back while a job runs (`check-back-ask`,
+  15 minutes after the turn that left it running ended,
   once per job),
   a turn the app stopped part way that no other row carries on (`turn-resumed`,
   after a quit or for an update of its computer,
