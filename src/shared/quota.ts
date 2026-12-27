@@ -52,12 +52,17 @@ export function clockDay(at: number, now: number): string {
  * waiting line a card thread derives (docs/card-threads.md).
  */
 export function formatResetText(resetsAtMs: number, now: number): string | undefined {
+  return resetText(resetsAtMs, now, false);
+}
+
+function resetText(resetsAtMs: number, now: number, dated: boolean): string | undefined {
   if (!Number.isFinite(resetsAtMs)) return undefined;
   const reset = new Date(resetsAtMs);
   const nowDate = new Date(now);
   if (reset.toDateString() === nowDate.toDateString()) return `resets ${clockTime(resetsAtMs)}`;
   const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
-  return `resets ${days[reset.getDay()]}`;
+  const date = reset.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return `resets ${dated ? date : days[reset.getDay()]}`;
 }
 
 /**
@@ -66,10 +71,7 @@ export function formatResetText(resetsAtMs: number, now: number): string | undef
  * a later reset names its date ("resets Jan 14").
  */
 export function formatResetDate(resetsAtMs: number, now: number): string | undefined {
-  if (resetsAtMs - now < 6 * 24 * 60 * 60 * 1000) return formatResetText(resetsAtMs, now);
-  if (!Number.isFinite(resetsAtMs)) return undefined;
-  const day = new Date(resetsAtMs).toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  return `resets ${day}`;
+  return resetText(resetsAtMs, now, resetsAtMs - now >= 6 * 24 * 60 * 60 * 1000);
 }
 
 /** A reading older than this is last-known rather than current, on every computer. */

@@ -9,7 +9,6 @@ import type { ClaudeModelRow } from "../../src/core/claude/claudeModelCatalog";
 import { CLAUDE_MODELS } from "../../src/core/claude/claudeModels";
 import { keychainServiceFor } from "../../src/core/claude/claudeQuota";
 import { acquireSessionLease } from "../../src/core/claude/claudeStoreLease";
-import { CONTRACT_CHANGES } from "../../src/core/connection/contractChanges";
 import { startComputerAccounts } from "../../src/core/helper/accounts";
 import { joinHome } from "../../src/core/helper/join";
 import { startSignIns } from "../../src/core/helper/signIns";
@@ -35,18 +34,13 @@ import {
 } from "../../src/shared/forges";
 import * as m from "../../src/shared/i18n/messages.generated";
 import { INTEGRATIONS_WORDS } from "../../src/shared/integrations";
-import { CLAUDE_PROVIDER_ID, OPENCODE_GO_PROVIDER_ID } from "../../src/shared/providers";
+import { CLAUDE_PROVIDER_ID } from "../../src/shared/providers";
 import type { AccountSpend } from "../../src/shared/quota";
 import { type DeviceSignIns, signInPlace } from "../../src/shared/signIns";
 import { signInsGitSends } from "../helpers/gitUpstream";
 import { scratchDir } from "../helpers/scratchDirs";
 import type { ScriptedCall } from "../helpers/scriptedCalls";
-import {
-  seedAccountAuth,
-  seedAccountRegistry,
-  seedAccountRoot,
-  seedAccountStore,
-} from "./accountFixtures";
+import { seedAccountRegistry, seedAccountRoot, seedAccountStore } from "./accountFixtures";
 import { waitForFirstmateIdle } from "./crew";
 import {
   addCustomHeader,
@@ -74,6 +68,7 @@ import {
   openModelsBoard,
   setLevelInPanel,
 } from "./modelsBoard";
+import * as openCodeGoThere from "./openCodeGoThere";
 import { heroShot, regionShot } from "./pictures";
 import { promptInput } from "./prompt";
 import { latestServedTurn, served } from "./providerRequest";
@@ -227,14 +222,7 @@ const allowance: QuotaHttp = async (url, init) => {
           },
         }
       : { status: 401 };
-  // OpenCode's documented answer (opencode.ai/docs/go, "Usage") with the month used up.
-  if (url === OPENCODE_GO_USAGE_URL) {
-    const resetsAt = new Date(Date.now() + 20 * 86_400_000).toISOString();
-    return {
-      status: 200,
-      json: { usage: { monthly: { status: "rate-limited", percent: 100, resetsAt } } },
-    };
-  }
+  if (url === OPENCODE_GO_USAGE_URL) return openCodeGoThere.monthSpent();
   return { status: 404 };
 };
 
@@ -854,58 +842,28 @@ test("a computer's own Claude account keeps going on credits, turned on by keys 
   await page.keyboard.press("Escape");
 });
 
-/** An OpenCode Go account with its month used up, saved on the computer before it starts. */
-const OPENCODE_THERE = "acct_opencode_there";
-const seedOpenCodeThere = (dataDir: string) => {
-  seedAccountStore(dataDir, OPENCODE_GO_PROVIDER_ID, OPENCODE_THERE);
-  seedAccountAuth(dataDir, OPENCODE_GO_PROVIDER_ID, OPENCODE_THERE, {
-    [OPENCODE_GO_PROVIDER_ID]: { type: "api_key", key: "e2e-opencode-key-7731" },
-  });
-  seedAccountRegistry(dataDir, [
-    {
-      id: OPENCODE_THERE,
-      providerId: OPENCODE_GO_PROVIDER_ID,
-      kind: "api_key",
-      label: "Builder",
-      enabled: true,
-      createdAt: 1,
-    },
-  ]);
-};
+// The approved plan for OpenCode Go's credits: the switch works on every
+// computer, and "older work computers show the item dim", saying to update them.
+test("a computer's own OpenCode Go account keeps going on credits, turned on by keys from its row here", async () => {
+  const { page, deviceId } = await homeAndComputer({ prepare: openCodeGoThere.seedAccount });
+  await openIntelligence(page, deviceId);
+  const { row, item } = await openCodeGoThere.openKeepGoing(page);
+  await expect(item).toHaveAttribute("aria-checked", "false");
+  await focusOn(item);
+  await pressKey(item, "Enter");
+  await expect(item).toHaveAttribute("aria-checked", "true");
+  await expect(row).toContainText(m.settingsSubscriptionsCreditsOpenCodeUnknown());
+  await expect(row).toContainText(m.settingsSubscriptionsCreditsKeepsGoing());
+});
 
-// The approved plan for OpenCode Go's credits: "older work computers show the
-// item dim", saying to update them.
-for (const { version, changes } of [
-  { version: "a current computer", changes: undefined },
-  {
-    version: "an older computer",
-    changes: CONTRACT_CHANGES.names.filter((name) => name !== "opencode-go-credits"),
-  },
-]) {
-  test(`the OpenCode Go account of ${version} ${changes ? "shows Keep going on credits dim, saying to update it" : "keeps going on credits, turned on by keys from its row here"}`, async () => {
-    const { page, deviceId } = await homeAndComputer({
-      prepare: seedOpenCodeThere,
-      ...(changes ? { changes } : {}),
-    });
-    await openIntelligence(page, deviceId);
-    const row = page.locator(`[data-account-row="${OPENCODE_THERE}"]`);
-    await expect(row.getByText("monthly", { exact: true })).toBeVisible({ timeout: 25_000 });
-    await pressKey(row.getByRole("button", { name: /actions$/ }), "Enter");
-    const item = page.locator('[data-menu-item="keep-going"]');
-    await expect(item).toHaveAttribute("aria-checked", "false");
-    if (changes) {
-      await expect(item).toHaveAttribute("aria-disabled", "true");
-      await expect(item).toContainText(m.settingsDevicesSignInsKeepGoingUpdate());
-      return;
-    }
-    await focusOn(item);
-    await pressKey(item, "Enter");
-    await expect(item).toHaveAttribute("aria-checked", "true");
-    await expect(row).toContainText(m.settingsSubscriptionsCreditsOpenCodeUnknown());
-    await expect(row).toContainText(m.settingsSubscriptionsCreditsKeepsGoing());
-    await page.keyboard.press("Escape");
-  });
-}
+test("an older computer's OpenCode Go account shows Keep going on credits dim, saying to update it", async () => {
+  const older = { prepare: openCodeGoThere.seedAccount, changes: openCodeGoThere.olderChanges };
+  const { page, deviceId } = await homeAndComputer(older);
+  await openIntelligence(page, deviceId);
+  const { item } = await openCodeGoThere.openKeepGoing(page);
+  await expect(item).toHaveAttribute("aria-disabled", "true");
+  await expect(item).toContainText(m.settingsDevicesSignInsKeepGoingUpdate());
+});
 
 // The check-other-computers part of the approved plan for checking new
 // models while the fleet works ("allow model catalog update to happen even
