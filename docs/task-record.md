@@ -912,6 +912,34 @@ Never-started work has no crewmate, copy or pull request, so its record closes w
 the first mate's own stop of a turn,
 and `update_task drop` on open work keep their own closes;
 the first mate's `update_task drop` meets the same hold on a card that still asks.
+Drop task's confirm line names each card still asking before anything else the drop does ("A question a close takes down").
+
+## A question a close takes down
+
+A task's cards leave with it, so a close can take down a question nobody answered, such as a card still holding an action the captain asked for.
+`src/core/orchestrator/lostQuestions.ts` owns which cards count and what is said of them.
+
+- **What counts.**
+  A crewmate's or the first mate's card with choices, a reviewer's question about the task, and an approval card that still holds something to send.
+  An approval card also counts while such an ask waits its turn behind it, past the eight it lists, since that ask's own card is not up yet.
+  A card the captain put off counts like one still up, since the close lets it go (`docs/card-authoring.md`, "Not until").
+  A merge card counts when the task stops without merging, never after a merge.
+  A reviewer's open question stays up when its review ends as done, so that close names nothing.
+  A note, a step only the captain can do, a page to open and a call that only reads do not count, and a card the captain answered has already left the stack.
+- **What the record keeps.**
+  `TaskClosing.closeAndPurge` reads the open questions before the close, since the close strips the asks an approval card listed, and writes one news `note` for each in the same commit.
+  Its `data.lostQuestion` holds the card's id, title and choices, and compaction keeps it.
+  Activity words it from the catalog (`recordNoteQuestionLost`).
+- **What the first mate is told.**
+  The answers of `settle_task`,
+  `interrupt_crewmate` cancel and `update_task drop`,
+  the wake of a Discard click, the notice of a failed task and the notice of an ended program name each question with its card and choices,
+  and say to ask it again if it still matters.
+  The first mate hears of a program's lost question even when the crewmate that started it waits on it, since that wait's end names none.
+- **What a stronger-model retry gets.**
+  Its brief names each question the earlier attempt left, with the card saved as a file, and asks for it again only if it still applies (`CrewBrief.leftQuestions`).
+- **What the captain sees first.**
+  `TaskDetail.openQuestions` lists them, open and put off, while the task is open, and Drop task's confirm line names each on the record, the task board and both phone apps.
 
 ## Work carried on by another task
 

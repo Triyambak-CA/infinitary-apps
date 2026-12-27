@@ -34159,6 +34159,12 @@ ${startersHtml()}`;
     /** Present only while Drop task applies. The footer confirms these lists. */
     dropEffects: dropEffectsSchema.optional(),
     /**
+     * The cards still asking the captain that go down unanswered with an open
+     * task, oldest first, which Drop task's question names. Absent when none
+     * does, and from an older home (`task-detail-open-questions.md`).
+     */
+    openQuestions: array(object({ id: string(), title: string() })).optional(),
+    /**
      * The task's own browser on this Mac, as the captain reads it
      * (docs/task-browser.md, "The view"); absent while it never had one, and
      * on another computer.

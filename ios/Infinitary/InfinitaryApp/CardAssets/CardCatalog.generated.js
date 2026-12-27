@@ -152040,6 +152040,42 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Cancel`;
   }
+  function recordDropOpenCard(input) {
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `لا تزال بطاقتها «${title}» تنتظر إجابتك، وستزول معها.`;
+      case "cs":
+        return `Jeho karta „${title}“ stále čeká na vaši odpověď a zmizí spolu s ním.`;
+      case "de":
+        return `Ihre Karte „${title}“ wartet noch auf deine Antwort und verschwindet mit ihr.`;
+      case "es":
+        return `Su tarjeta «${title}» aún espera tu respuesta y desaparece con ella.`;
+      case "fr":
+        return `Sa carte « ${title} » attend encore votre réponse et disparaîtra avec elle.`;
+      case "ja":
+        return `カード「${title}」はまだあなたの回答を待っており、タスクと一緒になくなります。`;
+      case "ko":
+        return `이 작업의 카드 “${title}”은(는) 아직 답을 기다리고 있고, 작업과 함께 사라져요.`;
+      case "pl":
+        return `Karta „${title}” tego zadania nadal czeka na twoją odpowiedź i zniknie razem z nim.`;
+      case "pt-BR":
+        return `O cartão “${title}” dela ainda aguarda sua resposta e some junto com ela.`;
+      case "ru":
+        return `Её карточка «${title}» всё ещё ждёт вашего ответа и исчезнет вместе с ней.`;
+      case "vi":
+        return `Thẻ “${title}” của tác vụ vẫn đang chờ bạn trả lời và sẽ mất cùng tác vụ.`;
+      case "zh-Hans":
+        return `它的卡片“${title}”仍在等你回答，会随任务一起消失。`;
+      case "zh-Hant":
+        return `它的卡片「${title}」仍在等你回答，會隨任務一起消失。`;
+      case "en-XA":
+        return `[Îţš çáŕð "${title}" šţîļļ ŵáîţš ƒöŕ ýöûŕ áñšŵéŕ áñð ĝöéš áŵáý ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its card "‬${title}‮" still waits for your answer and goes away with it.‬`;
+    }
+    return `Its card "${title}" still waits for your answer and goes away with it.`;
+  }
   function recordDropReviewStale() {
     switch (currentLanguage()) {
       case "ar":
@@ -166415,6 +166451,42 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Sent ‬${call}‮ to ‬${place}‮ once, on the captain's click; what came of it is unknown (‬${why}‮). It is never sent again.‬`;
     }
     return `Sent ${call} to ${place} once, on the captain's click; what came of it is unknown (${why}). It is never sent again.`;
+  }
+  function recordNoteQuestionLost(input) {
+    const title = input.title;
+    switch (currentLanguage()) {
+      case "ar":
+        return `بقي سؤالها «${title}» دون إجابة عند إغلاق المهمة`;
+      case "cs":
+        return `Otázka úkolu „${title}“ zůstala při jeho uzavření nezodpovězená`;
+      case "de":
+        return `Ihre Frage „${title}“ blieb unbeantwortet, als die Aufgabe geschlossen wurde`;
+      case "es":
+        return `Su pregunta «${title}» quedó sin responder al cerrarse la tarea`;
+      case "fr":
+        return `Sa question « ${title} » est restée sans réponse à la fermeture de la tâche`;
+      case "ja":
+        return `タスクの終了時、質問「${title}」は未回答のままでした`;
+      case "ko":
+        return `작업이 닫힐 때 질문 “${title}”에 답이 없는 상태였어요`;
+      case "pl":
+        return `Pytanie „${title}” pozostało bez odpowiedzi, gdy zadanie zostało zamknięte`;
+      case "pt-BR":
+        return `A pergunta “${title}” ficou sem resposta quando a tarefa foi encerrada`;
+      case "ru":
+        return `Вопрос «${title}» остался без ответа, когда задача была закрыта`;
+      case "vi":
+        return `Câu hỏi “${title}” của tác vụ chưa được trả lời khi tác vụ đóng`;
+      case "zh-Hans":
+        return `任务关闭时，它的问题“${title}”仍未得到回答`;
+      case "zh-Hant":
+        return `任務關閉時，它的問題「${title}」仍未得到回答`;
+      case "en-XA":
+        return `[Îţš ǫûéšţîöñ "${title}" ŵéñţ ûñáñšŵéŕéð ŵĥéñ ţĥé ţášķ çļöšéð ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its question "‬${title}‮" went unanswered when the task closed‬`;
+    }
+    return `Its question "${title}" went unanswered when the task closed`;
   }
   function recordNoteReviewAssessmentCloseFailed(input) {
     const error = input.error;
@@ -362036,6 +362108,7 @@ var PhoneCardCatalog = (function(exports) {
     recordDeliveryLocalMerge,
     recordDeliveryPullRequest,
     recordDropCancel,
+    recordDropOpenCard,
     recordDropReviewStale,
     recordDropTask,
     recordEffortKeep,
@@ -362400,6 +362473,7 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteMergeWriteRan,
     recordNoteMergeWriteRefused,
     recordNoteMergeWriteUnknown,
+    recordNoteQuestionLost,
     recordNoteReviewAssessmentCloseFailed,
     recordNoteReviewBuildersComputer,
     recordNoteReviewCloseFailed,
@@ -371356,6 +371430,7 @@ var PhoneCardCatalog = (function(exports) {
     "recordDeliveryLocalMerge": [],
     "recordDeliveryPullRequest": [],
     "recordDropCancel": [],
+    "recordDropOpenCard": ["title"],
     "recordDropReviewStale": [],
     "recordDropTask": [],
     "recordEffortKeep": ["running"],
@@ -371720,6 +371795,7 @@ var PhoneCardCatalog = (function(exports) {
     "recordNoteMergeWriteRan": ["call", "place"],
     "recordNoteMergeWriteRefused": ["call", "why"],
     "recordNoteMergeWriteUnknown": ["call", "place", "why"],
+    "recordNoteQuestionLost": ["title"],
     "recordNoteReviewAssessmentCloseFailed": ["error"],
     "recordNoteReviewBuildersComputer": [],
     "recordNoteReviewCloseFailed": ["error"],
@@ -380681,6 +380757,7 @@ var PhoneCardCatalog = (function(exports) {
     recordDeliveryLocalMerge,
     recordDeliveryPullRequest,
     recordDropCancel,
+    recordDropOpenCard,
     recordDropReviewStale,
     recordDropTask,
     recordEffortKeep,
@@ -381045,6 +381122,7 @@ var PhoneCardCatalog = (function(exports) {
     recordNoteMergeWriteRan,
     recordNoteMergeWriteRefused,
     recordNoteMergeWriteUnknown,
+    recordNoteQuestionLost,
     recordNoteReviewAssessmentCloseFailed,
     recordNoteReviewBuildersComputer,
     recordNoteReviewCloseFailed,

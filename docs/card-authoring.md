@@ -193,7 +193,7 @@ The put-off has no timer or sweep of its own: the moment is whatever Automation 
 A task's close is awaited whatever closed it, because a close is how a dependency between tasks is said everywhere else; a merge closes its task, and a dropped task brings the question back to the captain just the same.
 A put-off whose rule the captain deletes in Automation waits for their word instead.
 A word put-off comes back only when the captain asks: the first mate's `update_task` with `raise_put_off` raises the task's put-off cards on their words.
-A put-off whose own task closed is let go with its rule, and nothing is raised.
+A put-off whose own task closed is let go with its rule, and nothing is raised; the close names its question as one that went unanswered (`docs/task-record.md`, "A question a close takes down").
 Authors set no reminder of their own for a put-off.
 While a card is put off, `emit_card` under its id is refused, so it never comes back before its moment.
 

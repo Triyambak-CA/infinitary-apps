@@ -78,6 +78,7 @@ import {
   cardHoldingAnswer,
   cardKeepingOpen,
 } from "./keepsOpen";
+import type { AskingCards } from "./lostQuestions";
 import { PutOffs } from "./putOffs";
 import type { WakeCard } from "./reportWakes";
 import { asksAbout, reviewedTaskOf } from "./reviewCard";
@@ -380,6 +381,12 @@ export class CardService {
   values(): IterableIterator<Card> {
     return this.cards.values();
   }
+
+  /** Where a task's unanswered questions wait (`openQuestionsOf`). */
+  readonly asking: AskingCards = {
+    listOpen: () => this.cards.values(),
+    listPutOff: () => this.host.cardStore.listPutOff(),
+  };
 
   /**
    * When the card's author last wrote a version that changed what it shows:
