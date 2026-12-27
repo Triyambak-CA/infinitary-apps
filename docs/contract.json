@@ -152441,6 +152441,13 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 64
+              },
+              "ask": {
+                "type": "string",
+                "enum": [
+                  "share",
+                  "take-back"
+                ]
               }
             },
             "required": [
@@ -152502,6 +152509,66 @@
             ]
           }
         ]
+      }
+    },
+    "inf:settings:listings:mine": {
+      "effect": "read",
+      "reach": "views",
+      "request": {
+        "type": "array",
+        "items": false,
+        "maxItems": 0
+      },
+      "response": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "panel",
+                "runbook"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "name": {
+              "type": "string"
+            },
+            "stands": {
+              "type": "string",
+              "enum": [
+                "unshared",
+                "shared",
+                "taken-back",
+                "harmful",
+                "gone",
+                "signed-out",
+                "unread"
+              ]
+            },
+            "version": {
+              "type": "string"
+            },
+            "open": {
+              "type": "string",
+              "enum": [
+                "share",
+                "take-back"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "id",
+            "name",
+            "stands"
+          ]
+        }
       }
     },
     "inf:settings:listings:look": {

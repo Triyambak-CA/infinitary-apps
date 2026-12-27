@@ -180,6 +180,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | metric (a reported measure) | 指標 | A log record is 日誌紀錄, counted with 筆. |
 | microphone | 麥克風 | |
 | middle half (Usage, Cost per task) | 中間一半 | The band between the quarter and three-quarter marks of a week's tasks. |
+| Mine (Community's tab, and the mark on the person's own item) | 我的 | What the person made, whether or not it is shared; tab and mark read the same. |
 | model | 模型 | Standard. |
 | mount (a FUSE file system's, on Linux) | 掛載 | |
 | Move to a computer (the button on a task's record) | 移到另一台電腦 | Opens the picker beside 移到; its confirm button is 移動. |
@@ -295,6 +296,7 @@ Words the person meets on GitHub follow what Taiwan's developers and Microsoft's
 | tablet | 平板電腦 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 標籤 | Git's word in GitHub's Traditional Chinese; the sentence names a pattern or the work it holds, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 標籤 | The catalog's word, as in 新增標籤 and 依標籤; Taiwan's everyday word for a label. A tab stays 分頁. Counter 個. |
+| Take back (a listing the person shared) | 撤回 | Ends the listing only; copies people added stay, so it never reads as deleting. |
 | take over (another computer's first mate) | 接手 | The Devices button and its confirm say the same. |
 | task | 任務 | Counter 項, as in 另一項任務. |
 | task board | 任務看板 | 看板 alone for the Board view. |

@@ -174,6 +174,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | message box / main message | 메시지 상자 / 메인 메시지 칸 | |
 | microphone | 마이크 | |
 | middle half (Usage, Cost per task) | 가운데 절반 | The band between the quarter and three-quarter marks of a week's tasks. |
+| Mine (Community's tab, and the mark on the person's own item) | 만든 항목 | What the person made, whether or not it is shared; the mark on one item in Find is "내가 만듦". |
 | model | 모델 | |
 | Models board | 모델 보드 | The board of models under Intelligence in Settings |
 | mount (a FUSE file system's, on Linux) | 마운트 | "마운트 한도" for FUSE's limit. |
@@ -284,6 +285,7 @@ Particles after a filled value are avoided by word order, or written in the pair
 | tablet | 태블릿 | An iPad or an Android tablet. |
 | tag (a name a project gives one commit, such as v1.2.0) | 태그 | Git's word, as Korean developer tools say it; the sentence names commits or patterns, which keeps it apart from a task's tag. |
 | tag (a project's name for a kind of task) | 태그 | The app's own word and the usual Korean software loanword, never 라벨; no plural form. "Tag a task" is 작업에 태그를 붙이다, taking one off is 태그를 떼다, "By tag" is 태그별. |
+| Take back (a listing the person shared) | 내리기 | Ends the listing only; copies people added stay, so it never reads as deleting. |
 | task | 작업 | |
 | task board | 작업 보드 | 보드 alone for the board itself. |
 | task key (a project's task numbering, "INF") | 작업 키 | The project's own key is 프로젝트의 키 |

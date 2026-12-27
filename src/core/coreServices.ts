@@ -283,8 +283,10 @@ export type CoreServices = {
   listings: CommunityLists;
   /** Starts, or finds, the task that prepares one of the captain's own panels or runbooks for others (`inf:settings:share`). */
   startShare: (
-    item: import("@shared/listingShare").ShareItem,
+    item: import("@shared/listingShare").ShareRequest,
   ) => Promise<import("@shared/listingShare").ShareStart>;
+  /** The captain's own panels and runbooks with how each stands in the public list (`inf:settings:listings:mine`). */
+  madeItems: () => Promise<import("@shared/listingShare").MineItem[]>;
   /** What the window did with each panel, as it last said (`inf:plugins:personal:mounts`). */
   panelMounts: PanelMountsHolder;
   /**

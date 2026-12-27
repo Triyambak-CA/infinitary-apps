@@ -53,6 +53,7 @@ import { startHomeIntegrations } from "./integrations/homeIntegrations";
 import { startHomeSavedOutsideData } from "./integrations/homeSavedOutsideData";
 import { type KeysReady, keysReadyGate } from "./integrations/keysReady";
 import { startHomeKnowledge } from "./knowledge/homeKnowledge";
+import { madeItems } from "./listings/madeItems";
 import { startShare } from "./listings/shareFromApp";
 import { homeShareHost } from "./listings/shareHost";
 import { tellMemoryStop } from "./memoryStop";
@@ -1702,6 +1703,8 @@ async function buildServices(
     listings,
     startShare: (item) =>
       startShare(item, { items: shareHost.items, runbooks, tasks, intake: supervisor.intake }),
+    madeItems: () =>
+      madeItems({ items: shareHost.items, login: shareHost.login, held: listings.held, tasks }),
     panelMounts,
     get browsers() {
       return readBrowsers();

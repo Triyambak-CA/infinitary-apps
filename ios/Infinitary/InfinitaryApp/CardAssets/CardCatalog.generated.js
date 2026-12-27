@@ -62137,6 +62137,76 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Added`;
   }
+  function communityAddedNoPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُضف أي لوحات بعد.`;
+      case "cs":
+        return `Zatím jste nepřidali žádné panely.`;
+      case "de":
+        return `Du hast noch keine Panels hinzugefügt.`;
+      case "es":
+        return `Aún no has agregado paneles.`;
+      case "fr":
+        return `Vous n’avez encore ajouté aucun panneau.`;
+      case "ja":
+        return `追加したパネルはまだありません。`;
+      case "ko":
+        return `아직 추가한 패널이 없어요.`;
+      case "pl":
+        return `Nie masz jeszcze dodanych paneli.`;
+      case "pt-BR":
+        return `Você ainda não adicionou painéis.`;
+      case "ru":
+        return `Вы пока не добавили ни одной панели.`;
+      case "vi":
+        return `Bạn chưa thêm bảng nào.`;
+      case "zh-Hans":
+        return `你还没有添加面板。`;
+      case "zh-Hant":
+        return `你還沒有加入面板。`;
+      case "en-XA":
+        return `[Ýöû áððéð ñö þáñéļš ýéţ. ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You added no panels yet.‬`;
+    }
+    return `You added no panels yet.`;
+  }
+  function communityAddedNoRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تُضف أي أدلة تشغيل بعد.`;
+      case "cs":
+        return `Zatím jste nepřidali žádné postupy.`;
+      case "de":
+        return `Du hast noch keine Leitfäden hinzugefügt.`;
+      case "es":
+        return `Aún no has agregado manuales.`;
+      case "fr":
+        return `Vous n’avez encore ajouté aucune procédure.`;
+      case "ja":
+        return `追加したランブックはまだありません。`;
+      case "ko":
+        return `아직 추가한 런북이 없어요.`;
+      case "pl":
+        return `Nie masz jeszcze dodanych procedur.`;
+      case "pt-BR":
+        return `Você ainda não adicionou manuais.`;
+      case "ru":
+        return `Вы пока не добавили ни одного руководства.`;
+      case "vi":
+        return `Bạn chưa thêm quy trình nào.`;
+      case "zh-Hans":
+        return `你还没有添加操作手册。`;
+      case "zh-Hant":
+        return `你還沒有加入作業手冊。`;
+      case "en-XA":
+        return `[Ýöû áððéð ñö ŕûñƀööķš ýéţ. ~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You added no runbooks yet.‬`;
+    }
+    return `You added no runbooks yet.`;
+  }
   function communityBy(input) {
     const author = input.author;
     const version = input.version;
@@ -62418,6 +62488,427 @@ var PhoneCardCatalog = (function(exports) {
         return `‮License‬`;
     }
     return `License`;
+  }
+  function communityMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من صنعي`;
+      case "cs":
+        return `Moje`;
+      case "de":
+        return `Von mir`;
+      case "es":
+        return `Mío`;
+      case "fr":
+        return `De moi`;
+      case "ja":
+        return `自作`;
+      case "ko":
+        return `내가 만듦`;
+      case "pl":
+        return `Moje`;
+      case "pt-BR":
+        return `Meu`;
+      case "ru":
+        return `Моё`;
+      case "vi":
+        return `Của tôi`;
+      case "zh-Hans":
+        return `我的`;
+      case "zh-Hant":
+        return `我的`;
+      case "en-XA":
+        return `[Ṁîñé ~~]`;
+      case "ar-XB":
+        return `‮Mine‬`;
+    }
+    return `Mine`;
+  }
+  function communityMineFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّرت قراءة ما صنعته.`;
+      case "cs":
+        return `Nepodařilo se načíst, co jste vytvořili.`;
+      case "de":
+        return `Was du erstellt hast, konnte nicht gelesen werden.`;
+      case "es":
+        return `No se pudo leer lo que creaste.`;
+      case "fr":
+        return `Impossible de lire ce que vous avez créé.`;
+      case "ja":
+        return `作ったものを読み取れませんでした。`;
+      case "ko":
+        return `직접 만든 항목을 읽지 못했어요.`;
+      case "pl":
+        return `Nie udało się odczytać tego, co masz utworzone.`;
+      case "pt-BR":
+        return `Não foi possível ler o que você criou.`;
+      case "ru":
+        return `Не удалось прочитать, что вы создали.`;
+      case "vi":
+        return `Không thể đọc những gì bạn đã tạo.`;
+      case "zh-Hans":
+        return `无法读取你制作的内容。`;
+      case "zh-Hant":
+        return `無法讀取你製作的內容。`;
+      case "en-XA":
+        return `[Çöûļð ñöţ ŕéáð ŵĥáţ ýöû ɱáðé. ~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Could not read what you made.‬`;
+    }
+    return `Could not read what you made.`;
+  }
+  function communityMineGone() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تعد ملفاته موجودة في مستودعك، فلم يعد المجتمع يعرضه.`;
+      case "cs":
+        return `Soubory už ve vašem repozitáři nejsou, takže je Komunita nenabízí.`;
+      case "de":
+        return `Die Dateien sind nicht mehr in deinem Repository, daher bietet Community es nicht mehr an.`;
+      case "es":
+        return `Sus archivos ya no están en tu repositorio, así que Comunidad dejó de ofrecerlo.`;
+      case "fr":
+        return `Ses fichiers ne sont plus dans votre dépôt, donc Communauté ne le propose plus.`;
+      case "ja":
+        return `ファイルがあなたのリポジトリからなくなったため、コミュニティでは提供されなくなりました。`;
+      case "ko":
+        return `파일이 내 저장소에서 사라져 커뮤니티에서 더 이상 제공하지 않아요.`;
+      case "pl":
+        return `Plików nie ma już w twoim repozytorium, więc sekcja Społeczność ich nie oferuje.`;
+      case "pt-BR":
+        return `Os arquivos não estão mais no seu repositório, então Comunidade deixou de oferecer.`;
+      case "ru":
+        return `Файлов больше нет в вашем репозитории, поэтому раздел «Сообщество» это не предлагает.`;
+      case "vi":
+        return `Các tệp không còn trong kho lưu trữ của bạn, nên Cộng đồng không cung cấp nữa.`;
+      case "zh-Hans":
+        return `它的文件已不在你的仓库中，因此社区不再提供。`;
+      case "zh-Hant":
+        return `它的檔案已不在你的存放庫中，因此社群不再提供。`;
+      case "en-XA":
+        return `[Îţš ƒîļéš áŕé ĝöñé ƒŕöɱ ýöûŕ ŕéþöšîţöŕý, šö Çöɱɱûñîţý ñö ļöñĝéŕ öƒƒéŕš îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Its files are gone from your repository, so Community no longer offers it.‬`;
+    }
+    return `Its files are gone from your repository, so Community no longer offers it.`;
+  }
+  function communityMineHarmful() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سُحب من المجتمع لأنه ضار.`;
+      case "cs":
+        return `Staženo z Komunity jako škodlivé.`;
+      case "de":
+        return `Als schädlich aus Community zurückgezogen.`;
+      case "es":
+        return `Se retiró de Comunidad por ser dañino.`;
+      case "fr":
+        return `Élément retiré de Communauté car nuisible.`;
+      case "ja":
+        return `有害なためコミュニティから取り下げられました。`;
+      case "ko":
+        return `해로워서 커뮤니티에서 내려갔어요.`;
+      case "pl":
+        return `Wycofano z sekcji Społeczność jako szkodliwe.`;
+      case "pt-BR":
+        return `Retirado de Comunidade por ser nocivo.`;
+      case "ru":
+        return `Отозвано из раздела «Сообщество» как вредоносное.`;
+      case "vi":
+        return `Đã bị rút khỏi Cộng đồng vì gây hại.`;
+      case "zh-Hans":
+        return `因有害已从社区撤下。`;
+      case "zh-Hant":
+        return `因有害已從社群撤下。`;
+      case "en-XA":
+        return `[Ŵîţĥðŕáŵñ ƒŕöɱ Çöɱɱûñîţý áš ĥáŕɱƒûļ. ~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Withdrawn from Community as harmful.‬`;
+    }
+    return `Withdrawn from Community as harmful.`;
+  }
+  function communityMineNoPanels() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تصنع أي لوحات بعد. اطلب من نائب القبطان أن يصنع واحدة.`;
+      case "cs":
+        return `Zatím jste nevytvořili žádné panely. Požádejte prvního důstojníka, ať nějaký vytvoří.`;
+      case "de":
+        return `Du hast noch keine Panels erstellt. Bitte deinen ersten Offizier, eines zu erstellen.`;
+      case "es":
+        return `Aún no has creado paneles. Pídele uno al primer oficial.`;
+      case "fr":
+        return `Vous n’avez encore créé aucun panneau. Demandez au second d’en créer un.`;
+      case "ja":
+        return `作ったパネルはまだありません。一等航海士に頼んで作ってもらいましょう。`;
+      case "ko":
+        return `아직 만든 패널이 없어요. 일등항해사에게 만들어 달라고 하세요.`;
+      case "pl":
+        return `Nie masz jeszcze własnych paneli. Poproś pierwszego oficera, aby jakiś utworzył.`;
+      case "pt-BR":
+        return `Você ainda não criou painéis. Peça um ao imediato.`;
+      case "ru":
+        return `Вы пока не создали ни одной панели. Попросите старпома создать её.`;
+      case "vi":
+        return `Bạn chưa tạo bảng nào. Hãy nhờ thuyền phó tạo một bảng.`;
+      case "zh-Hans":
+        return `你还没有制作面板。可以请大副做一个。`;
+      case "zh-Hant":
+        return `你還沒有製作面板。可以請大副做一個。`;
+      case "en-XA":
+        return `[Ýöû ɱáðé ñö þáñéļš ýéţ. Åšķ ţĥé ƒîŕšţ ɱáţé ţö ɱáķé öñé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You made no panels yet. Ask the first mate to make one.‬`;
+    }
+    return `You made no panels yet. Ask the first mate to make one.`;
+  }
+  function communityMineNoRunbooks() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لم تصنع أي أدلة تشغيل بعد. اطلب من نائب القبطان أن يصنع واحدًا.`;
+      case "cs":
+        return `Zatím jste nevytvořili žádné postupy. Požádejte prvního důstojníka, ať nějaký vytvoří.`;
+      case "de":
+        return `Du hast noch keine Leitfäden erstellt. Bitte deinen ersten Offizier, einen zu erstellen.`;
+      case "es":
+        return `Aún no has creado manuales. Pídele uno al primer oficial.`;
+      case "fr":
+        return `Vous n’avez encore créé aucune procédure. Demandez au second d’en créer une.`;
+      case "ja":
+        return `作ったランブックはまだありません。一等航海士に頼んで作ってもらいましょう。`;
+      case "ko":
+        return `아직 만든 런북이 없어요. 일등항해사에게 만들어 달라고 하세요.`;
+      case "pl":
+        return `Nie masz jeszcze własnych procedur. Poproś pierwszego oficera, aby jakąś utworzył.`;
+      case "pt-BR":
+        return `Você ainda não criou manuais. Peça um ao imediato.`;
+      case "ru":
+        return `Вы пока не создали ни одного руководства. Попросите старпома создать его.`;
+      case "vi":
+        return `Bạn chưa tạo quy trình nào. Hãy nhờ thuyền phó tạo một quy trình.`;
+      case "zh-Hans":
+        return `你还没有制作操作手册。可以请大副做一个。`;
+      case "zh-Hant":
+        return `你還沒有製作作業手冊。可以請大副做一個。`;
+      case "en-XA":
+        return `[Ýöû ɱáðé ñö ŕûñƀööķš ýéţ. Åšķ ţĥé ƒîŕšţ ɱáţé ţö ɱáķé öñé. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You made no runbooks yet. Ask the first mate to make one.‬`;
+    }
+    return `You made no runbooks yet. Ask the first mate to make one.`;
+  }
+  function communityMineNotShared() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `غير مُشارَك.`;
+      case "cs":
+        return `Nesdíleno.`;
+      case "de":
+        return `Nicht geteilt.`;
+      case "es":
+        return `Sin compartir.`;
+      case "fr":
+        return `Non partagé.`;
+      case "ja":
+        return `共有していません。`;
+      case "ko":
+        return `공유하지 않았어요.`;
+      case "pl":
+        return `Nieudostępnione.`;
+      case "pt-BR":
+        return `Não compartilhado.`;
+      case "ru":
+        return `Не опубликовано.`;
+      case "vi":
+        return `Chưa chia sẻ.`;
+      case "zh-Hans":
+        return `未分享。`;
+      case "zh-Hant":
+        return `未分享。`;
+      case "en-XA":
+        return `[Ñöţ šĥáŕéð. ~~~~]`;
+      case "ar-XB":
+        return `‮Not shared.‬`;
+    }
+    return `Not shared.`;
+  }
+  function communityMineShared(input) {
+    const version = input.version;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مُشارَك بالنسخة ${version}.`;
+      case "cs":
+        return `Sdíleno jako verze ${version}.`;
+      case "de":
+        return `Als Version ${version} geteilt.`;
+      case "es":
+        return `Compartido como versión ${version}.`;
+      case "fr":
+        return `Partagé en version ${version}.`;
+      case "ja":
+        return `バージョン ${version} として共有中です。`;
+      case "ko":
+        return `버전 ${version}으로 공유했어요.`;
+      case "pl":
+        return `Udostępniono jako wersję ${version}.`;
+      case "pt-BR":
+        return `Compartilhado como versão ${version}.`;
+      case "ru":
+        return `Опубликована версия ${version}.`;
+      case "vi":
+        return `Đã chia sẻ phiên bản ${version}.`;
+      case "zh-Hans":
+        return `已分享，版本 ${version}。`;
+      case "zh-Hant":
+        return `已分享，版本 ${version}。`;
+      case "en-XA":
+        return `[Šĥáŕéð áš ṽéŕšîöñ ${version}. ~~~~~~~]`;
+      case "ar-XB":
+        return `‮Shared as version ‬${version}‮.‬`;
+    }
+    return `Shared as version ${version}.`;
+  }
+  function communityMineSharing() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تجري مشاركته. ستسألك بطاقة قبل نشر أي شيء.`;
+      case "cs":
+        return `Sdílí se. Než se cokoli zveřejní, zeptá se vás karta.`;
+      case "de":
+        return `Wird geteilt. Eine Karte fragt dich, bevor etwas öffentlich wird.`;
+      case "es":
+        return `Compartiéndose. Una tarjeta te pregunta antes de que algo sea público.`;
+      case "fr":
+        return `Partage en cours. Une carte vous demande avant toute publication.`;
+      case "ja":
+        return `共有の準備中です。公開する前にカードで確認します。`;
+      case "ko":
+        return `공유하는 중이에요. 공개하기 전에 카드로 먼저 물어봐요.`;
+      case "pl":
+        return `Trwa udostępnianie. Zanim cokolwiek będzie publiczne, zapyta cię karta.`;
+      case "pt-BR":
+        return `Sendo compartilhado. Um cartão pergunta antes de qualquer coisa ficar pública.`;
+      case "ru":
+        return `Публикуется. Прежде чем что-либо станет публичным, вас спросит карточка.`;
+      case "vi":
+        return `Đang chia sẻ. Một thẻ sẽ hỏi bạn trước khi có gì được công khai.`;
+      case "zh-Hans":
+        return `正在分享。公开任何内容之前，会有卡片先问你。`;
+      case "zh-Hant":
+        return `正在分享。公開任何內容之前，會有卡片先問你。`;
+      case "en-XA":
+        return `[Ɓéîñĝ šĥáŕéð. Å çáŕð ášķš ýöû ƀéƒöŕé áñýţĥîñĝ îš þûƀļîç. ~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Being shared. A card asks you before anything is public.‬`;
+    }
+    return `Being shared. A card asks you before anything is public.`;
+  }
+  function communityMineSignedOut() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سجّل الدخول إلى GitHub من الإعدادات لمعرفة ما إذا كان مُشارَكًا.`;
+      case "cs":
+        return `Přihlaste se v Nastavení ke GitHubu, abyste viděli, zda se položka sdílí.`;
+      case "de":
+        return `Melde dich in den Einstellungen bei GitHub an, um zu sehen, ob es geteilt ist.`;
+      case "es":
+        return `Inicia sesión en GitHub en Ajustes para ver si está compartido.`;
+      case "fr":
+        return `Connectez-vous à GitHub dans les réglages pour voir si cet élément est partagé.`;
+      case "ja":
+        return `共有されているかどうかを見るには、設定で GitHub にサインインしてください。`;
+      case "ko":
+        return `공유 여부를 보려면 설정에서 GitHub에 로그인하세요.`;
+      case "pl":
+        return `Zaloguj się do GitHuba w Ustawieniach, aby zobaczyć, czy jest udostępnione.`;
+      case "pt-BR":
+        return `Entre no GitHub nos Ajustes para ver se está compartilhado.`;
+      case "ru":
+        return `Войдите в GitHub в настройках, чтобы узнать, опубликовано ли это.`;
+      case "vi":
+        return `Đăng nhập GitHub trong Cài đặt để xem mục này đã được chia sẻ chưa.`;
+      case "zh-Hans":
+        return `请在设置中登录 GitHub，以查看它是否已分享。`;
+      case "zh-Hant":
+        return `請在設定中登入 GitHub，以查看它是否已分享。`;
+      case "en-XA":
+        return `[Šîĝñ îñ ţö ĜîţĤûƀ îñ Šéţţîñĝš ţö šéé ŵĥéţĥéŕ îţ îš šĥáŕéð. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Sign in to GitHub in Settings to see whether it is shared.‬`;
+    }
+    return `Sign in to GitHub in Settings to see whether it is shared.`;
+  }
+  function communityMineTakenBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `لقد سحبته. يحتفظ من أضافه بنسخته.`;
+      case "cs":
+        return `Stáhli jste to. Kdo si to přidal, má svou kopii dál.`;
+      case "de":
+        return `Du hast es zurückgenommen. Wer es hinzugefügt hat, behält seine Kopie.`;
+      case "es":
+        return `Lo retiraste. Quienes lo agregaron conservan su copia.`;
+      case "fr":
+        return `Vous l’avez retiré. Ceux qui l’ont ajouté gardent leur copie.`;
+      case "ja":
+        return `あなたが取り下げました。追加した人の手元のコピーは残ります。`;
+      case "ko":
+        return `직접 내렸어요. 추가한 사람의 사본은 그대로 남아요.`;
+      case "pl":
+        return `Wycofano na twoje polecenie. Kto to dodał, zachowuje swoją kopię.`;
+      case "pt-BR":
+        return `Você retirou. Quem adicionou continua com a própria cópia.`;
+      case "ru":
+        return `Вы отозвали публикацию. У тех, кто добавил это, копия остаётся.`;
+      case "vi":
+        return `Bạn đã rút lại. Những người đã thêm vẫn giữ bản của họ.`;
+      case "zh-Hans":
+        return `你已撤回。添加过它的人会保留自己的副本。`;
+      case "zh-Hant":
+        return `你已撤回。加入過它的人會保留自己的副本。`;
+      case "en-XA":
+        return `[Ýöû ţööķ îţ ƀáçķ. Þéöþļé ŵĥö áððéð îţ ķééþ ţĥéîŕ çöþý. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮You took it back. People who added it keep their copy.‬`;
+    }
+    return `You took it back. People who added it keep their copy.`;
+  }
+  function communityMineTakingBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `يجري سحبه. ستسألك بطاقة قبل تغيير أي شيء.`;
+      case "cs":
+        return `Stahuje se. Než se cokoli změní, zeptá se vás karta.`;
+      case "de":
+        return `Wird zurückgenommen. Eine Karte fragt dich, bevor sich etwas ändert.`;
+      case "es":
+        return `Retirándose. Una tarjeta te pregunta antes de que algo cambie.`;
+      case "fr":
+        return `Retrait en cours. Une carte vous demande avant tout changement.`;
+      case "ja":
+        return `取り下げの準備中です。変更する前にカードで確認します。`;
+      case "ko":
+        return `내리는 중이에요. 바꾸기 전에 카드로 먼저 물어봐요.`;
+      case "pl":
+        return `Trwa wycofywanie. Zanim cokolwiek się zmieni, zapyta cię karta.`;
+      case "pt-BR":
+        return `Sendo retirado. Um cartão pergunta antes de qualquer mudança.`;
+      case "ru":
+        return `Отзывается. Прежде чем что-либо изменится, вас спросит карточка.`;
+      case "vi":
+        return `Đang rút lại. Một thẻ sẽ hỏi bạn trước khi có gì thay đổi.`;
+      case "zh-Hans":
+        return `正在撤回。更改任何内容之前，会有卡片先问你。`;
+      case "zh-Hant":
+        return `正在撤回。變更任何內容之前，會有卡片先問你。`;
+      case "en-XA":
+        return `[Ɓéîñĝ ţáķéñ ƀáçķ. Å çáŕð ášķš ýöû ƀéƒöŕé áñýţĥîñĝ çĥáñĝéš. ~~~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Being taken back. A card asks you before anything changes.‬`;
+    }
+    return `Being taken back. A card asks you before anything changes.`;
   }
   function communityNoMatch(input) {
     const words = input.words;
@@ -63018,6 +63509,77 @@ var PhoneCardCatalog = (function(exports) {
     }
     return `Shared runbooks`;
   }
+  function communityShareNewVersion() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة نسخة جديدة`;
+      case "cs":
+        return `Sdílet novou verzi`;
+      case "de":
+        return `Neue Version teilen`;
+      case "es":
+        return `Compartir versión nueva`;
+      case "fr":
+        return `Partager une nouvelle version`;
+      case "ja":
+        return `新しいバージョンを共有`;
+      case "ko":
+        return `새 버전 공유`;
+      case "pl":
+        return `Udostępnij nową wersję`;
+      case "pt-BR":
+        return `Compartilhar nova versão`;
+      case "ru":
+        return `Опубликовать новую версию`;
+      case "vi":
+        return `Chia sẻ phiên bản mới`;
+      case "zh-Hans":
+        return `分享新版本`;
+      case "zh-Hant":
+        return `分享新版本`;
+      case "en-XA":
+        return `[Šĥáŕé ñéŵ ṽéŕšîöñ ~~~~~~]`;
+      case "ar-XB":
+        return `‮Share new version‬`;
+    }
+    return `Share new version`;
+  }
+  function communityShareNewVersionNamed(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `مشاركة نسخة جديدة من ${name}`;
+      case "cs":
+        return `Sdílet novou verzi: ${name}`;
+      case "de":
+        return `Neue Version von ${name} teilen`;
+      case "es":
+        return `Compartir una versión nueva de ${name}`;
+      case "fr":
+        return `Partager une nouvelle version de ${name}`;
+      case "ja":
+        return `${name} の新しいバージョンを共有`;
+      case "ko":
+        return `${name} 새 버전 공유`;
+      case "pl":
+        return `Udostępnij nową wersję: ${name}`;
+      case "pt-BR":
+        return `Compartilhar uma nova versão de ${name}`;
+      case "ru":
+        return `Опубликовать новую версию: ${name}`;
+      case "vi":
+        return `Chia sẻ phiên bản mới của ${name}`;
+      case "zh-Hans":
+        return `分享 ${name} 的新版本`;
+      case "zh-Hant":
+        return `分享 ${name} 的新版本`;
+      case "en-XA":
+        return `[Šĥáŕé á ñéŵ ṽéŕšîöñ öƒ ${name} ~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Share a new version of ‬${name}`;
+    }
+    return `Share a new version of ${name}`;
+  }
   function communityShowMore() {
     switch (currentLanguage()) {
       case "ar":
@@ -63052,6 +63614,218 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Show more‬`;
     }
     return `Show more`;
+  }
+  function communityTabFind() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `بحث`;
+      case "cs":
+        return `Najít`;
+      case "de":
+        return `Suchen`;
+      case "es":
+        return `Buscar`;
+      case "fr":
+        return `Rechercher`;
+      case "ja":
+        return `検索`;
+      case "ko":
+        return `찾기`;
+      case "pl":
+        return `Znajdź`;
+      case "pt-BR":
+        return `Buscar`;
+      case "ru":
+        return `Найти`;
+      case "vi":
+        return `Tìm`;
+      case "zh-Hans":
+        return `查找`;
+      case "zh-Hant":
+        return `尋找`;
+      case "en-XA":
+        return `[Ƒîñð ~~]`;
+      case "ar-XB":
+        return `‮Find‬`;
+    }
+    return `Find`;
+  }
+  function communityTabMine() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `من صنعي`;
+      case "cs":
+        return `Moje`;
+      case "de":
+        return `Von mir`;
+      case "es":
+        return `Míos`;
+      case "fr":
+        return `De moi`;
+      case "ja":
+        return `自作`;
+      case "ko":
+        return `만든 항목`;
+      case "pl":
+        return `Moje`;
+      case "pt-BR":
+        return `Meus`;
+      case "ru":
+        return `Мои`;
+      case "vi":
+        return `Của tôi`;
+      case "zh-Hans":
+        return `我的`;
+      case "zh-Hant":
+        return `我的`;
+      case "en-XA":
+        return `[Ṁîñé ~~]`;
+      case "ar-XB":
+        return `‮Mine‬`;
+    }
+    return `Mine`;
+  }
+  function communityTabsUpdateThere(input) {
+    const computer = input.computer;
+    switch (currentLanguage()) {
+      case "ar":
+        return `حدّث Infinitary على ${computer} لرؤية ما أضفته وما صنعته.`;
+      case "cs":
+        return `Aktualizujte Infinitary na počítači ${computer}, abyste viděli, co jste přidali a vytvořili.`;
+      case "de":
+        return `Aktualisiere Infinitary auf ${computer}, um zu sehen, was du hinzugefügt und erstellt hast.`;
+      case "es":
+        return `Actualiza Infinitary en ${computer} para ver lo que agregaste y creaste.`;
+      case "fr":
+        return `Mettez à jour Infinitary sur ${computer} pour voir ce que vous avez ajouté et créé.`;
+      case "ja":
+        return `追加したものと作ったものを見るには、${computer} の Infinitary をアップデートしてください。`;
+      case "ko":
+        return `추가하고 만든 항목을 보려면 ${computer}에서 Infinitary를 업데이트하세요.`;
+      case "pl":
+        return `Zaktualizuj Infinitary na komputerze ${computer}, aby zobaczyć, co masz dodane i utworzone.`;
+      case "pt-BR":
+        return `Atualize o Infinitary em ${computer} para ver o que você adicionou e criou.`;
+      case "ru":
+        return `Обновите Infinitary на компьютере ${computer}, чтобы увидеть, что вы добавили и создали.`;
+      case "vi":
+        return `Cập nhật Infinitary trên ${computer} để xem những gì bạn đã thêm và tạo.`;
+      case "zh-Hans":
+        return `请更新 ${computer} 上的 Infinitary，以查看你添加和制作的内容。`;
+      case "zh-Hant":
+        return `請更新 ${computer} 上的 Infinitary，以查看你加入和製作的內容。`;
+      case "en-XA":
+        return `[Ûþðáţé Îñƒîñîţáŕý öñ ${computer} ţö šéé ŵĥáţ ýöû áððéð áñð ɱáðé. ~~~~~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Update Infinitary on ‬${computer}‮ to see what you added and made.‬`;
+    }
+    return `Update Infinitary on ${computer} to see what you added and made.`;
+  }
+  function communityTakeBack() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحب`;
+      case "cs":
+        return `Stáhnout zpět`;
+      case "de":
+        return `Zurücknehmen`;
+      case "es":
+        return `Retirar`;
+      case "fr":
+        return `Retirer`;
+      case "ja":
+        return `取り下げる`;
+      case "ko":
+        return `내리기`;
+      case "pl":
+        return `Wycofaj`;
+      case "pt-BR":
+        return `Retirar`;
+      case "ru":
+        return `Отозвать`;
+      case "vi":
+        return `Rút lại`;
+      case "zh-Hans":
+        return `撤回`;
+      case "zh-Hant":
+        return `撤回`;
+      case "en-XA":
+        return `[Ţáķé ƀáçķ ~~~]`;
+      case "ar-XB":
+        return `‮Take back‬`;
+    }
+    return `Take back`;
+  }
+  function communityTakeBackFailed() {
+    switch (currentLanguage()) {
+      case "ar":
+        return `تعذّر بدء السحب. أعد المحاولة.`;
+      case "cs":
+        return `Stažení se nepodařilo zahájit. Zkuste to znovu.`;
+      case "de":
+        return `Das Zurücknehmen konnte nicht starten. Versuch es noch einmal.`;
+      case "es":
+        return `No se pudo empezar a retirarlo. Inténtalo de nuevo.`;
+      case "fr":
+        return `Le retrait n’a pas pu commencer. Réessayez.`;
+      case "ja":
+        return `取り下げを始められませんでした。もう一度お試しください。`;
+      case "ko":
+        return `내리기를 시작하지 못했어요. 다시 시도해 주세요.`;
+      case "pl":
+        return `Nie udało się rozpocząć wycofywania. Spróbuj ponownie.`;
+      case "pt-BR":
+        return `Não foi possível começar a retirar. Tente de novo.`;
+      case "ru":
+        return `Не удалось начать отзыв. Попробуйте ещё раз.`;
+      case "vi":
+        return `Không thể bắt đầu rút lại. Hãy thử lại.`;
+      case "zh-Hans":
+        return `无法开始撤回。请重试。`;
+      case "zh-Hant":
+        return `無法開始撤回。請再試一次。`;
+      case "en-XA":
+        return `[Ţáķîñĝ îţ ƀáçķ çöûļð ñöţ šţáŕţ. Ţŕý áĝáîñ. ~~~~~~~~~~~~~~]`;
+      case "ar-XB":
+        return `‮Taking it back could not start. Try again.‬`;
+    }
+    return `Taking it back could not start. Try again.`;
+  }
+  function communityTakeBackNamed(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحب ${name}`;
+      case "cs":
+        return `Stáhnout zpět ${name}`;
+      case "de":
+        return `${name} zurücknehmen`;
+      case "es":
+        return `Retirar ${name}`;
+      case "fr":
+        return `Retirer ${name}`;
+      case "ja":
+        return `${name} を取り下げる`;
+      case "ko":
+        return `${name} 내리기`;
+      case "pl":
+        return `Wycofaj ${name}`;
+      case "pt-BR":
+        return `Retirar ${name}`;
+      case "ru":
+        return `Отозвать: ${name}`;
+      case "vi":
+        return `Rút lại ${name}`;
+      case "zh-Hans":
+        return `撤回 ${name}`;
+      case "zh-Hant":
+        return `撤回 ${name}`;
+      case "en-XA":
+        return `[Ţáķé ${name} ƀáçķ ~~~~]`;
+      case "ar-XB":
+        return `‮Take ‬${name}‮ back‬`;
+    }
+    return `Take ${name} back`;
   }
   function communityTryAgain() {
     switch (currentLanguage()) {
@@ -116368,6 +117142,42 @@ var PhoneCardCatalog = (function(exports) {
         return `‮Take it back‬`;
     }
     return `Take it back`;
+  }
+  function listingTakeBackTitle(input) {
+    const name = input.name;
+    switch (currentLanguage()) {
+      case "ar":
+        return `سحب ${name}`;
+      case "cs":
+        return `Stáhnout zpět ${name}`;
+      case "de":
+        return `${name} zurücknehmen`;
+      case "es":
+        return `Retirar ${name}`;
+      case "fr":
+        return `Retirer ${name}`;
+      case "ja":
+        return `${name} を取り下げる`;
+      case "ko":
+        return `${name} 내리기`;
+      case "pl":
+        return `Wycofaj ${name}`;
+      case "pt-BR":
+        return `Retirar ${name}`;
+      case "ru":
+        return `Отозвать: ${name}`;
+      case "vi":
+        return `Rút lại ${name}`;
+      case "zh-Hans":
+        return `撤回 ${name}`;
+      case "zh-Hant":
+        return `撤回 ${name}`;
+      case "en-XA":
+        return `[Ţáķé ƀáçķ ${name} ~~~~]`;
+      case "ar-XB":
+        return `‮Take back ‬${name}`;
+    }
+    return `Take back ${name}`;
   }
   function listingTaskTitle(input) {
     const name = input.name;
@@ -359743,6 +360553,8 @@ var PhoneCardCatalog = (function(exports) {
     communityAdd,
     communityAddNamed,
     communityAdded,
+    communityAddedNoPanels,
+    communityAddedNoRunbooks,
     communityBy,
     communityDoorPanels,
     communityDoorPanelsLine,
@@ -359751,6 +360563,18 @@ var PhoneCardCatalog = (function(exports) {
     communityFiles,
     communityFind,
     communityLicense,
+    communityMine,
+    communityMineFailed,
+    communityMineGone,
+    communityMineHarmful,
+    communityMineNoPanels,
+    communityMineNoRunbooks,
+    communityMineNotShared,
+    communityMineShared,
+    communityMineSharing,
+    communityMineSignedOut,
+    communityMineTakenBack,
+    communityMineTakingBack,
     communityNoMatch,
     communityNoPanels,
     communityNoRunbooks,
@@ -359768,7 +360592,15 @@ var PhoneCardCatalog = (function(exports) {
     communityRepository,
     communityRunbooks,
     communityRunbooksPlace,
+    communityShareNewVersion,
+    communityShareNewVersionNamed,
     communityShowMore,
+    communityTabFind,
+    communityTabMine,
+    communityTabsUpdateThere,
+    communityTakeBack,
+    communityTakeBackFailed,
+    communityTakeBackNamed,
     communityTryAgain,
     communityUnreadable,
     communityUpdateThere,
@@ -361192,6 +362024,7 @@ var PhoneCardCatalog = (function(exports) {
     listingStripRepositoryNew,
     listingStripWhere,
     listingTakeBackButton,
+    listingTakeBackTitle,
     listingTaskTitle,
     localYesAllow,
     localYesAllowHelp,
@@ -369065,6 +369898,8 @@ var PhoneCardCatalog = (function(exports) {
     "communityAdd": [],
     "communityAddNamed": ["name"],
     "communityAdded": [],
+    "communityAddedNoPanels": [],
+    "communityAddedNoRunbooks": [],
     "communityBy": ["author", "version"],
     "communityDoorPanels": [],
     "communityDoorPanelsLine": [],
@@ -369073,6 +369908,18 @@ var PhoneCardCatalog = (function(exports) {
     "communityFiles": [],
     "communityFind": [],
     "communityLicense": [],
+    "communityMine": [],
+    "communityMineFailed": [],
+    "communityMineGone": [],
+    "communityMineHarmful": [],
+    "communityMineNoPanels": [],
+    "communityMineNoRunbooks": [],
+    "communityMineNotShared": [],
+    "communityMineShared": ["version"],
+    "communityMineSharing": [],
+    "communityMineSignedOut": [],
+    "communityMineTakenBack": [],
+    "communityMineTakingBack": [],
     "communityNoMatch": ["words"],
     "communityNoPanels": [],
     "communityNoRunbooks": [],
@@ -369090,7 +369937,15 @@ var PhoneCardCatalog = (function(exports) {
     "communityRepository": [],
     "communityRunbooks": [],
     "communityRunbooksPlace": [],
+    "communityShareNewVersion": [],
+    "communityShareNewVersionNamed": ["name"],
     "communityShowMore": [],
+    "communityTabFind": [],
+    "communityTabMine": [],
+    "communityTabsUpdateThere": ["computer"],
+    "communityTakeBack": [],
+    "communityTakeBackFailed": [],
+    "communityTakeBackNamed": ["name"],
     "communityTryAgain": [],
     "communityUnreadable": [],
     "communityUpdateThere": ["computer"],
@@ -370514,6 +371369,7 @@ var PhoneCardCatalog = (function(exports) {
     "listingStripRepositoryNew": ["name"],
     "listingStripWhere": [],
     "listingTakeBackButton": [],
+    "listingTakeBackTitle": ["name"],
     "listingTaskTitle": ["name"],
     "localYesAllow": [],
     "localYesAllowHelp": [],
@@ -378392,6 +379248,8 @@ var PhoneCardCatalog = (function(exports) {
     communityAdd,
     communityAddNamed,
     communityAdded,
+    communityAddedNoPanels,
+    communityAddedNoRunbooks,
     communityBy,
     communityDoorPanels,
     communityDoorPanelsLine,
@@ -378400,6 +379258,18 @@ var PhoneCardCatalog = (function(exports) {
     communityFiles,
     communityFind,
     communityLicense,
+    communityMine,
+    communityMineFailed,
+    communityMineGone,
+    communityMineHarmful,
+    communityMineNoPanels,
+    communityMineNoRunbooks,
+    communityMineNotShared,
+    communityMineShared,
+    communityMineSharing,
+    communityMineSignedOut,
+    communityMineTakenBack,
+    communityMineTakingBack,
     communityNoMatch,
     communityNoPanels,
     communityNoRunbooks,
@@ -378417,7 +379287,15 @@ var PhoneCardCatalog = (function(exports) {
     communityRepository,
     communityRunbooks,
     communityRunbooksPlace,
+    communityShareNewVersion,
+    communityShareNewVersionNamed,
     communityShowMore,
+    communityTabFind,
+    communityTabMine,
+    communityTabsUpdateThere,
+    communityTakeBack,
+    communityTakeBackFailed,
+    communityTakeBackNamed,
     communityTryAgain,
     communityUnreadable,
     communityUpdateThere,
@@ -379841,6 +380719,7 @@ var PhoneCardCatalog = (function(exports) {
     listingStripRepositoryNew,
     listingStripWhere,
     listingTakeBackButton,
+    listingTakeBackTitle,
     listingTaskTitle,
     localYesAllow,
     localYesAllowHelp,

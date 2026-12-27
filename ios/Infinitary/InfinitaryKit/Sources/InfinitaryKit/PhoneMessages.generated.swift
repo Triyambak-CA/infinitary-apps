@@ -1777,6 +1777,8 @@ public enum PhoneMessages {
     public static func `communityAdd`() -> String { PhoneWords.format("communityAdd", []) }
     public static func `communityAddNamed`(`name`: String) -> String { PhoneWords.format("communityAddNamed", [`name`]) }
     public static func `communityAdded`() -> String { PhoneWords.format("communityAdded", []) }
+    public static func `communityAddedNoPanels`() -> String { PhoneWords.format("communityAddedNoPanels", []) }
+    public static func `communityAddedNoRunbooks`() -> String { PhoneWords.format("communityAddedNoRunbooks", []) }
     public static func `communityBy`(`author`: String, `version`: String) -> String { PhoneWords.format("communityBy", [`author`, `version`]) }
     public static func `communityDoorPanels`() -> String { PhoneWords.format("communityDoorPanels", []) }
     public static func `communityDoorPanelsLine`() -> String { PhoneWords.format("communityDoorPanelsLine", []) }
@@ -1785,6 +1787,18 @@ public enum PhoneMessages {
     public static func `communityFiles`() -> String { PhoneWords.format("communityFiles", []) }
     public static func `communityFind`() -> String { PhoneWords.format("communityFind", []) }
     public static func `communityLicense`() -> String { PhoneWords.format("communityLicense", []) }
+    public static func `communityMine`() -> String { PhoneWords.format("communityMine", []) }
+    public static func `communityMineFailed`() -> String { PhoneWords.format("communityMineFailed", []) }
+    public static func `communityMineGone`() -> String { PhoneWords.format("communityMineGone", []) }
+    public static func `communityMineHarmful`() -> String { PhoneWords.format("communityMineHarmful", []) }
+    public static func `communityMineNoPanels`() -> String { PhoneWords.format("communityMineNoPanels", []) }
+    public static func `communityMineNoRunbooks`() -> String { PhoneWords.format("communityMineNoRunbooks", []) }
+    public static func `communityMineNotShared`() -> String { PhoneWords.format("communityMineNotShared", []) }
+    public static func `communityMineShared`(`version`: String) -> String { PhoneWords.format("communityMineShared", [`version`]) }
+    public static func `communityMineSharing`() -> String { PhoneWords.format("communityMineSharing", []) }
+    public static func `communityMineSignedOut`() -> String { PhoneWords.format("communityMineSignedOut", []) }
+    public static func `communityMineTakenBack`() -> String { PhoneWords.format("communityMineTakenBack", []) }
+    public static func `communityMineTakingBack`() -> String { PhoneWords.format("communityMineTakingBack", []) }
     public static func `communityNoMatch`(`words`: String) -> String { PhoneWords.format("communityNoMatch", [`words`]) }
     public static func `communityNoPanels`() -> String { PhoneWords.format("communityNoPanels", []) }
     public static func `communityNoRunbooks`() -> String { PhoneWords.format("communityNoRunbooks", []) }
@@ -1802,7 +1816,15 @@ public enum PhoneMessages {
     public static func `communityRepository`() -> String { PhoneWords.format("communityRepository", []) }
     public static func `communityRunbooks`() -> String { PhoneWords.format("communityRunbooks", []) }
     public static func `communityRunbooksPlace`() -> String { PhoneWords.format("communityRunbooksPlace", []) }
+    public static func `communityShareNewVersion`() -> String { PhoneWords.format("communityShareNewVersion", []) }
+    public static func `communityShareNewVersionNamed`(`name`: String) -> String { PhoneWords.format("communityShareNewVersionNamed", [`name`]) }
     public static func `communityShowMore`() -> String { PhoneWords.format("communityShowMore", []) }
+    public static func `communityTabFind`() -> String { PhoneWords.format("communityTabFind", []) }
+    public static func `communityTabMine`() -> String { PhoneWords.format("communityTabMine", []) }
+    public static func `communityTabsUpdateThere`(`computer`: String) -> String { PhoneWords.format("communityTabsUpdateThere", [`computer`]) }
+    public static func `communityTakeBack`() -> String { PhoneWords.format("communityTakeBack", []) }
+    public static func `communityTakeBackFailed`() -> String { PhoneWords.format("communityTakeBackFailed", []) }
+    public static func `communityTakeBackNamed`(`name`: String) -> String { PhoneWords.format("communityTakeBackNamed", [`name`]) }
     public static func `communityTryAgain`() -> String { PhoneWords.format("communityTryAgain", []) }
     public static func `communityUnreadable`() -> String { PhoneWords.format("communityUnreadable", []) }
     public static func `communityUpdateThere`(`computer`: String) -> String { PhoneWords.format("communityUpdateThere", [`computer`]) }
@@ -3460,6 +3482,7 @@ public enum PhoneMessages {
     public static func `listingStripRepositoryNew`(`name`: String) -> String { PhoneWords.format("listingStripRepositoryNew", [`name`]) }
     public static func `listingStripWhere`() -> String { PhoneWords.format("listingStripWhere", []) }
     public static func `listingTakeBackButton`() -> String { PhoneWords.format("listingTakeBackButton", []) }
+    public static func `listingTakeBackTitle`(`name`: String) -> String { PhoneWords.format("listingTakeBackTitle", [`name`]) }
     public static func `listingTaskTitle`(`name`: String) -> String { PhoneWords.format("listingTaskTitle", [`name`]) }
     public static func `localYesAllow`() -> String { PhoneWords.format("localYesAllow", []) }
     public static func `localYesAllowHelp`() -> String { PhoneWords.format("localYesAllowHelp", []) }
@@ -12500,6 +12523,8 @@ extension PhoneWords {
         "communityAdd": [],
         "communityAddNamed": ["name"],
         "communityAdded": [],
+        "communityAddedNoPanels": [],
+        "communityAddedNoRunbooks": [],
         "communityBy": ["author", "version"],
         "communityDoorPanels": [],
         "communityDoorPanelsLine": [],
@@ -12508,6 +12533,18 @@ extension PhoneWords {
         "communityFiles": [],
         "communityFind": [],
         "communityLicense": [],
+        "communityMine": [],
+        "communityMineFailed": [],
+        "communityMineGone": [],
+        "communityMineHarmful": [],
+        "communityMineNoPanels": [],
+        "communityMineNoRunbooks": [],
+        "communityMineNotShared": [],
+        "communityMineShared": ["version"],
+        "communityMineSharing": [],
+        "communityMineSignedOut": [],
+        "communityMineTakenBack": [],
+        "communityMineTakingBack": [],
         "communityNoMatch": ["words"],
         "communityNoPanels": [],
         "communityNoRunbooks": [],
@@ -12525,7 +12562,15 @@ extension PhoneWords {
         "communityRepository": [],
         "communityRunbooks": [],
         "communityRunbooksPlace": [],
+        "communityShareNewVersion": [],
+        "communityShareNewVersionNamed": ["name"],
         "communityShowMore": [],
+        "communityTabFind": [],
+        "communityTabMine": [],
+        "communityTabsUpdateThere": ["computer"],
+        "communityTakeBack": [],
+        "communityTakeBackFailed": [],
+        "communityTakeBackNamed": ["name"],
         "communityTryAgain": [],
         "communityUnreadable": [],
         "communityUpdateThere": ["computer"],
@@ -14183,6 +14228,7 @@ extension PhoneWords {
         "listingStripRepositoryNew": ["name"],
         "listingStripWhere": [],
         "listingTakeBackButton": [],
+        "listingTakeBackTitle": ["name"],
         "listingTaskTitle": ["name"],
         "localYesAllow": [],
         "localYesAllowHelp": [],

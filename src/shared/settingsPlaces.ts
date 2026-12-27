@@ -58,6 +58,8 @@ export const SETTINGS_ROW_FAMILIES: Readonly<Record<string, readonly string[] | 
   "image-generation-": null,
   "policy-": null,
   "added-panel-": null,
+  "community-added-": null,
+  "community-mine-": null,
   "project-panel-": null,
   "runbook-": null,
   "web-search-": null,
