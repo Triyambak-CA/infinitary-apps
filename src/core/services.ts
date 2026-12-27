@@ -619,6 +619,7 @@ async function buildServices(
     // A task there binds the account the one account rule picks there.
     selectors: () => homeRouting.selectors,
     policyOf: devicePolicy,
+    saidPolicies,
   });
   homeRouting.attachComputerSignIns(deviceSignIns);
   /**

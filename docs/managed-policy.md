@@ -405,6 +405,9 @@ A conversation already open keeps what it read until it opens again.
 
 - `disablePersonalResources`: `crewSessions.ts` opens every crew session without personal resources, and a computer that runs work reads neither the home's kept copy nor its own home folder when its own policy sets the key (`sessionHostOpen.ts`).
   `PersonalSync` sends a computer nothing while the key holds for it.
+  It waits for this contact's policy report from a computer that lists `managed-policy` (`SaidPolicies.reportedInContact`), and that report sends the set it held back.
+  A computer whose own policy sets the key refuses `inf:session:personal`.
+  It removes the set it kept at once and at each change of its policy (`followPersonalPolicy`).
   Global instructions and skills in Settings > Intelligence is a locked row (see "In Settings"); turning it on, from Settings or the first mate's `personal-resources` action, is refused with `PolicyLocked`.
   The person's own runbooks stop serving: each one's row in Settings > Runbooks is a locked row that also says a built-in its copy replaced is used, and a built-in that a turned-on copy replaced serves in its place, unless a runbook the policy locks on replaces it too (`Runbooks`).
   Copying a built-in is refused.
