@@ -9,6 +9,11 @@
       "docsSite": [
         "settings"
       ],
+      "picture": {
+        "dark": "community-find-thousands-dark.webp",
+        "light": "community-find-thousands-light.webp",
+        "alt": "Community's Find with Runbooks chosen among All, Runbooks and Panels, and the newest runbooks listed first"
+      },
       "provenance": {
         "origin": "change"
       }

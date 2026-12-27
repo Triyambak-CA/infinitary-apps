@@ -72,6 +72,29 @@ export function CommunityLists({ community }: { community: Community }) {
   const long = found && Math.max(found.shared.runbook, found.shared.panel) > LISTED_EACH_ROWS;
   const nothing = words !== "" && found && found.found.runbook + found.found.panel === 0;
   const kinds: Kind[] = kind ? [kind] : ["runbook", "panel"];
+  const listOf = (one: Kind) => (
+    <SharedList
+      kind={one}
+      rows={found?.rows.filter((row) => row.kind === one) ?? []}
+      total={found?.found[one] ?? 0}
+      alone={kind !== undefined}
+      searched={words !== ""}
+      open={open}
+      onOpen={setOpen}
+      onChanged={changed}
+      onAll={() => choose(one)}
+      onMore={() => void find.more()}
+      empty={
+        !found || found.readAt === null
+          ? asking
+            ? m.communityReading()
+            : m.communityNotRead()
+          : one === "runbook"
+            ? m.communityNoRunbooks()
+            : m.communityNoPanels()
+      }
+    />
+  );
   return (
     <div data-community-lists="" aria-busy={asking}>
       <Input
@@ -84,7 +107,11 @@ export function CommunityLists({ community }: { community: Community }) {
         maxLength={LISTED_WORDS_MAX}
         data-community-find=""
         value={question.words}
-        onChange={(event) => find.ask({ ...question, words: event.currentTarget.value })}
+        onChange={(event) => {
+          find.ask({ ...question, words: event.currentTarget.value });
+          // Typing after scrolling away brings back only the letters, which cuts the field in half.
+          event.currentTarget.scrollIntoView({ block: "nearest" });
+        }}
         onKeyDown={(event) => {
           if (event.key !== "Escape" || question.words === "" || event.nativeEvent.isComposing)
             return;
@@ -126,38 +153,19 @@ export function CommunityLists({ community }: { community: Community }) {
               : m.communityNoMatchPanels({ words })}
         </p>
       ) : (
-        kinds.map((one) =>
-          words !== "" && found?.found[one] === 0 ? null : (
-            <div
-              key={one}
-              className="fm-shared-list"
-              data-setting={one === "runbook" ? "community-runbooks" : "community-panels"}
-              style={{ marginTop: SECTION_GAP }}
-            >
-              <SharedList
-                kind={one}
-                rows={found?.rows.filter((row) => row.kind === one) ?? []}
-                total={found?.found[one] ?? 0}
-                alone={kind !== undefined}
-                searched={words !== ""}
-                open={open}
-                onOpen={setOpen}
-                onChanged={changed}
-                onAll={() => choose(one)}
-                onMore={() => void find.more()}
-                empty={
-                  !found || found.readAt === null
-                    ? asking
-                      ? m.communityReading()
-                      : m.communityNotRead()
-                    : one === "runbook"
-                      ? m.communityNoRunbooks()
-                      : m.communityNoPanels()
-                }
-              />
+        kinds.map((one) => {
+          if (words !== "" && found?.found[one] === 0) return null;
+          const box = { className: "fm-shared-list", style: { marginTop: SECTION_GAP } };
+          return one === "runbook" ? (
+            <div key={one} data-setting="community-runbooks" {...box}>
+              {listOf(one)}
             </div>
-          ),
-        )
+          ) : (
+            <div key={one} data-setting="community-panels" {...box}>
+              {listOf(one)}
+            </div>
+          );
+        })
       )}
     </div>
   );

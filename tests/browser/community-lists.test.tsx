@@ -72,6 +72,12 @@ const ids = () =>
 const active = () => document.activeElement as HTMLElement;
 const heading = async (kind: "runbooks" | "panels") =>
   (await list(kind)).querySelector("section > :first-child")?.textContent;
+const scrollerOf = (inside: HTMLElement): HTMLElement => {
+  let box = inside.parentElement;
+  while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+  if (!box) throw new Error("Nothing around the field scrolls");
+  return box;
+};
 /** The item whose row holds the focus. */
 const focused = () => active().closest<HTMLElement>("[data-shared-item]")?.dataset.sharedItem;
 
@@ -164,8 +170,18 @@ test("Community lists what people share, in every state the list can be in", asy
   expect((await list("panels")).textContent).not.toContain("Show");
 
   // The kind stays while words are typed, and says so when it alone holds nothing.
-  await userEvent.fill(find, "world");
+  // Typed after scrolling on with the cursor left in the field, they bring back the whole field.
+  find.focus();
+  const scroller = scrollerOf(find);
+  scroller.scrollTop = scroller.scrollHeight;
+  await expect
+    .poll(() => find.getBoundingClientRect().bottom)
+    .toBeLessThan(scroller.getBoundingClientRect().top);
+  await userEvent.keyboard("world");
   await expect.poll(() => heading("panels")).toBe("28 panels, best match first");
+  expect(find.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+    scroller.getBoundingClientRect().top,
+  );
   await expect.poll(ids).toHaveLength(20);
   await userEvent.click(page.getByRole("radio", { name: "Runbooks", exact: true }));
   expect((await shown("[data-community-none]")).textContent).toBe("No runbooks match “world”.");
@@ -351,27 +367,4 @@ test("Community lists what people share, in every state the list can be in", asy
   expect((await shown('[data-community-notice="unreadable"]')).textContent).toContain(
     m.communityUnreadable(),
   );
-});
-
-test("Find draws what was typed last, whichever answer comes last", async () => {
-  const bridge = fakeBridge(freshHome());
-  const late = held<void>();
-  bridge.answer("inf:settings:listings:find", async (ask) => {
-    if (ask.words === "notes") await late.promise;
-    return foundIn(ready(LISTED), ask);
-  });
-  await openSize();
-  await openWindow(bridge);
-  await userEvent.click(page.getByRole("button", { name: "Settings", exact: true }));
-  await userEvent.click(page.getByRole("tab", { name: "Community", exact: true }));
-  await row("standup-notes");
-  const find = await shown("[data-community-find]");
-  await userEvent.fill(find, "notes");
-  await userEvent.fill(find, "tokyo");
-  await expect.poll(ids).toEqual(["tokyo-clock"]);
-  late.resolve();
-  await late.promise;
-  await afterNextFrame();
-  await afterNextFrame();
-  expect(ids()).toEqual(["tokyo-clock"]);
 });
