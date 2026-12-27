@@ -35495,7 +35495,7 @@ ${startersHtml()}`;
     AbortError: "The capture ended while it was starting"
     // i18n-exempt: read by a card's code
   };
-  function refusal(name, constraint) {
+  function captureRefusal(name, constraint) {
     return {
       ok: false,
       name,
@@ -35506,7 +35506,7 @@ ${startersHtml()}`;
   function refusalOf(error2) {
     const { name, constraint } = error2 ?? {};
     const known = CAPTURE_ERRORS.find((one) => one === name);
-    return known === "OverconstrainedError" ? refusal(known, constraint ?? "") : refusal(known ?? "NotReadableError");
+    return known === "OverconstrainedError" ? captureRefusal(known, constraint ?? "") : captureRefusal(known ?? "NotReadableError");
   }
   const wants = (ask) => ({
     camera: ask.camera !== void 0,
@@ -35595,22 +35595,23 @@ ${startersHtml()}`;
       if (ask.op === "devices") return { ok: true, devices: await this.devices(door) };
       if (ask.op === "constrain") return this.constrain(door, ask.track, ask.constraints);
       if (ask.op === "sound") {
-        if (!this.grantedTo(door)) return refusal("NotAllowedError");
+        if (!this.grantedTo(door)) return captureRefusal("NotAllowedError");
         await this.deps.startSound?.(ask.started === true);
         return { ok: true, sound: true };
       }
       const { documents } = door;
-      if (!door.shown || door.refused) return refusal("NotAllowedError");
+      if (!door.shown || door.refused) return captureRefusal("NotAllowedError");
       const kinds = wants(ask);
       const there = await this.present();
       if (door.documents !== documents || !door.shown || door.refused)
-        return refusal("NotAllowedError");
-      if (CAPTURE_KINDS.some((kind) => kinds[kind] && !there[kind])) return refusal("NotFoundError");
+        return captureRefusal("NotAllowedError");
+      if (CAPTURE_KINDS.some((kind) => kinds[kind] && !there[kind]))
+        return captureRefusal("NotFoundError");
       const capture2 = this.capture;
       const allowed = ({ granted }) => CAPTURE_KINDS.every((kind) => !kinds[kind] || granted[kind]);
       if (capture2?.door === door && allowed(capture2)) {
         await capture2.started;
-        return !capture2.over && allowed(capture2) ? this.open(capture2, ask) : refusal("NotAllowedError");
+        return !capture2.over && allowed(capture2) ? this.open(capture2, ask) : captureRefusal("NotAllowedError");
       }
       return new Promise((settle2) => {
         const before = this.asking(door);
@@ -35666,7 +35667,7 @@ ${startersHtml()}`;
       capture2.started = this.begin(capture2, before);
       const started = await capture2.started;
       if (started !== null) {
-        for (const { settle: settle2 } of asked) settle2(refusal("NotAllowedError"));
+        for (const { settle: settle2 } of asked) settle2(captureRefusal("NotAllowedError"));
         if (started !== "ended") this.shut = { cardId: door.cardId, why: started };
         this.opened(capture2);
         this.draw();
@@ -35781,7 +35782,7 @@ ${startersHtml()}`;
       const waiting = door.waiting;
       door.waiting = [];
       if (this.asker === door) this.asker = null;
-      for (const { settle: settle2 } of waiting) settle2(refusal("NotAllowedError"));
+      for (const { settle: settle2 } of waiting) settle2(captureRefusal("NotAllowedError"));
       this.draw();
     }
     /**
@@ -35855,7 +35856,7 @@ ${startersHtml()}`;
           return track;
         }
         for (const late of stream.getTracks()) late.stop();
-        return stale() ? null : refusal("NotReadableError");
+        return stale() ? null : captureRefusal("NotReadableError");
       } catch (error2) {
         return stale() ? null : refusalOf(error2);
       }
@@ -35877,7 +35878,7 @@ ${startersHtml()}`;
         else opened.push({ kind, real });
         if (real !== null && !("ok" in real)) capture2.unhanded.add(real);
       }
-      if (capture2.over) refused ??= refusal("AbortError");
+      if (capture2.over) refused ??= captureRefusal("AbortError");
       if (refused) {
         for (const { real } of opened) {
           if (!real) continue;
@@ -35981,7 +35982,7 @@ ${startersHtml()}`;
     async constrain(door, id2, constraints) {
       const capture2 = this.capture;
       const track = capture2?.door === door ? [...capture2.tracks].find((one) => one.id === id2) : void 0;
-      if (!track) return refusal("AbortError");
+      if (!track) return captureRefusal("AbortError");
       const { real } = track;
       if (real) {
         try {
@@ -36363,7 +36364,7 @@ ${startersHtml()}`;
     }
     async function ask(at, asked) {
       if (asked.op === "open" && !opened && !await new Promise((come) => early.push(come)))
-        return refusal("NotAllowedError");
+        return captureRefusal("NotAllowedError");
       return at.ask(asked);
     }
     function answerEarly(inFront) {
@@ -37562,11 +37563,11 @@ svg { ${pinned} }
       });
       return;
     }
-    const answerRead = (refusal2) => send({
+    const answerRead = (refusal) => send({
       type: "response",
       document: documentID,
       id: message.id,
-      ...refusal2 ? { ok: false, error: refusal2 } : { ok: true }
+      ...refusal ? { ok: false, error: refusal } : { ok: true }
     });
     if (request.success && request.data.verb === "subscribe") {
       answerRead(subscriptions.subscribe(declaration, request.data));
