@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "id": "start-beside-a-finishing-task",
+      "kind": "fix",
+      "area": "tasks",
+      "title": "A task no longer fails to start because another one just finished",
+      "body": "When one task of a project finished at the moment another was starting, the second could stop with \"could not start\" and stay in the backlog until someone started it again. The two now take turns, so it starts.",
+      "noPicture": "No screen changes: the task starts instead of going back to the backlog.",
+      "noDocsSite": "The docs site says a queued task starts when its turn comes; this fix makes that hold when another task finishes at the same moment.",
+      "provenance": {
+        "origin": "change"
+      }
+    }
+  ],
+  "exclusions": []
+}
