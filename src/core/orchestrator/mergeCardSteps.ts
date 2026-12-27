@@ -496,10 +496,12 @@ export class MergeCardSteps {
         : ledgered?.published?.revision === shown && ledgered.publication?.state === "confirmed";
     const published = open !== null && done(current, open);
     if (!published) {
+      const notes: string[] = [];
       const answer = await this.publication.open(
         taskId,
         { title, presentation: shown, branch },
         selectedRequest,
+        (note) => notes.push(note),
       );
       let read: ForgeChange | null;
       try {
@@ -525,6 +527,7 @@ export class MergeCardSteps {
           : onBranch(read)
             ? MERGE_CARD_WORDS.batchConfirmed(branch)
             : `${open ? "Published the story on" : "Opened"} ${changeWords(forge, read)}${open ? "" : " with the story"} and read it back.`,
+        ...notes,
       );
     }
     return { did, ready: { revision: shown, title, head, ...target } };

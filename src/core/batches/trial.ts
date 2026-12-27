@@ -11,6 +11,7 @@ import type { Forge, ForgeChange, ForgePull } from "../forge";
 import type { BatchesOptions } from "./batches";
 import { combine as combineChanges, pushBatch } from "./combine";
 import { batchCombineInput } from "./combineInput";
+import { sameCommitWords } from "./commitWords";
 import {
   asChange,
   declarationOf,
@@ -96,12 +97,35 @@ export function trialStartTarget(owner: TrialOwner, repoId: string, fix: Confirm
   if (
     currentTrial?.task === fix.taskId &&
     currentTrial.version === fix.head &&
-    earlier?.title === fix.title &&
-    earlier.squashSubject === fix.squashSubject &&
-    earlier.body === fix.body
+    earlier &&
+    sameCommitWords(earlier, fix)
   )
     return undefined;
   return { repo, record, open, hold, rs, repair, currentTrial };
+}
+
+/** A passed early run a confirmed story starts again with the same files, and what starts it. */
+export type ReplacedTrial = { head: string; cause: "words" | "version"; version: string };
+
+/**
+ * The passed early run confirming `fix` would start again with the same files, read before
+ * `startTrial` and through its own `trialStartTarget`, so the two agree on what starts a run.
+ */
+export function replacesPassedTrial(
+  owner: TrialOwner,
+  repoId: string,
+  fix: ConfirmedFix,
+  sameFiles?: (first: string, second: string) => boolean,
+): ReplacedTrial | undefined {
+  const target = trialStartTarget(owner, repoId, fix);
+  const trial = target?.currentTrial;
+  if (!target || !trial?.passed || trial.failed || trial.task !== fix.taskId) return undefined;
+  if (!trialStands(target.record)) return undefined;
+  if (trial.version === fix.head)
+    return { head: trial.head, cause: "words", version: trial.version };
+  return sameFiles?.(trial.version, fix.head)
+    ? { head: trial.head, cause: "version", version: trial.version }
+    : undefined;
 }
 
 /**
@@ -253,7 +277,7 @@ export async function startTrial(owner: TrialOwner, repoId: string, fix: Confirm
  * - The fix approved at the run's version with the run passed: the run's commit becomes the
  *   batch's version and merges as it is, after the same last look as any batch.
  * - Approved at the run's version and words while the run still runs: the batch waits for it.
- * - Approved at another version or in other words, with the pull request behind or
+ * - Approved at another version or with another commit message, with the pull request behind or
  *   conflicting, or another fix approved: the run is dropped and the held changes combine
  *   with the approved fixes alone, as without a run; the line forms the next batch.
  * - Failed: the hold stays at its version, approved or not, and the fix's crewmate and the
@@ -396,13 +420,12 @@ export async function followTrial(
   // Never promote or recombine while a held member's approval ended (promoting would
   // strip the hold and member refusals, letting the merge's last look drop the member).
   if (hasMemberRefusal(record, "approval")) return record;
-  // The approved words are the commit's: a story revised since the run combines again, as
+  // The approved words are the commit's: new commit words since the run combine again, as
   // does a run the host reads behind or conflicting with the default branch. Approved as it
   // runs, the batch waits for the run, since combining again would check the same content.
   if (
-    approved.title === fix?.title &&
-    approved.squashSubject === fix.squashSubject &&
-    approved.body === fix.body &&
+    fix &&
+    sameCommitWords(approved, fix) &&
     pull.readiness !== "behind" &&
     pull.readiness !== "conflict"
   ) {

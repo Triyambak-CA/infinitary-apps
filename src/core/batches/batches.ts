@@ -65,6 +65,7 @@ import {
   pushBatch,
 } from "./combine";
 import { batchCombineInput } from "./combineInput";
+import { replacedWords } from "./commitWords";
 import { BatchControls } from "./controls";
 import {
   answerHeldBatch,
@@ -108,7 +109,6 @@ import {
   type Standing,
   sentBackOf,
   standing,
-  trialStands,
   unfixed,
   withBases,
   withdraw,
@@ -126,9 +126,10 @@ import {
   type ConfirmedFix,
   followTrial,
   mergedAtTrial,
+  type ReplacedTrial,
+  replacesPassedTrial,
   startTrial,
   type TrialOwner,
-  trialStartTarget,
 } from "./trial";
 import { BatchTurns, passPhases, type TurnKind, type TurnRequest } from "./turns";
 import { type BatchUnmerged, unmergedWait } from "./unmerged";
@@ -713,9 +714,12 @@ export class Batches {
     change: Omit<ConfirmedFix, "branch"> & Partial<Pick<ConfirmedFix, "branch">>,
     sameFiles?: (first: string, second: string) => boolean,
   ): Promise<{
-    replacedPassedTrial?: { head: string; cause: "words" | "version"; version: string };
+    replacedPassedTrial?: ReplacedTrial;
+    /** Its new commit words start the checks of the batch that carries it again. */
+    restartsChecks?: true;
   }> {
     let member = false;
+    let restarts = false;
     const nothingToRevise =
       !this.turns.writing(repoId, change.taskId) && !namesChange(this.record(repoId), change);
     const revised = (record: BatchRecord): BatchRecord => {
@@ -739,39 +743,28 @@ export class Batches {
       // The ordinary combine still checks what the branch publishes before carrying that approval.
       if (restored && repo && this.options.rebuildApproval?.(restored, repo)) return record;
       const next = reworded(record, change);
-      member = Boolean(next.open?.members.some((entry) => entry.taskId === change.taskId));
+      restarts = replacedWords(record, change) !== undefined;
+      const mine = (entry: { taskId: string }) => entry.taskId === change.taskId;
+      member = Boolean(next.open?.members.some(mine) || repairTrialOf(next)?.members.some(mine));
       // A story can read differently under the same title and words.
       if (member) this.stories.described.delete(repoId);
       return JSON.stringify(next) === JSON.stringify(record) ? record : next;
     };
     const changed = !nothingToRevise && (await this.write(repoId, "crew", change.taskId, revised));
-    // Check before kicking off `startTrial` whether this confirm will restart an already-passed
-    // early run with the same files, sharing `trialStartTarget` so eligibility cannot drift.
+    // Read before `startTrial` below replaces the run.
     const { branch } = change;
-    const target = branch
-      ? trialStartTarget(this.trials, repoId, { ...change, branch })
-      : undefined;
-    const trial = target?.currentTrial;
     const replacedPassedTrial =
-      target &&
-      trial?.passed &&
-      !trial.failed &&
-      trial.task === change.taskId &&
-      trialStands(target.record) &&
-      (trial.version === change.head || Boolean(sameFiles?.(trial.version, change.head)))
-        ? {
-            head: trial.head,
-            cause: (trial.version !== change.head ? "version" : "words") as "words" | "version",
-            version: trial.version,
-          }
-        : undefined;
+      branch && replacesPassedTrial(this.trials, repoId, { ...change, branch }, sameFiles);
     // A held batch's declared fix starts the batch's own checks with it (`startTrial`).
     if (branch)
       void this.serial(repoId, "job", () =>
         startTrial(this.trials, repoId, { ...change, branch }),
       ).catch((caught: unknown) => console.warn(`[batches] ${repoId}: ${gitFailure(caught)}`));
     if (changed || member) void this.pass(repoId);
-    return replacedPassedTrial ? { replacedPassedTrial } : {};
+    return {
+      ...(replacedPassedTrial ? { replacedPassedTrial } : {}),
+      ...(restarts ? { restartsChecks: true as const } : {}),
+    };
   }
 
   /** What an early run with a held batch's fix reaches of this owner (`TrialOwner`). */
