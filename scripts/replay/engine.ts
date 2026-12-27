@@ -541,19 +541,21 @@ class Replay {
   ) {}
 
   async run(): Promise<SessionReport> {
-    this.load();
-    this.recorded = recordedTimeline({
-      captainTurns: this.captainTurns,
-      opTurns: this.opTurns,
-      folds: this.folds,
-      crew: this.crew,
-      tables: this.tables,
-    });
-    this.fidelity.recorded_thread_replies = this.recorded.threadReplies;
-    const timeline = this.recorded.events;
-    const startAt = timeline[0]?.at ?? 0;
-    this.clock.install(startAt);
+    // The folder exists from construction: everything after it, the
+    // recording's read included, sits inside the try that removes it.
     try {
+      this.load();
+      this.recorded = recordedTimeline({
+        captainTurns: this.captainTurns,
+        opTurns: this.opTurns,
+        folds: this.folds,
+        crew: this.crew,
+        tables: this.tables,
+      });
+      this.fidelity.recorded_thread_replies = this.recorded.threadReplies;
+      const timeline = this.recorded.events;
+      const startAt = timeline[0]?.at ?? 0;
+      this.clock.install(startAt);
       this.wire();
       await this.seedBefore(Math.min(startAt, this.recorded.begins));
       await this.supervisor.watch.reconcileFleetHygiene();
@@ -571,8 +573,10 @@ class Replay {
       await this.flush();
       return this.report();
     } finally {
-      this.firstmate?.dispose();
-      this.supervisor?.disposeAll();
+      // An attach still opening as the run ends makes the seat's folders
+      // under `dir` again; the disposes settle it (and the crew's releases)
+      // first, so the removal comes after every write into the folder.
+      await Promise.allSettled([this.firstmate?.dispose(), this.supervisor?.disposeAll()]);
       this.clock.restore();
       rmSync(this.dir, { recursive: true, force: true });
     }
