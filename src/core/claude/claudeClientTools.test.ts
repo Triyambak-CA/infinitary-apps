@@ -73,9 +73,8 @@ describe("the time a crewmate's command may hold its turn", () => {
       binding: { backend: "claude", accountId: "acct_claude" },
       cwd: ".",
     });
-    const { builtins: _coding, ...seat } = coding;
     return claudeSessionOptions({
-      spec: seatOnly ? seat : coding,
+      spec: seatOnly ? { ...coding, builtins: "none" } : coding,
       env: {},
       executable: undefined,
       ...(clientVersion ? { clientVersion } : {}),
