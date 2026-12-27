@@ -209,7 +209,7 @@ export function phoneCapture(core: Core, cardRequests: { channel: string; args: 
           return add("capture-lab", "Get past the app", LAB);
         case "POST lab-close":
           labId = labCard()?.id ?? "";
-          await core.dispatch("inf:cards:close", [labId]);
+          await core.dispatch("inf:cards:act", [labId, "go", "chrome"]);
           return { labId };
         case "POST lab-past":
           return { ok: await core.dispatch("inf:cards:show-past", [labId]) };
