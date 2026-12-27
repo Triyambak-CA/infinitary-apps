@@ -30,6 +30,7 @@ import { readingApprovals } from "./heldAnswers";
 import {
   carried,
   declarationsOf,
+  joinedSince,
   mainTold,
   mergedWith as mergedVersion,
   practiceTold,
@@ -64,6 +65,8 @@ import {
   type Verdict,
   type WaitingTip,
 } from "./tip";
+import { combineKey } from "./turnOptions";
+import { turnGitRead } from "./turns";
 import { BATCH_WORDS } from "./words";
 
 /** Where a try beside the batch's own combine keeps what it fetches (`CombineInput.scratch`). */
@@ -1205,9 +1208,29 @@ export class BatchPractice {
    * tried yet waits for the next batch, so a start waits for no try; only while the tip holds
    * nothing are the waiting changes tried here, for `FIRST_TRIES_MS`, or no batch would start. A
    * change found clashing is left out as it was read, and one refused for another reason is read
-   * again and left out with it. Undefined when nothing approved waits.
+   * again and left out with it. Undefined when nothing approved waits. A pass that starts over
+   * for a change that joined the line meanwhile goes on with the batch formed here.
    */
-  async form(
+  form(
+    repo: RepoView,
+    input: Omit<CombineInput, "changes" | "at">,
+    changes: readonly BatchChange[],
+    at: number,
+  ): Promise<Combined | undefined> {
+    return turnGitRead(
+      () => this.formNow(repo, input, changes, at),
+      () => {
+        // The whole line, since the tip can hold a change `changes` leaves waiting.
+        const record = this.host.record(repo.id);
+        const late = joinedSince(record, at);
+        const line = record.line.filter((change) => !late.includes(change));
+        const versions = line.map(({ taskId, head }) => [taskId, head]);
+        return `form ${JSON.stringify(versions)} ${combineKey({ ...input, changes, at })}`;
+      },
+    );
+  }
+
+  private async formNow(
     repo: RepoView,
     input: Omit<CombineInput, "changes" | "at">,
     changes: readonly BatchChange[],
