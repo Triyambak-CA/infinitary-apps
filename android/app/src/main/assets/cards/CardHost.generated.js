@@ -36307,6 +36307,8 @@ ${startersHtml()}`;
     let releaseCall;
     let levels;
     let running;
+    let opened = false;
+    let early = [];
     const say = (message) => void host.native(message).catch(() => {
     });
     const changed = (next2) => {
@@ -36359,6 +36361,21 @@ ${startersHtml()}`;
       });
       return door;
     }
+    async function ask(at, asked) {
+      if (asked.op === "open" && !opened && !await new Promise((come) => early.push(come)))
+        return refusal("NotAllowedError");
+      return at.ask(asked);
+    }
+    function answerEarly(inFront) {
+      const waiting = early;
+      early = [];
+      for (const come of waiting) come(inFront);
+    }
+    function documentGone() {
+      opened = front;
+      answerEarly(false);
+      door?.documentGone();
+    }
     const press = (take) => host.native({ type: "press", take }).then((pressed2) => pressed2 === true, () => false);
     const holdSends = (needs, href) => {
       if (!used && !desk?.hasCaptured(CARD)) return null;
@@ -36367,18 +36384,18 @@ ${startersHtml()}`;
     };
     const spec = () => {
       const at = offers ? door : void 0;
-      return { ...at ? { capture: { ask: (ask) => at.ask(ask), documentGone: () => at.documentGone() } } : {}, holdSends };
+      return { ...at ? { capture: { ask: (asked) => ask(at, asked), documentGone } } : {}, holdSends };
     };
     return {
       spec,
-      answer: (ask, stillThere) => captureAnswer(spec().capture, ask, stillThere),
+      answer: (asked, stillThere) => captureAnswer(spec().capture, asked, stillThere),
       held: (message, asked) => heldMessage({ holdSends }, message, asked),
       drawn: (given) => {
-        door?.documentGone();
+        documentGone();
         offers = given.offers && open2() !== void 0;
         used ||= given.used;
       },
-      documentGone: () => door?.documentGone(),
+      documentGone,
       async order(order2) {
         switch (order2.do) {
           case "allow":
@@ -36394,6 +36411,10 @@ ${startersHtml()}`;
           case "front":
             front = order2.front;
             door?.show(front);
+            if (front) {
+              opened = true;
+              answerEarly(true);
+            }
             return;
           case "awake":
             awake = order2.awake;
