@@ -1225,7 +1225,7 @@ export class BatchPractice {
         const late = joinedSince(record, at);
         const line = record.line.filter((change) => !late.includes(change));
         const versions = line.map(({ taskId, head }) => [taskId, head]);
-        return `form ${JSON.stringify(versions)} ${combineKey({ ...input, changes, at })}`;
+        return `form:${JSON.stringify(versions)}:${combineKey({ ...input, changes, at })}`;
       },
     );
   }

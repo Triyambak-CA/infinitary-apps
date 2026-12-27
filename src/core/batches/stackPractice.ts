@@ -120,7 +120,7 @@ export async function stackReady(
   const stacked = members.slice(0, last + 1);
   const stand = await turnRead(
     () => stackRefsStand(repo.path, origin, stacked),
-    () => `stack ${JSON.stringify([origin, stacked])}`,
+    () => `stack:${JSON.stringify([origin, stacked])}`,
   );
   return stand && stackStands(options, repo, members);
 }

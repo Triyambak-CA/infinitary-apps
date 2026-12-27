@@ -251,7 +251,7 @@ const seconds = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
  * Times the phases of one pass: `lap` closes the phase running since the last lap, and `end`
  * writes one line naming every phase's time once the whole pass took `SLOW_PASS_MS` or more.
  * A pass that starts over for a write goes on with the same times (`start` again): each
- * phase's are added up, and the phase it left counts as started over.
+ * phase's are added up, and the phase it left counts as `restarted`.
  */
 export function passPhases(repoId: string, now: () => number) {
   let started: number | undefined;
@@ -264,7 +264,7 @@ export function passPhases(repoId: string, now: () => number) {
   };
   return {
     start(): void {
-      if (started !== undefined) lap("started over");
+      if (started !== undefined) lap("restarted");
       else started = at = now();
     },
     lap,

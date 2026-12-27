@@ -158,27 +158,27 @@ export function turnOptions(options: BatchesOptions): BatchesOptions {
     combine: (input) =>
       turnGitRead(
         () => combineNow(input),
-        () => `combine ${combineKey(input)}`,
+        () => `combine:${combineKey(input)}`,
       ),
     builtOnVersion: (input) =>
       turnGitRead(
         () => builtOnVersion(input),
-        () => `built on ${JSON.stringify(input)}`,
+        () => `built-on:${JSON.stringify(input)}`,
       ),
     landed: (input) =>
       turnGitRead(
         () => landed(input),
-        () => `landed ${JSON.stringify(input)}`,
+        () => `landed:${JSON.stringify(input)}`,
       ),
     creditLost: (input) =>
       turnGitRead(
         () => creditLost(input),
-        () => `credit ${JSON.stringify({ ...input, landed: [...input.landed] })}`,
+        () => `credit:${JSON.stringify({ ...input, landed: [...input.landed] })}`,
       ),
     generated: (input) =>
       turnGitRead(
         () => generated(input),
-        () => `generated ${JSON.stringify({ ...input, at: undefined })}`,
+        () => `generated:${JSON.stringify({ ...input, at: undefined })}`,
       ),
     ...(unnamedBase
       ? {
@@ -186,7 +186,7 @@ export function turnOptions(options: BatchesOptions): BatchesOptions {
             turnGitRead(
               () => unnamedBase(change, repo),
               () =>
-                `unnamed base ${JSON.stringify([repo.origin, change.taskId, change.head, versions(repo.id)])}`,
+                `unnamed-base:${JSON.stringify([repo.origin, change.taskId, change.head, versions(repo.id)])}`,
             ),
         }
       : {}),
@@ -196,7 +196,7 @@ export function turnOptions(options: BatchesOptions): BatchesOptions {
             turnRead(
               () => comments(input),
               () =>
-                `comments ${JSON.stringify([input.repo.origin, input.open.branch, input.pull])}`,
+                `comments:${JSON.stringify([input.repo.origin, input.open.branch, input.pull])}`,
             ),
         }
       : {}),

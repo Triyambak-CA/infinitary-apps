@@ -1505,7 +1505,7 @@ export class Batches {
     // next version is not yet in line, as while it is still in its own branch check: its held
     // changes would only fail again. Try again is the repair's own call.
     if (join !== "retry" && fixLeft(record) !== undefined) return record;
-    const at = turnOnce("combine began", () => this.options.now());
+    const at = turnOnce("combine-began", () => this.options.now());
     const late = !record.open || join === "line" ? joinedSince(record, at) : [];
     const heldBack = versionIn([...holdBack, ...late]);
     // Held back before the line is ordered: a change built on one of them waits with it.

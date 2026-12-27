@@ -405,7 +405,7 @@ export class BatchRebuilds {
         : undefined;
       if (!branch) return;
       defaultBranch = branch;
-      defaultTip = await read("default branch", () =>
+      defaultTip = await read("default-branch", () =>
         fetchDefault({ ...git, defaultBranch, ref: "refs/infinitary/batch/excluded-default" }),
       ).catch(() => undefined);
       if (!defaultTip) return;
