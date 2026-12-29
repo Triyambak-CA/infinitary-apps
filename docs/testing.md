@@ -130,7 +130,7 @@ Record the version, selection reasons, files or parts, required platforms or dev
   `src/main/host/pageStill.ts`,
   `src/core/browser/addresses.ts`,
   `src/core/browser/destinations.ts` and `src/shared/envSettings.ts`,
-  selects the engine's five probe files,
+  selects the engine's probe files,
   which start both through `tests/helpers/chromeEngineSite.ts`,
   three hops away.
   An inventory test declares additional indirect files in an `inventoryFiles` literal array of project-relative file paths in its own test file, as `src/shared/actions.test.ts` does for its settings request schemas.
