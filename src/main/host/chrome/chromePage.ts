@@ -13,7 +13,6 @@ import {
 import {
   type AskGrants,
   endAsks,
-  layOut,
   type OwnClipboard,
   type PageClipboard,
   type ProtocolPage,
@@ -29,6 +28,7 @@ import {
   streamCapture,
   withinCapture,
 } from "../pageProtocol";
+import { layOut } from "../pageScale";
 import { besideStill, stillDone } from "../pageStill";
 import type { CdpPipe } from "./cdpPipe";
 import { PageFrameIds } from "./pageFrameIds";
