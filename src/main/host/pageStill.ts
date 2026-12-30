@@ -19,7 +19,6 @@ import type { ProtocolSend } from "./wheelScroll";
 export const WATCH_QUALITY = 80;
 /** A still's pixels per point. */
 const STILL_SCALE = 2;
-
 /** How long a resize, an input or a crewmate's picture waits for a still, and a still for the stream after it: each takes well under this unless the page is stopped. */
 const STILL_WAIT_MS = 1_000;
 /** How long after a still the browser may yet send the pointer by the page as the still drew it: 25 ms at most where it was measured, on busy Macs too. */

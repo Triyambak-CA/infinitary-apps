@@ -33,7 +33,7 @@ import { TASK_BROWSER_PASTE_MAX } from "@shared/taskBrowser";
 import { furnishDocument, guardDocument, prepareDocument } from "./pageDocument";
 import { focusedField } from "./pageField";
 import { answerScript, type Holding, holdPage, newHolding } from "./pageHold";
-import { boxesInPoints, type LayoutMetrics, layOut, pixelsPerPoint } from "./pageScale";
+import { boxesInPoints, layOut, screenRatio } from "./pageScale";
 import { inputsBesideStill, takeStill, WATCH_QUALITY } from "./pageStill";
 import { cropPng } from "./pngCrop";
 import { POINTER_BUTTONS } from "./pointerArrival";
@@ -1263,13 +1263,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
           );
           // A frame from another site is laid out at the screen's scale, so its
           // boxes are in device pixels, so they are turned into points.
-          const snapshot =
-            sessionId && state.screenScale
-              ? boxesInPoints(
-                  taken,
-                  pixelsPerPoint(await send<LayoutMetrics>("Page.getLayoutMetrics")),
-                )
-              : taken;
+          const snapshot = sessionId ? boxesInPoints(taken, await screenRatio(send, state)) : taken;
           const drawn = applyDrawn(applyTyped(nodes, snapshot), {
             drawnTyped: unreadTyped(snapshot, placed ? nodes : []),
             drawnText: drawnText(snapshot, placed ? nodes : []),
@@ -1419,9 +1413,7 @@ export function protocolCommands(page: ProtocolPage, state: ProtocolState): Prot
     },
     capture: async ({ fullPage, target }) => {
       const size = state.size;
-      const ratio = state.screenScale
-        ? pixelsPerPoint(await send<LayoutMetrics>("Page.getLayoutMetrics"))
-        : 1;
+      const ratio = await screenRatio(send, state);
       // A clip is in document coordinates, so the visible page starts where
       // the page is scrolled to, never at the document's top: a clip at
       // 0,0 of a scrolled page photographs the rows above the view as blank

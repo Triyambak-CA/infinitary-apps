@@ -48,6 +48,14 @@ export function pixelsPerPoint(metrics: LayoutMetrics): number {
   return (device && points ? device / points : 1) / (metrics.cssVisualViewport?.zoom || 1);
 }
 
+/** `pixelsPerPoint` read from the page just now, or 1 where `state.screenScale` is not set. */
+export async function screenRatio(
+  send: ProtocolSend,
+  state: Pick<ProtocolState, "screenScale">,
+): Promise<number> {
+  return state.screenScale ? pixelsPerPoint(await send<LayoutMetrics>("Page.getLayoutMetrics")) : 1;
+}
+
 /**
  * A snapshot's boxes in points. The browser draws them in device pixels, so
  * on a 2x screen the limits that read them in points (a key's touching
