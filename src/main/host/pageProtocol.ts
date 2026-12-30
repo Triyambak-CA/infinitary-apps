@@ -350,10 +350,7 @@ export type ProtocolState = {
   streamHeld?: boolean;
   /** Called at the first picture of the stream asked for after a still. */
   shown?: () => void;
-  /**
-   * Whether the page is laid out at the screen's own scale, as Chrome's is
-   * (`layOut`), rather than pinned to one pixel per point.
-   */
+  /** Whether the page is laid out at the screen's own scale (`layOut`), not pinned to one pixel per point. */
   screenScale?: boolean;
   /** The crewmate's pictures and the inputs not yet answered, which a still waits for. */
   besideStill: Set<Promise<void>>;
